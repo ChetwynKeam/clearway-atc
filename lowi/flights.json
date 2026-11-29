@@ -1,14 +1,119 @@
 {
- "updated": "2026-11-29T02:01:46Z",
+ "updated": "2026-11-29T10:03:12Z",
  "source": "avionio.com",
  "days": {
   "2026-11-29": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Athens",
+     "place": "London",
+     "flight": "U28695",
+     "sched": "11:25",
+     "status": "Estimated",
+     "expected": "11:23"
+    },
+    {
+     "place": "Hamburg",
+     "flight": "DGJ511",
+     "sched": "13:54",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS105",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U22637",
+     "sched": "14:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bremen",
+     "flight": "FTY7",
+     "sched": "16:16",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tartu",
+     "flight": "TYW433",
+     "sched": "16:42",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "HV6603",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS107",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Rotterdam",
      "flight": "VJT630",
-     "sched": "08:23",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U28696",
+     "sched": "12:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "DGJ511",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U22638",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS106",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS108",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2026-11-30": {
+   "utcOffsetMin": 60,
+   "arr": [
+    {
+     "place": "Vienna",
+     "flight": "OS101",
+     "sched": "07:45",
      "status": "Scheduled",
      "expected": ""
     },
@@ -29,9 +134,9 @@
    ],
    "dep": [
     {
-     "place": "Lamezia Terme",
-     "flight": "TYW431",
-     "sched": "07:10",
+     "place": "Vienna",
+     "flight": "OS102",
+     "sched": "08:25",
      "status": "Scheduled",
      "expected": ""
     },
