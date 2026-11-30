@@ -2189,7 +2189,7 @@
     <button id="tgTalk" class="talk" aria-label="Hold to talk" title="Hold to talk (or hold T) and give the instruction in standard phraseology"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="currentColor"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button type="button" class="sb-menu" id="tgMenu" aria-label="Menu" aria-expanded="false" title="Session, voice, display and feedback"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
     <div class="sb-menupop" id="menuPop" hidden role="menu">
-      <button id="tgSetup">Session</button><button id="tgDebrief">Debrief</button><button id="tgTeam" hidden>Team chat</button><button id="tgCoord">Coordination</button><button id="tgAman">Arrival manager</button><button id="tgDman">Departure manager</button>
+      <button id="tgSetup">Session</button><button id="tgFlyM" title="Fly one of the flights yourself, with the AI controllers working you">Fly a flight</button><button id="tgDebrief">Debrief</button><button id="tgTeam" hidden>Team chat</button><button id="tgCoord">Coordination</button><button id="tgAman">Arrival manager</button><button id="tgDman">Departure manager</button>
       <button type="button" class="phone-only" data-click="tgSeats">Positions</button>
       <button type="button" class="phone-only" data-click="tgSpeed">Change speed</button>
       <button id="tgVoice" aria-pressed="false" title="Pilots and controller speak">Voice</button>
@@ -2201,6 +2201,7 @@
     <canvas id="scope" aria-label="Radar and aerodrome display"></canvas>
     <div class="toolbar">
       <div class="seg views" role="group" aria-label="Map view"><button data-view="app" title="Radar: the approach picture (or press 1)">Radar</button><button data-view="twr" title="Tower: the runway and its approaches (or press 2)">Tower</button><button data-view="gnd" title="Ground: the aprons, stands and taxiways (or press 3)">Ground</button></div>
+      <button id="tgFly" class="fly" title="Fly one of the flights yourself, with the AI controllers working you">Fly</button>
       <button id="tgProc" class="on">Procedures</button>
       <button id="tgFids" title="Today's arrivals and departures">Flights</button>
     </div>
@@ -2495,7 +2496,7 @@
           <li>Runway 05 departures taxi to Charlie and backtrack to the 05 turn pad; runway 23 departures use Bravo. Every one needs a release from Lisboa.</li>
           <li>Type commands in the bar under the scope, for example <code>TAP1681 A30 APP</code>, or use the buttons on the selected flight. The Academy has the full list.</li>
         </ul>
-        <div class="row"><button class="btn primary" id="startBtn">Open the position</button><button class="btn" id="newBtn" type="button">New session</button><a class="btn" href="#training">Training guide</a></div>
+        <div class="row"><button class="btn primary" id="startBtn">Open the position</button><button class="btn" id="flyBtn" type="button" title="Open the session and pick a flight to fly yourself, with the AI controllers working every position">Fly a flight</button><button class="btn" id="newBtn" type="button">New session</button><a class="btn" href="#training">Training guide</a></div>
         <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
       </div>
     </div>

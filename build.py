@@ -188,6 +188,7 @@ const AP_DATA = {ap_data};
 {r('liveshift.js')}
 {r('standblock.js')}
 {r('radio.js')}
+{r('pilot.js')}
 {fx}
 {r('site.js')}
 {site}
