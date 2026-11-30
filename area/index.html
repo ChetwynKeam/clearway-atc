@@ -1557,6 +1557,21 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .pl-modal .pl-btns button { height: 40px; padding: 0 14px; }
 .pl-modal .pl-btns .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 @media (min-width: 701px) { .pl-bottom { align-items: center; } .pl-bottom > .pl-fcu { width: min(880px, 100%); } .pl-bottom > .pl-stick { align-self: flex-end; } }
+.pl-gnd { display: flex; gap: 6px; align-items: stretch; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 12px; padding: 7px; align-self: stretch; }
+.plhud .pl-gnd button { height: 46px; min-width: 46px; font-size: 18px; }
+.plhud .pl-gnd .pl-brk { color: #ff8a80; border-color: #6b2b27; font-size: 14px; }
+.plhud .pl-gnd .pl-brk.on { background: rgba(255,79,79,.18); color: #ffb3b3; }
+.plhud .pl-gnd #plRouteB { font-size: 12px; margin-left: auto; }
+.pl-gv { flex: 1; min-width: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #05080b; border: 1px solid var(--pl-line); border-radius: 8px; line-height: 1.1; }
+.pl-gv b { font: 700 20px var(--font-data, monospace); color: var(--pl-green); }
+.pl-gv span { font-size: 10.5px; color: var(--pl-dim); } .pl-gv i { font-style: normal; color: var(--pl-cyan); }
+.pl-jx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 12px; padding: 7px; align-self: center; max-width: 100%; }
+.pl-jl { width: 100%; text-align: center; font-size: 11px; color: var(--pl-dim); letter-spacing: .04em; }
+.plhud .pl-jx button { height: 44px; min-width: 64px; display: inline-flex; gap: 6px; align-items: center; justify-content: center; font: 700 15px var(--font-data, monospace); }
+.plhud .pl-jx button b { font-size: 18px; }
+.plhud .pl-jx button.on { background: #ffd60a; color: #141100; border-color: #ffd60a; }
+.pl-note.warn { color: #ffd58a; border-color: #6b5420; }
+@media (min-width: 701px) { .pl-bottom > .pl-gnd { width: min(560px, 100%); align-self: center; } }
 
 /* Clearway Area Control: the landing page and the extras the area console needs on top of the shared styles */
 html, body { height: 100%; }
