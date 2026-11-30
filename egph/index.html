@@ -1571,6 +1571,21 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .pl-modal .pl-btns button { height: 40px; padding: 0 14px; }
 .pl-modal .pl-btns .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 @media (min-width: 701px) { .pl-bottom { align-items: center; } .pl-bottom > .pl-fcu { width: min(880px, 100%); } .pl-bottom > .pl-stick { align-self: flex-end; } }
+.pl-gnd { display: flex; gap: 6px; align-items: stretch; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 12px; padding: 7px; align-self: stretch; }
+.plhud .pl-gnd button { height: 46px; min-width: 46px; font-size: 18px; }
+.plhud .pl-gnd .pl-brk { color: #ff8a80; border-color: #6b2b27; font-size: 14px; }
+.plhud .pl-gnd .pl-brk.on { background: rgba(255,79,79,.18); color: #ffb3b3; }
+.plhud .pl-gnd #plRouteB { font-size: 12px; margin-left: auto; }
+.pl-gv { flex: 1; min-width: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #05080b; border: 1px solid var(--pl-line); border-radius: 8px; line-height: 1.1; }
+.pl-gv b { font: 700 20px var(--font-data, monospace); color: var(--pl-green); }
+.pl-gv span { font-size: 10.5px; color: var(--pl-dim); } .pl-gv i { font-style: normal; color: var(--pl-cyan); }
+.pl-jx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 12px; padding: 7px; align-self: center; max-width: 100%; }
+.pl-jl { width: 100%; text-align: center; font-size: 11px; color: var(--pl-dim); letter-spacing: .04em; }
+.plhud .pl-jx button { height: 44px; min-width: 64px; display: inline-flex; gap: 6px; align-items: center; justify-content: center; font: 700 15px var(--font-data, monospace); }
+.plhud .pl-jx button b { font-size: 18px; }
+.plhud .pl-jx button.on { background: #ffd60a; color: #141100; border-color: #ffd60a; }
+.pl-note.warn { color: #ffd58a; border-color: #6b5420; }
+@media (min-width: 701px) { .pl-bottom > .pl-gnd { width: min(560px, 100%); align-self: center; } }
 
 </style>
 </head>
@@ -20815,7 +20830,7 @@ const PL = {
   stick: { x: 0, y: 0, t: -1e9, touch: false }, keys: {}, toga: false, rot: false, togaWait: 0, init: false,
   clr: null, clrT: { hdg: 0, alt: 0, spd: 0 }, altFrom: null, hdgAtc: false, bust: false, warned: {},
   score: 0, events: [], radio: [], landing: null, done: null, parked: false, follow: true, autoZoom: true, camSet: null,
-  prevSeats: null, voice: true, up: (() => { try { return localStorage.getItem('cw-pl-up') === '1'; } catch (e) { return false; } })(), upH: null, rot: null, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
+  g: null, prevSeats: null, voice: true, up: (() => { try { return localStorage.getItem('cw-pl-up') === '1'; } catch (e) { return false; } })(), upH: null, rot: null, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
 };
 const CLR_KEYS = ['mode', 'tgtHdg', 'turnDir', 'tgtAlt', 'cleared', 'spdAssigned', 'tgtSpd'];
 const plClrOf = ac => { const o = {}; for (const k of CLR_KEYS) o[k] = ac[k]; return o; };
@@ -20899,17 +20914,26 @@ draw = function(){
   if (!PL.on || cv.id !== 'scope') return _plDraw();
   const ac = PL.ac, up = PL.up && ac && S.acs.includes(ac);
   plCamera(up);
+  // driving on the ground, the cleared route isn't drawn (you follow the radio) unless you ask for it (Route)
+  if (ac && plDriving(ac) && PL.g && !PL.g.route) { S.sel = null; try { plDraw2(ac, up); } finally { S.sel = ac; } return; }
+  plDraw2(ac, up);
+};
+function plDraw2(ac, up){
   if (!up) { _plDraw(); try { plDrawMap(); } catch (e) {} return; }
   // heading up: the map is drawn on a larger square, centred on your aircraft, and turned about the point where your
   // aircraft sits on the screen, so it points up the screen; labels are kept upright (plRotCtx)
   const Wr = W, Hr = H, [t, b] = plFreeBand(), Ax = Wr/2, Ay = t + (b - t)*(ac.ground ? 0.62 : 0.72);
   const R = Math.max(...[[0, 0], [Wr, 0], [0, Hr], [Wr, Hr]].map(([x, y]) => Math.hypot(x - Ax, y - Ay))), D = Math.ceil(2*R) + 4;
   const now = performance.now(), dt = Math.min(0.25, (now - (PL.upT || now))/1000); PL.upT = now;
-  PL.upH = PL.upH == null ? ac.hdg : norm(PL.upH + angDiff(PL.upH, ac.hdg)*Math.min(1, dt*4));
+  // the map turns only once the heading is 8° off, then all the way round smoothly, so it isn't redrawn turned a
+  // fraction of a degree every frame on a straight taxi or a steady heading
+  { const e = PL.upH == null ? 0 : angDiff(PL.upH, ac.hdg);
+    if (PL.upH == null) PL.upH = ac.hdg;
+    else if (PL.upGlide || Math.abs(e) > 8) { PL.upGlide = true; if (Math.abs(e) < 0.4) { PL.upH = ac.hdg; PL.upGlide = false; } else PL.upH = norm(PL.upH + e*Math.min(1, dt*3)); } }
   const r = -PL.upH*D2R;
   if (PL.lastR == null || Math.abs(r - PL.lastR) > 1e-4) { GLAYER.key = ''; PL.lastR = r; }   // the cached ground drawing is for the old angle
   plRotCtx();
-  PL.rot = { Ax, Ay, D, r };
+  PL.rot = { Ax, Ay, D, r, arm: true };
   W = D; H = D;
   try { _plDraw(); try { plDrawMap(); } catch (e) {} }
   finally { W = Wr; H = Hr; PL.rot = null; }
@@ -20927,7 +20951,9 @@ function plRotCtx(){
     c.setTransform = function(...a){
       plProto.setTransform.apply(this, a);
       const R = PL.rot;
-      if (R && a.length === 6 && a[0] === DPR && a[1] === 0 && a[2] === 0 && a[3] === DPR && a[4] === 0 && a[5] === 0) { this.translate(R.Ax, R.Ay); this.rotate(R.r); this.translate(-R.D/2, -R.D/2); }
+      // only the map's base transform, set once at the start of draw() (armed just before it): the pixel-space resets
+      // (the cached airfield layer clears and blits at 1:1, which on a 1x screen looks exactly the same) are left alone
+      if (R && R.arm && this === cx && a.length === 6 && a[0] === DPR && a[1] === 0 && a[2] === 0 && a[3] === DPR && a[4] === 0 && a[5] === 0) { R.arm = false; this.translate(R.Ax, R.Ay); this.rotate(R.r); this.translate(-R.D/2, -R.D/2); }
     };
     for (const f of ['fillText', 'strokeText']) c[f] = function(tx, x, y, m){
       const R = PL.rot;
@@ -20947,9 +20973,15 @@ function plTagUp(X, Y){
 }
 function plTagDone(){ cx.restore(); PL.tag = false; }
 if (typeof farTag === 'function') { const _plFarTag = farTag; farTag = function(X, Y, ...a){ const u = plTagUp(X, Y); try { _plFarTag(X, Y, ...a); } finally { if (u) plTagDone(); } }; }
+// the airfield's buildings and pavement are filled in world units (ground.js worldTransform): turned with the rest
+if (typeof worldTransform === 'function') { const _plWT = worldTransform; worldTransform = function(){
+  const R = PL.rot; if (!R) return _plWT();
+  const s = V.scale; plProto.setTransform.call(cx, DPR, 0, 0, DPR, 0, 0); cx.translate(R.Ax, R.Ay); cx.rotate(R.r); cx.translate(-R.D/2, -R.D/2);
+  cx.transform(s, 0, 0, -s, W/2 - V.cx*s, H/2 + V.cy*s);
+}; }
 // a north arrow, turned with the map
 function plCompass(r, top){
-  const X = W - 30, Y = top + 30;
+  const X = W - 34, Y = H/2 - 72;   // just above the Heading and Follow buttons
   cx.save(); cx.translate(X, Y);
   cx.fillStyle = 'rgba(9,13,17,.82)'; cx.strokeStyle = '#2a333b'; cx.lineWidth = 1; cx.beginPath(); cx.arc(0, 0, 19, 0, Math.PI*2); cx.fill(); cx.stroke();
   cx.rotate(r); cx.fillStyle = '#ff5a4f'; cx.beginPath(); cx.moveTo(0, -14); cx.lineTo(5, 0); cx.lineTo(-5, 0); cx.closePath(); cx.fill();
@@ -21139,6 +21171,127 @@ function plWatch(ac, dt){
   if (!PL.ap && PL.apAuto && ac.kind === 'DEP' && PL.liftT != null && ac.alt - ELEV > 800 && performance.now() - PL.stick.t > 3000) { PL.apAuto = false; plSetAp(true, 'AP1 engaged'); }
 }
 
+// ═════════════ the ground: you drive ═════════════
+// ATC gives the taxi route on the frequency, as for any flight; you drive it. The aircraft stays on the taxiway
+// centrelines (the engine's own nosewheel steering, slowing for the turns), and you set the taxi speed, stop, and choose
+// the way at each junction: left, straight on or right, by taxiway. Left alone it goes straight on. A turn that isn't
+// the cleared route is a wrong turn: ATC sees it and gives you a way on from there. Runway crossings and "hold
+// position" are yours to stop for: run a runway holding position without a crossing clearance and it's an incursion.
+// The tug pushes you back once you release the brakes; giving way to traffic close ahead is still done for you.
+let plNodeIx = null, plNodeN = -1;
+function plNodeAt(p){
+  if (!p) return null;
+  if (!plNodeIx || plNodeN !== GE.length) { plNodeIx = new Map(); for (const id in GN) plNodeIx.set(GN[id].p[0] + ',' + GN[id].p[1], id); plNodeN = GE.length; }
+  return plNodeIx.get(p[0] + ',' + p[1]) || null;
+}
+const plCp = p => { const q = [p[0], p[1]]; if (p.hs) q.hs = p.hs; if (p.tight) q.tight = true; if (p.ext) q.ext = true; return q; };
+const plTwName = t => !t ? 'taxiway' : t === 'APRON' ? 'apron' : t;
+// driving it yourself: taxiing out, lining up, or taxiing in once clear of the runway (not on a tug)
+const plDriving = ac => !!(ac && ac.ground && ac.path && !ac.path.reverse && !ac.path.tug && (ac.state === 'TAXI' || ac.state === 'LINEUP' || (ac.state === 'VACATING' && !ac.onRwy && ac.vacated)));
+// the next junction along the route ahead (within 750 m): the ways on from it, and which one the route takes
+function plJunction(ac, skip){
+  const P = ac.path && ac.path.pts; if (!P || !P.length || ac.path.reverse || ac.path.tug) return null;
+  let prev = ac.path.prev || [ac.x, ac.y], prevNode = plNodeAt(prev), D = dist(ac.x, ac.y, ...P[0]);
+  for (let i = 0; i < P.length - 1 && D < 0.4; i++) {
+    const id = plNodeAt(P[i]);
+    if (id && id === skip) prevNode = id;   // the junction you have just committed to: on to the next one
+    else if (id) {
+      const inB = dist(...prev, ...P[i]) > 1e-6 ? brg(...prev, ...P[i]) : ac.hdg, nxt = plNodeAt(P[i + 1]), clrB = brg(...P[i], ...P[i + 1]);
+      const opts = [];
+      for (const [v, e] of GN[id].adj) {
+        if (v === prevNode || e.closed || (v[0] === 'R' && v !== nxt)) continue;
+        const b = brg(...P[i], ...GN[v].p), turn = angDiff(inB, b); if (Math.abs(turn) > 125) continue;
+        opts.push({ v, tw: e.tw, turn, b, clr: nxt ? v === nxt : Math.abs(angDiff(b, clrB)) < 20 });
+      }
+      if (opts.length >= 2 && opts.some(o => o.clr)) return { i, id, pt: P[i], D, opts: opts.sort((a, b) => a.turn - b.turn) };
+      prevNode = id;
+    }
+    D += dist(...P[i], ...P[i + 1]); prev = P[i];
+  }
+  return null;
+}
+const plStraight = J => J.opts.reduce((a, b) => Math.abs(b.turn) < Math.abs(a.turn) ? b : a);
+// the taxiways a path takes, for the clearance card ("via Z, A")
+function plPathVia(ac){
+  const P = ac.path && ac.path.pts; if (!P) return [];
+  const ids = P.map(plNodeAt).filter(Boolean), tws = [];
+  for (let i = 1; i < ids.length; i++) { const a = GN[ids[i - 1]].adj.find(([v]) => v === ids[i]); if (a) tws.push(a[1].tw); }
+  try { return viaOf(tws, ac.hp); } catch (e) { return [...new Set(tws.filter(t => t && t !== 'APRON'))]; }
+}
+// the way you chose wasn't the cleared one: the route on from there to where you were cleared to (a wrong turn)
+function plTakeTurn(ac, J, opt){
+  const P = ac.path.pts;
+  let j = -1; for (let k = P.length - 1; k > J.i; k--) if (plNodeAt(P[k])) { j = k; break; }
+  const dest = j >= 0 ? plNodeAt(P[j]) : null, tail = j >= 0 ? P.slice(j + 1) : [];
+  // on from where you are now, the way you are facing; if that's a long way round, ATC turns you round instead
+  let r = null;
+  if (dest && dest !== opt.v) { const f = route(opt.v, dest, undefined, opt.b), a = route(opt.v, dest); r = f && a && pathLen(f.nodes) > 3*pathLen(a.nodes) + 0.2 ? a : f || a; }
+  const ok = dest && (dest === opt.v || r);
+  let pts = dest === opt.v ? [P[J.i], GN[opt.v].p, ...tail] : r ? [P[J.i], ...r.nodes.map(id => GN[id].p), ...tail] : [P[J.i], GN[opt.v].p];
+  try { pts = dedupPts(straightCross(pts)); } catch (e) {}
+  ac.path.pts = pts.map(plCp);
+  const was = opt.tw, cleared = J.opts.find(o => o.clr);
+  const dir = o => !o ? '' : o.turn < -25 ? 'left' : o.turn > 25 ? 'right' : 'straight on';
+  plScore(-15, `Wrong turn: ${dir(opt)} onto ${plTwName(was)}, cleared ${dir(cleared)}${cleared && cleared.tw !== was ? ' on ' + plTwName(cleared.tw) : ''}`);
+  if (ok) {
+    const via = (() => { try { return r ? viaOf([opt.tw, ...r.tws], ac.hp) : [plTwName(opt.tw)]; } catch (e) { return []; } })();
+    if (ac.taxiVia) ac.taxiVia = via;
+    plAtcSay(ac, `you've turned onto ${plTwName(was)}, continue${via.length ? ' via ' + via.join(', ') : ''}${ac.kind === 'DEP' && ac.hp ? ', holding point ' + ac.hp : ac.stand ? ' to stand ' + ac.stand.id : ''}`);
+    PL.g.clrVia = via;
+  } else { ac.path.onDone = null; ac.held = true; plAtcSay(ac, `hold position, you're off your cleared route, I'll have a new route for you`); ac.need = 'Request taxi'; }
+  plFlash('Wrong turn · not the cleared route', 'bad');
+}
+function plGndStep(ac, dt){
+  const G = PL.g, drive = plDriving(ac);
+  // a new route from ATC (not one of your own turns): note it for the card, and you set off when you choose
+  if (ac.path !== G.path) {
+    const wasPath = G.path; G.path = ac.path;
+    if (ac.path && drive) { G.clrVia = plPathVia(ac); G.jx = null; if (!wasPath && G.spd === 0) plFlash(ac.state === 'LINEUP' ? 'Cleared to line up · taxi onto the runway' : 'Taxi clearance · set your taxi speed', 'ok'); }
+    if (!ac.path && wasPath) G.spd = 0;   // stopped at the end of the route: power back up for the next part
+  }
+  if (ac.state === 'VACATING' && ac.vacated && !G.vacSet) { G.vacSet = true; if (!G.spd) G.spd = 10; }
+  // the tug: it pushes once you release the brakes
+  if (ac.state === 'PUSH' && ac.path && ac.path.reverse && !G.pushGo) {
+    G.pushWait += dt; if (G.pushWait > 45) { G.pushGo = true; plFlash('Brakes released by the first officer', 'warn'); }
+    else { const s0 = ac.path.spd; ac.path.spd = 0; try { _plStepGround(ac, dt); } finally { if (ac.path) ac.path.spd = s0; } return true; }
+  }
+  if (!drive) return false;
+  // the junction ahead: commit your choice as you reach it
+  if (G.done && !(ac.path.pts.slice(0, 3).some(p => plNodeAt(p) === G.done))) G.done = null;   // passed it
+  const J = plJunction(ac, G.done);
+  if (J && (!G.jx || G.jx.id !== J.id)) G.jx = { id: J.id, pick: plStraight(J).v };
+  // committed as you roll up to it (stopped short of it, you can still change your mind)
+  if (J && J.i === 0 && J.D < 0.035 && (ac.gs || 0) > 1) { const o = J.opts.find(x => x.v === G.jx.pick) || plStraight(J); G.done = J.id; G.jx = null; if (!o.clr) plTakeTurn(ac, J, o); G.J = null; }
+  else G.J = J;
+  // runway holding positions: yours to stop at. Stopped close before one you aren't cleared over, you are holding short
+  const k = xingAhead(ac); let rid = null, xadd = false;
+  if (k >= 0) {
+    rid = ac.path.pts[k].hs; let D = dist(ac.x, ac.y, ...ac.path.pts[0]); for (let i = 1; i <= k; i++) D += dist(...ac.path.pts[i - 1], ...ac.path.pts[i]);
+    if (D < 0.09 && (ac.gs || 0) < 1 && ac.hsAt !== rid && !(ac.xAfter && ac.xAfter.rid === rid)) { ac.hsAt = rid; ac.need = `Holding short ${rwyName(rid)}`; pilot(ac, PH.holdShort(ac, rwyName(rid))); plScore(5, `Held short of runway ${rwyName(rid)}`); }
+    if (ac.hsAt !== rid) { (ac.xok ||= []).push(rid); xadd = true; }   // still rolling: the engine doesn't stop for you
+    G.hsAhead = { rid, D };
+  } else G.hsAhead = null;
+  // "hold position": also yours to do
+  const held = !!ac.held; if (held) { ac.held = false; G.heldAt ??= S.t; } else { G.heldAt = null; G.heldWarn = false; }
+  const path = ac.path, s0 = path.spd; path.spd = ac.state === 'LINEUP' ? Math.min(s0 > 0 ? s0 : 10, G.spd) : clamp(G.spd, 0, 30);
+  const xing0 = ac.xing;
+  try { _plStepGround(ac, dt); }
+  finally {
+    if (path) path.spd = s0;
+    if (held) ac.held = true;
+    if (xadd && ac.xok) { const n = ac.xok.lastIndexOf(rid); if (n >= 0) ac.xok.splice(n, 1); }
+  }
+  if (xadd && ac.xing === rid && xing0 !== rid) {
+    plScore(-100, `Runway incursion: crossed the holding position for ${rwyName(rid)} without a clearance`);
+    plAtcSay(ac, `stop immediately, you have crossed onto runway ${rwyName(rid)} without clearance`); plFlash(`RUNWAY INCURSION · ${rwyName(rid)}`, 'bad');
+    (ac.xok ||= []).push(rid);   // on it now: get off the other side
+  }
+  if (held && (ac.gs || 0) > 2 && S.t - G.heldAt > 8 && !G.heldWarn) { G.heldWarn = true; plScore(-20, 'Did not hold position'); plAtcSay(ac, 'hold position'); plFlash('HOLD POSITION', 'bad'); }
+  if ((ac.gs || 0) > 32 && !G.fast) { G.fast = true; plScore(-5, 'Taxiing too fast'); plFlash('Taxi speed: 30 kt at most', 'warn'); }
+  if (ac.state === 'LINEDUP' || ac.state === 'HOLDPT') G.spd = 0;
+  return true;
+}
+function plGndInit(){ PL.g = { spd: 0, path: null, clrVia: [], jx: null, J: null, pushGo: false, pushWait: 0, heldAt: null, heldWarn: false, fast: false, vacSet: false, hsAhead: null, route: false }; }
 // ═════════════ the ground ═════════════
 function plGroundStep(ac, dt){
   if (ac.state === 'TAKEOFF' && !ac.rto) {
@@ -21153,7 +21306,7 @@ function plGroundStep(ac, dt){
     }
   }
   const wasG = ac.ground, st = ac.state;
-  _plStepGround(ac, dt);
+  if (!plGndStep(ac, dt)) _plStepGround(ac, dt);
   if (wasG && !ac.ground) plLiftoff(ac);
   if (PL.landing && !PL.parked && st !== ac.state && (ac.state === 'ONSTAND' || ac.state === 'PARKED')) { PL.parked = true; plScore(10, `On stand ${ac.stand ? ac.stand.id : ''}`.trim()); plFinish('stand'); return; }
   if (PL.landing && !PL.rolled && ['VACATING', 'TAXI'].includes(ac.state)) PL.rolled = true;
@@ -21230,6 +21383,7 @@ function plEnter(ac){
   Object.assign(PL, { on: true, ac, ap: true, toga: false, rot: false, togaWait: 0, init: false, clr: null, warned: {}, bust: false, score: 0, events: [],
     radio: [], landing: null, done: null, parked: false, follow: true, autoZoom: true, camSet: null, ra: null, liftT: null, apAuto: true, handed: false, rolled: false, man: null, navHdg: null, gaOwn: false, stall: 0 });
   PL.mcp = { spd: null, hdg: Math.round(ac.hdg) || 360, alt: plClrAlt(ac) ?? (ac.ground ? sidTop(ac) : Math.round(ac.alt/100)*100), vs: 0, lat: 'NAV', vmode: 'ALT' };
+  plGndInit(); if (ac.state === 'TAXI' || ac.state === 'VACATING') PL.g.spd = Math.round((ac.gs || 0)/5)*5;
   if (ac.state === 'TAKEOFF') { PL.toga = true; PL.rot = ac.ias > ac.perf.vr - 5; }
   if (!ac.ground && ac.state !== 'PRE') plInitAir(ac);
   // every controller position to the AI, for as long as you are flying (your own choice comes back when you leave)
@@ -21311,19 +21465,37 @@ function plCamera(up){
   const cs = PL.camSet;
   if (cs && Math.abs(V.scale - cs.s) > cs.s*0.004) PL.autoZoom = false;
   if (!up && cs && (Math.abs(V.cx - cs.x) > 1e-7 || Math.abs(V.cy - cs.y) > 1e-7)) PL.follow = false;
-  if (PL.autoZoom) { const w = plZoomWant(ac); V.scale = V.scale*Math.pow(w/V.scale, 0.06); }
-  if (up) { V.cx = ac.x; V.cy = ac.y; PL.follow = true; }   // heading up always follows: the map turns about your aircraft
-  else if (PL.follow) {
-    const [t, b] = plFreeBand(), Yc = t + (b - t)*(ac.ground ? 0.5 : 0.6), trk = ac.ground ? ac.hdg : (ac.trk || ac.hdg);
-    const lead = ac.ground ? 0 : Math.min(W, b - t)*0.22/V.scale;
-    const x = ac.x + Math.sin(trk*D2R)*lead, y = ac.y + Math.cos(trk*D2R)*lead;
-    V.cx = x; V.cy = IMY(MY(y) + (Yc - H/2)/V.scale);
+  // a steady camera: the map holds still while your aircraft moves about the middle of it, and glides to catch up
+  // when it gets too far out (re-centring every frame redrew the whole airfield every frame, and the map juddered)
+  const now = performance.now(), dt = Math.min(0.25, (now - (PL.camT || now))/1000); PL.camT = now;
+  if (PL.autoZoom) { const w = plZoomWant(ac), q = w/V.scale; if (Math.abs(q - 1) < 0.01) V.scale = w; else V.scale *= Math.pow(q, Math.min(1, dt*2.5)); }
+  if (up) PL.follow = true;   // heading up always follows: the map turns about your aircraft
+  if (PL.follow) {
+    let tx = ac.x, ty = ac.y;
+    if (!up) {
+      const [t, b] = plFreeBand(), Yc = t + (b - t)*(ac.ground ? 0.5 : 0.6), trk = ac.ground ? ac.hdg : (ac.trk || ac.hdg);
+      const lead = ac.ground ? 0 : Math.min(W, b - t)*0.22/V.scale;
+      const x = ac.x + Math.sin(trk*D2R)*lead, y = ac.y + Math.cos(trk*D2R)*lead;
+      tx = x; ty = IMY(MY(y) + (Yc - H/2)/V.scale);
+    }
+    const drift = Math.hypot((tx - V.cx)*V.scale, (MY(ty) - MY(V.cy))*V.scale);
+    if (!cs || drift > Math.min(W, H)*3) { V.cx = tx; V.cy = ty; PL.glide = false; }
+    else {
+      if (drift > Math.min(W, H)*0.12) PL.glide = true;
+      if (PL.glide) { const k = 1 - Math.exp(-dt*3);
+        if (drift*(1 - k) < 1) { V.cx = tx; V.cy = ty; PL.glide = false; }
+        else { V.cx += (tx - V.cx)*k; V.cy = IMY(MY(V.cy) + (MY(ty) - MY(V.cy))*k); } }
+    }
   }
   PL.camSet = { x: V.cx, y: V.cy, s: V.scale };
   $('plFollow').classList.toggle('on', PL.follow && PL.autoZoom);
 }
 // the part of the map between the flight deck panels at the top and the FCU at the bottom
 function plFreeBand(){
+  const now = performance.now(); if (PL.band && now - PL.band.t < 400 && PL.band.H === H) return PL.band.v;   // reading layout every frame stalls it
+  PL.band = { t: now, H, v: plFreeBand0() }; return PL.band.v;
+}
+function plFreeBand0(){
   const top = $('plTopBand'), fcu = $('plBottom');
   const t = top ? top.getBoundingClientRect().bottom - cv.getBoundingClientRect().top : 0;
   const b = fcu ? fcu.getBoundingClientRect().top - cv.getBoundingClientRect().top : H;
@@ -21347,6 +21519,22 @@ function plDrawMap(){
   }
   // your aircraft: a ring round it
   cx.beginPath(); cx.arc(X, Y, 17, 0, Math.PI*2); cx.strokeStyle = 'rgba(255,214,10,.95)'; cx.lineWidth = 2; cx.stroke();
+  // the junction ahead: its ways on, the one you've picked in yellow
+  const G = PL.g, J = G && G.J;
+  if (ac.ground && J && G.jx && plDriving(ac)) {
+    const c = J.pt, C = [sx(c[0]), sy(c[1])];
+    for (const o of J.opts) {
+      const q = GN[o.v].p, L = dist(...c, ...q), f = Math.min(1, 45/1852/Math.max(L, 1e-9)), e = [c[0] + (q[0] - c[0])*f, c[1] + (q[1] - c[1])*f];
+      const on = o.v === G.jx.pick;
+      cx.beginPath(); cx.moveTo(...C); cx.lineTo(sx(e[0]), sy(e[1])); cx.strokeStyle = on ? 'rgba(255,214,10,.95)' : 'rgba(200,210,220,.5)'; cx.lineWidth = on ? 5 : 3; cx.lineCap = 'round'; cx.stroke();
+      if (on) { const a = brg(...c, ...e)*D2R, E = [sx(e[0]), sy(e[1])], r0 = Math.atan2(E[1] - C[1], E[0] - C[0]); cx.beginPath(); cx.moveTo(E[0] + Math.cos(r0)*8, E[1] + Math.sin(r0)*8); cx.lineTo(E[0] + Math.cos(r0 + 2.4)*8, E[1] + Math.sin(r0 + 2.4)*8); cx.lineTo(E[0] + Math.cos(r0 - 2.4)*8, E[1] + Math.sin(r0 - 2.4)*8); cx.closePath(); cx.fillStyle = 'rgba(255,214,10,.95)'; cx.fill(); }
+    }
+    cx.lineCap = 'butt';
+  }
+  // a runway holding position ahead that you're not cleared over: a red stop bar
+  if (ac.ground && G && G.hsAhead && G.hsAhead.D < 0.3 && ac.path) { const k = xingAhead(ac); const hp = k >= 0 ? ac.path.pts[k] : null;
+    if (hp) { const nx = k + 1 < ac.path.pts.length ? ac.path.pts[k + 1] : hp, b = brg(...hp, ...nx)*D2R + Math.PI/2, w = 30/1852;
+      cx.beginPath(); cx.moveTo(sx(hp[0] + Math.sin(b)*w), sy(hp[1] + Math.cos(b)*w)); cx.lineTo(sx(hp[0] - Math.sin(b)*w), sy(hp[1] - Math.cos(b)*w)); cx.strokeStyle = '#ff3b30'; cx.lineWidth = 4; cx.stroke(); } }
   cx.restore();
 }
 
@@ -21523,6 +21711,15 @@ function plBuild(){
   </div>
   <div class="pl-bottom" id="plBottom">
     <div class="pl-act" id="plAct"></div>
+    <div class="pl-jx" id="plJx" hidden></div>
+    <div class="pl-gnd" id="plGnd" hidden>
+      <button type="button" data-g="stop" class="pl-brk" title="Brake to a stop (S)">Stop</button>
+      <button type="button" data-g="-1" aria-label="Slower">−</button>
+      <div class="pl-gv"><b id="plGs">0</b><span>kt · set <i id="plGt">0</i></span></div>
+      <button type="button" data-g="1" aria-label="Faster">+</button>
+      <button type="button" data-g="15" title="Taxi at 15 kt">15</button>
+      <button type="button" data-g="route" id="plRouteB" title="Show the cleared route on the map (an aid: off, you follow the radio)">Route</button>
+    </div>
     <div class="pl-stick" id="plStick" hidden title="Side-stick: drag to bank and to climb or descend; let go to hold"><i id="plKnob"></i><span class="pl-sl">CLIMB ▲</span></div>
     <div class="pl-fcu" id="plFcu">
       <div class="pl-k" data-k="spd"><span class="pl-kl">SPD</span><button type="button" data-d="-1" aria-label="Slower">−</button><button type="button" class="pl-kv" data-v title="Tap: managed or selected speed"></button><button type="button" data-d="1" aria-label="Faster">+</button></div>
@@ -21543,10 +21740,10 @@ function plBuild(){
     <div class="pl-list" id="plList"></div>
     <details class="pl-help"><summary>How to fly</summary>
       <ul>
-        <li><b>On the ground</b> the AI Ground and Tower controllers taxi you. Call ready on the stand; when you are cleared for take-off press <b>TOGA</b>, then <b>Rotate</b> at V<sub>R</sub>.</li>
+        <li><b>On the ground</b> you drive. Call ready on the stand and release the brakes for the push. Ground gives you the taxi route on the frequency: set your speed and pick the turn at each junction (left alone, you go straight on). Stop and hold short of runways you aren't cleared across, and stop when told to hold position. <b>Route</b> shows the cleared route on the map if you want help. When you are cleared for take-off press <b>TOGA</b>, then <b>Rotate</b> at V<sub>R</sub>.</li>
         <li><b>The FCU</b> (bottom) sets speed, heading, altitude and vertical speed for the autopilot. <b>NAV</b> flies the cleared route, SID or STAR; <b>Set ATC</b> copies the last clearance. ATC notices if you don't do what they cleared.</li>
         <li><b>The approach</b> is captured on its own once you are cleared for it and heading for the final. Turn the autopilot off (<b>AP</b>) and land it yourself on the side-stick: centred it holds your bank and climb or descent; follow the green flight director bars and the magenta ILS diamonds.</li>
-        <li><b>Keyboard</b>: arrows fly the stick (↓ pulls the nose up), A autopilot, Enter TOGA / Rotate, G go around.</li>
+        <li><b>Keyboard</b>: in the air the arrows fly the stick (↓ pulls the nose up), A autopilot, G go around; on the ground ↑ ↓ set taxi speed, ← → pick the turn, S stops; Enter is TOGA / Rotate.</li>
       </ul></details></div>`;
   wrap.appendChild(pick);
   const deb = document.createElement('div'); deb.className = 'pl-modal'; deb.id = 'plDeb'; deb.hidden = true;
@@ -21584,6 +21781,13 @@ function plWire(){
     });
     k.querySelector('[data-v]').onclick = () => plKnobPush(key);
   });
+  // the ground: taxi speed, stop, the route aid
+  document.querySelectorAll('#plGnd [data-g]').forEach(b => b.onclick = () => {
+    const G = PL.g, k = b.dataset.g; if (!G) return;
+    if (k === 'stop') G.spd = 0; else if (k === 'route') G.route = !G.route; else if (k === '15') G.spd = 15; else G.spd = clamp(G.spd + (+k)*5, 0, 30);
+    if (k !== 'stop' && k !== 'route' && PL.ac && PL.ac.state === 'PUSH') G.pushGo = true;
+    plRender(true);
+  });
   // the side-stick
   const st = $('plStick'), knob = $('plKnob');
   let sid = null;
@@ -21597,7 +21801,11 @@ function plWire(){
   addEventListener('keydown', e => {
     if (!PL.on || document.body.dataset.route !== 'sim' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const k = e.key; let used = true;
-    if (/^Arrow/.test(k)) PL.keys[k] = true;
+    const G = PL.g, gr = PL.ac && PL.ac.ground && G;
+    if (gr && (k === 'ArrowUp' || k === 'ArrowDown')) { G.spd = clamp(G.spd + (k === 'ArrowUp' ? 5 : -5), 0, 30); plRender(true); }
+    else if (gr && (k === 'ArrowLeft' || k === 'ArrowRight') && G.J && G.jx) { const O = G.J.opts, i = Math.max(0, O.findIndex(o => o.v === G.jx.pick)); G.jx.pick = O[clamp(i + (k === 'ArrowLeft' ? -1 : 1), 0, O.length - 1)].v; plRender(true); }
+    else if (gr && (k === 's' || k === 'S')) { G.spd = 0; plRender(true); }
+    else if (/^Arrow/.test(k)) PL.keys[k] = true;
     else if (k === 'a' || k === 'A') { if (PL.ac && !PL.ac.ground) plSetAp(!PL.ap); }
     else if (k === 'Enter') plActMain();
     else if (k === 'g' || k === 'G') plGoAround();
@@ -21681,7 +21889,10 @@ function plRender(force){
   if (ac.ground) {
     if (ac.cto) parts.push(['T/O', 'Cleared take-off ' + (ac.depRwy || depRw(ac))]);
     else if (ac.state === 'LINEUP' || ac.state === 'LINEDUP') parts.push(['RWY', 'Line up ' + depRw(ac)]);
-    else if (ac.path && ac.path.pts) parts.push(['TAXI', ac.kind === 'DEP' ? 'Taxi to ' + (ac.hp || 'the runway') : 'Taxi to stand ' + (ac.stand ? ac.stand.id : '')]);
+    else if (ac.path && ac.path.pts) { const v = PL.g && PL.g.clrVia && PL.g.clrVia.length ? ' via ' + PL.g.clrVia.join(', ') : ''; parts.push(['TAXI', (ac.kind === 'DEP' && ac.state === 'TAXI' ? 'Holding point ' + (ac.hp || '') : 'Stand ' + (ac.stand ? ac.stand.id : '')) + v]); }
+    if (ac.held) parts.push(['HOLD', 'Hold position']);
+    if (PL.g && PL.g.hsAhead) parts.push(['RWY', `Hold short ${rwyName(PL.g.hsAhead.rid)}`]);
+    else if (ac.xok && ac.xok.length) parts.push(['X', 'Cross ' + ac.xok.map(rwyName).join(', ')]);
     if (ac.kind === 'DEP') parts.push(['ALT', plAltTxt(sidTop(ac))]);
   } else {
     if (C.mode === 'HDG' && PL.hdgAtc) parts.push(['HDG', pl3(C.tgtHdg)]);
@@ -21701,17 +21912,22 @@ function plRender(force){
   if (ac.state === 'PARKED' && ac.kind === 'DEP') act = PL.called || (ac.reqAt != null && ac.reqAt <= S.t + 2) ? `<div class="pl-note">Waiting for Ground: start-up and push will be called</div>` : `<button type="button" class="pl-big-b" data-act="ready">Call ready for start-up</button>`;
   else if (ac.state === 'TAKEOFF' && !PL.toga) act = `<button type="button" class="pl-big-b pulse" data-act="toga">TOGA · take-off thrust</button>`;
   else if (ac.state === 'TAKEOFF' && !PL.rot) act = `<button type="button" class="pl-big-b ${ac.ias >= ac.perf.vr - 6 ? 'pulse' : 'wait'}" data-act="rot">${ac.ias >= ac.perf.vr - 6 ? 'ROTATE' : `Rotate at V<sub>R</sub> ${ac.perf.vr} kt · ${Math.round(ac.ias)}`}</button>`;
-  else if (ac.ground && ac.kind === 'DEP') act = `<div class="pl-note">${ac.state === 'LINEDUP' ? 'Lined up: waiting for take-off clearance' : 'The AI Ground controller is taxiing you: watch the frequency'}</div>`;
+  else if (ac.state === 'PUSH' && PL.g && !PL.g.pushGo) act = `<button type="button" class="pl-big-b pulse" data-act="push">Brakes off · start the push</button>`;
+  else if (ac.state === 'LINEDUP') act = `<div class="pl-note">Lined up: waiting for take-off clearance</div>`;
+  else if (ac.ground && PL.g && PL.g.hsAhead && PL.g.hsAhead.D < 0.15 && !(ac.xok || []).includes(PL.g.hsAhead.rid)) act = `<div class="pl-note warn">Runway ${rwyName(PL.g.hsAhead.rid)} ahead: stop and hold short (${Math.round(PL.g.hsAhead.D*1852)} m)</div>`;
+  else if (ac.held && ac.ground) act = `<div class="pl-note warn">Hold position: stop</div>`;
+  else if (ac.state === 'READY' || ac.state === 'PUSH') act = `<div class="pl-note">${ac.state === 'PUSH' ? 'Pushing back' : 'Engines starting: you will call ready to taxi'}</div>`;
   else if (ac.ground && PL.landing) act = `<button type="button" class="pl-big-b" data-act="land">Landing report</button>`;
   else if (!ac.ground && ac.kind === 'ARR' && ac.state !== 'MISSED' && (C.mode === 'FINAL' || ac.app)) act = `<button type="button" class="pl-ga" data-act="ga">Go around</button>`;
-  const sig = [clrH, act, ac.ground, PL.ap, P.lat, P.spd, P.hdg, P.alt, P.vs, P.vmode, S.paused, S.speed, PL.voice, PL.score, P.spd == null && Math.round(plManagedSpd(ac))].join('|');
+  const sig = [clrH, act, PL.g && [PL.g.spd, PL.g.route, PL.g.jx && PL.g.jx.pick, PL.g.J && PL.g.J.id, Math.round((ac.gs || 0)), PL.g.J && Math.round(PL.g.J.D*1852/10)].join(), ac.ground, PL.ap, P.lat, P.spd, P.hdg, P.alt, P.vs, P.vmode, S.paused, S.speed, PL.voice, PL.score, P.spd == null && Math.round(plManagedSpd(ac))].join('|');
   if (!force && sig === plSig) return;
   plSig = sig;
   $('plClr').innerHTML = clrH;
-  const A = $('plAct'); A.innerHTML = act; A.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const k = b.dataset.act; if (k === 'ready') plCallReady(); else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'land') plShowLanding(); });
+  const A = $('plAct'); A.innerHTML = act; A.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const k = b.dataset.act; if (k === 'ready') plCallReady(); else if (k === 'push') { PL.g.pushGo = true; plRender(true); } else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'land') plShowLanding(); });
   // the FCU: only in the air
   const air = !ac.ground;
   $('plFcu').hidden = !air; $('plStick').hidden = !air || PL.ap;
+  plRenderGnd(ac);
   $('plHud').classList.toggle('manual', air && !PL.ap);
   const kv = k => document.querySelector(`#plFcu [data-k="${k}"] [data-v]`);
   kv('spd').innerHTML = P.spd != null ? `<b>${P.spd}</b>` : `<b class="mg">${Math.round(plManagedSpd(ac))}</b><em>•</em>`;
@@ -21720,6 +21936,19 @@ function plRender(force){
   kv('vs').innerHTML = P.vmode === 'VS' ? `<b>${P.vs > 0 ? '+' : ''}${P.vs}</b>` : `<b class="dimv">−−−−</b>`;
   $('plAp').classList.toggle('on', PL.ap); $('plAp').textContent = PL.ap ? 'AP1' : 'AP off';
   $('plNav').classList.toggle('on', P.lat === 'NAV' || P.lat === 'LOC');
+}
+function plRenderGnd(ac){
+  const G = PL.g, show = !!G && ac.ground && (plDriving(ac) || ['READY', 'PUSH', 'HOLDPT', 'LINEDUP'].includes(ac.state) || (ac.state === 'VACATING' && ac.vacated)) && !(ac.state === 'TAKEOFF');
+  $('plGnd').hidden = !show;
+  if (!show) { $('plJx').hidden = true; return; }
+  $('plGs').textContent = Math.round(ac.gs || 0); $('plGt').textContent = G.spd; $('plRouteB').classList.toggle('on', G.route);
+  $('plGnd').querySelector('[data-g="stop"]').classList.toggle('on', G.spd === 0);
+  const J = G.J, jx = $('plJx');
+  if (!J || !G.jx || !plDriving(ac)) { jx.hidden = true; return; }
+  jx.hidden = false;
+  const arrow = t => t < -100 ? '↩' : t < -25 ? '←' : t < -8 ? '↖' : t > 100 ? '↪' : t > 25 ? '→' : t > 8 ? '↗' : '↑';
+  jx.innerHTML = `<span class="pl-jl">Junction in ${Math.max(0, Math.round(J.D*1852/10)*10)} m</span>` + J.opts.map(o => `<button type="button" data-v="${o.v}" class="${o.v === G.jx.pick ? 'on' : ''}"><b>${arrow(o.turn)}</b>${plEsc(plTwName(o.tw))}</button>`).join('');
+  jx.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (PL.g.jx) PL.g.jx.pick = b.dataset.v; plRender(true); });
 }
 function plShowLanding(){
   const L = PL.landing; if (!L) return;
@@ -21782,11 +22011,11 @@ function plFrame(now){
     const ac = PL.ac;
     if (ac && !S.acs.includes(ac)) { if (!PL.done) plFinish(ac.kind === 'DEP' ? 'handed' : 'gone'); else plLeave(true, true); }
     if (ac && S.acs.includes(ac)) {
-      if (plPfdW < 1 || (plPfdCv && Math.abs(plPfdCv.getBoundingClientRect().width - plPfdW) > 1)) plSizePfd();
+      if (plPfdW < 1) plSizePfd();
       try { plPfd(); } catch (e) {}
       if (!S.paused) plCallouts(ac);
     }
-    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} }
+    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} if (plPfdCv && Math.abs(plPfdCv.clientWidth - plPfdW) > 1) plSizePfd(); }
     if (PL.newAtc && performance.now() - PL.newAtc < 1500) $('plRadio').classList.add('new'); else $('plRadio').classList.remove('new');
   }
   requestAnimationFrame(plFrame);
