@@ -20,7 +20,7 @@ const PL = {
   stick: { x: 0, y: 0, t: -1e9, touch: false }, keys: {}, toga: false, rot: false, togaWait: 0, init: false,
   clr: null, clrT: { hdg: 0, alt: 0, spd: 0 }, altFrom: null, hdgAtc: false, bust: false, warned: {},
   score: 0, events: [], radio: [], landing: null, done: null, parked: false, follow: true, autoZoom: true, camSet: null,
-  prevSeats: null, voice: true, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
+  prevSeats: null, voice: true, up: (() => { try { return localStorage.getItem('cw-pl-up') === '1'; } catch (e) { return false; } })(), upH: null, rot: null, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
 };
 const CLR_KEYS = ['mode', 'tgtHdg', 'turnDir', 'tgtAlt', 'cleared', 'spdAssigned', 'tgtSpd'];
 const plClrOf = ac => { const o = {}; for (const k of CLR_KEYS) o[k] = ac[k]; return o; };
@@ -101,10 +101,68 @@ goAround = function(ac, why){
   PL.gaOwn = false;
 };
 draw = function(){
-  if (PL.on && cv.id === 'scope') plCamera();
-  _plDraw();
-  if (PL.on && cv.id === 'scope') try { plDrawMap(); } catch (e) {}
+  if (!PL.on || cv.id !== 'scope') return _plDraw();
+  const ac = PL.ac, up = PL.up && ac && S.acs.includes(ac);
+  plCamera(up);
+  if (!up) { _plDraw(); try { plDrawMap(); } catch (e) {} return; }
+  // heading up: the map is drawn on a larger square, centred on your aircraft, and turned about the point where your
+  // aircraft sits on the screen, so it points up the screen; labels are kept upright (plRotCtx)
+  const Wr = W, Hr = H, [t, b] = plFreeBand(), Ax = Wr/2, Ay = t + (b - t)*(ac.ground ? 0.62 : 0.72);
+  const R = Math.max(...[[0, 0], [Wr, 0], [0, Hr], [Wr, Hr]].map(([x, y]) => Math.hypot(x - Ax, y - Ay))), D = Math.ceil(2*R) + 4;
+  const now = performance.now(), dt = Math.min(0.25, (now - (PL.upT || now))/1000); PL.upT = now;
+  PL.upH = PL.upH == null ? ac.hdg : norm(PL.upH + angDiff(PL.upH, ac.hdg)*Math.min(1, dt*4));
+  const r = -PL.upH*D2R;
+  if (PL.lastR == null || Math.abs(r - PL.lastR) > 1e-4) { GLAYER.key = ''; PL.lastR = r; }   // the cached ground drawing is for the old angle
+  plRotCtx();
+  PL.rot = { Ax, Ay, D, r };
+  W = D; H = D;
+  try { _plDraw(); try { plDrawMap(); } catch (e) {} }
+  finally { W = Wr; H = Hr; PL.rot = null; }
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (typeof mapImagery === 'function' && mapImagery() && typeof drawImageryCredit === 'function') drawImageryCredit();   // the map's credit, back where it can be seen
+  plCompass(r, t);
 };
+// the scope's drawing context, taught to draw the turned map: its base transform gets the turn added, and text is
+// written upright at its anchor
+const plProto = CanvasRenderingContext2D.prototype;
+function plRotCtx(){
+  for (const c of [cx, GLAYER.cx]) {
+    if (!c || c.plRot) continue;
+    c.plRot = true;
+    c.setTransform = function(...a){
+      plProto.setTransform.apply(this, a);
+      const R = PL.rot;
+      if (R && a.length === 6 && a[0] === DPR && a[1] === 0 && a[2] === 0 && a[3] === DPR && a[4] === 0 && a[5] === 0) { this.translate(R.Ax, R.Ay); this.rotate(R.r); this.translate(-R.D/2, -R.D/2); }
+    };
+    for (const f of ['fillText', 'strokeText']) c[f] = function(tx, x, y, m){
+      const R = PL.rot;
+      if (!R || PL.tag) return m == null ? plProto[f].call(this, tx, x, y) : plProto[f].call(this, tx, x, y, m);
+      this.save(); this.translate(x, y); this.rotate(-R.r);
+      if (m == null) plProto[f].call(this, tx, 0, 0); else plProto[f].call(this, tx, 0, 0, m);
+      this.restore();
+    };
+  }
+}
+// a data block (yours, the AI's, live traffic) drawn upright: the frame moved, not turned, to where the aircraft is now
+function plTagUp(X, Y){
+  if (!PL.rot) return false;
+  const q = cx.getTransform().transformPoint(new DOMPoint(X, Y));
+  cx.save(); plProto.setTransform.call(cx, DPR, 0, 0, DPR, q.x - X*DPR, q.y - Y*DPR);
+  PL.tag = true; return true;
+}
+function plTagDone(){ cx.restore(); PL.tag = false; }
+if (typeof farTag === 'function') { const _plFarTag = farTag; farTag = function(X, Y, ...a){ const u = plTagUp(X, Y); try { _plFarTag(X, Y, ...a); } finally { if (u) plTagDone(); } }; }
+// a north arrow, turned with the map
+function plCompass(r, top){
+  const X = W - 30, Y = top + 30;
+  cx.save(); cx.translate(X, Y);
+  cx.fillStyle = 'rgba(9,13,17,.82)'; cx.strokeStyle = '#2a333b'; cx.lineWidth = 1; cx.beginPath(); cx.arc(0, 0, 19, 0, Math.PI*2); cx.fill(); cx.stroke();
+  cx.rotate(r); cx.fillStyle = '#ff5a4f'; cx.beginPath(); cx.moveTo(0, -14); cx.lineTo(5, 0); cx.lineTo(-5, 0); cx.closePath(); cx.fill();
+  cx.fillStyle = '#e8edf2'; cx.beginPath(); cx.moveTo(0, 14); cx.lineTo(5, 0); cx.lineTo(-5, 0); cx.closePath(); cx.fill();
+  cx.rotate(-r); cx.font = `700 10px ${FONT_L}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#e8edf2';
+  cx.fillText('N', Math.sin(r)*25, -Math.cos(r)*25);
+  cx.restore(); cx.textBaseline = 'alphabetic';
+}
 S.listeners.push((ev, d) => {
   // a flight picked before it appeared (its schedule entry carries plWant onto the aircraft)
   if (ev === 'spawn' && d && d.plWant && PL.want && d.plWant === PL.want) { PL.want = null; plEnter(d); }
@@ -452,14 +510,15 @@ function plZoomWant(ac){
   if (agl < 4000) return m/12;
   return m/26;
 }
-function plCamera(){
+function plCamera(up){
   const ac = PL.ac; if (!ac || !S.acs.includes(ac)) return;
   S.sel = ac;
   const cs = PL.camSet;
   if (cs && Math.abs(V.scale - cs.s) > cs.s*0.004) PL.autoZoom = false;
-  if (cs && (Math.abs(V.cx - cs.x) > 1e-7 || Math.abs(V.cy - cs.y) > 1e-7)) PL.follow = false;
+  if (!up && cs && (Math.abs(V.cx - cs.x) > 1e-7 || Math.abs(V.cy - cs.y) > 1e-7)) PL.follow = false;
   if (PL.autoZoom) { const w = plZoomWant(ac); V.scale = V.scale*Math.pow(w/V.scale, 0.06); }
-  if (PL.follow) {
+  if (up) { V.cx = ac.x; V.cy = ac.y; PL.follow = true; }   // heading up always follows: the map turns about your aircraft
+  else if (PL.follow) {
     const [t, b] = plFreeBand(), Yc = t + (b - t)*(ac.ground ? 0.5 : 0.6), trk = ac.ground ? ac.hdg : (ac.trk || ac.hdg);
     const lead = ac.ground ? 0 : Math.min(W, b - t)*0.22/V.scale;
     const x = ac.x + Math.sin(trk*D2R)*lead, y = ac.y + Math.cos(trk*D2R)*lead;
@@ -664,6 +723,7 @@ function plBuild(){
     </div>
   </div>
   <div class="pl-cam">
+    <button type="button" id="plUp" title="Map orientation: north up, or your heading up">North ↑</button>
     <button type="button" id="plFollow" class="on" title="Follow your aircraft at the zoom that suits the phase of flight">Follow</button>
   </div>
   <div class="pl-bottom" id="plBottom">
@@ -707,6 +767,7 @@ function plWire(){
   $('plSpd').onclick = () => { $('tgSpeed').click(); plRender(true); };
   $('plVoice').onclick = () => { PL.voice = !PL.voice; if (!PL.voice) try { speechSynthesis.cancel(); } catch (e) {} plRender(true); };
   $('plFollow').onclick = () => { PL.follow = true; PL.autoZoom = true; PL.camSet = null; };
+  $('plUp').onclick = () => { PL.up = !PL.up; PL.upH = null; PL.follow = true; PL.camSet = null; GLAYER.key = ''; try { localStorage.setItem('cw-pl-up', PL.up ? '1' : '0'); } catch (e) {} plRender(true); };
   $('plRadio').onclick = () => $('plRadio').classList.toggle('open');
   $('plAp').onclick = () => { if (PL.ac && !PL.ac.ground) plSetAp(!PL.ap); };
   $('plNav').onclick = () => { PL.mcp.lat = 'NAV'; PL.navHdg = null; plRender(true); };
@@ -819,6 +880,7 @@ function plRender(force){
   $('plScore').textContent = PL.score;
   $('plPause').textContent = S.paused ? 'Resume' : 'Pause'; $('plPause').classList.toggle('on', S.paused);
   $('plSpd').textContent = (S.speed || 1) + '×'; $('plVoice').classList.toggle('on', PL.voice);
+  $('plUp').textContent = PL.up ? 'Heading ↑' : 'North ↑'; $('plUp').classList.toggle('on', PL.up);
   // the clearance as ATC gave it
   const parts = [];
   if (ac.ground) {

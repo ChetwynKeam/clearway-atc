@@ -577,6 +577,7 @@ function drawAc(ac){
   }
   if (ac.ground && sc < 70) return;
   if (dormant(ac) && !sel) return;   // parked with nothing due: no data block
+  const tagUp = typeof plTagUp === 'function' && plTagUp(X, Y);   // a heading-up map (pilot.js): the tag upright beside the turned aircraft
   cx.font = `500 11.5px ${FONT_D}`;
   const ai = aiOwns(ac);   // worked by an AI controller (ai.js): an AI mark, a dashed teal tag, no ◆
   const l1 = ac.cs + (ac.emerg && !ac.emerg.done ? ' ' + ac.emerg.k : '') + (ac.need && !ai ? ' ◆' : '');
@@ -610,6 +611,7 @@ function drawAc(ac){
   if (clr) { cx.fillStyle = C.clr; cx.font = `700 11.5px ${FONT_D}`; if (bare) cx.strokeText(ck, lx + cx.measureText(l1).width - 1, ly); cx.fillText(ck, lx + cx.measureText(l1).width - 1, ly); }
   if (ai && bare) { cx.font = `700 9.5px ${FONT_D}`; const t = 'AI ' + seatOf(ac), x = lx + W1 + 6; cx.strokeText(t, x, ly); cx.fillStyle = C.ai; cx.fillText(t, x, ly); }   // the AI mark beside the callsign
   else if (ai) { cx.font = `700 9.5px ${FONT_D}`; const t = 'AI ' + seatOf(ac), tw = cx.measureText(t).width; cx.fillStyle = C.ai; cx.fillRect(lx + W1 - tw - 1, ly - 25, tw + 6, 12); cx.fillStyle = '#fff'; cx.fillText(t, lx + W1 - tw + 2, ly - 16); }
+  if (tagUp) plTagDone();
 }
 
 function stateLabel(ac){
