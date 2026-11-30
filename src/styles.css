@@ -1576,3 +1576,4 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .pl-modal .pl-man .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 .pl-tog { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--pl-ink); }
 @media (max-width: 420px) { .pl-coml { display: none; } .pl-cf span { font-size: 9px; } }
+.pl-jb { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
