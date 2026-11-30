@@ -1605,6 +1605,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .pl-modal .pl-man .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 .pl-tog { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--pl-ink); }
 @media (max-width: 420px) { .pl-coml { display: none; } .pl-cf span { font-size: 9px; } }
+.pl-jb { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 
 </style>
 </head>
@@ -21651,11 +21652,15 @@ function plStepWrap(ac, fn){
   if (PL.cap.length) {
     const need = ac.need !== n0 ? ac.need : null; if (need) ac.need = n0;
     const to = plExpected(ac);
+    // the engine asks again every step until the call is made: only a new call changes the box (rebuilding it every
+    // step swallowed taps on its buttons)
+    let fresh = false;
     for (const text of PL.cap) {
-      PL.calls = PL.calls.filter(c => !(need ? c.need === need : c.text.slice(0, 14) === text.slice(0, 14)));
-      PL.calls.push({ text, need, t: S.t, to });
+      const old = PL.calls.find(c => need ? c.need === need : c.text.slice(0, 14) === text.slice(0, 14));
+      if (old) { old.text = text; old.to = to; continue; }
+      PL.calls.push({ text, need, t: S.t, to }); fresh = true;
     }
-    plRender(true);
+    if (fresh) plRender(true);
   }
   // Ground hands you to Tower at the runway, Tower back to Ground once you're off it
   const sk = seatOf(ac);
@@ -22169,6 +22174,12 @@ function plWire(){
     });
     k.querySelector('[data-v]').onclick = () => plKnobPush(key);
   });
+  // the buttons that are rebuilt as things change answer through their box (a tap is never lost to a rebuild): the
+  // action buttons on the press itself, as TOGA and ROTATE must not wait for a click
+  $('plCalls').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && PL.callsShown) plTransmit(PL.callsShown[+b.dataset.i]); });
+  $('plJx').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && PL.g && PL.g.jx) { PL.g.jx.pick = b.dataset.v; plRender(true); } });
+  $('plAct').addEventListener('pointerdown', e => { const b = e.target.closest('[data-act]'); if (!b) return; e.preventDefault(); const k = b.dataset.act;
+    if (k === 'ready') plCallReady(); else if (k === 'push') { PL.g.pushGo = true; plRender(true); } else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'land') plShowLanding(); });
   // the radio: swap, tune, requests
   $('plSwap').onclick = () => { if (!PL.com) return; [PL.com.act, PL.com.stby] = [PL.com.stby, PL.com.act]; PL.atisHeard = null; plRender(true); };
   $('plComA').onclick = $('plComS').onclick = () => plOpenTune();
@@ -22267,6 +22278,7 @@ function plFlash(text, kind){
   n.textContent = text; n.className = 'pl-flash ' + (kind || ''); n.hidden = false;
   clearTimeout(plFlashT); plFlashT = setTimeout(() => { n.hidden = true; }, 4200);
 }
+function plSetHTML(n, h){ if (n && n.plH !== h) { n.innerHTML = h; n.plH = h; } }
 const plEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function plRenderRadio(){
   const n = $('plRadio'); if (!n || !PL.ac) return;
@@ -22324,7 +22336,7 @@ function plRender(force){
   if (!force && sig === plSig) return;
   plSig = sig;
   $('plClr').innerHTML = clrH;
-  const A = $('plAct'); A.innerHTML = act; A.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const k = b.dataset.act; if (k === 'ready') plCallReady(); else if (k === 'push') { PL.g.pushGo = true; plRender(true); } else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'land') plShowLanding(); });
+  plSetHTML($('plAct'), act);
   // the FCU: only in the air
   const air = !ac.ground;
   $('plFcu').hidden = !air; $('plStick').hidden = !air || PL.ap;
@@ -22364,8 +22376,8 @@ function plRenderCom(ac){
   $('plCom').classList.toggle('fo', !on);
   const C = $('plCalls'), L = on ? plCallsNow(ac) : [];
   C.hidden = !L.length;
-  C.innerHTML = L.slice(0, 3).map((c, i) => `<button type="button" data-i="${i}"><i>CALL</i><span>${plEsc(c.text)}</span><em>to ${plEsc((c.to || plExpected(ac) || ['ATC'])[0])}</em></button>`).join('');
-  C.querySelectorAll('[data-i]').forEach(b => b.onclick = () => plTransmit(L[+b.dataset.i]));
+  PL.callsShown = L.slice(0, 3);
+  plSetHTML(C, PL.callsShown.map((c, i) => `<button type="button" data-i="${i}"><i>CALL</i><span>${plEsc(c.text)}</span><em>to ${plEsc((c.to || plExpected(ac) || ['ATC'])[0])}</em></button>`).join(''));
 }
 function plRenderGnd(ac){
   const G = PL.g, show = !!G && ac.ground && (plDriving(ac) || ['READY', 'PUSH', 'HOLDPT', 'LINEDUP'].includes(ac.state) || (ac.state === 'VACATING' && ac.vacated)) && !(ac.state === 'TAKEOFF');
@@ -22377,8 +22389,9 @@ function plRenderGnd(ac){
   if (!J || !G.jx || !plDriving(ac)) { jx.hidden = true; return; }
   jx.hidden = false;
   const arrow = t => t < -100 ? '↩' : t < -25 ? '←' : t < -8 ? '↖' : t > 100 ? '↪' : t > 25 ? '→' : t > 8 ? '↗' : '↑';
-  jx.innerHTML = `<span class="pl-jl">Junction in ${Math.max(0, Math.round(J.D*1852/10)*10)} m</span>` + J.opts.map(o => `<button type="button" data-v="${o.v}" class="${o.v === G.jx.pick ? 'on' : ''}"><b>${arrow(o.turn)}</b>${plEsc(plTwName(o.tw))}</button>`).join('');
-  jx.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (PL.g.jx) PL.g.jx.pick = b.dataset.v; plRender(true); });
+  if (!jx.firstChild || !jx.querySelector('.pl-jl')) jx.innerHTML = '<span class="pl-jl"></span><span class="pl-jb"></span>';
+  jx.querySelector('.pl-jl').textContent = `Junction in ${Math.max(0, Math.round(J.D*1852/10)*10)} m`;   // the distance alone changes as you roll
+  plSetHTML(jx.querySelector('.pl-jb'), J.opts.map(o => `<button type="button" data-v="${o.v}" class="${o.v === G.jx.pick ? 'on' : ''}"><b>${arrow(o.turn)}</b>${plEsc(plTwName(o.tw))}</button>`).join(''));
 }
 function plShowLanding(){
   const L = PL.landing; if (!L) return;
