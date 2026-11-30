@@ -1586,6 +1586,25 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .plhud .pl-jx button.on { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 .pl-note.warn { color: #ffd58a; border-color: #6b5420; }
 @media (min-width: 701px) { .pl-bottom > .pl-gnd { width: min(560px, 100%); align-self: center; } }
+.pl-com { display: flex; gap: 5px; align-items: stretch; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 8px; padding: 4px; max-width: 640px; }
+.pl-com.fo { opacity: .6; }
+.pl-coml { align-self: center; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--pl-dim); padding: 0 4px; }
+.plhud .pl-cf { height: 38px; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 0 6px; background: #05080b; }
+.pl-cf b { font: 700 15px var(--font-data, monospace); color: var(--pl-cyan); } .pl-cf.act b { color: var(--pl-green); }
+.pl-cf span { font-size: 10px; color: var(--pl-dim); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plhud .pl-swap { height: 38px; width: 38px; padding: 0; font-size: 17px; }
+.plhud .pl-radm { height: 38px; font-size: 12px; }
+.pl-calls { display: flex; flex-direction: column; gap: 5px; align-self: center; width: min(560px, 100%); }
+.plhud .pl-calls button { height: auto; min-height: 44px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "i t" "i e"; gap: 0 10px; text-align: left; padding: 6px 12px; border-color: #3fe08e; background: rgba(12,40,26,.94); font-weight: 500; }
+.pl-calls i { grid-area: i; align-self: center; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #141100; background: #3fe08e; border-radius: 4px; padding: 3px 6px; }
+.pl-calls span { grid-area: t; font-size: 13.5px; color: var(--pl-ink); }
+.pl-calls em { grid-area: e; font-style: normal; font-size: 11px; color: var(--pl-green); }
+.pl-man { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--pl-dim); }
+.pl-man b { font: 700 18px var(--font-data, monospace); color: var(--pl-cyan); min-width: 80px; text-align: center; }
+.pl-modal .pl-man button { height: 36px; padding: 0 10px; }
+.pl-modal .pl-man .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
+.pl-tog { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--pl-ink); }
+@media (max-width: 420px) { .pl-coml { display: none; } .pl-cf span { font-size: 9px; } }
 
 </style>
 </head>
@@ -21047,7 +21066,8 @@ const PL = {
   stick: { x: 0, y: 0, t: -1e9, touch: false }, keys: {}, toga: false, rot: false, togaWait: 0, init: false,
   clr: null, clrT: { hdg: 0, alt: 0, spd: 0 }, altFrom: null, hdgAtc: false, bust: false, warned: {},
   score: 0, events: [], radio: [], landing: null, done: null, parked: false, follow: true, autoZoom: true, camSet: null,
-  g: null, prevSeats: null, voice: true, up: (() => { try { return localStorage.getItem('cw-pl-up') === '1'; } catch (e) { return false; } })(), upH: null, rot: null, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
+  g: null, com: null, calls: [], cap: [], inStep: false, sending: false,
+  rmode: (() => { try { return localStorage.getItem('cw-pl-radio') !== '0'; } catch (e) { return true; } })(), prevSeats: null, voice: true, up: (() => { try { return localStorage.getItem('cw-pl-up') === '1'; } catch (e) { return false; } })(), upH: null, rot: null, ra: null, liftT: null, apAuto: true, want: null, invert: false, gaOwn: false,
 };
 const CLR_KEYS = ['mode', 'tgtHdg', 'turnDir', 'tgtAlt', 'cleared', 'spdAssigned', 'tgtSpd'];
 const plClrOf = ac => { const o = {}; for (const k of CLR_KEYS) o[k] = ac[k]; return o; };
@@ -21112,10 +21132,18 @@ function plFD(ac){
 
 // ═════════════ hooks into the engine ═════════════
 const _plStepAir = stepAir, _plStepGround = stepGround, _plAtc = atc, _plLog = log, _plGoAround = goAround, _plDraw = draw;
-stepAir = function(ac, dt){ if (!plMine(ac)) return _plStepAir(ac, dt); plAir(ac, dt); };
-stepGround = function(ac, dt){ if (!plMine(ac)) return _plStepGround(ac, dt); plGroundStep(ac, dt); };
-atc = function(ac, text){ _plAtc(ac, text); if (plMine(ac)) plHear('atc', text); };
-log = function(cls, text, who, ac, ai){ _plLog(cls, text, who, ac, ai); if (PL.on && PL.ac && cls === 'plt' && who === PL.ac.cs) plHear('me', text.replace(new RegExp(',\\s*' + spoken(PL.ac.cs).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '')); };
+stepAir = function(ac, dt){ if (!plMine(ac)) return _plStepAir(ac, dt); plStepWrap(ac, () => plAir(ac, dt)); };
+stepGround = function(ac, dt){ if (!plMine(ac)) return _plStepGround(ac, dt); plStepWrap(ac, () => plGroundStep(ac, dt)); };
+const _plStepPending = stepPending;
+stepPending = function(ac, dt){ if (!plMine(ac)) return _plStepPending(ac, dt); plStepWrap(ac, () => _plStepPending(ac, dt)); };
+atc = function(ac, text){
+  _plAtc(ac, text);
+  if (!plMine(ac)) return;
+  if (plHeardFrom(ac)) { plHear('atc', text); return; }
+  PL.missed = (PL.missed || 0) + 1;   // a call you never heard
+  if (S.t - PL.missT > 30) { PL.missT = S.t; const u = plSeatUnit(aiCtx ? aiCtx.seat : seatOf(ac)); plScore(-5, `Missed a call from ${u ? u[0] : 'ATC'} (you were on ${PL.com.act})`); }
+};
+log = function(cls, text, who, ac, ai){ _plLog(cls, text, who, ac, ai); if (PL.on && PL.ac && cls === 'plt' && who === PL.ac.cs && (!PL.rmode || PL.sending || plTuned((plExpected(PL.ac) || [])[1]))) plHear('me', text.replace(new RegExp(',\\s*' + spoken(PL.ac.cs).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '')); };
 goAround = function(ac, why){
   const was = ac.state; _plGoAround(ac, why);
   if (!plMine(ac) || was === 'MISSED' || ac.state !== 'MISSED') return;
@@ -21357,8 +21385,8 @@ function plLanded(ac, pre, auto, R, rw){
 }
 
 // ── what ATC cleared, against what you are doing
-function plAtcSay(ac, text){
-  const seat = seatOf(ac) || 'APP';
+function plAtcSay(ac, text, as){
+  const seat = as || seatOf(ac) || 'APP';
   aiCtx = { seat, said: false };
   try { atc(ac, text); } catch (e) {}
   aiCtx = null;
@@ -21564,6 +21592,129 @@ function plSetAp(on, msg){
   plRender(true);
 }
 
+// ═════════════ the radio: you work it ═════════════
+// With "you work the radio" on (the default; the first officer can have it back in the Radio menu), you tune COM1 and
+// make your own calls. You hear only the frequency you are on: a controller who calls you on another one isn't
+// heard (and the instruction is missed, with all that follows). The calls a crew makes of its own accord (request
+// start-up, ready to taxi, ready for departure, checking in with Radar after take-off, the first call inbound, holding
+// short, request further climb) aren't sent for you: they wait in the call box, addressed to the unit that should get
+// them, and nothing happens until you send them on the right frequency (on the wrong one: no reply). Ground hands you
+// to Tower at the holding point and back after landing; in the air the controllers hand you on as they always do.
+// Off the frequency you should be on, ATC tries to raise you, and the silence costs points.
+const plSeatUnit = k => k === 'GND' ? (APT.gnd || APT.tower) : k === 'TWR' ? APT.tower : k === 'APP' ? APT.radar : k === 'DEP' ? (APT.depRadar || APT.radar) : null;
+// the unit you should be talking to now: [name, frequency]
+function plExpected(ac){
+  if (!ac) return null;
+  if (ac.state === 'PRE') return APT.radar;
+  const k = seatOf(ac); if (k) return plSeatUnit(k);
+  if (ac.handed && ac.kind === 'DEP' && typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) return NEXT_UNIT[ac.gate];
+  return null;
+}
+const plSameF = (a, b) => a != null && b != null && Math.abs(+a - +b) < 0.0005;
+const plTuned = f => !!PL.com && plSameF(PL.com.act, f);
+// every frequency on the chart for this session: the field's units and the next units out
+function plFreqList(){
+  const L = [], add = (n, f, k) => { if (f && !L.some(x => plSameF(x[1], f))) L.push([n, String(f), k]); };
+  add(APT.atisName || (APT.tower[0].replace(/ Tower$/, '') + ' Information'), APT.atisFreq, 'ATIS');
+  if (APT.del) add(APT.del[0], APT.del[1], 'DEL');
+  if (APT.gnd) add(APT.gnd[0], APT.gnd[1], 'GND');
+  add(APT.tower[0], APT.tower[1], 'TWR'); add(APT.radar[0], APT.radar[1], 'APP');
+  if (APT.depRadar) add(APT.depRadar[0], APT.depRadar[1], 'DEP');
+  if (typeof NEXT_UNIT !== 'undefined') for (const k in NEXT_UNIT) { const u = NEXT_UNIT[k]; if (u) add(u[0], u[1], 'CTR'); }
+  return L;
+}
+const plFreqName = f => { const u = plFreqList().find(x => plSameF(x[1], f)); return u ? u[0] : ''; };
+function plComInit(ac){
+  const e = plExpected(ac) || APT.tower, nx = ac.ground ? (ac.kind === 'DEP' ? APT.tower : (APT.gnd || APT.tower)) : ac.kind === 'DEP' ? (typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) || APT.radar : APT.tower;
+  PL.com = { act: String(e[1]), stby: String((nx && !plSameF(nx[1], e[1]) ? nx : APT.tower)[1]) };
+  PL.calls = []; PL.lastSeat = seatOf(ac); PL.offSince = null; PL.offWarn = 0; PL.noReply = null; PL.missT = -1e9; PL.atisHeard = null;
+}
+// a controller's transmission to you: heard only on the frequency it went out on
+function plHeardFrom(ac){
+  if (!PL.rmode) return true;
+  const u = plSeatUnit(aiCtx ? aiCtx.seat : seatOf(ac)) || plExpected(ac);
+  return !u || plTuned(u[1]);
+}
+// the calls the crew would have made of its own accord: caught, and left for you to make
+const _plPilot = pilot;
+pilot = function(ac, text, ...a){
+  if (plMine(ac) && PL.rmode && PL.inStep && !PL.sending && !/mayday|pan pan|pan-pan|fuel/i.test(text)) { PL.cap.push(text); return; }
+  return _plPilot(ac, text, ...a);
+};
+function plStepWrap(ac, fn){
+  if (!PL.rmode) return fn();
+  const n0 = ac.need, st0 = ac.state;
+  PL.inStep = true; PL.cap = [];
+  try { fn(); } finally { PL.inStep = false; }
+  if (!S.acs.includes(ac)) return;
+  if (ac.state !== st0) PL.calls = PL.calls.filter(c => c.keep);   // what you didn't say at the last stage is past saying
+  if (PL.cap.length) {
+    const need = ac.need !== n0 ? ac.need : null; if (need) ac.need = n0;
+    const to = plExpected(ac);
+    for (const text of PL.cap) {
+      PL.calls = PL.calls.filter(c => !(need ? c.need === need : c.text.slice(0, 14) === text.slice(0, 14)));
+      PL.calls.push({ text, need, t: S.t, to });
+    }
+    plRender(true);
+  }
+  // Ground hands you to Tower at the runway, Tower back to Ground once you're off it
+  const sk = seatOf(ac);
+  if (ac.ground && PL.lastSeat && sk && sk !== PL.lastSeat && PL.rmode) {
+    const to = plSeatUnit(sk);
+    if (to && !plSameF(to[1], (plSeatUnit(PL.lastSeat) || [])[1])) plAtcSay(ac, `contact ${to[0]} ${to[1]}`, PL.lastSeat);
+    PL.calls.forEach(c => { c.to = plExpected(ac); });
+  }
+  PL.lastSeat = sk;
+}
+function plTransmit(c){
+  const ac = PL.ac; if (!ac || !c) return;
+  PL.calls = PL.calls.filter(x => x !== c);
+  const e = plExpected(ac);
+  if (!e || !plTuned(e[1])) {
+    PL.radio.push({ who: 'me', unit: ac.cs, text: c.text + `  (on ${PL.com.act})`, t: S.t }); plRenderRadio();
+    PL.noReply = { at: S.t + 6, c }; plRender(true); return;
+  }
+  PL.sending = true; try { pilot(ac, c.text); } finally { PL.sending = false; }
+  if (c.need) ac.need = c.need;
+  if (c.after) c.after(ac);
+  plRender(true);
+}
+// the calls you can make now: the ones waiting, and the ones you can always ask for
+function plCallsNow(ac){
+  const L = [...PL.calls];
+  if (ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !L.some(c => c.need === 'Request start-up'))
+    L.unshift({ text: PH.startReq(ac), need: 'Request start-up', to: plExpected(ac), after: a => { a.reqAt = Math.min(a.reqAt ?? S.t, S.t); if (a.tow && a.tow.at > S.t) a.tow = null; }, synth: true });
+  return L;
+}
+function plExtras(ac){
+  const X = [];
+  if (ac.lastCmd) X.push({ label: 'Say again', c: { text: 'say again', need: 'Say again' } });
+  if (!ac.ground && ac.kind === 'DEP' && !ac.handed && ac.state !== 'PRE' && seatOf(ac) === 'DEP') {
+    X.push({ label: 'Request higher', c: { text: 'request further climb', need: 'Request climb' } });
+    const fx = ac.route && ac.route.length > 1 ? ac.route[ac.route.length - 1] : null;
+    if (fx) X.push({ label: `Request direct ${fx}`, c: { text: `request direct ${fx}`, need: `Request direct ${fx}` } });
+  }
+  return X;
+}
+function plRadioWatch(ac){
+  if (!PL.rmode || !PL.com) return;
+  if (PL.noReply && S.t >= PL.noReply.at) { const c = PL.noReply.c; PL.noReply = null; plFlash(`No reply on ${PL.com.act}`, 'warn'); if (!c.synth) PL.calls.unshift(c); plRender(true); }
+  const e = plExpected(ac);
+  if (!e || plTuned(e[1])) { PL.offSince = null; PL.offWarn = 0; return; }
+  PL.offSince ??= S.t; const off = S.t - PL.offSince;
+  if (off > 60 && PL.offWarn < 1) { PL.offWarn = 1; plScore(-10, `Out of contact with ${e[0]} for a minute`); plFlash('Quiet on the frequency… are you on the right one?', 'warn'); }
+  if (off > 150 && PL.offWarn < 2) { PL.offWarn = 2; plScore(-20, `Out of contact with ${e[0]} for over two minutes`); plFlash('Still no contact with ATC', 'bad'); }
+}
+// ATIS: tuned to it, you hear the information
+function plAtis(){
+  if (!PL.com || !plSameF(PL.com.act, APT.atisFreq)) return;
+  if (PL.atisHeard === S.atis) return;
+  PL.atisHeard = S.atis;
+  let t = ''; try { t = [].concat(atisText()).join(' '); } catch (e) {}
+  if (!t) return;
+  PL.radio.push({ who: 'atc', unit: 'ATIS', text: t, t: S.t }); plRenderRadio(); plSpeak(t, 'atc');
+}
+
 // ═════════════ score, radio, voice ═════════════
 function plScore(pts, why){
   if (!pts && !why) return;
@@ -21600,6 +21751,7 @@ function plEnter(ac){
   Object.assign(PL, { on: true, ac, ap: true, toga: false, rot: false, togaWait: 0, init: false, clr: null, warned: {}, bust: false, score: 0, events: [],
     radio: [], landing: null, done: null, parked: false, follow: true, autoZoom: true, camSet: null, ra: null, liftT: null, apAuto: true, handed: false, rolled: false, man: null, navHdg: null, gaOwn: false, stall: 0 });
   PL.mcp = { spd: null, hdg: Math.round(ac.hdg) || 360, alt: plClrAlt(ac) ?? (ac.ground ? sidTop(ac) : Math.round(ac.alt/100)*100), vs: 0, lat: 'NAV', vmode: 'ALT' };
+  plComInit(ac);
   plGndInit(); if (ac.state === 'TAXI' || ac.state === 'VACATING') PL.g.spd = Math.round((ac.gs || 0)/5)*5;
   if (ac.state === 'TAKEOFF') { PL.toga = true; PL.rot = ac.ias > ac.perf.vr - 5; }
   if (!ac.ground && ac.state !== 'PRE') plInitAir(ac);
@@ -21914,6 +22066,13 @@ function plBuild(){
       <button type="button" id="plVoice" class="on" title="Hear ATC and the radio-altitude callouts">Voice</button>
     </div>
     <div class="pl-radio" id="plRadio" title="Your frequency (tap for more)"></div>
+    <div class="pl-com" id="plCom">
+      <span class="pl-coml">COM1</span>
+      <button type="button" class="pl-cf act" id="plComA" title="Active frequency: what you hear and talk on"><b></b><span></span></button>
+      <button type="button" class="pl-swap" id="plSwap" title="Swap active and standby">⇄</button>
+      <button type="button" class="pl-cf" id="plComS" title="Standby frequency: tap to tune"><b></b><span></span></button>
+      <button type="button" class="pl-radm" id="plRadM" title="Radio: requests, and who works the radio">Radio ▾</button>
+    </div>
     <div class="pl-row">
       <canvas class="pl-pfd" id="plPfd" aria-label="Primary flight display"></canvas>
       <div class="pl-side">
@@ -21927,6 +22086,7 @@ function plBuild(){
     <button type="button" id="plFollow" class="on" title="Follow your aircraft at the zoom that suits the phase of flight">Follow</button>
   </div>
   <div class="pl-bottom" id="plBottom">
+    <div class="pl-calls" id="plCalls" hidden></div>
     <div class="pl-act" id="plAct"></div>
     <div class="pl-jx" id="plJx" hidden></div>
     <div class="pl-gnd" id="plGnd" hidden>
@@ -21958,11 +22118,22 @@ function plBuild(){
     <details class="pl-help"><summary>How to fly</summary>
       <ul>
         <li><b>On the ground</b> you drive. Call ready on the stand and release the brakes for the push. Ground gives you the taxi route on the frequency: set your speed and pick the turn at each junction (left alone, you go straight on). Stop and hold short of runways you aren't cleared across, and stop when told to hold position. <b>Route</b> shows the cleared route on the map if you want help. When you are cleared for take-off press <b>TOGA</b>, then <b>Rotate</b> at V<sub>R</sub>.</li>
+        <li><b>The radio</b> is yours: COM1 at the top has the active frequency (what you hear and talk on) and standby (tap it to tune, ⇄ to swap). When ATC says "contact Bristol Tower 133.855", tune it and swap. The calls you need to make (start-up, ready to taxi, ready for departure, checking in) appear above the controls as <b>CALL</b>: tap to send, on the right frequency or there's no reply. Miss the frequency and you miss your instructions. <b>Radio ▾</b> has requests (say again, higher, direct) and can hand the radio to the first officer.</li>
         <li><b>The FCU</b> (bottom) sets speed, heading, altitude and vertical speed for the autopilot. <b>NAV</b> flies the cleared route, SID or STAR; <b>Set ATC</b> copies the last clearance. ATC notices if you don't do what they cleared.</li>
         <li><b>The approach</b> is captured on its own once you are cleared for it and heading for the final. Turn the autopilot off (<b>AP</b>) and land it yourself on the side-stick: centred it holds your bank and climb or descent; follow the green flight director bars and the magenta ILS diamonds.</li>
         <li><b>Keyboard</b>: in the air the arrows fly the stick (↓ pulls the nose up), A autopilot, G go around; on the ground ↑ ↓ set taxi speed, ← → pick the turn, S stops; Enter is TOGA / Rotate.</li>
       </ul></details></div>`;
   wrap.appendChild(pick);
+  const tun = document.createElement('div'); tun.className = 'pl-modal'; tun.id = 'plTune'; tun.hidden = true;
+  tun.innerHTML = `<div class="pl-card"><div class="pl-ch"><div><div class="pl-eye">COM1 standby</div><h3>Tune a frequency</h3></div><button type="button" class="pl-x" id="plTuneX" aria-label="Close">${PL_SVG.x}</button></div>
+    <div class="pl-list" id="plTuneL"></div>
+    <div class="pl-man"><span>Or dial it:</span><button type="button" data-m="-1">−</button><b id="plManF">118.000</b><button type="button" data-m="1">+</button><button type="button" data-m="-0.005">− .005</button><button type="button" data-m="0.005">+ .005</button><button type="button" class="pl-go" id="plManOk">Set standby</button></div></div>`;
+  wrap.appendChild(tun);
+  const rm = document.createElement('div'); rm.className = 'pl-modal'; rm.id = 'plRadMenu'; rm.hidden = true;
+  rm.innerHTML = `<div class="pl-card"><div class="pl-ch"><div><div class="pl-eye">Radio</div><h3>Calls and requests</h3></div><button type="button" class="pl-x" id="plRadMX" aria-label="Close">${PL_SVG.x}</button></div>
+    <div class="pl-list" id="plRadL"></div>
+    <label class="pl-tog"><input type="checkbox" id="plRmode"> I work the radio (tune, make the calls). Off: the first officer does it all.</label></div>`;
+  wrap.appendChild(rm);
   const deb = document.createElement('div'); deb.className = 'pl-modal'; deb.id = 'plDeb'; deb.hidden = true;
   deb.innerHTML = `<div class="pl-card"><div class="pl-ch"><div><div class="pl-eye" id="plDebEye">Debrief</div><h3 id="plDebT"></h3></div><button type="button" class="pl-x" id="plDebX" aria-label="Close">${PL_SVG.x}</button></div>
     <div class="pl-big" id="plDebBig"></div><div class="pl-ev" id="plDebEv"></div>
@@ -21998,6 +22169,18 @@ function plWire(){
     });
     k.querySelector('[data-v]').onclick = () => plKnobPush(key);
   });
+  // the radio: swap, tune, requests
+  $('plSwap').onclick = () => { if (!PL.com) return; [PL.com.act, PL.com.stby] = [PL.com.stby, PL.com.act]; PL.atisHeard = null; plRender(true); };
+  $('plComA').onclick = $('plComS').onclick = () => plOpenTune();
+  $('plTuneX').onclick = () => { $('plTune').hidden = true; };
+  $('plTune').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PL.manF = clamp(Math.round(((PL.manF || 118) + +b.dataset.m)*1000)/1000, 118, 136.99); $('plManF').textContent = PL.manF.toFixed(3); });
+  $('plManOk').onclick = () => { PL.com.stby = (PL.manF || 118).toFixed(3); $('plTune').hidden = true; plRender(true); };
+  $('plRadM').onclick = () => plOpenRadMenu();
+  $('plRadMX').onclick = () => { $('plRadMenu').hidden = true; };
+  $('plRmode').onchange = e => { PL.rmode = e.target.checked; try { localStorage.setItem('cw-pl-radio', PL.rmode ? '1' : '0'); } catch (x) {}
+    if (!PL.rmode && PL.ac) { for (const c of PL.calls) { PL.sending = true; try { pilot(PL.ac, c.text); } finally { PL.sending = false; } if (c.need) PL.ac.need = c.need; } PL.calls = []; }
+    else if (PL.ac) plComInit(PL.ac);
+    plOpenRadMenu(); plRender(true); };
   // the ground: taxi speed, stop, the route aid
   document.querySelectorAll('#plGnd [data-g]').forEach(b => b.onclick = () => {
     const G = PL.g, k = b.dataset.g; if (!G) return;
@@ -22122,11 +22305,12 @@ function plRender(force){
     if (ac.app && C.mode !== 'FINAL') parts.push(['APP', 'Cleared ' + (APT.appName || 'approach') + ' ' + ac.app]);
     if (ac.ctl) parts.push(['LAND', 'Cleared to land ' + (ac.app || '')]);
   }
-  const unit = seatOf(ac) ? seatUnit(seatOf(ac)) : ac.handed ? 'Next unit' : ac.unit();
+  const unit = PL.rmode && PL.com ? (plFreqName(PL.com.act) || PL.com.act) : seatOf(ac) ? seatUnit(seatOf(ac)) : ac.handed ? 'Next unit' : ac.unit();
   const clrH = `<div class="pl-ch2"><span>ATC</span><b>${plEsc(unit)}</b></div><div class="pl-cl">${parts.map(([k, v]) => `<span><i>${k}</i>${plEsc(v)}</span>`).join('') || '<span class="dim">No instructions yet</span>'}</div>`;
   // what you can do now
   let act = '';
-  if (ac.state === 'PARKED' && ac.kind === 'DEP') act = PL.called || (ac.reqAt != null && ac.reqAt <= S.t + 2) ? `<div class="pl-note">Waiting for Ground: start-up and push will be called</div>` : `<button type="button" class="pl-big-b" data-act="ready">Call ready for start-up</button>`;
+  if (ac.state === 'PARKED' && ac.kind === 'DEP' && PL.rmode) act = ac.need === 'Request start-up' ? `<div class="pl-note">Waiting for Ground to give you start-up and push</div>` : '';
+  else if (ac.state === 'PARKED' && ac.kind === 'DEP') act = PL.called || (ac.reqAt != null && ac.reqAt <= S.t + 2) ? `<div class="pl-note">Waiting for Ground: start-up and push will be called</div>` : `<button type="button" class="pl-big-b" data-act="ready">Call ready for start-up</button>`;
   else if (ac.state === 'TAKEOFF' && !PL.toga) act = `<button type="button" class="pl-big-b pulse" data-act="toga">TOGA · take-off thrust</button>`;
   else if (ac.state === 'TAKEOFF' && !PL.rot) act = `<button type="button" class="pl-big-b ${ac.ias >= ac.perf.vr - 6 ? 'pulse' : 'wait'}" data-act="rot">${ac.ias >= ac.perf.vr - 6 ? 'ROTATE' : `Rotate at V<sub>R</sub> ${ac.perf.vr} kt · ${Math.round(ac.ias)}`}</button>`;
   else if (ac.state === 'PUSH' && PL.g && !PL.g.pushGo) act = `<button type="button" class="pl-big-b pulse" data-act="push">Brakes off · start the push</button>`;
@@ -22136,7 +22320,7 @@ function plRender(force){
   else if (ac.state === 'READY' || ac.state === 'PUSH') act = `<div class="pl-note">${ac.state === 'PUSH' ? 'Pushing back' : 'Engines starting: you will call ready to taxi'}</div>`;
   else if (ac.ground && PL.landing) act = `<button type="button" class="pl-big-b" data-act="land">Landing report</button>`;
   else if (!ac.ground && ac.kind === 'ARR' && ac.state !== 'MISSED' && (C.mode === 'FINAL' || ac.app)) act = `<button type="button" class="pl-ga" data-act="ga">Go around</button>`;
-  const sig = [clrH, act, PL.g && [PL.g.spd, PL.g.route, PL.g.jx && PL.g.jx.pick, PL.g.J && PL.g.J.id, Math.round((ac.gs || 0)), PL.g.J && Math.round(PL.g.J.D*1852/10)].join(), ac.ground, PL.ap, P.lat, P.spd, P.hdg, P.alt, P.vs, P.vmode, S.paused, S.speed, PL.voice, PL.score, P.spd == null && Math.round(plManagedSpd(ac))].join('|');
+  const sig = [clrH, act, PL.rmode, PL.com && PL.com.act, PL.com && PL.com.stby, PL.calls.length, PL.calls.map(c => c.text).join(), ac.need, ac.state, PL.g && [PL.g.spd, PL.g.route, PL.g.jx && PL.g.jx.pick, PL.g.J && PL.g.J.id, Math.round((ac.gs || 0)), PL.g.J && Math.round(PL.g.J.D*1852/10)].join(), ac.ground, PL.ap, P.lat, P.spd, P.hdg, P.alt, P.vs, P.vmode, S.paused, S.speed, PL.voice, PL.score, P.spd == null && Math.round(plManagedSpd(ac))].join('|');
   if (!force && sig === plSig) return;
   plSig = sig;
   $('plClr').innerHTML = clrH;
@@ -22144,7 +22328,7 @@ function plRender(force){
   // the FCU: only in the air
   const air = !ac.ground;
   $('plFcu').hidden = !air; $('plStick').hidden = !air || PL.ap;
-  plRenderGnd(ac);
+  plRenderGnd(ac); plRenderCom(ac);
   $('plHud').classList.toggle('manual', air && !PL.ap);
   const kv = k => document.querySelector(`#plFcu [data-k="${k}"] [data-v]`);
   kv('spd').innerHTML = P.spd != null ? `<b>${P.spd}</b>` : `<b class="mg">${Math.round(plManagedSpd(ac))}</b><em>•</em>`;
@@ -22153,6 +22337,35 @@ function plRender(force){
   kv('vs').innerHTML = P.vmode === 'VS' ? `<b>${P.vs > 0 ? '+' : ''}${P.vs}</b>` : `<b class="dimv">−−−−</b>`;
   $('plAp').classList.toggle('on', PL.ap); $('plAp').textContent = PL.ap ? 'AP1' : 'AP off';
   $('plNav').classList.toggle('on', P.lat === 'NAV' || P.lat === 'LOC');
+}
+function plOpenTune(){
+  if (!PL.com) return;
+  const L = plFreqList();
+  $('plTuneL').innerHTML = L.map((u, i) => `<button type="button" class="pl-fl" data-i="${i}"><span class="pl-fk">${u[2]}</span><b>${u[1]}</b><span class="pl-ft">${plEsc(u[0])}</span></button>`).join('');
+  $('plTuneL').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { PL.com.stby = L[+b.dataset.i][1]; $('plTune').hidden = true; plRender(true); });
+  PL.manF = +PL.com.stby || 118; $('plManF').textContent = PL.manF.toFixed(3);
+  $('plTune').hidden = false;
+}
+function plOpenRadMenu(){
+  const ac = PL.ac; if (!ac) return;
+  const X = PL.rmode ? plExtras(ac) : [];
+  $('plRadL').innerHTML = X.length ? X.map((x, i) => `<button type="button" class="pl-fl" data-i="${i}"><span class="pl-fk">REQ</span><b>${plEsc(x.label)}</b><span class="pl-ft">to ${plEsc((plExpected(ac) || ['ATC'])[0])} on ${PL.com ? PL.com.act : ''}</span></button>`).join('')
+    : `<p class="pl-fine">${PL.rmode ? 'Nothing to ask for just now. The calls you need to make appear above the controls when they are due.' : 'The first officer is working the radio.'}</p>`;
+  $('plRadL').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = X[+b.dataset.i]; $('plRadMenu').hidden = true; plTransmit({ ...x.c }); });
+  $('plRmode').checked = PL.rmode;
+  $('plRadMenu').hidden = false;
+}
+function plRenderCom(ac){
+  const on = PL.rmode && PL.com;
+  $('plCom').hidden = !PL.com;
+  if (!PL.com) return;
+  const f = (n, v) => { n.querySelector('b').textContent = (+v).toFixed(3); n.querySelector('span').textContent = plFreqName(v) || '—'; };
+  f($('plComA'), PL.com.act); f($('plComS'), PL.com.stby);
+  $('plCom').classList.toggle('fo', !on);
+  const C = $('plCalls'), L = on ? plCallsNow(ac) : [];
+  C.hidden = !L.length;
+  C.innerHTML = L.slice(0, 3).map((c, i) => `<button type="button" data-i="${i}"><i>CALL</i><span>${plEsc(c.text)}</span><em>to ${plEsc((c.to || plExpected(ac) || ['ATC'])[0])}</em></button>`).join('');
+  C.querySelectorAll('[data-i]').forEach(b => b.onclick = () => plTransmit(L[+b.dataset.i]));
 }
 function plRenderGnd(ac){
   const G = PL.g, show = !!G && ac.ground && (plDriving(ac) || ['READY', 'PUSH', 'HOLDPT', 'LINEDUP'].includes(ac.state) || (ac.state === 'VACATING' && ac.vacated)) && !(ac.state === 'TAKEOFF');
@@ -22233,7 +22446,7 @@ function plFrame(now){
       if (plPfdW < 1) plSizePfd();
       else if (PL.pfdChk && plPfdCv) { PL.pfdChk = false; const r = plPfdCv.getBoundingClientRect(); if (Math.abs(r.width - plPfdW) > 0.5 || Math.abs(r.height - plPfdH) > 0.5) plSizePfd(); }
       try { plPfd(); } catch (e) {}
-      if (!S.paused) plCallouts(ac);
+      if (!S.paused) { plCallouts(ac); plRadioWatch(ac); plAtis(); }
     }
     plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} PL.pfdChk = true; }
     if (PL.newAtc && performance.now() - PL.newAtc < 1500) $('plRadio').classList.add('new'); else $('plRadio').classList.remove('new');
