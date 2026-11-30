@@ -1572,6 +1572,25 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .plhud .pl-jx button.on { background: #ffd60a; color: #141100; border-color: #ffd60a; }
 .pl-note.warn { color: #ffd58a; border-color: #6b5420; }
 @media (min-width: 701px) { .pl-bottom > .pl-gnd { width: min(560px, 100%); align-self: center; } }
+.pl-com { display: flex; gap: 5px; align-items: stretch; background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 8px; padding: 4px; max-width: 640px; }
+.pl-com.fo { opacity: .6; }
+.pl-coml { align-self: center; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--pl-dim); padding: 0 4px; }
+.plhud .pl-cf { height: 38px; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 0 6px; background: #05080b; }
+.pl-cf b { font: 700 15px var(--font-data, monospace); color: var(--pl-cyan); } .pl-cf.act b { color: var(--pl-green); }
+.pl-cf span { font-size: 10px; color: var(--pl-dim); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plhud .pl-swap { height: 38px; width: 38px; padding: 0; font-size: 17px; }
+.plhud .pl-radm { height: 38px; font-size: 12px; }
+.pl-calls { display: flex; flex-direction: column; gap: 5px; align-self: center; width: min(560px, 100%); }
+.plhud .pl-calls button { height: auto; min-height: 44px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "i t" "i e"; gap: 0 10px; text-align: left; padding: 6px 12px; border-color: #3fe08e; background: rgba(12,40,26,.94); font-weight: 500; }
+.pl-calls i { grid-area: i; align-self: center; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #141100; background: #3fe08e; border-radius: 4px; padding: 3px 6px; }
+.pl-calls span { grid-area: t; font-size: 13.5px; color: var(--pl-ink); }
+.pl-calls em { grid-area: e; font-style: normal; font-size: 11px; color: var(--pl-green); }
+.pl-man { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--pl-dim); }
+.pl-man b { font: 700 18px var(--font-data, monospace); color: var(--pl-cyan); min-width: 80px; text-align: center; }
+.pl-modal .pl-man button { height: 36px; padding: 0 10px; }
+.pl-modal .pl-man .pl-go { background: #ffd60a; color: #141100; border-color: #ffd60a; }
+.pl-tog { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--pl-ink); }
+@media (max-width: 420px) { .pl-coml { display: none; } .pl-cf span { font-size: 9px; } }
 
 /* Clearway Area Control: the landing page and the extras the area console needs on top of the shared styles */
 html, body { height: 100%; }
