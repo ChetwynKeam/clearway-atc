@@ -21906,11 +21906,14 @@ function plFrame(now){
     const ac = PL.ac;
     if (ac && !S.acs.includes(ac)) { if (!PL.done) plFinish(ac.kind === 'DEP' ? 'handed' : 'gone'); else plLeave(true, true); }
     if (ac && S.acs.includes(ac)) {
+      // resize only when the panel really changed size (measured the same way plSizePfd measures it), and before
+      // drawing: resizing a canvas wipes it, and a wipe after the draw showed as a flicker
       if (plPfdW < 1) plSizePfd();
+      else if (PL.pfdChk && plPfdCv) { PL.pfdChk = false; const r = plPfdCv.getBoundingClientRect(); if (Math.abs(r.width - plPfdW) > 0.5 || Math.abs(r.height - plPfdH) > 0.5) plSizePfd(); }
       try { plPfd(); } catch (e) {}
       if (!S.paused) plCallouts(ac);
     }
-    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} if (plPfdCv && Math.abs(plPfdCv.clientWidth - plPfdW) > 1) plSizePfd(); }
+    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} PL.pfdChk = true; }
     if (PL.newAtc && performance.now() - PL.newAtc < 1500) $('plRadio').classList.add('new'); else $('plRadio').classList.remove('new');
   }
   requestAnimationFrame(plFrame);
