@@ -115,7 +115,11 @@ function plDraw2(ac, up){
   const Wr = W, Hr = H, [t, b] = plFreeBand(), Ax = Wr/2, Ay = t + (b - t)*(ac.ground ? 0.62 : 0.72);
   const R = Math.max(...[[0, 0], [Wr, 0], [0, Hr], [Wr, Hr]].map(([x, y]) => Math.hypot(x - Ax, y - Ay))), D = Math.ceil(2*R) + 4;
   const now = performance.now(), dt = Math.min(0.25, (now - (PL.upT || now))/1000); PL.upT = now;
-  PL.upH = PL.upH == null ? ac.hdg : norm(PL.upH + angDiff(PL.upH, ac.hdg)*Math.min(1, dt*4));
+  // the map turns only once the heading is 8° off, then all the way round smoothly, so it isn't redrawn turned a
+  // fraction of a degree every frame on a straight taxi or a steady heading
+  { const e = PL.upH == null ? 0 : angDiff(PL.upH, ac.hdg);
+    if (PL.upH == null) PL.upH = ac.hdg;
+    else if (PL.upGlide || Math.abs(e) > 8) { PL.upGlide = true; if (Math.abs(e) < 0.4) { PL.upH = ac.hdg; PL.upGlide = false; } else PL.upH = norm(PL.upH + e*Math.min(1, dt*3)); } }
   const r = -PL.upH*D2R;
   if (PL.lastR == null || Math.abs(r - PL.lastR) > 1e-4) { GLAYER.key = ''; PL.lastR = r; }   // the cached ground drawing is for the old angle
   plRotCtx();
@@ -651,19 +655,37 @@ function plCamera(up){
   const cs = PL.camSet;
   if (cs && Math.abs(V.scale - cs.s) > cs.s*0.004) PL.autoZoom = false;
   if (!up && cs && (Math.abs(V.cx - cs.x) > 1e-7 || Math.abs(V.cy - cs.y) > 1e-7)) PL.follow = false;
-  if (PL.autoZoom) { const w = plZoomWant(ac); V.scale = V.scale*Math.pow(w/V.scale, 0.06); }
-  if (up) { V.cx = ac.x; V.cy = ac.y; PL.follow = true; }   // heading up always follows: the map turns about your aircraft
-  else if (PL.follow) {
-    const [t, b] = plFreeBand(), Yc = t + (b - t)*(ac.ground ? 0.5 : 0.6), trk = ac.ground ? ac.hdg : (ac.trk || ac.hdg);
-    const lead = ac.ground ? 0 : Math.min(W, b - t)*0.22/V.scale;
-    const x = ac.x + Math.sin(trk*D2R)*lead, y = ac.y + Math.cos(trk*D2R)*lead;
-    V.cx = x; V.cy = IMY(MY(y) + (Yc - H/2)/V.scale);
+  // a steady camera: the map holds still while your aircraft moves about the middle of it, and glides to catch up
+  // when it gets too far out (re-centring every frame redrew the whole airfield every frame, and the map juddered)
+  const now = performance.now(), dt = Math.min(0.25, (now - (PL.camT || now))/1000); PL.camT = now;
+  if (PL.autoZoom) { const w = plZoomWant(ac), q = w/V.scale; if (Math.abs(q - 1) < 0.01) V.scale = w; else V.scale *= Math.pow(q, Math.min(1, dt*2.5)); }
+  if (up) PL.follow = true;   // heading up always follows: the map turns about your aircraft
+  if (PL.follow) {
+    let tx = ac.x, ty = ac.y;
+    if (!up) {
+      const [t, b] = plFreeBand(), Yc = t + (b - t)*(ac.ground ? 0.5 : 0.6), trk = ac.ground ? ac.hdg : (ac.trk || ac.hdg);
+      const lead = ac.ground ? 0 : Math.min(W, b - t)*0.22/V.scale;
+      const x = ac.x + Math.sin(trk*D2R)*lead, y = ac.y + Math.cos(trk*D2R)*lead;
+      tx = x; ty = IMY(MY(y) + (Yc - H/2)/V.scale);
+    }
+    const drift = Math.hypot((tx - V.cx)*V.scale, (MY(ty) - MY(V.cy))*V.scale);
+    if (!cs || drift > Math.min(W, H)*3) { V.cx = tx; V.cy = ty; PL.glide = false; }
+    else {
+      if (drift > Math.min(W, H)*0.12) PL.glide = true;
+      if (PL.glide) { const k = 1 - Math.exp(-dt*3);
+        if (drift*(1 - k) < 1) { V.cx = tx; V.cy = ty; PL.glide = false; }
+        else { V.cx += (tx - V.cx)*k; V.cy = IMY(MY(V.cy) + (MY(ty) - MY(V.cy))*k); } }
+    }
   }
   PL.camSet = { x: V.cx, y: V.cy, s: V.scale };
   $('plFollow').classList.toggle('on', PL.follow && PL.autoZoom);
 }
 // the part of the map between the flight deck panels at the top and the FCU at the bottom
 function plFreeBand(){
+  const now = performance.now(); if (PL.band && now - PL.band.t < 400 && PL.band.H === H) return PL.band.v;   // reading layout every frame stalls it
+  PL.band = { t: now, H, v: plFreeBand0() }; return PL.band.v;
+}
+function plFreeBand0(){
   const top = $('plTopBand'), fcu = $('plBottom');
   const t = top ? top.getBoundingClientRect().bottom - cv.getBoundingClientRect().top : 0;
   const b = fcu ? fcu.getBoundingClientRect().top - cv.getBoundingClientRect().top : H;
@@ -1179,11 +1201,11 @@ function plFrame(now){
     const ac = PL.ac;
     if (ac && !S.acs.includes(ac)) { if (!PL.done) plFinish(ac.kind === 'DEP' ? 'handed' : 'gone'); else plLeave(true, true); }
     if (ac && S.acs.includes(ac)) {
-      if (plPfdW < 1 || (plPfdCv && Math.abs(plPfdCv.getBoundingClientRect().width - plPfdW) > 1)) plSizePfd();
+      if (plPfdW < 1) plSizePfd();
       try { plPfd(); } catch (e) {}
       if (!S.paused) plCallouts(ac);
     }
-    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} }
+    plUiT += dt; if (plUiT > 0.25) { plUiT = 0; try { plRender(); } catch (e) {} if (plPfdCv && Math.abs(plPfdCv.clientWidth - plPfdW) > 1) plSizePfd(); }
     if (PL.newAtc && performance.now() - PL.newAtc < 1500) $('plRadio').classList.add('new'); else $('plRadio').classList.remove('new');
   }
   requestAnimationFrame(plFrame);
