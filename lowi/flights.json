@@ -1,28 +1,35 @@
 {
- "updated": "2026-12-02T09:15:41Z",
+ "updated": "2026-12-03T11:37:51Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-02": {
+  "2026-12-03": {
    "utcOffsetMin": 60,
    "arr": [
-    {
-     "place": "London",
-     "flight": "U28693",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": ""
-    },
     {
      "place": "Vienna",
      "flight": "OS105",
      "sched": "14:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U28697",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Wroclaw",
+     "flight": "QS2",
+     "sched": "17:13",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Lyon",
-     "flight": "FTY7",
-     "sched": "14:03",
+     "place": "Manchester",
+     "flight": "TYW433",
+     "sched": "17:46",
      "status": "Scheduled",
      "expected": ""
     },
@@ -36,15 +43,15 @@
    ],
    "dep": [
     {
-     "place": "London",
-     "flight": "U28694",
-     "sched": "10:40",
-     "status": "Estimated",
-     "expected": "10:45"
-    },
-    {
      "place": "Vienna",
      "flight": "OS106",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U28698",
      "sched": "15:15",
      "status": "Scheduled",
      "expected": ""
@@ -58,16 +65,9 @@
     }
    ]
   },
-  "2026-12-03": {
+  "2026-12-04": {
    "utcOffsetMin": 60,
    "arr": [
-    {
-     "place": "Vienna",
-     "flight": "OS101",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
     {
      "place": "Vienna",
      "flight": "OS105",
@@ -84,13 +84,6 @@
     }
    ],
    "dep": [
-    {
-     "place": "Vienna",
-     "flight": "OS102",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
     {
      "place": "Vienna",
      "flight": "OS106",
