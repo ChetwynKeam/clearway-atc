@@ -1,547 +1,131 @@
 {
- "updated": "2026-12-05T13:36:32Z",
+ "updated": "2026-12-05T21:30:42Z",
  "source": "avionio.com",
  "days": {
   "2026-12-05": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "London",
-     "flight": "U238",
-     "sched": "13:10",
-     "status": "Estimated",
-     "expected": "13:00",
-     "air": "A"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "EI3643",
-     "sched": "13:10",
-     "status": "Landed",
-     "expected": "12:52",
-     "air": "C"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "EI3653",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "13:13",
-     "air": "C"
-    },
-    {
-     "place": "Leeds/Bradford",
-     "flight": "EI3673",
-     "sched": "13:15",
-     "status": "Landed",
-     "expected": "13:01",
-     "air": "C"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "U228",
-     "sched": "13:35",
-     "status": "Estimated",
-     "expected": "13:19",
-     "air": "A"
-    },
-    {
-     "place": "Budapest",
-     "flight": "U23026",
-     "sched": "13:55",
-     "status": "Estimated",
-     "expected": "13:40",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "BA1398",
-     "sched": "14:05",
-     "status": "Estimated",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Southampton",
-     "flight": "EI3605",
-     "sched": "14:10",
-     "status": "Estimated",
-     "expected": "14:00",
-     "air": "C"
-    },
-    {
-     "place": "Bristol",
-     "flight": "U2231",
-     "sched": "14:15",
-     "status": "Estimated",
-     "expected": "13:51",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "U2889",
-     "sched": "14:15",
-     "status": "Estimated",
-     "expected": "13:42",
-     "air": "C"
-    },
-    {
-     "place": "Manchester",
-     "flight": "U292",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Cardiff",
-     "flight": "EI3625",
-     "sched": "14:30",
-     "status": "Estimated",
-     "expected": "14:07",
-     "air": "C"
-    },
-    {
-     "place": "Lyon",
-     "flight": "U23038",
-     "sched": "14:50",
-     "status": "Estimated",
-     "expected": "14:38",
-     "air": "A"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL949",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "U2819",
-     "sched": "17:10",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Manchester",
-     "flight": "EI3615",
-     "sched": "17:20",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "BA1402",
-     "sched": "17:25",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Belfast",
-     "flight": "FRA43",
-     "sched": "17:45",
-     "status": "Estimated",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Nottingham",
-     "flight": "EI3681",
-     "sched": "17:50",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "EI3647",
-     "sched": "18:00",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "RK129",
-     "sched": "18:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "LS378",
-     "sched": "18:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "U2643",
-     "sched": "19:00",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U220",
-     "sched": "19:05",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "BA1410",
-     "sched": "19:10",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Fuerteventura",
-     "flight": "LS308",
-     "sched": "19:30",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U2535",
-     "sched": "19:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Lanzarote",
-     "flight": "LS316",
-     "sched": "19:40",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "U2333",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U2509",
-     "sched": "20:05",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Rovaniemi",
-     "flight": "U23094",
-     "sched": "20:15",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "U2805",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "U230",
-     "sched": "20:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Manchester",
-     "flight": "U2707",
-     "sched": "20:40",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Glasgow",
-     "flight": "EI3629",
-     "sched": "20:40",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
      "place": "Birmingham",
      "flight": "EI3649",
      "sched": "21:00",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Landed",
+     "expected": "20:34",
      "air": "C"
     },
     {
      "place": "Manchester",
      "flight": "EI3619",
      "sched": "21:05",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Landed",
+     "expected": "20:47",
      "air": "C"
+    },
+    {
+     "place": "Glasgow",
+     "flight": "U262",
+     "sched": "21:55",
+     "status": "Estimated",
+     "expected": "",
+     "air": "A"
     },
     {
      "place": "Edinburgh",
      "flight": "RK5969",
      "sched": "22:00",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Estimated",
+     "expected": "21:55",
      "air": "A"
     },
     {
      "place": "London",
      "flight": "RK159",
      "sched": "22:10",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Estimated",
+     "expected": "21:55",
      "air": "A"
     },
     {
      "place": "Manchester",
      "flight": "RK193",
      "sched": "22:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    }
-   ],
-   "dep": [
-    {
-     "place": "Manchester",
-     "flight": "RK190",
-     "sched": "13:00",
      "status": "Estimated",
-     "expected": "13:14",
+     "expected": "22:35",
      "air": "A"
     },
     {
-     "place": "London",
-     "flight": "U2632",
-     "sched": "13:10",
-     "status": "Estimated",
-     "expected": "13:15",
-     "air": "A"
-    },
-    {
-     "place": "Belfast",
-     "flight": "FRA43",
-     "sched": "13:30",
-     "status": "Estimated",
-     "expected": "13:45",
-     "air": "A"
-    },
-    {
-     "place": "Manchester",
-     "flight": "EI3614",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "14:20",
-     "air": "C"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "U23017",
-     "sched": "14:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Lanzarote",
-     "flight": "U23019",
-     "sched": "14:35",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Bristol",
-     "flight": "U2232",
-     "sched": "14:45",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Nottingham",
-     "flight": "EI3680",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "U2890",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "EI3646",
-     "sched": "15:00",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "U23021",
-     "sched": "15:05",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "BA1399",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "RK128",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U219",
-     "sched": "16:55",
+     "place": "Newcastle",
+     "flight": "U270",
+     "sched": "23:20",
      "status": "Scheduled",
      "expected": "",
      "air": "A"
     },
     {
      "place": "Alicante",
-     "flight": "U23005",
-     "sched": "17:00",
-     "status": "Scheduled",
-     "expected": "",
+     "flight": "U23006",
+     "sched": "23:50",
+     "status": "Estimated",
+     "expected": "23:27",
      "air": "A"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL950",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "U2820",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "U229",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "EI3648",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
+    }
+   ],
+   "dep": [
     {
      "place": "London",
      "flight": "BA1403",
      "sched": "18:15",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Departed",
+     "expected": "18:17",
      "air": "C"
     },
     {
      "place": "Manchester",
      "flight": "EI3618",
      "sched": "18:20",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Departed",
+     "expected": "18:21",
      "air": "C"
     },
     {
      "place": "Glasgow",
      "flight": "EI3628",
      "sched": "18:35",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Departed",
+     "expected": "18:29",
      "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "RK158",
-     "sched": "19:05",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
     },
     {
      "place": "London",
      "flight": "U2644",
      "sched": "19:40",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Departed",
+     "expected": "19:32",
      "air": "C"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "RK5968",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Glasgow",
-     "flight": "U261",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
     },
     {
      "place": "Liverpool",
      "flight": "U2536",
      "sched": "20:05",
-     "status": "Scheduled",
-     "expected": "",
+     "status": "Departed",
+     "expected": "19:59",
      "air": "C"
+    },
+    {
+     "place": "Newcastle",
+     "flight": "U269",
+     "sched": "21:00",
+     "status": "Estimated",
+     "expected": "21:06",
+     "air": "A"
+    },
+    {
+     "place": "Manchester",
+     "flight": "U2708",
+     "sched": "21:10",
+     "status": "Estimated",
+     "expected": "21:10",
+     "air": "A"
     },
     {
      "place": "Manchester",
@@ -557,11 +141,35 @@
    "utcOffsetMin": 0,
    "arr": [
     {
+     "place": "Lanzarote",
+     "flight": "U23020",
+     "sched": "00:30",
+     "status": "Estimated",
+     "expected": "00:07",
+     "air": "A"
+    },
+    {
      "place": "Tenerife",
      "flight": "U23018",
      "sched": "00:35",
      "status": "Estimated",
      "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "U23022",
+     "sched": "00:55",
+     "status": "Estimated",
+     "expected": "00:37",
+     "air": "A"
+    },
+    {
+     "place": "Hurghada",
+     "flight": "U23078",
+     "sched": "02:25",
+     "status": "Estimated",
+     "expected": "02:15",
      "air": "A"
     },
     {
