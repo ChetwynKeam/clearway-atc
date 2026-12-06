@@ -1,72 +1,88 @@
 {
- "updated": "2026-12-06T02:34:12Z",
+ "updated": "2026-12-06T10:53:08Z",
  "source": "avionio.com",
  "days": {
   "2026-12-06": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Bristol",
-     "flight": "U22917",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "U28693",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "London",
      "flight": "U28695",
      "sched": "11:25",
+     "status": "Estimated",
+     "expected": "12:11"
+    },
+    {
+     "place": "Prague",
+     "flight": "UGJ4",
+     "sched": "12:00",
+     "status": "Estimated",
+     "expected": "11:56"
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS105",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "HV6603",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U22637",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Eindhoven",
+     "flight": "HV6685",
+     "sched": "18:55",
      "status": "Scheduled",
      "expected": ""
     }
    ],
-   "dep": []
-  },
-  "2026-12-05": {
-   "utcOffsetMin": 60,
-   "arr": [],
    "dep": [
     {
-     "place": "Amsterdam",
-     "flight": "HV6610",
-     "sched": "09:25",
-     "status": "Departed",
-     "expected": "09:42"
+     "place": "London",
+     "flight": "U28696",
+     "sched": "12:10",
+     "status": "Estimated",
+     "expected": "13:09"
+    },
+    {
+     "place": "Wroclaw",
+     "flight": "UGJ3",
+     "sched": "13:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Eindhoven",
+     "flight": "HV6686",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "London",
-     "flight": "U28694",
-     "sched": "10:50",
-     "status": "Departed",
-     "expected": "10:55"
-    },
-    {
-     "place": "Vienna",
-     "flight": "OS104",
-     "sched": "11:10",
-     "status": "Departed",
-     "expected": "11:19"
-    },
-    {
-     "place": "Brussels",
-     "flight": "BRJ502",
-     "sched": "12:30",
-     "status": "Departed",
-     "expected": "12:38"
+     "flight": "U22638",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Vienna",
      "flight": "OS106",
      "sched": "15:15",
-     "status": "Departed",
-     "expected": "15:07"
+     "status": "Scheduled",
+     "expected": ""
     }
    ]
   }
