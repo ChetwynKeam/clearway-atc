@@ -1,53 +1,65 @@
 {
- "updated": "2026-12-06T18:59:14Z",
+ "updated": "2026-12-07T00:57:31Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-06": {
+  "2026-12-07": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Amsterdam",
-     "flight": "HV6603",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "14:17"
-    },
-    {
-     "place": "London",
-     "flight": "U22637",
-     "sched": "14:30",
-     "status": "Estimated",
-     "expected": "14:13"
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "RIZ1",
-     "sched": "17:01",
-     "status": "Estimated",
+     "place": "Vienna",
+     "flight": "OS101",
+     "sched": "07:45",
+     "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Vienna",
-     "flight": "OS107",
-     "sched": "18:10",
-     "status": "Estimated",
-     "expected": "18:23"
-    },
-    {
-     "place": "Eindhoven",
-     "flight": "HV6685",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "18:32"
+     "place": "Manchester",
+     "flight": "U22281",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
+   "dep": []
+  },
+  "2026-12-06": {
+   "utcOffsetMin": 60,
+   "arr": [],
    "dep": [
+    {
+     "place": "London",
+     "flight": "U22638",
+     "sched": "15:10",
+     "status": "Departed",
+     "expected": "15:19"
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS106",
+     "sched": "15:15",
+     "status": "Departed",
+     "expected": "15:11"
+    },
+    {
+     "place": "Karlsruhe/Baden-Baden",
+     "flight": "RIZ1",
+     "sched": "18:30",
+     "status": "Departed",
+     "expected": "18:28"
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS108",
+     "sched": "18:50",
+     "status": "Departed",
+     "expected": "19:05"
+    },
     {
      "place": "Amsterdam",
      "flight": "HV6604",
      "sched": "19:45",
-     "status": "Estimated",
-     "expected": "19:45"
+     "status": "Departed",
+     "expected": "19:56"
     }
    ]
   }
