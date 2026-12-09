@@ -1,70 +1,7 @@
 {
- "updated": "2026-12-08T20:21:54Z",
+ "updated": "2026-12-09T04:56:04Z",
  "source": "gibraltarairport.gi",
  "days": {
-  "2026-12-08": {
-   "utcOffsetMin": 60,
-   "arr": [
-    {
-     "place": "London Gatwick",
-     "flight": "EZY8791",
-     "sched": "10:55",
-     "status": "Arrived",
-     "expected": "10:28"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA490",
-     "sched": "13:15",
-     "status": "Arrived",
-     "expected": "13:09"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA492",
-     "sched": "18:00",
-     "status": "Arrived",
-     "expected": "17:46"
-    },
-    {
-     "place": "Manchester",
-     "flight": "EZY2267",
-     "sched": "20:45",
-     "status": "Arrived",
-     "expected": "20:25"
-    }
-   ],
-   "dep": [
-    {
-     "place": "London Gatwick",
-     "flight": "EZY8792",
-     "sched": "11:40",
-     "status": "Departed",
-     "expected": "11:33"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA491",
-     "sched": "14:15",
-     "status": "Departed",
-     "expected": "13:55"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA493",
-     "sched": "18:50",
-     "status": "Departed",
-     "expected": "18:31"
-    },
-    {
-     "place": "Manchester",
-     "flight": "EZY2268",
-     "sched": "21:20",
-     "status": "Departed",
-     "expected": "21:05"
-    }
-   ]
-  },
   "2026-12-09": {
    "utcOffsetMin": 60,
    "arr": [
@@ -431,6 +368,55 @@
      "place": "Manchester",
      "flight": "EZY2268",
      "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2026-12-16": {
+   "utcOffsetMin": 60,
+   "arr": [
+    {
+     "place": "London Gatwick",
+     "flight": "EZY8791",
+     "sched": "10:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA490",
+     "sched": "10:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA492",
+     "sched": "15:30",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "London Gatwick",
+     "flight": "EZY8792",
+     "sched": "11:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA491",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA493",
+     "sched": "16:20",
      "status": "Scheduled",
      "expected": ""
     }
