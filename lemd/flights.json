@@ -1,190 +1,953 @@
 {
- "updated": "2026-12-14T17:47:55Z",
+ "updated": "2026-12-15T13:36:52Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-14": {
+  "2026-12-15": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Algiers",
-     "flight": "AH2206",
-     "sched": "18:00",
+     "place": "Buenos Aires",
+     "flight": "IB108",
+     "sched": "14:00",
      "status": "Estimated",
+     "expected": "13:55"
+    },
+    {
+     "place": "Istanbul",
+     "flight": "PC1101",
+     "sched": "14:00",
+     "status": "Landed",
+     "expected": "14:14"
+    },
+    {
+     "place": "Florence",
+     "flight": "VY6036",
+     "sched": "14:00",
+     "status": "Landed",
+     "expected": "13:29"
+    },
+    {
+     "place": "Tangier",
+     "flight": "3O391",
+     "sched": "14:05",
+     "status": "Landed",
+     "expected": "13:23"
+    },
+    {
+     "place": "Bogota",
+     "flight": "6R10",
+     "sched": "14:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "San Salvador",
+     "flight": "IB222",
+     "sched": "14:05",
+     "status": "Estimated",
+     "expected": "14:20"
+    },
+    {
+     "place": "Santiago",
+     "flight": "LA706",
+     "sched": "14:05",
+     "status": "Landed",
+     "expected": "14:02"
+    },
+    {
+     "place": "Tenerife",
+     "flight": "NT6072",
+     "sched": "14:05",
+     "status": "Landed",
+     "expected": "13:26"
+    },
+    {
+     "place": "Bogota",
+     "flight": "IB154",
+     "sched": "14:10",
+     "status": "Landed",
+     "expected": "13:58"
+    },
+    {
+     "place": "Turin",
+     "flight": "IB1248",
+     "sched": "14:15",
+     "status": "Estimated",
+     "expected": "14:27"
+    },
+    {
+     "place": "London",
+     "flight": "IB714",
+     "sched": "14:15",
+     "status": "Landed",
+     "expected": "14:09"
+    },
+    {
+     "place": "Lima",
+     "flight": "IB126",
+     "sched": "14:20",
+     "status": "Landed",
+     "expected": "13:48"
+    },
+    {
+     "place": "Zurich",
+     "flight": "IB628",
+     "sched": "14:20",
+     "status": "Landed",
+     "expected": "14:19"
+    },
+    {
+     "place": "Lyon",
+     "flight": "IB1180",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Sevilla",
+     "flight": "IB608",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": "14:31"
+    },
+    {
+     "place": "Budapest",
+     "flight": "IB870",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": "14:32"
+    },
+    {
+     "place": "Zaragoza",
+     "flight": "UX935",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": "14:19"
+    },
+    {
+     "place": "Asturias",
+     "flight": "IB1122",
+     "sched": "14:35",
+     "status": "Estimated",
+     "expected": "14:45"
+    },
+    {
+     "place": "Marseille",
+     "flight": "IB1170",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "IB598",
+     "sched": "14:35",
+     "status": "Landed",
+     "expected": "14:23"
+    },
+    {
+     "place": "Rome",
+     "flight": "IB648",
+     "sched": "14:35",
+     "status": "Estimated",
+     "expected": "14:38"
+    },
+    {
+     "place": "Montevideo",
+     "flight": "IB170",
+     "sched": "14:40",
+     "status": "Estimated",
+     "expected": "14:28"
+    },
+    {
+     "place": "Geneva",
+     "flight": "IB614",
+     "sched": "14:40",
+     "status": "Landed",
+     "expected": "14:23"
+    },
+    {
+     "place": "Lanzarote",
+     "flight": "I21502",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:50"
+    },
+    {
+     "place": "Ibiza",
+     "flight": "I21696",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:45"
+    },
+    {
+     "place": "Malaga",
+     "flight": "IB1004",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bilbao",
+     "flight": "IB1100",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:42"
+    },
+    {
+     "place": "Porto",
+     "flight": "IB1150",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:32"
+    },
+    {
+     "place": "Nice",
+     "flight": "IB1212",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "IB1320",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "15:06"
+    },
+    {
+     "place": "Vigo",
+     "flight": "IB468",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:39"
+    },
+    {
+     "place": "Venice",
+     "flight": "IB678",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:34"
+    },
+    {
+     "place": "Tangier",
+     "flight": "IB1362",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "15:04"
+    },
+    {
+     "place": "San Sebastian",
+     "flight": "IB446",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "14:44"
+    },
+    {
+     "place": "London",
+     "flight": "IB716",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "14:53"
+    },
+    {
+     "place": "Berlin",
+     "flight": "IB782",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "14:47"
+    },
+    {
+     "place": "Granada",
+     "flight": "IB1022",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "14:40"
+    },
+    {
+     "place": "Jerez",
+     "flight": "IB1092",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "14:51"
+    },
+    {
+     "place": "Lisbon",
+     "flight": "IB1142",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:00"
+    },
+    {
+     "place": "Bologna",
+     "flight": "IB1238",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "IB572",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:13"
+    },
+    {
+     "place": "London",
+     "flight": "IB984",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "14:59"
+    },
+    {
+     "place": "Mexico City",
+     "flight": "QR8177",
+     "sched": "14:55",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Bucharest",
+     "flight": "FR2514",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "15:16"
+    },
+    {
+     "place": "Palma de Mallorca",
+     "flight": "I21660",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:36"
+    },
+    {
+     "place": "Alicante",
+     "flight": "IB1012",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:52"
+    },
+    {
+     "place": "Munich",
+     "flight": "IB1310",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:52"
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "IB1328",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "IB412",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:59"
+    },
+    {
+     "place": "Santiago de Compostela",
+     "flight": "IB520",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:53"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "IB732",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "14:46"
+    },
+    {
+     "place": "Tenerife",
+     "flight": "I21566",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:00"
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "I21606",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:05"
+    },
+    {
+     "place": "Strasbourg",
+     "flight": "IB2243",
+     "sched": "15:10",
+     "status": "Estimated",
+     "expected": "14:55"
+    },
+    {
+     "place": "Malaga",
+     "flight": "UX5434",
+     "sched": "15:15",
+     "status": "Estimated",
+     "expected": "15:08"
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1600",
+     "sched": "15:20",
+     "status": "Estimated",
+     "expected": "15:37"
+    },
+    {
+     "place": "Menorca",
+     "flight": "IB1040",
+     "sched": "15:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Muscat",
+     "flight": "ET3773",
+     "sched": "15:25",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Casablanca",
+     "flight": "IB1356",
+     "sched": "15:30",
+     "status": "Estimated",
+     "expected": "15:21"
+    },
+    {
+     "place": "Melilla",
+     "flight": "IB2299",
+     "sched": "15:30",
+     "status": "Estimated",
+     "expected": "15:08"
+    },
+    {
+     "place": "Vienna",
+     "flight": "IB792",
+     "sched": "15:30",
+     "status": "Estimated",
+     "expected": "15:24"
+    },
+    {
+     "place": "Prague",
+     "flight": "IB808",
+     "sched": "15:30",
+     "status": "Estimated",
+     "expected": "15:16"
+    },
+    {
+     "place": "Kutaisi",
+     "flight": "W67945",
+     "sched": "15:30",
+     "status": "Estimated",
+     "expected": "15:39"
+    },
+    {
+     "place": "Almeria",
+     "flight": "IB1032",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mexico City",
+     "flight": "AM21",
+     "sched": "15:40",
+     "status": "Estimated",
+     "expected": "15:32"
+    },
+    {
+     "place": "Alicante",
+     "flight": "PAV632",
+     "sched": "15:54",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Palma de Mallorca",
+     "flight": "I21664",
+     "sched": "16:00",
+     "status": "Estimated",
+     "expected": "15:47"
+    },
+    {
+     "place": "Larnaca",
+     "flight": "W64663",
+     "sched": "16:00",
+     "status": "Estimated",
+     "expected": "15:49"
+    },
+    {
+     "place": "Tenerife",
+     "flight": "WT622",
+     "sched": "16:00",
+     "status": "Estimated",
+     "expected": "15:18"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL1505",
+     "sched": "16:05",
+     "status": "Estimated",
+     "expected": "16:11"
+    },
+    {
+     "place": "Doha",
+     "flight": "QR8215",
+     "sched": "16:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "TO4634",
+     "sched": "16:05",
+     "status": "Estimated",
+     "expected": "15:56"
+    },
+    {
+     "place": "Buenos Aires",
+     "flight": "AR1132",
+     "sched": "16:10",
+     "status": "Estimated",
+     "expected": "15:34"
+    },
+    {
+     "place": "Tangier",
+     "flight": "FR3877",
+     "sched": "16:10",
+     "status": "Estimated",
+     "expected": "15:57"
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "SK4303",
+     "sched": "16:10",
+     "status": "Estimated",
+     "expected": "16:15"
+    },
+    {
+     "place": "Granada",
+     "flight": "V73738",
+     "sched": "16:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Sevilla",
+     "flight": "I21756",
+     "sched": "16:15",
+     "status": "Estimated",
+     "expected": "16:20"
+    },
+    {
+     "place": "Geneva",
+     "flight": "IB616",
+     "sched": "16:15",
+     "status": "Estimated",
+     "expected": "16:07"
+    },
+    {
+     "place": "Ibiza",
+     "flight": "UX6024",
+     "sched": "16:15",
+     "status": "Estimated",
+     "expected": "16:01"
+    },
+    {
+     "place": "Malaga",
+     "flight": "V73740",
+     "sched": "16:20",
+     "status": "Estimated",
+     "expected": "16:17"
+    },
+    {
+     "place": "Milan",
+     "flight": "IB674",
+     "sched": "16:25",
+     "status": "Estimated",
+     "expected": "16:25"
+    },
+    {
+     "place": "Marrakech",
+     "flight": "I21854",
+     "sched": "16:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "IB414",
+     "sched": "16:30",
+     "status": "Estimated",
+     "expected": "16:25"
+    },
+    {
+     "place": "Ibiza",
+     "flight": "FR393",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Algiers",
+     "flight": "IB1378",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "IB574",
+     "sched": "16:35",
+     "status": "Estimated",
+     "expected": "16:36"
+    },
+    {
+     "place": "Lima",
+     "flight": "LA2484",
+     "sched": "16:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "SN3727",
+     "sched": "16:40",
+     "status": "Estimated",
+     "expected": "16:36"
+    },
+    {
+     "place": "Zurich",
+     "flight": "IB630",
+     "sched": "16:45",
+     "status": "Estimated",
+     "expected": "16:38"
+    },
+    {
+     "place": "Timisoara",
+     "flight": "W43561",
+     "sched": "16:45",
+     "status": "Estimated",
+     "expected": "16:16"
+    },
+    {
+     "place": "Melilla",
+     "flight": "IB2295",
+     "sched": "16:55",
+     "status": "Estimated",
+     "expected": "16:35"
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK1859",
+     "sched": "16:55",
+     "status": "Estimated",
+     "expected": "16:12"
+    },
+    {
+     "place": "London",
+     "flight": "BA464",
+     "sched": "17:10",
+     "status": "Estimated",
+     "expected": "17:11"
+    },
+    {
+     "place": "Mexico City",
+     "flight": "IB312",
+     "sched": "17:10",
+     "status": "Estimated",
+     "expected": "17:25"
+    },
+    {
+     "place": "Lisbon",
+     "flight": "TP1016",
+     "sched": "17:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR5357",
+     "sched": "17:15",
+     "status": "Estimated",
+     "expected": "17:05"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "I21992",
+     "sched": "17:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "IB988",
+     "sched": "17:15",
+     "status": "Estimated",
+     "expected": "17:31"
+    },
+    {
+     "place": "Rome",
+     "flight": "IB650",
+     "sched": "17:20",
+     "status": "Estimated",
+     "expected": "17:05"
+    },
+    {
+     "place": "Doha",
+     "flight": "QR8047",
+     "sched": "17:20",
+     "status": "Estimated",
+     "expected": "15:47"
+    },
+    {
+     "place": "Rabat",
+     "flight": "FR6609",
+     "sched": "17:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almeria",
+     "flight": "YW1230",
+     "sched": "17:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pisa",
+     "flight": "FR9494",
+     "sched": "17:35",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1800",
+     "sched": "17:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Marrakech",
+     "flight": "FR6722",
+     "sched": "17:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "UX9020",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "17:36"
+    },
+    {
+     "place": "Fuerteventura",
+     "flight": "I21524",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Naples",
+     "flight": "IB980",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "17:42"
+    },
+    {
+     "place": "Munich",
+     "flight": "LH1804",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "17:47"
+    },
+    {
+     "place": "Milan",
+     "flight": "UX1060",
+     "sched": "17:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tenerife",
+     "flight": "I21570",
+     "sched": "17:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bilbao",
+     "flight": "UX7154",
+     "sched": "17:55",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Milan",
      "flight": "W46459",
      "sched": "18:00",
-     "status": "Estimated",
-     "expected": "18:06"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sevilla",
+     "flight": "W47546",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Casablanca",
      "flight": "AT970",
      "sched": "18:05",
-     "status": "Landed",
-     "expected": "17:45"
-    },
-    {
-     "place": "Paris",
-     "flight": "FR5445",
-     "sched": "18:05",
-     "status": "Landed",
-     "expected": "17:39"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Santa Cruz de la Palma",
      "flight": "I21532",
      "sched": "18:05",
-     "status": "Landed",
-     "expected": "17:59"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Vigo",
      "flight": "UX7317",
      "sched": "18:05",
-     "status": "Landed",
-     "expected": "18:08"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Milan",
-     "flight": "UX1060",
+     "place": "Tirana",
+     "flight": "FR4274",
      "sched": "18:10",
-     "status": "Landed",
-     "expected": "17:37"
+     "status": "Estimated",
+     "expected": "18:04"
     },
     {
      "place": "Palma de Mallorca",
      "flight": "UX6066",
      "sched": "18:10",
-     "status": "Landed",
-     "expected": "18:38"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "A Coruna",
      "flight": "UX7236",
      "sched": "18:10",
-     "status": "Landed",
-     "expected": "18:13"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "UX9049",
-     "sched": "18:10",
-     "status": "Landed",
-     "expected": "17:55"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Porto",
      "flight": "UX1140",
      "sched": "18:15",
-     "status": "Landed",
-     "expected": "18:09"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Malaga",
      "flight": "UX5050",
      "sched": "18:15",
-     "status": "Landed",
-     "expected": "18:11"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Warsaw",
+     "flight": "W61473",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Dakhla",
+     "flight": "FR5057",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "I21610",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Lisbon",
      "flight": "UX1156",
      "sched": "18:20",
-     "status": "Estimated",
-     "expected": "18:55"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "I21610",
-     "sched": "18:25",
-     "status": "Landed",
-     "expected": "18:32"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Barcelona",
      "flight": "IB416",
      "sched": "18:25",
-     "status": "Landed",
-     "expected": "17:53"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Warsaw",
-     "flight": "W61473",
-     "sched": "18:25",
-     "status": "Landed",
-     "expected": "17:34"
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "FR2776",
+     "place": "Duesseldorf",
+     "flight": "IB754",
      "sched": "18:30",
-     "status": "Cancelled",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Rome",
      "flight": "UX1042",
      "sched": "18:30",
-     "status": "Landed",
-     "expected": "18:24"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tetouan",
+     "flight": "AT1632",
+     "sched": "18:35",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "London",
      "flight": "BA466",
      "sched": "18:35",
-     "status": "Estimated",
-     "expected": "18:35"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Tenerife",
-     "flight": "I21546",
-     "sched": "18:35",
-     "status": "Landed",
-     "expected": "18:34"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "IB1346",
-     "sched": "18:35",
-     "status": "Landed",
-     "expected": "18:22"
+     "place": "Milan",
+     "flight": "FR2752",
+     "sched": "18:40",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Bilbao",
      "flight": "IB436",
      "sched": "18:45",
-     "status": "Estimated",
-     "expected": "18:43"
-    },
-    {
-     "place": "Prague",
-     "flight": "IB810",
-     "sched": "18:45",
-     "status": "Landed",
-     "expected": "18:33"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Zurich",
      "flight": "LX2032",
      "sched": "18:45",
-     "status": "Landed",
-     "expected": "18:09"
-    },
-    {
-     "place": "Pamplona",
-     "flight": "IB1054",
-     "sched": "18:50",
-     "status": "Estimated",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Santander",
-     "flight": "IB1064",
+     "flight": "IB494",
      "sched": "18:50",
-     "status": "Estimated",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -192,1806 +955,742 @@
      "flight": "IB824",
      "sched": "18:50",
      "status": "Estimated",
-     "expected": "18:46"
+     "expected": ""
     },
     {
      "place": "Athens",
      "flight": "IB834",
      "sched": "18:50",
      "status": "Estimated",
-     "expected": "18:39"
-    },
-    {
-     "place": "Oslo",
-     "flight": "IB954",
-     "sched": "18:50",
-     "status": "Estimated",
-     "expected": "18:55"
-    },
-    {
-     "place": "Almeria",
-     "flight": "IB1034",
-     "sched": "18:55",
-     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Jerez",
-     "flight": "IB1094",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "19:01"
+     "place": "Pamplona",
+     "flight": "YW1054",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Asturias",
-     "flight": "IB1124",
+     "place": "Tenerife",
+     "flight": "I21546",
      "sched": "18:55",
-     "status": "Estimated",
-     "expected": "18:38"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Rome",
      "flight": "IB652",
      "sched": "18:55",
-     "status": "Estimated",
-     "expected": "19:02"
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "IB818",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "18:42"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "VY1008",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "18:38"
-    },
-    {
-     "place": "Marrakech",
-     "flight": "FR6722",
-     "sched": "19:00",
-     "status": "Landed",
-     "expected": "18:29"
-    },
-    {
-     "place": "Vienna",
-     "flight": "FR689",
-     "sched": "19:00",
-     "status": "Landed",
-     "expected": "18:37"
-    },
-    {
-     "place": "Ibiza",
-     "flight": "I21700",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "18:49"
-    },
-    {
-     "place": "Malaga",
-     "flight": "IB1006",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Valencia",
-     "flight": "IB1082",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:00"
-    },
-    {
-     "place": "Vigo",
-     "flight": "IB1132",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Porto",
-     "flight": "IB1152",
-     "sched": "19:00",
      "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toulouse",
-     "flight": "IB1194",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:01"
-    },
-    {
-     "place": "Sevilla",
-     "flight": "IB610",
-     "sched": "19:00",
-     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Hamburg",
      "flight": "IB774",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "IB818",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "VY1008",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almeria",
+     "flight": "YW1034",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jerez",
+     "flight": "YW1094",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Asturias",
+     "flight": "YW1124",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ibiza",
+     "flight": "I21700",
      "sched": "19:00",
-     "status": "Estimated",
-     "expected": "18:41"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sevilla",
+     "flight": "IB610",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "London",
      "flight": "U28021",
      "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:03"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Istanbul",
      "flight": "UX1684",
      "sched": "19:00",
      "status": "Estimated",
-     "expected": "18:56"
-    },
-    {
-     "place": "A Coruna",
-     "flight": "IB460",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "18:37"
-    },
-    {
-     "place": "Paris",
-     "flight": "A51100",
-     "sched": "19:10",
-     "status": "Estimated",
-     "expected": "18:44"
-    },
-    {
-     "place": "Lisbon",
-     "flight": "IB534",
-     "sched": "19:10",
-     "status": "Estimated",
-     "expected": "19:39"
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "I21668",
-     "sched": "19:15",
-     "status": "Estimated",
-     "expected": "19:05"
-    },
-    {
-     "place": "Paris",
-     "flight": "UX1222",
-     "sched": "19:15",
-     "status": "Estimated",
-     "expected": "19:30"
-    },
-    {
-     "place": "Naples",
-     "flight": "W46671",
-     "sched": "19:15",
-     "status": "Estimated",
-     "expected": "18:41"
-    },
-    {
-     "place": "Budapest",
-     "flight": "W62371",
-     "sched": "19:15",
-     "status": "Landed",
-     "expected": "18:32"
-    },
-    {
-     "place": "London",
-     "flight": "FR499",
-     "sched": "19:20",
-     "status": "Estimated",
-     "expected": "19:22"
-    },
-    {
-     "place": "Bordeaux",
-     "flight": "IB1204",
-     "sched": "19:20",
-     "status": "Estimated",
-     "expected": "19:14"
-    },
-    {
-     "place": "Abu Dhabi",
-     "flight": "EB103",
-     "sched": "19:25",
-     "status": "Scheduled",
      "expected": ""
-    },
-    {
-     "place": "Basel/Mulhouse",
-     "flight": "EC1017",
-     "sched": "19:25",
-     "status": "Estimated",
-     "expected": "19:01"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "IB418",
-     "sched": "19:25",
-     "status": "Estimated",
-     "expected": "19:25"
-    },
-    {
-     "place": "Paris",
-     "flight": "IB578",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:11"
-    },
-    {
-     "place": "Vienna",
-     "flight": "IB794",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:27"
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "LG3837",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:14"
-    },
-    {
-     "place": "Pisa",
-     "flight": "W47992",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:09"
-    },
-    {
-     "place": "Melilla",
-     "flight": "YW2297",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:03"
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "FR5357",
-     "sched": "19:35",
-     "status": "Estimated",
-     "expected": "19:14"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1507",
-     "sched": "19:35",
-     "status": "Estimated",
-     "expected": "19:28"
-    },
-    {
-     "place": "Nantes",
-     "flight": "IB1222",
-     "sched": "19:40",
-     "status": "Estimated",
-     "expected": "19:35"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "NT6004",
-     "sched": "19:40",
-     "status": "Estimated",
-     "expected": "19:26"
-    },
-    {
-     "place": "Tel Aviv-Yafo",
-     "flight": "6H183",
-     "sched": "19:45",
-     "status": "Estimated",
-     "expected": "19:17"
-    },
-    {
-     "place": "Marseille",
-     "flight": "IB1172",
-     "sched": "19:45",
-     "status": "Estimated",
-     "expected": "19:39"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "NT6064",
-     "sched": "19:45",
-     "status": "Estimated",
-     "expected": "19:25"
-    },
-    {
-     "place": "Bristol",
-     "flight": "U22707",
-     "sched": "19:45",
-     "status": "Estimated",
-     "expected": "19:50"
-    },
-    {
-     "place": "Sofia",
-     "flight": "W64401",
-     "sched": "19:50",
-     "status": "Estimated",
-     "expected": "19:29"
-    },
-    {
-     "place": "Dublin",
-     "flight": "EI594",
-     "sched": "19:55",
-     "status": "Estimated",
-     "expected": "19:49"
-    },
-    {
-     "place": "Dubai",
-     "flight": "EK143",
-     "sched": "19:55",
-     "status": "Estimated",
-     "expected": "19:56"
-    },
-    {
-     "place": "Brussels",
-     "flight": "SN3729",
-     "sched": "19:55",
-     "status": "Estimated",
-     "expected": "20:07"
-    },
-    {
-     "place": "Rome",
-     "flight": "W46013",
-     "sched": "19:55",
-     "status": "Estimated",
-     "expected": "19:23"
-    },
-    {
-     "place": "Casablanca",
-     "flight": "WT8735",
-     "sched": "19:55",
-     "status": "Estimated",
-     "expected": "20:10"
-    },
-    {
-     "place": "Nowy Dwor Mazowiecki",
-     "flight": "FR1063",
-     "sched": "20:00",
-     "status": "Estimated",
-     "expected": "19:26"
-    },
-    {
-     "place": "Manchester",
-     "flight": "FR6814",
-     "sched": "20:00",
-     "status": "Estimated",
-     "expected": "20:19"
-    },
-    {
-     "place": "Paris",
-     "flight": "TO4638",
-     "sched": "20:00",
-     "status": "Estimated",
-     "expected": "19:54"
-    },
-    {
-     "place": "Helsinki",
-     "flight": "AY1661",
-     "sched": "20:05",
-     "status": "Estimated",
-     "expected": "20:55"
-    },
-    {
-     "place": "London",
-     "flight": "BA468",
-     "sched": "20:05",
-     "status": "Estimated",
-     "expected": "19:55"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "I21574",
-     "sched": "20:05",
-     "status": "Estimated",
-     "expected": "19:59"
-    },
-    {
-     "place": "Florence",
-     "flight": "VY6038",
-     "sched": "20:05",
-     "status": "Estimated",
-     "expected": "19:46"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "I21614",
-     "sched": "20:10",
-     "status": "Estimated",
-     "expected": "20:00"
-    },
-    {
-     "place": "Santiago",
-     "flight": "IB114",
-     "sched": "20:10",
-     "status": "Estimated",
-     "expected": "19:51"
-    },
-    {
-     "place": "Cluj-Napoca",
-     "flight": "W43401",
-     "sched": "20:10",
-     "status": "Estimated",
-     "expected": "19:34"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "IB420",
-     "sched": "20:20",
-     "status": "Estimated",
-     "expected": "20:12"
-    },
-    {
-     "place": "Lisbon",
-     "flight": "TP1020",
-     "sched": "20:20",
-     "status": "Estimated",
-     "expected": "20:22"
-    },
-    {
-     "place": "Porto",
-     "flight": "ET741",
-     "sched": "20:25",
-     "status": "Estimated",
-     "expected": "20:11"
-    },
-    {
-     "place": "A Coruna",
-     "flight": "V73736",
-     "sched": "20:25",
-     "status": "Estimated",
-     "expected": "20:24"
-    },
-    {
-     "place": "Beijing",
-     "flight": "CA897",
-     "sched": "20:30",
-     "status": "Estimated",
-     "expected": "19:56"
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "CX297",
-     "sched": "20:30",
-     "status": "Estimated",
-     "expected": "20:14"
     },
     {
      "place": "Malaga",
-     "flight": "I21740",
-     "sched": "20:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tel Aviv-Yafo",
-     "flight": "UX1302",
-     "sched": "20:30",
-     "status": "Estimated",
-     "expected": "19:51"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "V73730",
-     "sched": "20:30",
-     "status": "Estimated",
-     "expected": "20:21"
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "FR5055",
-     "sched": "20:35",
-     "status": "Estimated",
-     "expected": "20:25"
-    },
-    {
-     "place": "Malta",
-     "flight": "KM586",
-     "sched": "20:40",
-     "status": "Estimated",
-     "expected": "20:08"
-    },
-    {
-     "place": "Doha",
-     "flight": "QR151",
-     "sched": "20:45",
-     "status": "Estimated",
-     "expected": "20:42"
-    },
-    {
-     "place": "Milan",
-     "flight": "UX1062",
-     "sched": "20:45",
-     "status": "Estimated",
-     "expected": "20:19"
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "UX6078",
-     "sched": "20:45",
-     "status": "Estimated",
-     "expected": "20:26"
-    },
-    {
-     "place": "London",
-     "flight": "FR5998",
-     "sched": "20:50",
-     "status": "Estimated",
-     "expected": "20:48"
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "FR606",
-     "sched": "20:50",
-     "status": "Estimated",
-     "expected": "20:50"
-    },
-    {
-     "place": "Geneva",
-     "flight": "IB618",
-     "sched": "20:50",
-     "status": "Estimated",
-     "expected": "20:44"
-    },
-    {
-     "place": "Paris",
-     "flight": "IB590",
-     "sched": "20:55",
-     "status": "Estimated",
-     "expected": "20:50"
-    },
-    {
-     "place": "London",
-     "flight": "UX1016",
-     "sched": "20:55",
-     "status": "Estimated",
-     "expected": "20:41"
-    },
-    {
-     "place": "Zurich",
-     "flight": "UX1672",
-     "sched": "20:55",
-     "status": "Estimated",
-     "expected": "20:36"
-    },
-    {
-     "place": "Gdansk",
-     "flight": "FR7070",
-     "sched": "21:00",
-     "status": "Estimated",
-     "expected": "20:53"
-    },
-    {
-     "place": "Badajoz",
-     "flight": "IB2333",
-     "sched": "21:00",
+     "flight": "YW1006",
+     "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "IB580",
-     "sched": "21:00",
-     "status": "Estimated",
-     "expected": "20:51"
-    },
-    {
-     "place": "Nice",
-     "flight": "YW1214",
-     "sched": "21:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Valladolid",
-     "flight": "YW3033",
-     "sched": "21:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rome",
-     "flight": "UX1048",
-     "sched": "21:05",
-     "status": "Estimated",
-     "expected": "20:39"
-    },
-    {
-     "place": "Geneva",
-     "flight": "UX1666",
-     "sched": "21:05",
-     "status": "Estimated",
-     "expected": "21:04"
-    },
-    {
-     "place": "Milan",
-     "flight": "IB676",
-     "sched": "21:10",
-     "status": "Estimated",
-     "expected": "21:32"
-    },
-    {
-     "place": "Malaga",
-     "flight": "W47548",
-     "sched": "21:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Belgrade",
-     "flight": "W64039",
-     "sched": "21:10",
-     "status": "Estimated",
-     "expected": "20:33"
-    },
-    {
-     "place": "Dublin",
-     "flight": "FR10",
-     "sched": "21:15",
-     "status": "Estimated",
-     "expected": "21:20"
-    },
-    {
-     "place": "Palermo",
-     "flight": "FR726",
-     "sched": "21:15",
-     "status": "Estimated",
-     "expected": "21:02"
-    },
-    {
-     "place": "Lyon",
-     "flight": "IB1184",
-     "sched": "21:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "IB536",
-     "sched": "21:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "IB422",
-     "sched": "21:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bologna",
-     "flight": "IB1242",
-     "sched": "21:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "UX1026",
-     "sched": "21:25",
-     "status": "Estimated",
-     "expected": "21:19"
-    },
-    {
-     "place": "Venice",
-     "flight": "UX1084",
-     "sched": "21:25",
-     "status": "Estimated",
-     "expected": "20:59"
-    },
-    {
-     "place": "Brussels",
-     "flight": "UX1174",
-     "sched": "21:25",
-     "status": "Estimated",
-     "expected": "21:01"
-    },
-    {
-     "place": "Tirana",
-     "flight": "W45151",
-     "sched": "21:30",
-     "status": "Estimated",
-     "expected": "20:51"
-    },
-    {
-     "place": "Bologna",
-     "flight": "FR3813",
-     "sched": "21:35",
-     "status": "Estimated",
-     "expected": "21:11"
-    },
-    {
-     "place": "Rome",
-     "flight": "IB654",
-     "sched": "21:35",
-     "status": "Estimated",
-     "expected": "21:16"
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "UX1448",
-     "sched": "21:35",
-     "status": "Estimated",
-     "expected": "21:10"
-    },
-    {
-     "place": "Skopje",
-     "flight": "W64815",
-     "sched": "21:35",
-     "status": "Estimated",
-     "expected": "20:51"
-    },
-    {
-     "place": "Lanzarote",
-     "flight": "I21510",
-     "sched": "21:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "UX1094",
-     "sched": "21:45",
-     "status": "Estimated",
-     "expected": "21:26"
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "UX1506",
-     "sched": "21:45",
-     "status": "Estimated",
-     "expected": "21:19"
-    },
-    {
-     "place": "Munich",
-     "flight": "UX1518",
-     "sched": "21:45",
-     "status": "Estimated",
-     "expected": "21:18"
     },
     {
      "place": "Valencia",
-     "flight": "UX4060",
-     "sched": "21:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "I21672",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Brindisi",
-     "flight": "IFA1497",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "UX9117",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": "21:36"
-    },
-    {
-     "place": "Doha",
-     "flight": "QR8263",
-     "sched": "21:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Alicante",
-     "flight": "UX4050",
-     "sched": "21:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "UX9165",
-     "sched": "21:55",
-     "status": "Estimated",
-     "expected": "21:35"
-    },
-    {
-     "place": "Rovaniemi",
-     "flight": "IB970",
-     "sched": "22:00",
-     "status": "Estimated",
-     "expected": "21:50"
-    },
-    {
-     "place": "Paris",
-     "flight": "TO4780",
-     "sched": "22:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "UX7708",
-     "sched": "22:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Marrakech",
-     "flight": "FR6792",
-     "sched": "22:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dublin",
-     "flight": "I21886",
-     "sched": "22:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "IB632",
-     "sched": "22:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "IB602",
-     "sched": "22:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "IB722",
-     "sched": "22:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jerez",
-     "flight": "YW1234",
-     "sched": "22:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "IB756",
-     "sched": "22:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bilbao",
-     "flight": "UX7160",
-     "sched": "22:15",
+     "flight": "YW1082",
+     "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Vigo",
-     "flight": "UX7319",
-     "sched": "22:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Asturias",
-     "flight": "UX7404",
-     "sched": "22:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bristol",
-     "flight": "FR155",
-     "sched": "22:20",
+     "flight": "YW1132",
+     "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Porto",
-     "flight": "UX1142",
-     "sched": "22:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "UX1160",
-     "sched": "22:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Malaga",
-     "flight": "UX5038",
-     "sched": "22:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "A Coruna",
-     "flight": "UX7238",
-     "sched": "22:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "EC7651",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "I21578",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "IB1314",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "IB1334",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Venice",
-     "flight": "IB682",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sevilla",
-     "flight": "UX5054",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "I21618",
-     "sched": "22:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sao Paulo",
-     "flight": "CA898",
-     "sched": "22:35",
-     "status": "Estimated",
-     "expected": "22:28"
-    }
-   ],
-   "dep": [
-    {
-     "place": "Lisbon",
-     "flight": "EC7646",
-     "sched": "18:00",
-     "status": "Departed",
-     "expected": "17:59"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "IB421",
-     "sched": "18:00",
-     "status": "Departed",
-     "expected": "18:15"
-    },
-    {
-     "place": "Geneva",
-     "flight": "IB619",
-     "sched": "18:00",
-     "status": "Estimated",
-     "expected": "18:16"
-    },
-    {
-     "place": "Dakar",
-     "flight": "IB921",
-     "sched": "18:00",
-     "status": "Estimated",
-     "expected": "18:14"
-    },
-    {
-     "place": "Istanbul",
-     "flight": "TK1860",
-     "sched": "18:00",
-     "status": "Departed",
-     "expected": "18:01"
-    },
-    {
-     "place": "Paris",
-     "flight": "IB581",
-     "sched": "18:05",
-     "status": "Estimated",
-     "expected": "18:16"
-    },
-    {
-     "place": "London",
-     "flight": "BA465",
-     "sched": "18:10",
-     "status": "Departed",
-     "expected": "18:14"
-    },
-    {
-     "place": "Budapest",
-     "flight": "FR5713",
-     "sched": "18:15",
-     "status": "Estimated",
-     "expected": "19:36"
-    },
-    {
-     "place": "Lanzarote",
-     "flight": "FR2017",
-     "sched": "18:30",
-     "status": "Estimated",
-     "expected": "18:46"
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "I21671",
-     "sched": "18:30",
-     "status": "Estimated",
-     "expected": "18:53"
-    },
-    {
-     "place": "Iasi",
-     "flight": "W43692",
-     "sched": "18:30",
-     "status": "Estimated",
-     "expected": "18:42"
-    },
-    {
-     "place": "Tbilisi",
-     "flight": "D41703",
-     "sched": "18:35",
-     "status": "Estimated",
-     "expected": "18:53"
-    },
-    {
-     "place": "Malta",
-     "flight": "FR267",
-     "sched": "18:40",
-     "status": "Estimated",
-     "expected": "18:52"
-    },
-    {
-     "place": "Turin",
-     "flight": "FR7284",
-     "sched": "18:40",
-     "status": "Estimated",
-     "expected": "18:56"
-    },
-    {
-     "place": "London",
-     "flight": "BOH111",
-     "sched": "18:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "I21585",
-     "sched": "18:45",
-     "status": "Estimated",
-     "expected": "19:05"
-    },
-    {
-     "place": "Paris",
-     "flight": "AF1801",
-     "sched": "18:50",
-     "status": "Estimated",
-     "expected": "18:50"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "I21625",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "19:11"
-    },
-    {
-     "place": "Jerez",
-     "flight": "IB1233",
-     "sched": "18:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "UX1157",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "19:49"
-    },
-    {
-     "place": "Algiers",
-     "flight": "AH2207",
+     "flight": "YW1152",
      "sched": "19:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "UX6097",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:25"
-    },
-    {
-     "place": "Bilbao",
-     "flight": "UX7159",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:53"
-    },
-    {
-     "place": "Asturias",
-     "flight": "UX7403",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:16"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "UX9057",
-     "sched": "19:00",
-     "status": "Estimated",
-     "expected": "19:00"
-    },
-    {
-     "place": "Buenos Aires",
-     "flight": "AR1133",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:23"
-    },
-    {
-     "place": "Casablanca",
-     "flight": "AT971",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:16"
-    },
-    {
-     "place": "Rome",
-     "flight": "FR2436",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:23"
-    },
-    {
-     "place": "Porto",
-     "flight": "UX1141",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:21"
-    },
-    {
-     "place": "Malaga",
-     "flight": "UX5047",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:20"
-    },
-    {
-     "place": "A Coruna",
-     "flight": "UX7237",
-     "sched": "19:05",
-     "status": "Estimated",
-     "expected": "19:15"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "AV6072",
-     "sched": "19:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vigo",
-     "flight": "UX7306",
-     "sched": "19:10",
-     "status": "Estimated",
-     "expected": "19:28"
-    },
-    {
-     "place": "London",
-     "flight": "BOH113",
-     "sched": "19:15",
-     "status": "Estimated",
-     "expected": "19:38"
-    },
-    {
-     "place": "Warsaw",
-     "flight": "W61474",
-     "sched": "19:15",
-     "status": "Estimated",
-     "expected": "19:32"
-    },
-    {
-     "place": "Sevilla",
-     "flight": "UX5053",
-     "sched": "19:20",
-     "status": "Estimated",
-     "expected": "19:33"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "IB5993",
-     "sched": "19:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "BA467",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:41"
-    },
-    {
-     "place": "Milan",
-     "flight": "FR5493",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:48"
-    },
-    {
-     "place": "Melilla",
-     "flight": "IB2298",
-     "sched": "19:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "LX2033",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:48"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "VY1009",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:42"
-    },
-    {
-     "place": "Vigo",
-     "flight": "AV6142",
-     "sched": "19:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Marrakech",
-     "flight": "FR6721",
-     "sched": "19:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vienna",
-     "flight": "FR690",
-     "sched": "19:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "U28022",
-     "sched": "19:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Alicante",
-     "flight": "IB1015",
-     "sched": "19:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santiago de Compostela",
-     "flight": "IB1137",
-     "sched": "19:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "IB1145",
-     "sched": "19:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Porto",
-     "flight": "IB1153",
-     "sched": "19:40",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Toulouse",
-     "flight": "IB1195",
-     "sched": "19:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Sebastian",
-     "flight": "IB449",
-     "sched": "19:40",
+     "flight": "YW1194",
+     "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "A Coruna",
-     "flight": "IB461",
-     "sched": "19:40",
+     "flight": "IB460",
+     "sched": "19:05",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Amsterdam",
-     "flight": "IB739",
-     "sched": "19:40",
+     "place": "Pisa",
+     "flight": "W47992",
+     "sched": "19:05",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Ibiza",
-     "flight": "I21703",
-     "sched": "19:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Asturias",
-     "flight": "IB1225",
-     "sched": "19:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bilbao",
-     "flight": "IB439",
-     "sched": "19:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vigo",
-     "flight": "IB471",
-     "sched": "19:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hamburg",
-     "flight": "IB777",
-     "sched": "19:45",
-     "status": "Departed",
-     "expected": "19:55"
-    },
-    {
-     "place": "Ibiza",
-     "flight": "BT5151",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santander",
-     "flight": "IB1067",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "IB1331",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sevilla",
-     "flight": "IB611",
-     "sched": "19:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Granada",
-     "flight": "IB1025",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Almeria",
-     "flight": "IB1037",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "IB1315",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vienna",
-     "flight": "IB797",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Naples",
-     "flight": "IB981",
-     "sched": "19:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "AV6083",
-     "sched": "20:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Basel/Mulhouse",
-     "flight": "EC1018",
-     "sched": "20:00",
+     "place": "Paris",
+     "flight": "A51100",
+     "sched": "19:10",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Lisbon",
-     "flight": "FR9440",
-     "sched": "20:00",
+     "flight": "IB534",
+     "sched": "19:10",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Duesseldorf",
-     "flight": "IB1325",
-     "sched": "20:00",
+     "place": "Palma de Mallorca",
+     "flight": "I21668",
+     "sched": "19:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Zurich",
-     "flight": "IB633",
-     "sched": "20:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Naples",
-     "flight": "W46672",
-     "sched": "20:00",
+     "place": "Paris",
+     "flight": "UX1222",
+     "sched": "19:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Budapest",
-     "flight": "W62372",
-     "sched": "20:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "YW1315",
-     "sched": "20:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "A51101",
-     "sched": "20:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "IB603",
-     "sched": "20:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Berlin",
-     "flight": "IB787",
-     "sched": "20:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "FR5356",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "IB583",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "IB603",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "IB633",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sevilla",
-     "flight": "UX5465",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "UX9172",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Menorca",
-     "flight": "IB1041",
-     "sched": "20:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Geneva",
-     "flight": "IB621",
-     "sched": "20:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "W47403",
-     "sched": "20:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "AY4849",
-     "sched": "20:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pamplona",
-     "flight": "IB1055",
-     "sched": "20:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Geneva",
-     "flight": "IB621",
-     "sched": "20:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "NT6005",
-     "sched": "20:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bristol",
-     "flight": "U22708",
-     "sched": "20:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "AR7814",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "I21675",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Malaga",
-     "flight": "I21743",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "LG3838",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "NT6065",
-     "sched": "20:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dublin",
-     "flight": "EI595",
-     "sched": "20:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nowy Dwor Mazowiecki",
-     "flight": "FR1062",
-     "sched": "20:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sofia",
-     "flight": "W64402",
-     "sched": "20:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Logrono",
-     "flight": "AT5322",
-     "sched": "20:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "EY4352",
-     "sched": "20:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rome",
-     "flight": "W46014",
-     "sched": "20:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tel Aviv-Yafo",
-     "flight": "6H184",
-     "sched": "20:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "SN3730",
-     "sched": "20:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TO4639",
-     "sched": "20:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Florence",
-     "flight": "VY6039",
-     "sched": "20:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "I21589",
-     "sched": "20:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "IB667",
-     "sched": "20:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "I21629",
-     "sched": "20:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cluj-Napoca",
-     "flight": "W43402",
-     "sched": "20:55",
+     "flight": "W62371",
+     "sched": "19:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "London",
-     "flight": "BA469",
-     "sched": "21:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fuerteventura",
-     "flight": "I21527",
-     "sched": "21:00",
+     "flight": "IB718",
+     "sched": "19:20",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Malaga",
-     "flight": "V73741",
-     "sched": "21:00",
+     "flight": "V73722",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Izmir",
+     "flight": "PC1526",
+     "sched": "14:05",
+     "status": "Estimated",
+     "expected": "14:25"
+    },
+    {
+     "place": "Milan",
+     "flight": "FR5121",
+     "sched": "14:20",
+     "status": "Estimated",
+     "expected": "14:40"
+    },
+    {
+     "place": "Almeria",
+     "flight": "IB1229",
+     "sched": "14:20",
+     "status": "Estimated",
+     "expected": "14:20"
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK1358",
+     "sched": "14:20",
+     "status": "Estimated",
+     "expected": "14:33"
+    },
+    {
+     "place": "Paris",
+     "flight": "AA8777",
+     "sched": "14:25",
+     "status": "Estimated",
+     "expected": "14:25"
+    },
+    {
+     "place": "Seoul",
+     "flight": "KE592",
+     "sched": "14:25",
+     "status": "Estimated",
+     "expected": "14:43"
+    },
+    {
+     "place": "London",
+     "flight": "FR348",
+     "sched": "14:30",
+     "status": "Estimated",
+     "expected": "14:56"
+    },
+    {
+     "place": "Dubai",
+     "flight": "AV6252",
+     "sched": "14:35",
+     "status": "Estimated",
+     "expected": "14:35"
+    },
+    {
+     "place": "Palma de Mallorca",
+     "flight": "UX6067",
+     "sched": "14:35",
+     "status": "Estimated",
+     "expected": "14:52"
+    },
+    {
+     "place": "Florence",
+     "flight": "VY6037",
+     "sched": "14:35",
+     "status": "Estimated",
+     "expected": "14:48"
+    },
+    {
+     "place": "London",
+     "flight": "BA463",
+     "sched": "14:40",
+     "status": "Estimated",
+     "expected": "14:52"
+    },
+    {
+     "place": "Punta Cana",
+     "flight": "2W3503",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:56"
+    },
+    {
+     "place": "Tangier",
+     "flight": "3O392",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:45"
+    },
+    {
+     "place": "Bilbao",
+     "flight": "AD6933",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Jose",
+     "flight": "E9857",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "15:02"
+    },
+    {
+     "place": "Melilla",
+     "flight": "IB2296",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cochabamba",
+     "flight": "OB779",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:59"
+    },
+    {
+     "place": "Vigo",
+     "flight": "UX7300",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "15:00"
+    },
+    {
+     "place": "Jerez",
+     "flight": "VJT659",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "15:05"
+    },
+    {
+     "place": "Sevilla",
+     "flight": "W47545",
+     "sched": "14:45",
+     "status": "Estimated",
+     "expected": "14:58"
+    },
+    {
+     "place": "Tangier",
+     "flight": "3O392",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "14:47"
+    },
+    {
+     "place": "Lisbon",
+     "flight": "AD7856",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "MS754",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "15:07"
+    },
+    {
+     "place": "Bilbao",
+     "flight": "UX7153",
+     "sched": "14:50",
+     "status": "Estimated",
+     "expected": "15:04"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "AA8630",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "AA8653",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "PC1102",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:15"
+    },
+    {
+     "place": "Valencia",
+     "flight": "UX4065",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:16"
+    },
+    {
+     "place": "Malaga",
+     "flight": "UX5039",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:07"
+    },
+    {
+     "place": "A Coruna",
+     "flight": "UX7235",
+     "sched": "14:55",
+     "status": "Estimated",
+     "expected": "15:16"
+    },
+    {
+     "place": "Rome",
+     "flight": "AD7896",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Santiago de Cuba",
+     "flight": "CU471",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "UX1015",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "15:18"
+    },
+    {
+     "place": "Porto",
+     "flight": "UX1143",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "15:07"
+    },
+    {
+     "place": "Alicante",
+     "flight": "UX4049",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "15:21"
+    },
+    {
+     "place": "Tenerife",
+     "flight": "UX9048",
+     "sched": "15:00",
+     "status": "Estimated",
+     "expected": "15:30"
+    },
+    {
+     "place": "Paris",
+     "flight": "VJT993",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "AM6843",
+     "sched": "15:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "AM6957",
+     "sched": "15:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "IB719",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:06"
+    },
+    {
+     "place": "Milan",
+     "flight": "UX1061",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:26"
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "UX1447",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:26"
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "UX9164",
+     "sched": "15:05",
+     "status": "Estimated",
+     "expected": "15:46"
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "AD7877",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "AM6866",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Panama City",
+     "flight": "CM8110",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Havana",
+     "flight": "EY4349",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cancun",
+     "flight": "AM6800",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "AM6808",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bogota",
+     "flight": "SV6691",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "UX1061",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Venice",
+     "flight": "UX1083",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "UX1173",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Strasbourg",
+     "flight": "IB2240",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR150",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Medellin",
+     "flight": "SV6696",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "VJT993",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "AR7910",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cali",
+     "flight": "AV15",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL6769",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "DL6775",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tenerife",
+     "flight": "WT186",
+     "sched": "15:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Santo Domingo",
+     "flight": "EY4379",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Marseille",
+     "flight": "IB1171",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Toulouse",
+     "flight": "IB1193",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "UX91",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "IB1005",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Porto",
+     "flight": "IB1151",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lisbon",
+     "flight": "IB533",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AA8602",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rome",
+     "flight": "AA8638",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lanzarote",
+     "flight": "BA4292",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Palma de Mallorca",
+     "flight": "I21667",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jerez",
+     "flight": "IB1093",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Asturias",
+     "flight": "IB1123",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vigo",
+     "flight": "IB1131",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "A Coruna",
+     "flight": "IB459",
+     "sched": "15:45",
      "status": "Scheduled",
      "expected": ""
     }
