@@ -1,133 +1,7 @@
 {
- "updated": "2026-12-17T20:55:13Z",
+ "updated": "2026-12-18T00:08:31Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-17": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Lanzarote",
-     "flight": "BY1445",
-     "sched": "20:25",
-     "status": "Landed",
-     "expected": "19:56"
-    },
-    {
-     "place": "Dublin",
-     "flight": "FR20",
-     "sched": "20:25",
-     "status": "Landed",
-     "expected": "20:25"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "LS1922",
-     "sched": "20:40",
-     "status": "Landed",
-     "expected": "20:32"
-    },
-    {
-     "place": "Belfast",
-     "flight": "U271",
-     "sched": "20:40",
-     "status": "Estimated",
-     "expected": "20:44"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "BY1425",
-     "sched": "20:55",
-     "status": "Estimated",
-     "expected": "21:09"
-    },
-    {
-     "place": "Budapest",
-     "flight": "LS590",
-     "sched": "21:05",
-     "status": "Estimated",
-     "expected": "20:55"
-    },
-    {
-     "place": "Paris",
-     "flight": "A51558",
-     "sched": "21:20",
-     "status": "Estimated",
-     "expected": "21:03"
-    },
-    {
-     "place": "London",
-     "flight": "BA1340",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Malaga",
-     "flight": "FR911",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": "21:45"
-    },
-    {
-     "place": "Paris",
-     "flight": "U25612",
-     "sched": "21:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Enfidha",
-     "flight": "U25624",
-     "sched": "22:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "FR451",
-     "sched": "22:30",
-     "status": "Estimated",
-     "expected": "22:38"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL961",
-     "sched": "22:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fuerteventura",
-     "flight": "U25646",
-     "sched": "23:45",
-     "status": "Estimated",
-     "expected": "00:38"
-    }
-   ],
-   "dep": [
-    {
-     "place": "London",
-     "flight": "BA1337",
-     "sched": "20:45",
-     "status": "Estimated",
-     "expected": "20:55"
-    },
-    {
-     "place": "Dublin",
-     "flight": "FR21",
-     "sched": "20:50",
-     "status": "Estimated",
-     "expected": "20:50"
-    },
-    {
-     "place": "Belfast",
-     "flight": "U272",
-     "sched": "21:10",
-     "status": "Estimated",
-     "expected": "21:10"
-    }
-   ]
-  },
   "2026-12-18": {
    "utcOffsetMin": 0,
    "arr": [
@@ -135,6 +9,13 @@
      "place": "Dublin",
      "flight": "FR16",
      "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK35",
+     "sched": "11:20",
      "status": "Scheduled",
      "expected": ""
     },
@@ -211,8 +92,22 @@
    ],
    "dep": [
     {
+     "place": "Amsterdam",
+     "flight": "KL952",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Dublin",
      "flight": "FR17",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "LS557",
      "sched": "06:00",
      "status": "Scheduled",
      "expected": ""
@@ -305,9 +200,136 @@
      "sched": "00:40",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "FR16",
+     "sched": "08:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wroclaw",
+     "flight": "FR8309",
+     "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "FR6240",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "FR430",
+     "sched": "13:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "FR7593",
+     "sched": "15:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "FR20",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR9954",
+     "sched": "18:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "FR4079",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fuerteventura",
+     "flight": "FR455",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
-   "dep": []
+   "dep": [
+    {
+     "place": "Dublin",
+     "flight": "FR17",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "FR431",
+     "sched": "06:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "FR6241",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "FR7594",
+     "sched": "09:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wroclaw",
+     "flight": "FR8310",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR9953",
+     "sched": "13:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fuerteventura",
+     "flight": "FR454",
+     "sched": "14:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "FR4080",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "FR21",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
   }
  }
 }
