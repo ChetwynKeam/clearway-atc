@@ -1,85 +1,57 @@
 {
- "updated": "2026-12-20T00:56:01Z",
+ "updated": "2026-12-20T05:51:00Z",
  "source": "avionio.com",
  "days": {
   "2026-12-20": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Cork",
-     "flight": "FR320",
-     "sched": "00:55",
-     "status": "Estimated",
-     "expected": "01:58"
-    },
-    {
-     "place": "Gran Canaria",
-     "flight": "FR6697",
-     "sched": "00:55",
-     "status": "Estimated",
-     "expected": "01:08"
-    },
-    {
-     "place": "Marrakech",
-     "flight": "RK515",
-     "sched": "00:55",
-     "status": "Estimated",
-     "expected": "00:55"
-    },
-    {
-     "place": "Shannon",
-     "flight": "LS6324",
-     "sched": "01:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
      "place": "Doha",
      "flight": "QR31",
      "sched": "06:00",
      "status": "Estimated",
-     "expected": "05:57"
+     "expected": "06:06"
     },
     {
      "place": "Belfast",
      "flight": "RK178",
      "sched": "07:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "07:10"
     },
     {
      "place": "Bristol",
      "flight": "U2211",
      "sched": "07:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Milan",
      "flight": "FR3645",
      "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "07:32"
     },
     {
      "place": "Nowy Dwor Mazowiecki",
      "flight": "FR4525",
      "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "07:30"
     },
     {
      "place": "Madrid",
      "flight": "FR188",
      "sched": "07:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "07:41"
     },
     {
      "place": "Dublin",
      "flight": "EA3250",
      "sched": "07:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -94,11 +66,18 @@
      "flight": "UA36",
      "sched": "07:55",
      "status": "Estimated",
-     "expected": "01:29"
+     "expected": "01:28"
     },
     {
      "place": "Budapest",
      "flight": "FR1078",
+     "sched": "08:10",
+     "status": "Estimated",
+     "expected": "07:56"
+    },
+    {
+     "place": "Belfast",
+     "flight": "U255",
      "sched": "08:10",
      "status": "Scheduled",
      "expected": ""
@@ -107,7 +86,7 @@
      "place": "Bordeaux",
      "flight": "EC1839",
      "sched": "08:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -125,10 +104,17 @@
      "expected": ""
     },
     {
+     "place": "Amsterdam",
+     "flight": "KL923",
+     "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Barcelona",
      "flight": "EC7199",
      "sched": "09:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -149,13 +135,20 @@
      "place": "Philadelphia",
      "flight": "AA278",
      "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "08:02"
     },
     {
      "place": "Malta",
      "flight": "FR6696",
      "sched": "09:05",
+     "status": "Estimated",
+     "expected": "08:41"
+    },
+    {
+     "place": "London",
+     "flight": "BA1440",
+     "sched": "09:10",
      "status": "Scheduled",
      "expected": ""
     },
@@ -163,6 +156,13 @@
      "place": "New York",
      "flight": "DL208",
      "sched": "09:32",
+     "status": "Estimated",
+     "expected": "09:19"
+    },
+    {
+     "place": "London",
+     "flight": "U2807",
+     "sched": "09:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -170,6 +170,34 @@
      "place": "Istanbul",
      "flight": "TK1343",
      "sched": "09:40",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1442",
+     "sched": "10:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "TWY510",
+     "sched": "10:06",
+     "status": "Estimated",
+     "expected": "10:06"
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "FI434",
+     "sched": "10:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1686",
+     "sched": "10:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -184,6 +212,13 @@
      "place": "Istanbul",
      "flight": "PC1187",
      "sched": "10:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U2310",
+     "sched": "10:55",
      "status": "Scheduled",
      "expected": ""
     },
@@ -191,6 +226,27 @@
      "place": "Athens",
      "flight": "A3632",
      "sched": "11:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "D84463",
+     "sched": "11:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "DY1640",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "U23242",
+     "sched": "11:20",
      "status": "Scheduled",
      "expected": ""
     },
@@ -209,9 +265,44 @@
      "expected": ""
     },
     {
+     "place": "Brussels",
+     "flight": "SN2063",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1446",
+     "sched": "11:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "EA3252",
+     "sched": "11:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Poznan",
      "flight": "FR6619",
      "sched": "11:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "EC7837",
+     "sched": "11:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Belfast",
+     "flight": "EI3652",
+     "sched": "11:50",
      "status": "Scheduled",
      "expected": ""
     },
@@ -237,9 +328,65 @@
      "expected": ""
     },
     {
+     "place": "Geneva",
+     "flight": "U23292",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "U23314",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL927",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Doha",
      "flight": "QR29",
      "sched": "12:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Innsbruck",
+     "flight": "U23308",
+     "sched": "12:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "EA3254",
+     "sched": "12:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U2304",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rovaniemi",
+     "flight": "U23312",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1450",
+     "sched": "13:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -251,9 +398,30 @@
      "expected": ""
     },
     {
+     "place": "Turin",
+     "flight": "LS720",
+     "sched": "13:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Dublin",
      "flight": "FR812",
      "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "U23316",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "LS776",
+     "sched": "13:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -279,6 +447,13 @@
      "expected": ""
     },
     {
+     "place": "Prague",
+     "flight": "LS3924",
+     "sched": "13:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Milan",
      "flight": "EC5421",
      "sched": "14:05",
@@ -300,6 +475,13 @@
      "expected": ""
     },
     {
+     "place": "Lisbon",
+     "flight": "U23322",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Alicante",
      "flight": "FR5578",
      "sched": "14:40",
@@ -316,6 +498,13 @@
     {
      "place": "Rzeszow",
      "flight": "FR4536",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK1345",
      "sched": "15:20",
      "status": "Scheduled",
      "expected": ""
@@ -394,6 +583,13 @@
      "place": "Lisbon",
      "flight": "FR478",
      "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK23",
+     "sched": "18:55",
      "status": "Scheduled",
      "expected": ""
     },
@@ -480,120 +676,120 @@
      "place": "Amsterdam",
      "flight": "KL922",
      "sched": "05:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:50"
     },
     {
      "place": "Rovaniemi",
      "flight": "U23311",
      "sched": "05:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:45"
     },
     {
      "place": "Paris",
      "flight": "AF1887",
      "sched": "05:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:02"
     },
     {
      "place": "Cork",
      "flight": "FR3732",
      "sched": "05:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:55"
     },
     {
      "place": "Porto",
      "flight": "FR5679",
      "sched": "05:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:07"
     },
     {
      "place": "Dublin",
      "flight": "FR815",
      "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:00"
     },
     {
      "place": "Krakow/Balice",
      "flight": "U23313",
      "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:00"
     },
     {
      "place": "Tenerife",
      "flight": "FR2980",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:19"
     },
     {
      "place": "Gdansk",
      "flight": "FR6124",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:15"
     },
     {
      "place": "Tirana",
      "flight": "RK8294",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:15"
     },
     {
      "place": "London",
      "flight": "U2301",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:05"
     },
     {
      "place": "Frankfurt",
      "flight": "LH965",
      "sched": "06:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:20"
     },
     {
      "place": "Alicante",
      "flight": "LS775",
      "sched": "06:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:15"
     },
     {
      "place": "Vienna",
      "flight": "FR1625",
      "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:15"
     },
     {
      "place": "Santander",
      "flight": "FR5631",
      "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:25"
     },
     {
      "place": "London",
      "flight": "BA1461",
      "sched": "06:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:30"
     },
     {
      "place": "Poznan",
      "flight": "FR6618",
      "sched": "06:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:35"
     },
     {
      "place": "Geneva",
@@ -631,9 +827,30 @@
      "expected": ""
     },
     {
+     "place": "Lisbon",
+     "flight": "U23321",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR32",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "London",
      "flight": "RK1274",
      "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1465",
+     "sched": "07:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -648,6 +865,34 @@
      "place": "Belfast",
      "flight": "RK179",
      "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U2309",
+     "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "U23315",
+     "sched": "07:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Prague",
+     "flight": "LS3923",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bristol",
+     "flight": "U2212",
+     "sched": "08:00",
      "status": "Scheduled",
      "expected": ""
     },
@@ -669,6 +914,20 @@
      "place": "Barcelona",
      "flight": "FR6266",
      "sched": "08:15",
+     "status": "Estimated",
+     "expected": "08:15"
+    },
+    {
+     "place": "Lanzarote",
+     "flight": "LS705",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Belfast",
+     "flight": "EI3651",
+     "sched": "08:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -680,9 +939,37 @@
      "expected": ""
     },
     {
+     "place": "Zurich",
+     "flight": "WK291",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "EA3251",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Budapest",
      "flight": "FR1077",
      "sched": "08:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Belfast",
+     "flight": "U256",
+     "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bordeaux",
+     "flight": "EC1840",
+     "sched": "09:00",
      "status": "Scheduled",
      "expected": ""
     },
@@ -694,8 +981,22 @@
      "expected": ""
     },
     {
+     "place": "London",
+     "flight": "BA1439",
+     "sched": "09:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Copenhagen",
      "flight": "FR2674",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tenerife",
+     "flight": "LS739",
      "sched": "09:25",
      "status": "Scheduled",
      "expected": ""
@@ -722,6 +1023,55 @@
      "expected": ""
     },
     {
+     "place": "Amsterdam",
+     "flight": "KL924",
+     "sched": "09:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "EC7200",
+     "sched": "09:35",
+     "status": "Estimated",
+     "expected": "09:35"
+    },
+    {
+     "place": "London",
+     "flight": "BA1441",
+     "sched": "10:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fuerteventura",
+     "flight": "LS737",
+     "sched": "10:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U2808",
+     "sched": "10:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK1344",
+     "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1443",
+     "sched": "10:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Philadelphia",
      "flight": "AA279",
      "sched": "11:05",
@@ -736,6 +1086,27 @@
      "expected": ""
     },
     {
+     "place": "Reykjavik",
+     "flight": "FI435",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Exeter",
+     "flight": "LM315",
+     "sched": "11:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1687",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "New York",
      "flight": "DL209",
      "sched": "11:35",
@@ -743,9 +1114,58 @@
      "expected": ""
     },
     {
+     "place": "Stockholm",
+     "flight": "D84464",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Brussels",
      "flight": "FR7322",
      "sched": "11:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "A3633",
+     "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "DY1641",
+     "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "CJ8701",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "PC1188",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "U23295",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Birmingham",
+     "flight": "U2341",
+     "sched": "12:00",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1035,6 +1455,13 @@
      "expected": ""
     },
     {
+     "place": "New York",
+     "flight": "UA36",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Budapest",
      "flight": "FR1018",
      "sched": "08:25",
@@ -1045,6 +1472,20 @@
      "place": "Milan",
      "flight": "FR9009",
      "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "AA278",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL208",
+     "sched": "09:32",
      "status": "Scheduled",
      "expected": ""
     },
