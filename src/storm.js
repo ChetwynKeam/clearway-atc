@@ -7,8 +7,9 @@
 // a cell is shaken (infringement, points off). A cell over the field stops take-offs and sends arrivals round.
 // Coordinates are NM east/north of the map origin (the ARP).
 const STORM = { cells: [], next: 0, last: -1, id: 0, told: false, pen: new Set(), forced: null };
-const stormOn = () => STORM.forced != null ? STORM.forced : !!(S.wx && (S.wx.cb || (S.wx.wx || []).some(x => x.includes('TS'))));
-const stormTS = () => !!(S.wx && (S.wx.wx || []).some(x => x.includes('TS')));
+const stormSelV = () => { const e = typeof document !== 'undefined' && document.getElementById('stormSel'); return e ? e.value : 'auto'; };
+const stormOn = () => STORM.forced != null ? STORM.forced : stormSelV() === 'on' ? true : stormSelV() === 'off' ? false : !!(S.wx && (S.wx.cb || (S.wx.wx || []).some(x => x.includes('TS'))));
+const stormTS = () => stormSelV() === 'on' || !!(S.wx && (S.wx.wx || []).some(x => x.includes('TS')));
 const stormFade = c => Math.max(0.15, Math.min(1, (S.t - c.born)/300, (c.end - S.t)/300));
 const stormR = c => c.r*stormFade(c);
 function stormSpawn(near){

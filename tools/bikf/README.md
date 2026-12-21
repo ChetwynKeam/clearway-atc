@@ -81,7 +81,7 @@ text pages, which are not among the charts, would name the stands or areas used)
 
 ## Storms (all airports: `src/storm.js`)
 
-Thunderstorm cells appear when the weather has TS, CB or TCU (the new "Thunderstorms: cells to direct traffic round" scenario at every airport, or any
+The session setup has a Thunderstorms switch: With the weather (default), On (cells whatever the weather) or Off. Thunderstorm cells appear when the weather has TS, CB or TCU (the new "Thunderstorms: cells to direct traffic round" scenario at every airport, or any
 METAR with them): 2-3 cells form 30-55 NM upwind and drift across the field at 10-20 kt for 40-90 min, drawn on the radar as green, yellow and red
 returns with their tops. An aircraft whose track runs into one calls "weather ahead, request heading X" (strip button, or give any heading); one
 that is not turned by 5 NM from the edge deviates by itself and asks for direct once clear (the AI's aircraft resume their route on their own).

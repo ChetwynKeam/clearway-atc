@@ -4067,6 +4067,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
             <button type="button" class="btn ghost" id="cnShuffle" title="Make a new set of callsigns, types and times">Shuffle</button>
           </div>
           <label><span class="lbl">Emergencies</span><select id="emgSel"><option value="off">Off · routine flights only</option><option value="some" selected>Occasional · about every 20 minutes</option><option value="often">Frequent · about every 10 minutes</option></select></label>
+          <label><span class="lbl">Thunderstorms</span><select id="stormSel" title="Storm cells on the radar that traffic has to be directed round"><option value="auto" selected>With the weather · when it has TS or CB</option><option value="on">On · cells this session whatever the weather</option><option value="off">Off · no cells</option></select></label>
           <label><span class="lbl">Wind shifts</span><select id="windSel" title="The wind veers during the session: the ATIS changes and the runway in use may get a tailwind"><option value="off">Off · steady wind</option><option value="some" selected>Occasional · about every 40 minutes</option><option value="often">Frequent · about every 20 minutes</option></select></label>
           <label><span class="lbl">Failures and VFR traffic</span><select id="otherSel" title="Radar, radio and ATIS failures, and light aircraft and helicopters asking to cross the zone"><option value="off">Off</option><option value="some" selected>Occasional · about every 30 minutes</option><option value="often">Frequent · about every 15 minutes</option></select></label>
           <label><span class="lbl">Instructor</span><select id="ojtiSel" title="An on-the-job training instructor watches and tells you what they see, and the debrief scores you on the competencies"><option value="off" selected>Off</option><option value="on">On · coaching as you work</option></select></label>
@@ -19563,8 +19564,9 @@ function holdStep(dt){
 // a cell is shaken (infringement, points off). A cell over the field stops take-offs and sends arrivals round.
 // Coordinates are NM east/north of the map origin (the ARP).
 const STORM = { cells: [], next: 0, last: -1, id: 0, told: false, pen: new Set(), forced: null };
-const stormOn = () => STORM.forced != null ? STORM.forced : !!(S.wx && (S.wx.cb || (S.wx.wx || []).some(x => x.includes('TS'))));
-const stormTS = () => !!(S.wx && (S.wx.wx || []).some(x => x.includes('TS')));
+const stormSelV = () => { const e = typeof document !== 'undefined' && document.getElementById('stormSel'); return e ? e.value : 'auto'; };
+const stormOn = () => STORM.forced != null ? STORM.forced : stormSelV() === 'on' ? true : stormSelV() === 'off' ? false : !!(S.wx && (S.wx.cb || (S.wx.wx || []).some(x => x.includes('TS'))));
+const stormTS = () => stormSelV() === 'on' || !!(S.wx && (S.wx.wx || []).some(x => x.includes('TS')));
 const stormFade = c => Math.max(0.15, Math.min(1, (S.t - c.born)/300, (c.end - S.t)/300));
 const stormR = c => c.r*stormFade(c);
 function stormSpawn(near){
