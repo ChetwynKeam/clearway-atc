@@ -2241,6 +2241,7 @@ function viaAlt(ac){
   return ceil === Infinity ? null : Math.max(floor === -Infinity ? 0 : Math.min(floor, ac.alt), ceil);
 }
 
+let TAXI_ALPHA = window.__TA ?? 8, TAXI_K = window.__TK ?? 6, TAXI_LEAD = window.__TL ?? 1.2;
 function step(dt){
   S.t += dt;
   if (typeof recStep === 'function') recStep();
@@ -2761,7 +2762,7 @@ function stepGround(ac, dt){
       else if (p.hs && ac.path.pts.length && hsEnters([p, ...ac.path.pts], 0)) { ac.xing = ac.xcross = p.hs; if (activeRwy(p.hs)) { ac.onRwy = true; ac.rwyId = p.hs; } if (ac.hsAt === p.hs) { ac.hsAt = null; if (ac.need && ac.need.startsWith('Holding short')) ac.need = null; } }
       if (!ac.path.pts.length) { const cb = ac.path.onDone, v0 = ac.path.thru || ac.path.roll ? ac.gs : 0; ac.path = null; ac.gs = 0; cb && runDone(ac, cb, v0); }
     };
-    if (v <= 0) {}
+    if (v <= 0) { ac.tw = 0; }
     else if (ac.path.reverse) {   // pushed by the tug: straight back along the push line
       const b = brg(ac.x, ac.y, ...tgt); ac.hdg = norm(ac.hdg + clamp(angDiff(ac.hdg, norm(b+180)), -25*dt, 25*dt));
       if (d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } else { ac.x += (tgt[0]-ac.x)/d*mv; ac.y += (tgt[1]-ac.y)/d*mv; }
@@ -2780,7 +2781,13 @@ function stepGround(ac, dt){
         return L > 1e-6 ? [from[0] + (from[0]-a[0])/L*rem, from[1] + (from[1]-a[1])/L*rem] : from; })();
       const err = angDiff(ac.hdg, d > 0.0005 ? brg(ac.x, ac.y, ...aim) : want), errT = angDiff(ac.hdg, want);
       const rate = Math.max(v*0.5144/R*R2D, 4);
-      ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
+      // the nose wheel is steered smoothly: the heading rate builds up and eases off (TAXI_ALPHA deg/s per second) instead of
+      // switching between zero and the full rate, so the aircraft swings into and out of a turn
+      if (TAXI_ALPHA > 0) {
+        const wd = clamp(err*TAXI_K, -rate, rate), w = ac.tw || 0, nw = w + clamp(wd - w, -TAXI_ALPHA*dt, TAXI_ALPHA*dt);
+        let dh = nw*dt; if (Math.abs(dh) > Math.abs(err) && dh*err > 0) dh = err;
+        ac.tw = nw; ac.hdg = norm(ac.hdg + dh);
+      } else ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
       const last = ac.path.pts.length === 1;
       if (last && d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); }
       else {
@@ -2789,7 +2796,7 @@ function stepGround(ac, dt){
         if (last) { if (d2 < (ac.path.fine || ac.path.thru ? mv : 0.0015) || (Math.abs(errT) > 90 && d2 < 0.01)) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } }
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
-          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), dist(...tgt, ...nxt)/2);
+          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
           if (d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
         }
       }

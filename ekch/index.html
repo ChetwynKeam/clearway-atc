@@ -8807,6 +8807,7 @@ function viaAlt(ac){
   return ceil === Infinity ? null : Math.max(floor === -Infinity ? 0 : Math.min(floor, ac.alt), ceil);
 }
 
+let TAXI_ALPHA = window.__TA ?? 8, TAXI_K = window.__TK ?? 6, TAXI_LEAD = window.__TL ?? 1.2;
 function step(dt){
   S.t += dt;
   if (typeof recStep === 'function') recStep();
@@ -9327,7 +9328,7 @@ function stepGround(ac, dt){
       else if (p.hs && ac.path.pts.length && hsEnters([p, ...ac.path.pts], 0)) { ac.xing = ac.xcross = p.hs; if (activeRwy(p.hs)) { ac.onRwy = true; ac.rwyId = p.hs; } if (ac.hsAt === p.hs) { ac.hsAt = null; if (ac.need && ac.need.startsWith('Holding short')) ac.need = null; } }
       if (!ac.path.pts.length) { const cb = ac.path.onDone, v0 = ac.path.thru || ac.path.roll ? ac.gs : 0; ac.path = null; ac.gs = 0; cb && runDone(ac, cb, v0); }
     };
-    if (v <= 0) {}
+    if (v <= 0) { ac.tw = 0; }
     else if (ac.path.reverse) {   // pushed by the tug: straight back along the push line
       const b = brg(ac.x, ac.y, ...tgt); ac.hdg = norm(ac.hdg + clamp(angDiff(ac.hdg, norm(b+180)), -25*dt, 25*dt));
       if (d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } else { ac.x += (tgt[0]-ac.x)/d*mv; ac.y += (tgt[1]-ac.y)/d*mv; }
@@ -9346,7 +9347,13 @@ function stepGround(ac, dt){
         return L > 1e-6 ? [from[0] + (from[0]-a[0])/L*rem, from[1] + (from[1]-a[1])/L*rem] : from; })();
       const err = angDiff(ac.hdg, d > 0.0005 ? brg(ac.x, ac.y, ...aim) : want), errT = angDiff(ac.hdg, want);
       const rate = Math.max(v*0.5144/R*R2D, 4);
-      ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
+      // the nose wheel is steered smoothly: the heading rate builds up and eases off (TAXI_ALPHA deg/s per second) instead of
+      // switching between zero and the full rate, so the aircraft swings into and out of a turn
+      if (TAXI_ALPHA > 0) {
+        const wd = clamp(err*TAXI_K, -rate, rate), w = ac.tw || 0, nw = w + clamp(wd - w, -TAXI_ALPHA*dt, TAXI_ALPHA*dt);
+        let dh = nw*dt; if (Math.abs(dh) > Math.abs(err) && dh*err > 0) dh = err;
+        ac.tw = nw; ac.hdg = norm(ac.hdg + dh);
+      } else ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
       const last = ac.path.pts.length === 1;
       if (last && d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); }
       else {
@@ -9355,7 +9362,7 @@ function stepGround(ac, dt){
         if (last) { if (d2 < (ac.path.fine || ac.path.thru ? mv : 0.0015) || (Math.abs(errT) > 90 && d2 < 0.01)) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } }
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
-          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), dist(...tgt, ...nxt)/2);
+          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
           if (d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
         }
       }
@@ -10092,7 +10099,27 @@ function drawAirport(){
 const AC_MIN_PX = 11;
 // the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
 // corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
+// Taxiing like a real aircraft: the nose wheel is steered along the line and the main wheels follow it, so the body swings
+// round the main gear and the tail sweeps wide on a tight turn. The sim steers the aircraft's reference point; here
+// that point stands in for the nose wheel (a little ahead of centre) and the main gear is pulled along behind it at a
+// fixed wheelbase. The drawn heading is the direction from the main gear to the nose wheel. Drawing only: the sim is unchanged.
+function taxiPose(ac){
+  const P = ac.perf, len = (P && P.len || 40) * M2NM, Lw = 0.43 * len, h = ac.hdg * D2R, ux = Math.sin(h), uy = Math.cos(h);
+  const nx = ac.x + ux * 0.38 * len, ny = ac.y + uy * 0.38 * len;
+  let m = ac._tp;
+  const reset = () => { ac._tp = { nx, ny, gx: nx - ux * Lw, gy: ny - uy * Lw }; return null; };
+  if (!ac.ground || ac.airborne || (ac.gs || 0) < 0.3 || !m) return reset();
+  const mx = nx - m.nx, my = ny - m.ny;
+  if (mx * ux + my * uy < 0 || Math.hypot(mx, my) > len) return reset();   // reversing (push back, tug) or jumped
+  const dx = nx - m.gx, dy = ny - m.gy, d = Math.hypot(dx, dy) || 1e-9;
+  m.gx = nx - dx / d * Lw; m.gy = ny - dy / d * Lw; m.nx = nx; m.ny = ny;
+  const bx = nx - m.gx, by = ny - m.gy, hd = norm(Math.atan2(bx, by) * R2D);
+  if (Math.abs(angDiff(hd, ac.hdg)) > 60) return reset();
+  const bl = Math.hypot(bx, by) || 1e-9, c = 0.05 * len;
+  return { h: hd, dx: m.gx + bx / bl * c - ac.x, dy: m.gy + by / bl * c - ac.y };
+}
 function drawnHdg(ac){
+  { const tp = taxiPose(ac); if (tp) { ac.dh = tp.h; ac.dhT = performance.now(); ac._tpv = tp; return tp.h; } ac._tpv = null; }
   if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
   const now = performance.now();
   if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
@@ -10101,6 +10128,7 @@ function drawnHdg(ac){
 }
 function silhouette(ac, X, Y, mpx, col, shadow){
   const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
+  if (ac._tpv && mpx > 0) { X += ac._tpv.dx / M2NM * mpx; Y -= ac._tpv.dy / M2NM * mpx; }
   drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
@@ -16051,12 +16079,14 @@ function amanPlan(list){
     const T = S.acs.filter(o => o.kind === 'ARR' && o.airborne && o.app && o.state !== 'MISSED' && o.state !== 'DIVERTING' && !o.handed && sameRwy(R, rwyOf(landRw(o)).id))
       .map(o => { let t; try { t = S.t + eta(o)*amanK(); } catch (e) { t = S.t; } return { ac: o, t, fixed: true }; }).sort((a, b) => a.t - b.t);
     const dg = depGapS(R), held = c.filter(x => x.ac.mode === 'HOLD').length;
+    // departures queueing at the holding points: they get every other slot, not every third, so the queue (and the aprons behind it) clears
+    const qd = S.acs.filter(o => o.kind === 'DEP' && o.ground && o.state === 'HOLDPT' && sameRwy(R, rwyOf(depRw(o)).id)).length;
     let run = (S.aiRun || {})[R.id] || 0, last = null, n = 0;
     for (const x of c) {
       const ac = x.ac;
       // a departure's gap ahead of this one (mixed mode): as holdGap gives them, every landing while the holds are quiet,
       // every second or third while they are busy
-      const mk = typeof mixOf === 'function' && mixOf(R), dep = dg > 0 && (mk ? mk === 'alt' : (held < 2 || run >= (held >= 4 ? 3 : 2)));   // (a mixed-mode spacing: mixmode.js)
+      const mk = typeof mixOf === 'function' && mixOf(R), dep = dg > 0 && (mk ? mk === 'alt' : (held < 2 || run >= (qd >= 3 ? 1 : held >= 4 ? 3 : 2)));   // (a mixed-mode spacing: mixmode.js)
       const before = s => Math.max(amanGap(s.ac, ac, R), dep ? dg : 0);
       let t0 = S.t + x.tMin;
       if (last) t0 = Math.max(t0, last.t + before(last));
@@ -16343,6 +16373,9 @@ function aiDeparture(ac){
     if (ac.aiLev && ac.alt < 5000) { ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 240) return; }
     // a hold ahead above it: kept on its level and on frequency until it is past (the next unit would climb it through)
     const st = stackAhead(ac); if (st) { ac.aiWhy = `staying below the hold, ${st.cs} above`; ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 600) return; }
+    // a hold on or near the way out: not handed on to a unit that will climb it through the stack; it stays under the hold (capped below)
+    // until it is past it
+    { const cp = depHoldCap(ac); if (cp != null) { ac.aiWhy = 'kept below a hold on its way out'; ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 900) return; } }
     return aiDo('DEP', ac, 'HO');
   }
   // a hold on or near its way out (Heathrow's Detling departures pass BIG): stopped a level under the lowest one there
@@ -16465,7 +16498,16 @@ function aiProbe(){
     } else if (ac.aiLev && S.t - ac.aiLev.t > 40) {
       // clear again: back down the published profile, or on with the climb (if that is clear too)
       if (ac.kind === 'ARR' && ac.app && ac.mode !== 'FINAL') { if (depUnder(ac)) ac.aiLev.t = S.t - 20; else { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, 'APP'); } }
-      else if (ac.kind === 'DEP') { const top = ac.reqClimb ? climbTop() : sidTop(ac); if (safeLevel(ac, [top]) != null && !stackAhead(ac)) { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, `C${Math.round(top/100)}`); } else ac.aiLev.t = S.t - 20; }
+      else if (ac.kind === 'DEP') {
+        // on with the climb: to its top level if that is clear, else to the highest level above it that is (a thousand feet at a time),
+        // rather than sitting at the level it was stopped at until the whole way up is clear
+        const top = ac.reqClimb ? climbTop() : sidTop(ac), base = Math.floor(ac.alt/1000)*1000, up = [];
+        for (let l = Math.floor(top/1000)*1000; l >= base + 1000; l -= 1000) up.push(l);
+        const lv = stackAhead(ac) ? null : safeLevel(ac, up);
+        if (lv != null && lv >= top - 50) { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, `C${Math.round(top/100)}`); }
+        else if (lv != null && lv > (ac.tgtAlt ?? ac.alt) + 400) { if (aiDo(s, ac, `A${Math.round(lv/100)}`)) { ac.aiLev.t = S.t - 20; ac.aiWhy = 'stepping up clear of traffic'; } }
+        else ac.aiLev.t = S.t - 20;
+      }
       else { ac.aiLev = null; ac.aiWhy = ''; }
     }
   }
@@ -21507,8 +21549,8 @@ const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
 
-// ── the tutorial: three short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways)
-const TUT = ['bdep', 'barr', 'bmix'];
+// ── the tutorial: five short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways, ground and tower skills, radar skills)
+const TUT = ['bdep', 'barr', 'bmix', 'bgnd', 'brad'];
 function tutorialStart(){
   try { localStorage.setItem('cw-tut', TUT[0]); localStorage.setItem('cw-tut-seen', '1'); } catch (_) {}
   closeTutorialOffer();
@@ -22265,7 +22307,7 @@ const ENDORSE = {
   EGLL: { name: 'London Heathrow', ex: ['hdep', 'harr', 'hmix'], badge: 'heathrow', p: 'Segregated mode on two parallel runways and the 15:00 alternation, arrivals from the Bovingdon, Lambourne, Biggin and Ockham stacks, Terminal 5 departures taxiing the length of the airport and Terminal 4 arrivals crossing the departure runway.' },
   EGAA: { name: 'Belfast', ex: ['fdep', 'farr', 'fmix'], badge: 'aldergrove', p: 'Two airfields on one approach: Aldergrove 07/25 with the ILS 25 and the RNP 07, Belfast City 04/22 over the Lough, vectors in place of STARs, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
   LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
-  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
+  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },
   YSSY: { name: 'Sydney', ex: ['ydep', 'yarr', 'ymix'], badge: 'kingsford', p: 'Three runways on Botany Bay: the long 16R/34L for departures and the short 16L/34R for landings, the crossing 07/25, RNAV SIDs and STARs, apron taxiing and a curfew at 23:00.' },
@@ -22284,7 +22326,7 @@ function renderHub(){
   const done = k => !!(CAR.ex && CAR.ex[k]);
   const card = (ic, E) => { const n = E.ex.filter(done).length, here = ic === endorse, got = CAR.badges && CAR.badges[E.badge], b = BADGES.find(x => x.id === E.badge);
     return `<div class="hubcard${here ? ' here' : ''}"><div class="lbl">${ic} · endorsement</div><h3>${E.name}</h3><p>${E.p}</p>
-      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of 3 exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
+      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of ${E.ex.length} exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
       <a class="btn${here ? ' primary' : ''}" href="#${firstSec(ic) ? firstSec(ic).id : 'training'}">${here ? 'Read the briefing' : 'Open ' + E.name}</a></div>`; };
   const core = guideSecs().find(s => s.dataset.track === 'core');
   h.innerHTML = `<div class="hubcard"><div class="lbl">Every airport</div><h3>Core course</h3><p>The scope, strips and side panel, the radio, every command, emergencies and how scoring works.</p><div class="hubprog"><span>${guideSecs().filter(s => s.dataset.track === 'core').length} lessons</span></div><a class="btn" href="#${core ? core.id : ''}">Start the core course</a></div>`
@@ -22468,7 +22510,7 @@ function renderCoach(){
   el.dataset.sig = coachSig(); el.hidden = coach.hidden || curRoute !== 'sim';
   const bars = L.map((_, j) => `<i class="${j < coach.i ? 'done' : j === coach.i ? 'cur' : ''}"></i>`).join('');
   if (done) careerExercise(coach.ex);
-  // the tutorial runs the three Bristol exercises one after the other
+  // the tutorial runs the five Bristol exercises one after the other
   const ti = TUT.indexOf(coach.ex), tutOn = localStorage.getItem('cw-tut') && ti >= 0;
   const tutBtn = done && tutOn ? (ti < TUT.length - 1 ? `<button class="btn primary" data-c="tutnext">Next: ${esc(EXERCISES[TUT[ti+1]].name)}</button>` : `<button class="btn primary" data-c="tutend">Finish the tutorial</button>`) : '';
   el.innerHTML = done
