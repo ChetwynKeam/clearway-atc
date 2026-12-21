@@ -1733,6 +1733,8 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 @media (max-width: 420px) { .pl-coml { display: none; } .pl-cf span { font-size: 9px; } }
 .pl-jb { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 
+.rwsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.rwsel span{font-size:12px;color:var(--mut,#8aa3ba);margin-right:4px}.rwsel button{padding:6px 11px;border-radius:6px;border:1px solid #3a5470;background:transparent;color:inherit;font-weight:600;cursor:pointer}.rwsel button.on{background:#2d7ff0;border-color:#2d7ff0;color:#fff}
+
 </style>
 </head>
 <body>
@@ -4491,7 +4493,7 @@ function standAt(ac, t){
 
 // depHold: shared by EGKK, KJFK, YSSY
 function depHold(ac){
-  const rw = depRw(), from = ac.stand && !ac.leftStand ? ac.stand.node : nearestNode([ac.x, ac.y], n => !/^R/.test(n.id)).id;
+  const rw = depRw(ac), from = ac.stand && !ac.leftStand ? ac.stand.node : nearestNode([ac.x, ac.y], n => !/^R/.test(n.id)).id;
   const ks = endHolds(rw); let best = ks[0], bl = Infinity;
   for (const k of ks) { const L = routeLen(from, HOLDS[k].node); if (L < bl) { bl = L; best = k; } }
   return best;
@@ -6042,7 +6044,7 @@ const emit = (ev, data) => { for (const f of S.listeners) try { f(ev, data); } c
 // the field elevation an aircraft stands at: one value, except where two airfields share a session (Belfast)
 const gElev = ac => (APT.elevOf && APT.elevOf(ac)) ?? ELEV;
 // once lined up it keeps the runway of the holding point it entered from, even if the departure runway in use is changed meanwhile
-const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.depRwyLock && ['LINEUP', 'LINEDUP', 'TAKEOFF'].includes(ac.state) && ac.depRwy) || (ac && APT.depRwyOf && APT.depRwyOf(ac)) || S.depRwy || S.rwy;
+const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.depRwyLock && ['LINEUP', 'LINEDUP', 'TAKEOFF'].includes(ac.state) && ac.depRwy) || (ac && ac.kind === 'DEP' && ac.ground && ac.depPick) || (ac && APT.depRwyOf && APT.depRwyOf(ac)) || S.depRwy || S.rwy;
 // a parallel runway: 27L for 27R (another pavement with an approach of its own), or null
 const parallelEnd = rw => { const m = /^(\d\d)([LRC])$/.exec(rw || ''); if (!m) return null; for (const s of 'LRC') { const p = m[1] + s; if (p !== rw && FINAL[p] && rwyOf(p).id !== rwyOf(rw).id) return p; } return null; };
 // the runway an arrival expects: its approach's, else the airport's; while that one is closed, its parallel if there is one
@@ -10054,6 +10056,13 @@ function openPushPop(ac, anchor){
     S.preview = { pts: opts.find(o => o.rec).pts, label: 'Push · face ' + faceSay(ac, rec) };
   });
 }
+// the runways a departure could be sent to from here: the ends facing the way the airport is working (within 30 degrees)
+function depChoices(ac){
+  if (!(RWYS.length > 1) || ac.kind !== 'DEP') return [];
+  const base = S.depRwy || S.rwy, h = e => (parseInt(e, 10) || 0) * 10;
+  const L = RW_ENDS.filter(e => Math.abs(angDiff(h(e), h(base))) <= 30);
+  return L.length > 1 ? L : [];
+}
 function openTaxiPop(ac, anchor){
   const south = ac.stand && ac.stand.area === 'south' && !ac.leftStand || (ac.leftStand && offOf([ac.x, ac.y]) < 0);
   const hps = APT.taxiHolds(south, ac), rec = depHold(ac);
@@ -10066,7 +10075,8 @@ function openTaxiPop(ac, anchor){
   const ihp = ihpOptions(...taxiStart(ac)).filter(a => goesOn(a.o.nodes, HOLDS[rec].node)); ihp.forEach(a => all.push(a));
   const H = (hp, o) => { const pts = [...pre, ...o.nodes.map(id => GN[id].p)]; if (ac.pushed && !ac.leftStand && pts.length > 2 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[2]))) < 90) pts.splice(1, 1); return straightCross(pts); };
   const len = o => Math.round(o.len / M2NM / 10) * 10;
-  showPop(ac, anchor, `<div class="lbl">Taxi clearance · runway ${depRw(ac)}</div><h4>${ac.cs} <span>${ac.stand && !ac.leftStand ? 'stand ' + ac.stand.id : 'on the move'} · ${ac.t}</span></h4>
+  const rwc = ac.state === 'PARKED' || ac.state === 'READY' ? depChoices(ac) : [];
+  showPop(ac, anchor, `<div class="lbl">Taxi clearance · runway ${depRw(ac)}</div>${rwc.length ? `<div class="rwsel"><span>Departure runway</span>${rwc.map(e => `<button type="button" data-rw="${e}" class="${e === depRw(ac) ? 'on' : ''}">${e}</button>`).join('')}</div>` : ''}<h4>${ac.cs} <span>${ac.stand && !ac.leftStand ? 'stand ' + ac.stand.id : 'on the move'} · ${ac.t}</span></h4>
     <p class="hint">Pick a holding point and the routing. Hover to preview it on the scope. ${APT.taxiHint(depRw(ac))}</p>
     ${groups.map(g => `<div class="grp"><div class="gh"><b>Holding point ${PHON[g.hp]}</b><span>${HOLDS[g.hp].rgl ? 'Guard lights' : ''}${g.hp === rec ? ' · runway ' + depRw(ac) + ' departure point' : HOLDS[g.hp].end && HOLDS[g.hp].end !== depRw(ac) ? ' · runway ' + HOLDS[g.hp].end : ''}${APT.holdNote ? APT.holdNote(g.hp, depRw(ac)) : ''}</span></div>
       ${g.opts.map(o => { const j = all.findIndex(a => a.o === o); const a = all[j]; return `<button class="opt row${a.rec ? ' rec' : ''}" data-j="${j}"><span class="hp">${g.hp.replace(/~\d+$/, '')}</span><b>via ${(o.via.length ? o.via : [g.hp]).map(t => PHON[t]).join(', ')}</b><span class="ln">${len(o)} m</span>${a.rec ? '<i>Recommended</i>' : ''}</button>`; }).join('')}</div>`).join('')}
@@ -10074,6 +10084,7 @@ function openTaxiPop(ac, anchor){
     <div class="phr">“${spoken(ac.cs)}, ${APT.phr && APT.phr.taxiPop ? APT.phr.taxiPop() : `taxi to holding point <em></em>, runway ${depRw(ac)}, ${PH.altim()}`}”</div>`, () => {
     const say = a => pop.querySelector('.phr em').textContent = a.ihp ? hpWords(a.hp) + (a.o.via.length ? ' via ' + a.o.via.map(t => PHON[t] || t).join(', ') : '') : APT.phr && APT.phr.taxiPop ? [...a.o.via, HOLDS[a.hp].ref].map(t => PHON[t] || t).join(', ')
       : PHON[a.hp] + (a.o.via.length ? ' via ' + a.o.via.map(t => PHON[t]).join(', ') : '');
+    pop.querySelectorAll('[data-rw]').forEach(bt => bt.onclick = () => { ac.depPick = bt.dataset.rw === (S.depRwy || S.rwy) ? null : bt.dataset.rw; closePop(); openTaxiPop(ac, anchor); });
     pop.querySelectorAll('.opt').forEach(bt => {
       const a = all[+bt.dataset.j];
       const pv = () => { S.preview = { pts: H(a.hp, a.o), label: 'Hold ' + a.hp + (a.o.via.length ? ' via ' + a.o.via.join(' ') : '') }; say(a); };

@@ -43,7 +43,7 @@ function standAt(ac, t){
 
 // depHold: shared by EGKK, KJFK, YSSY
 function depHold(ac){
-  const rw = depRw(), from = ac.stand && !ac.leftStand ? ac.stand.node : nearestNode([ac.x, ac.y], n => !/^R/.test(n.id)).id;
+  const rw = depRw(ac), from = ac.stand && !ac.leftStand ? ac.stand.node : nearestNode([ac.x, ac.y], n => !/^R/.test(n.id)).id;
   const ks = endHolds(rw); let best = ks[0], bl = Infinity;
   for (const k of ks) { const L = routeLen(from, HOLDS[k].node); if (L < bl) { bl = L; best = k; } }
   return best;
