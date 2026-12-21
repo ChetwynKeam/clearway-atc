@@ -31,7 +31,7 @@ Pipeline (run from `tools/bikf` unless a path is given):
 9. `bikf/flights.json` (the boards for Live now and the timetable, refreshed by `.github/workflows/flights.yml`), `bikf/metar.txt`
    (refreshed by `metar.yml`), `bikf/index.html` (the built page: `cp dist/bikf/index.html bikf/index.html`).
 
-Checks: `node tools/ground-audit.cjs bikf` (101 stands, score 0, no issues), `node tools/ground-smoke.cjs bikf 60` (7 pushes, 4
+Checks: `node tools/ground-audit.cjs bikf` (97 stands after the stand re-registration below, score 1, 2 dead ends), `node tools/ground-smoke.cjs bikf 60` (7 pushes, 4
 departures, 7 arrivals on stand in an hour, no errors; one TURNABOUT after a vacate).
 
 ## De-icing
@@ -98,3 +98,12 @@ about 24-36 tiles of 0.02 degrees around each field) for any feature named de-ic
 LOWI, KJFK and LEMD have none mapped, so they stay on `'stand'` (the real fields do have remote de-icing; it is just not in the map data, so
 this is a data limit, not a statement that they have none). Add a pad by setting `deice: { mode: 'pad', pads: [{ id, node }] }` in the engine's
 `APT`. Hot airports never meet the conditions.
+
+## Stand placement (re-registered)
+
+The AIP chart coordinates do not register with OpenStreetMap: against the 42 stands mapped in both they differ by a median 50 m
+(up to 110 m) in a direction that changes from apron to apron, which scattered stops across the aprons. `make_ground_script.py`
+now keeps the charts' spacing and moves each stand by the median chart-to-map shift of its nearest other mapped stands (up to 7
+within 250 m). Rows on the east, west and remote aprons now lie along the lanes and aprons OpenStreetMap draws. The terminal
+apron has no mapped stands to register against, so its stands keep the chart coordinates (they sit about 25 m from the mapped jet
+bridges, which is right for a nose-in stop). Stand 135 is no longer generated (it had no reachable lane after the move).
