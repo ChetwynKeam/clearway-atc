@@ -112,6 +112,13 @@ async function view(pg, k, zoom = 1, theme = 'light', pick){
     await scope.screenshot(jpg(`${A.k}-ground.jpg`));
     console.log(' radar', JSON.stringify(await view(pg, 'app', 1.3, 'light')));
     await scope.screenshot(jpg(`${A.k}-radar.jpg`));
+    // loading-screen pictures: the map alone in the night theme (no cards, pop-ups or panels), three views, taken with whatever is moving
+    await pg.addStyleTag({ content: '.scopewrap > *:not(#scope),.side,.bottom,.sysbar,.pop,.vehpop,.atis-pop,.cb-toasts,[class*=toast],[class*=modal],[class*=popup]{display:none!important}' });
+    await pg.evaluate(() => { try { S.sel = null; } catch (_) {} S.paused = false; });
+    for (const [n, k, z, pick] of [[1, 'twr', A.twr, null], [2, 'gnd', (A.gnd || 1)*1.3, 'gnd'], [3, 'app', 1.2, null]]) {
+      await view(pg, k, z, 'dark', pick); await pg.evaluate(() => { try { S.sel = null; } catch (_) {} });
+      await pg.waitForTimeout(400); await scope.screenshot(jpg(`${A.k}-vibe-${n}.jpg`));
+    }
     if (errs.length) console.log(' page errors:', errs);
     await ctx.close();
   }

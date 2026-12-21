@@ -12,7 +12,9 @@ const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
 // going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
-function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao); else location.href = url; }
+// the airport's own screenshots (the site's shots folder, beside the main page) for the loading screen's background
+function apShots(ic){ try { const base = new URL(SITE[SITE_HOST], location.href), k = ic.toLowerCase(); return ['vibe-1', 'vibe-2', 'vibe-3'].map(x => new URL('shots/' + k + '-' + x + '.jpg', base).href); } catch (_) { return []; } }
+function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao, apShots(ic)); else location.href = url; }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   let u; try { u = new URL(a.href, location.href); } catch (_) { return; }
@@ -28,7 +30,7 @@ if (!EMBED) try { localStorage.setItem('cw-airport', APT.icao); } catch(e) {}
 let curRoute = null;
 function go(r){
   if (!ROUTES.includes(r)) r = 'home';
-  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao); else location.href = o; return; } }
+  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao, apShots(ap.icao)); else location.href = o; return; } }
   if (r === curRoute) return;
   const prev = curRoute; curRoute = r;
   document.body.dataset.route = r;

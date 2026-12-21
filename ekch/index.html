@@ -28,17 +28,34 @@
   ];
   var CSS = '#cwldg{position:fixed;inset:0;z-index:2147483000;background:#06101c;color:#e8eef7;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .45s}' +
     '#cwldg.out{opacity:0;pointer-events:none}#cwldg canvas{position:absolute;inset:0;width:100%;height:100%}' +
+    '#cwldg .ss{position:absolute;inset:0;overflow:hidden;background:#06101c}#cwldg .ss div{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}#cwldg .ss div.on{opacity:1;animation:cwkb 9s ease-out forwards}#cwldg .ss:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,16,28,.15),rgba(6,16,28,.7)),linear-gradient(rgba(6,16,28,.25),rgba(6,16,28,.55))}@keyframes cwkb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}' +
     '#cwldg .box{position:relative;text-align:center;padding:28px 34px;background:rgba(6,16,28,.82);border:1px solid rgba(120,160,220,.25);border-radius:14px;min-width:min(420px,86vw);backdrop-filter:blur(3px)}' +
     '#cwldg .k{letter-spacing:.18em;font-size:11px;color:#7fa6e6;text-transform:uppercase}#cwldg h2{margin:6px 0 2px;font-size:26px;font-weight:650;color:#fff;letter-spacing:0}' +
     '#cwldg .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px 0 10px}#cwldg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b78ff,#6fd0ff);border-radius:3px;transition:width .25s}' +
     '#cwldg .st{font-size:13px;color:#9fb3cc}#cwldg .tip{margin-top:14px;font-size:13px;color:#c5d3e6;min-height:2.6em}';
-  function build(name, icao){
+  function build(name, icao, imgs){
     el = document.createElement('div'); el.id = 'cwldg';
     el.innerHTML = '<style>' + CSS + '<\/style><canvas></canvas><div class="box"><div class="k">Clearway ATC</div><h2></h2><div class="bar"><i></i></div><div class="st">Loading the airfield</div><div class="tip"></div></div>';
     el.querySelector('h2').textContent = name ? name + (icao ? ' · ' + icao : '') : 'Loading';
     (document.body || document.documentElement).appendChild(el);
     el.querySelector('.tip').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
-    el.cv = el.querySelector('canvas'); el.bar = el.querySelector('.bar i'); el.st = el.querySelector('.st'); el.tip = el.querySelector('.tip');
+    el.cv = el.querySelector('canvas');
+    if (imgs && imgs.length) slides(imgs); el.bar = el.querySelector('.bar i'); el.st = el.querySelector('.st'); el.tip = el.querySelector('.tip');
+  }
+
+  // the airport's own pictures, fading from one to the next with a slow push-in; the airfield animation underneath shows until the first one has loaded
+  function slides(imgs){
+    var ss = document.createElement('div'); ss.className = 'ss'; el.insertBefore(ss, el.querySelector('.box')); ss.style.opacity = 0; ss.style.transition = 'opacity 1s';
+    var ok = [], n = 0, cur = -1;
+    function next(){
+      if (!el || !ok.length) return; var i = (cur + 1) % ok.length, d = ss.children[i];
+      Array.prototype.forEach.call(ss.children, function(c){ c.classList.remove('on'); });
+      void d.offsetWidth; d.classList.add('on'); cur = i;
+    }
+    imgs.forEach(function(u){ var im = new Image(); im.onload = function(){
+      var d = document.createElement('div'); d.style.backgroundImage = 'url("' + u + '")'; ss.appendChild(d); ok.push(u);
+      if (ok.length === 1) { ss.style.opacity = 1; next(); (function tick(){ if (el) { setTimeout(function(){ next(); tick(); }, 6500); } })(); }
+    }; im.src = u; });
   }
   // the airfield: two runways and a taxiway in grid lines; aircraft land, taxi and take off along them
   var AC = [];
@@ -95,23 +112,23 @@
     if (doneAt && now - doneAt > 450 && prog > 0.97) { el.classList.add('out'); setTimeout(remove, 500); cancelAnimationFrame(raf); raf = 0; doneAt = -1; }
   }
   function remove(){ if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
-  function show(name, icao){
+  function show(name, icao, imgs){
     if (el) return; shown = Date.now(); prog = 0.02; doneAt = 0; AC = [mkAc(), mkAc()]; AC[0].t = 0.2; AC[1].t = 0.55; AC[1].kind = 'taxi'; AC[1].v = 0.035;
-    build(name, icao); last = performance.now(); raf = requestAnimationFrame(frame);
+    build(name, icao, imgs); last = performance.now(); raf = requestAnimationFrame(frame);
   }
   function hide(){ if (el && !doneAt) doneAt = performance.now(); }
   window.cwLoading = { show: show, hide: hide };
   // the page that opens: the loading screen carried over from the page that was left
   var carried = null; try { carried = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
   if (carried && Date.now() - carried.t < 30000) {
-    show(carried.name, carried.icao);
+    show(carried.name, carried.icao, carried.imgs);
     var fin = function(){ setTimeout(hide, 350); };
     if (document.readyState === 'complete') fin(); else window.addEventListener('load', fin);
     setTimeout(hide, 25000);   // never stuck behind it
   }
   // leaving for another airport: the screen goes up at once and the next page picks it up
-  window.cwNav = function(url, name, icao){
-    if (name) { try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', t: Date.now() })); } catch (e) {} show(name, icao); setTimeout(function(){ location.href = url; }, 60); }
+  window.cwNav = function(url, name, icao, imgs){
+    if (name) { try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', imgs: imgs || [], t: Date.now() })); } catch (e) {} show(name, icao, imgs); setTimeout(function(){ location.href = url; }, 60); }
     else location.href = url;
   };
   window.addEventListener('pageshow', function(e){ if (e.persisted) { hide(); } });   // back button
@@ -23399,7 +23416,9 @@ const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
 // going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
-function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao); else location.href = url; }
+// the airport's own screenshots (the site's shots folder, beside the main page) for the loading screen's background
+function apShots(ic){ try { const base = new URL(SITE[SITE_HOST], location.href), k = ic.toLowerCase(); return ['vibe-1', 'vibe-2', 'vibe-3'].map(x => new URL('shots/' + k + '-' + x + '.jpg', base).href); } catch (_) { return []; } }
+function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao, apShots(ic)); else location.href = url; }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   let u; try { u = new URL(a.href, location.href); } catch (_) { return; }
@@ -23415,7 +23434,7 @@ if (!EMBED) try { localStorage.setItem('cw-airport', APT.icao); } catch(e) {}
 let curRoute = null;
 function go(r){
   if (!ROUTES.includes(r)) r = 'home';
-  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao); else location.href = o; return; } }
+  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao, apShots(ap.icao)); else location.href = o; return; } }
   if (r === curRoute) return;
   const prev = curRoute; curRoute = r;
   document.body.dataset.route = r;
