@@ -122,10 +122,10 @@ const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.dep
 const parallelEnd = rw => { const m = /^(\d\d)([LRC])$/.exec(rw || ''); if (!m) return null; for (const s of 'LRC') { const p = m[1] + s; if (p !== rw && FINAL[p] && rwyOf(p).id !== rwyOf(rw).id) return p; } return null; };
 // the runway an arrival expects: its approach's, else the airport's; while that one is closed, its parallel if there is one
 const openRw = rw => { const B = S.emg && S.emg.rwyBlock; if (!B || B.id == null || !rw || rwyOf(rw).id !== B.id) return rw; const p = parallelEnd(rw); return p || rw; };
-const baseLandRw = ac => (ac && ac.app) || openRw((ac && APT.landRwyOf && APT.landRwyOf(ac)) || S.rwy);
+const baseLandRw = ac => (ac && ac.app) || (ac && ac.exp && openRw(ac.exp)) || openRw((ac && APT.landRwyOf && APT.landRwyOf(ac)) || S.rwy);
 // (an AI Approach arrival due just after a MAYDAY expects the parallel: the MAYDAY's runway closes after it, ai.js)
 // the runway key of an aircraft's arrival route: its own landing runway at an airport with two airfields (Belfast), else the flow's
-const arrKey = o => (APT.arrRoute && o && APT.arrRoute(o)) || S.rwy;
+const arrKey = o => (o && o.exp && typeof ARR_ROUTE !== 'undefined' && ARR_ROUTE[o.gate] && ARR_ROUTE[o.gate][o.exp] ? o.exp : null) || (APT.arrRoute && o && APT.arrRoute(o)) || S.rwy;
 const landRw = ac => { const rw = baseLandRw(ac); return ac && !ac.app && typeof mayRw === 'function' ? mayRw(ac, rw) : rw; };
 // ── runways. A one-runway airport is described by its profile's globals (rm, mOf, offOf, RU, RW_LO/RW_HI, TURN_W/E);
 // an airport with several runways (New York JFK) lists them in APT.runways, each with its own frame along the runway
@@ -1693,6 +1693,20 @@ const RB_RATE = 0.05;
 const rbKind = t => /^[ACD]\d{1,5}$/.test(t) ? 'alt' : /^S\d{2,3}$/.test(t) ? 'spd' : /^[HLR]\d{1,3}$/.test(t) ? 'hdg' : null;
 const rbVal = t => { const n = +t.slice(1); return rbKind(t) === 'alt' ? clamp(n < 400 ? n*100 : n, 1000, 30000) : rbKind(t) === 'hdg' ? (n % 360 || 360) : n; };
 const rbSame = (a, b) => rbKind(a) === rbKind(b) && rbVal(a) === rbVal(b);
+// EXP <runway>: the runway an arrival expects. Before its first call it is coordinated with the previous sector (no radio call)
+function expectRwy(ac, rw, quiet){
+  if (!RW_ENDS.includes(rw) || !FINAL[rw]) { sys(`${rw} is not a runway with an approach here.`, true); return false; }
+  if (ac.app) { sys(`${ac.cs} is already cleared for the ${ac.app} approach: change it with APP ${rw}.`, true); return false; }
+  if (ac.exp === rw) { sys(`${ac.cs} already expects runway ${rw}.`); return false; }
+  ac.exp = rw;
+  // already on its route: the new one picks up from the next fix it has in common
+  if (ac.state !== 'PRE' && ac.route && ac.route.length && ARR_ROUTE[ac.gate] && ARR_ROUTE[ac.gate][rw]) {
+    const nr = ARR_ROUTE[ac.gate][rw], j = nr.indexOf(ac.route[0]);
+    if (j >= 0) ac.route = nr.slice(j);
+  }
+  if (!quiet) { sys(`${ac.cs}: expects runway ${rw}, coordinated with ${NEXT_UNIT && NEXT_UNIT[ac.gate] ? NEXT_UNIT[ac.gate][0] : 'the previous sector'}.`); coord(`${ac.cs} will expect runway ${rw}`, 'AREA'); }
+  return true;
+}
 function rbApply(ac, tok, reads){
   const kind = rbKind(tok), right = rbVal(tok); let wrong, text;
   if (kind === 'alt') {
@@ -1733,6 +1747,7 @@ function commandRun(str){
   if (toks.length === 1 && /^(REMOVE|DELETE|DEL)$/.test(toks[0])) { removeAc(ac); return; }   // works on any flight, yours or not
   if (outOfCtl(ac)) { sys(`${ac.cs} has been transferred to ${NEXT_UNIT[ac.gate][0]}: it is no longer under your control.`); return; }
   if (!aiCtx && aiOwns(ac)) takeOver(ac);   // an instruction to a flight the AI is working: you take it back
+  if (ac.state === 'PRE' && toks.length === 2 && toks[0] === 'EXP' && ac.kind === 'ARR') { if (!aiCtx) select(ac); expectRwy(ac, toks[1]); return; }
   if (ac.state === 'PRE') { if (!aiCtx) select(ac); sys(`${ac.cs} is not on your frequency yet: it calls ${APT.radar[0]} at ${ARR_ROUTE[ac.gate][arrKey(ac)][0] ? 'the boundary' : 'entry'}.`); return; }
   if (!aiCtx) select(ac);
   { const why = typeof eqBlock === 'function' && eqBlock(ac, toks); if (why) { sys(why, true); return; } }
@@ -1787,6 +1802,10 @@ function commandRun(str){
       if (ac.kind === 'DEP' && ac.need && ac.need.startsWith('Request')) ac.need = null;
       if (ac.diverting && id === ac.diverting) { ac.need = null; ac.state = 'DIVERTING'; }
       said.push(`proceed direct ${id}`); reads.push(`direct ${id}`);
+    } else if (t === 'EXP' && air && ac.kind === 'ARR') {
+      // expect a runway: the approach to plan for, before it is cleared for it. The crew replans its route onto it.
+      const rw = toks[i+1]; if (!rw || !expectRwy(ac, rw, true)) continue; i++;
+      said.push(`expect runway ${rw}${ac.mode === 'NAV' ? '' : ' approach'}`); reads.push(`expecting runway ${rw}`);
     } else if (t === 'APP' && air) {
       const rw = RW_ENDS.includes(toks[i+1]) ? toks[++i] : landRw(ac);
       // RNP: "APP RNP", "APP 05 RNPY", "APP RNP Z" (airports with RNP approaches only)

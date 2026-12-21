@@ -6104,10 +6104,10 @@ const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.dep
 const parallelEnd = rw => { const m = /^(\d\d)([LRC])$/.exec(rw || ''); if (!m) return null; for (const s of 'LRC') { const p = m[1] + s; if (p !== rw && FINAL[p] && rwyOf(p).id !== rwyOf(rw).id) return p; } return null; };
 // the runway an arrival expects: its approach's, else the airport's; while that one is closed, its parallel if there is one
 const openRw = rw => { const B = S.emg && S.emg.rwyBlock; if (!B || B.id == null || !rw || rwyOf(rw).id !== B.id) return rw; const p = parallelEnd(rw); return p || rw; };
-const baseLandRw = ac => (ac && ac.app) || openRw((ac && APT.landRwyOf && APT.landRwyOf(ac)) || S.rwy);
+const baseLandRw = ac => (ac && ac.app) || (ac && ac.exp && openRw(ac.exp)) || openRw((ac && APT.landRwyOf && APT.landRwyOf(ac)) || S.rwy);
 // (an AI Approach arrival due just after a MAYDAY expects the parallel: the MAYDAY's runway closes after it, ai.js)
 // the runway key of an aircraft's arrival route: its own landing runway at an airport with two airfields (Belfast), else the flow's
-const arrKey = o => (APT.arrRoute && o && APT.arrRoute(o)) || S.rwy;
+const arrKey = o => (o && o.exp && typeof ARR_ROUTE !== 'undefined' && ARR_ROUTE[o.gate] && ARR_ROUTE[o.gate][o.exp] ? o.exp : null) || (APT.arrRoute && o && APT.arrRoute(o)) || S.rwy;
 const landRw = ac => { const rw = baseLandRw(ac); return ac && !ac.app && typeof mayRw === 'function' ? mayRw(ac, rw) : rw; };
 // ── runways. A one-runway airport is described by its profile's globals (rm, mOf, offOf, RU, RW_LO/RW_HI, TURN_W/E);
 // an airport with several runways (New York JFK) lists them in APT.runways, each with its own frame along the runway
@@ -7675,6 +7675,20 @@ const RB_RATE = 0.05;
 const rbKind = t => /^[ACD]\d{1,5}$/.test(t) ? 'alt' : /^S\d{2,3}$/.test(t) ? 'spd' : /^[HLR]\d{1,3}$/.test(t) ? 'hdg' : null;
 const rbVal = t => { const n = +t.slice(1); return rbKind(t) === 'alt' ? clamp(n < 400 ? n*100 : n, 1000, 30000) : rbKind(t) === 'hdg' ? (n % 360 || 360) : n; };
 const rbSame = (a, b) => rbKind(a) === rbKind(b) && rbVal(a) === rbVal(b);
+// EXP <runway>: the runway an arrival expects. Before its first call it is coordinated with the previous sector (no radio call)
+function expectRwy(ac, rw, quiet){
+  if (!RW_ENDS.includes(rw) || !FINAL[rw]) { sys(`${rw} is not a runway with an approach here.`, true); return false; }
+  if (ac.app) { sys(`${ac.cs} is already cleared for the ${ac.app} approach: change it with APP ${rw}.`, true); return false; }
+  if (ac.exp === rw) { sys(`${ac.cs} already expects runway ${rw}.`); return false; }
+  ac.exp = rw;
+  // already on its route: the new one picks up from the next fix it has in common
+  if (ac.state !== 'PRE' && ac.route && ac.route.length && ARR_ROUTE[ac.gate] && ARR_ROUTE[ac.gate][rw]) {
+    const nr = ARR_ROUTE[ac.gate][rw], j = nr.indexOf(ac.route[0]);
+    if (j >= 0) ac.route = nr.slice(j);
+  }
+  if (!quiet) { sys(`${ac.cs}: expects runway ${rw}, coordinated with ${NEXT_UNIT && NEXT_UNIT[ac.gate] ? NEXT_UNIT[ac.gate][0] : 'the previous sector'}.`); coord(`${ac.cs} will expect runway ${rw}`, 'AREA'); }
+  return true;
+}
 function rbApply(ac, tok, reads){
   const kind = rbKind(tok), right = rbVal(tok); let wrong, text;
   if (kind === 'alt') {
@@ -7715,6 +7729,7 @@ function commandRun(str){
   if (toks.length === 1 && /^(REMOVE|DELETE|DEL)$/.test(toks[0])) { removeAc(ac); return; }   // works on any flight, yours or not
   if (outOfCtl(ac)) { sys(`${ac.cs} has been transferred to ${NEXT_UNIT[ac.gate][0]}: it is no longer under your control.`); return; }
   if (!aiCtx && aiOwns(ac)) takeOver(ac);   // an instruction to a flight the AI is working: you take it back
+  if (ac.state === 'PRE' && toks.length === 2 && toks[0] === 'EXP' && ac.kind === 'ARR') { if (!aiCtx) select(ac); expectRwy(ac, toks[1]); return; }
   if (ac.state === 'PRE') { if (!aiCtx) select(ac); sys(`${ac.cs} is not on your frequency yet: it calls ${APT.radar[0]} at ${ARR_ROUTE[ac.gate][arrKey(ac)][0] ? 'the boundary' : 'entry'}.`); return; }
   if (!aiCtx) select(ac);
   { const why = typeof eqBlock === 'function' && eqBlock(ac, toks); if (why) { sys(why, true); return; } }
@@ -7769,6 +7784,10 @@ function commandRun(str){
       if (ac.kind === 'DEP' && ac.need && ac.need.startsWith('Request')) ac.need = null;
       if (ac.diverting && id === ac.diverting) { ac.need = null; ac.state = 'DIVERTING'; }
       said.push(`proceed direct ${id}`); reads.push(`direct ${id}`);
+    } else if (t === 'EXP' && air && ac.kind === 'ARR') {
+      // expect a runway: the approach to plan for, before it is cleared for it. The crew replans its route onto it.
+      const rw = toks[i+1]; if (!rw || !expectRwy(ac, rw, true)) continue; i++;
+      said.push(`expect runway ${rw}${ac.mode === 'NAV' ? '' : ' approach'}`); reads.push(`expecting runway ${rw}`);
     } else if (t === 'APP' && air) {
       const rw = RW_ENDS.includes(toks[i+1]) ? toks[++i] : landRw(ac);
       // RNP: "APP RNP", "APP 05 RNPY", "APP RNP Z" (airports with RNP approaches only)
@@ -9923,7 +9942,7 @@ function renderSel(){
     el.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => cycleSel(+b.dataset.nav));
     const r = el.querySelector('[data-rm]'); if (r) { r.classList.add('rm-end'); el.appendChild(r); }   // away from the flight buttons, the way back to the map and the strips
     if (r) r.onclick = () => { if (performance.now() - selStamp < 900) return; if (confirm(`Remove ${ac.cs} from the session? Use this if it is stuck: its stand and anything it was blocking are freed.`)) command(ac.cs + ' REMOVE'); }; };
-  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div><p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); return; }
+  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div>${ac.kind === 'ARR' ? `<div class="btns"><span class="lbl">Expect</span>${(APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, r, true, landRw(ac)===r?'on':'')).join('')}</div>` : ''}<p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); el.querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => command(ac.cs + ' ' + bt.dataset.c)); return; }
   if (air) {
     html += `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft ${ac.vs > 300 ? ICON.up : ac.vs < -300 ? ICON.dn : ''}→ ${ac.mode === 'FINAL' ? (ac.appId ? finOf(ac).short : APT.appShort) + ' profile' : (ac.tgtAlt ?? '–') + (ac.via && ac.app ? ' via procedure' : '')}</span><span>HDG <b>${hdg3(ac.hdg)}</b></span><span>IAS <b>${Math.round(ac.ias)}</b></span><span>GS <b>${Math.round(ac.gs)}</b></span></div>
     ${ac.route.length || ac.mode === 'HOLD' || ac.onSid ? `<div class="meta">${ac.onSid ? ac.sid + ' departure, initial turn, then ' + exitRouteOf(ac).join(' › ') : ac.route.length ? 'Route '+ac.route.filter(k => !WP[k].hide).join(' › ') : ''}${ac.mode === 'HOLD' ? 'Holding at '+ac.hold.name : ''}</div>` : ''}
@@ -9934,6 +9953,7 @@ function renderSel(){
     // the exit to vacate by after landing, once it is cleared for an approach: only those it can still make
     if (ac.kind === 'ARR' && ac.app && !['MISSED', 'DIVERTING'].includes(ac.state)) { const ch = vacChoices(ac); if (ac.reqExit && !ch.includes(ac.reqExit)) ch.unshift(ac.reqExit);
       html += ch.map(h => b('VAC '+h, vacLabel(ac, h), true, ac.reqExit === h ? 'on' : '')).join(''); }
+    if (ac.kind === 'ARR' && !ac.app) html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, 'Expect '+r, true, landRw(ac)===r?'on':'')).join('');
     if (ac.kind === 'ARR') html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('APP '+r, APT.appShort+' '+r, true, landRw(ac)===r?'on':'')).join('') + (APT.rnp ? APT.rnpButtons(S.rwy).map(([c, l]) => b(c, l, true, ac.need === 'Request RNP approach' ? 'go' : '')).join('') : '') + b('HO','To Tower', ac.freq !== 'TWR') + b('CTL','Cleared to land', true, 'go') + b('GA','Go around', true, 'danger') + b('HOLD','Hold');
     else html += b('HO', ac.freq === 'TWR' ? `To ${(APT.depRadar || APT.radar)[0].split(' ').pop()} ${(APT.depRadar || APT.radar)[1]}` : `To ${NEXT_UNIT[ac.gate][0].split(' ')[0]} ${NEXT_UNIT[ac.gate][1]}`, true, 'go') + b('DCT '+exitRouteOf(ac)[0], 'Direct '+exitRouteOf(ac)[0]) + b('A'+APT.climbFL, 'Climb FL'+APT.climbFL);
     html += `<select id="iD" aria-label="Direct to fix"><option value="">Direct to…</option>${Object.keys(WP).filter(k => !WP[k].hide).map(k => `<option>${k}</option>`).join('')}</select></div>`;
