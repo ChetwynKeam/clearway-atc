@@ -101,9 +101,9 @@ this is a data limit, not a statement that they have none). Add a pad by setting
 
 ## Stand placement (re-registered)
 
-The AIP chart coordinates do not register with OpenStreetMap: against the 42 stands mapped in both they differ by a median 50 m
-(up to 110 m) in a direction that changes from apron to apron, which scattered stops across the aprons. `make_ground_script.py`
-now keeps the charts' spacing and moves each stand by the median chart-to-map shift of its nearest other mapped stands (up to 7
-within 250 m). Rows on the east, west and remote aprons now lie along the lanes and aprons OpenStreetMap draws. The terminal
-apron has no mapped stands to register against, so its stands keep the chart coordinates (they sit about 25 m from the mapped jet
-bridges, which is right for a nose-in stop). Stand 135 is no longer generated (it had no reachable lane after the move).
+The AIP chart coordinates do not register with OpenStreetMap: against the stands mapped in both they differ by a median 50 m (up
+to 110 m) in a direction that changes from apron to apron. A stand mapped in OpenStreetMap therefore keeps its mapped stop point,
+painted line and heading (so it faces the right way and its lead-in reaches the lane); only mapped stands that share a stop point
+with another are dropped back to the charts. A stand only the charts have keeps the charts' spacing and is moved by the median
+chart-to-map shift of its nearest mapped stands (up to 7 within 250 m). The terminal apron has little mapped, so its stands keep
+the chart coordinates. Stands 135-137 have no reachable lane and are not generated (96 stands; audit score 1.5, 3 dead ends).

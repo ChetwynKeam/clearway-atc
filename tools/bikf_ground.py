@@ -473,12 +473,15 @@ for sid in []: AIP.pop(sid, None)
 # have the stand, and add the many stands OpenStreetMap maps only as a point or not at all
 _CH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bikf', 'charts.json')))['stands']
 # The charts' coordinates do not register with the mapped stands (a median 50 m apart, by up to 110 m, in a different direction
-# on each apron), but OpenStreetMap has duplicated and misplaced stands of its own. So every stand keeps the charts' spacing and
-# is moved by the median shift between chart and map of its nearest OTHER mapped stands (up to 7 within 250 m), which lays
-# each row on the apron OpenStreetMap draws.
+# on each apron). A mapped stand keeps OpenStreetMap's stop point, painted line and heading, so it sits on its lane facing the
+# right way; only one that shares its stop point with another mapped stand (OpenStreetMap duplicates some) is dropped back to
+# the charts. A stand only the charts have keeps the charts' spacing and is moved by the median chart-to-map shift of its nearest
+# mapped stands (up to 7 within 250 m), which lays its row on the apron OpenStreetMap draws.
 _OSM = dict(AIP); _CHP = {k.upper(): en(la, lo) for k, (la, lo) in _CH.items()}
-_PAIR = [(k, _CHP[k], _OSM[k]) for k in _CHP if k in _OSM]
+_DUP = {k for k, p in _OSM.items() if any(o != k and math.dist(p, q) < 12 for o, q in _OSM.items())}
+_PAIR = [(k, _CHP[k], _OSM[k]) for k in _CHP if k in _OSM and k not in _DUP]
 for _sid, _p in _CHP.items():
+    if _sid in _OSM and _sid not in _DUP: continue
     _nb = sorted((t for t in _PAIR if t[0] != _sid and math.dist(t[1], _p) < 250), key=lambda t: math.dist(t[1], _p))[:7]
     if _nb:
         _dx = sorted(t[2][0] - t[1][0] for t in _nb)[len(_nb)//2]; _dy = sorted(t[2][1] - t[1][1] for t in _nb)[len(_nb)//2]
