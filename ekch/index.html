@@ -10092,7 +10092,27 @@ function drawAirport(){
 const AC_MIN_PX = 11;
 // the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
 // corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
+// Taxiing like a real aircraft: the nose wheel is steered along the line and the main wheels follow it, so the body swings
+// round the main gear and the tail sweeps wide on a tight turn. The sim steers the aircraft's reference point; here
+// that point stands in for the nose wheel (a little ahead of centre) and the main gear is pulled along behind it at a
+// fixed wheelbase. The drawn heading is the direction from the main gear to the nose wheel. Drawing only: the sim is unchanged.
+function taxiPose(ac){
+  const P = ac.perf, len = (P && P.len || 40) * M2NM, Lw = 0.43 * len, h = ac.hdg * D2R, ux = Math.sin(h), uy = Math.cos(h);
+  const nx = ac.x + ux * 0.38 * len, ny = ac.y + uy * 0.38 * len;
+  let m = ac._tp;
+  const reset = () => { ac._tp = { nx, ny, gx: nx - ux * Lw, gy: ny - uy * Lw }; return null; };
+  if (!ac.ground || ac.airborne || (ac.gs || 0) < 0.3 || !m) return reset();
+  const mx = nx - m.nx, my = ny - m.ny;
+  if (mx * ux + my * uy < 0 || Math.hypot(mx, my) > len) return reset();   // reversing (push back, tug) or jumped
+  const dx = nx - m.gx, dy = ny - m.gy, d = Math.hypot(dx, dy) || 1e-9;
+  m.gx = nx - dx / d * Lw; m.gy = ny - dy / d * Lw; m.nx = nx; m.ny = ny;
+  const bx = nx - m.gx, by = ny - m.gy, hd = norm(Math.atan2(bx, by) * R2D);
+  if (Math.abs(angDiff(hd, ac.hdg)) > 60) return reset();
+  const bl = Math.hypot(bx, by) || 1e-9, c = 0.05 * len;
+  return { h: hd, dx: m.gx + bx / bl * c - ac.x, dy: m.gy + by / bl * c - ac.y };
+}
 function drawnHdg(ac){
+  { const tp = taxiPose(ac); if (tp) { ac.dh = tp.h; ac.dhT = performance.now(); ac._tpv = tp; return tp.h; } ac._tpv = null; }
   if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
   const now = performance.now();
   if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
@@ -10101,6 +10121,7 @@ function drawnHdg(ac){
 }
 function silhouette(ac, X, Y, mpx, col, shadow){
   const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
+  if (ac._tpv && mpx > 0) { X += ac._tpv.dx / M2NM * mpx; Y -= ac._tpv.dy / M2NM * mpx; }
   drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
