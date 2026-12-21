@@ -1,72 +1,44 @@
 {
- "updated": "2026-12-21T17:43:43Z",
+ "updated": "2026-12-21T18:58:39Z",
  "source": "avionio.com",
  "days": {
   "2026-12-21": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Nowy Dwor Mazowiecki",
-     "flight": "FR1575",
-     "sched": "17:10",
-     "status": "Landed",
-     "expected": "16:49"
-    },
-    {
-     "place": "Faro",
-     "flight": "FR4148",
-     "sched": "17:10",
-     "status": "Landed",
-     "expected": "17:05"
-    },
-    {
-     "place": "Faro",
-     "flight": "U22872",
-     "sched": "17:25",
-     "status": "Estimated",
-     "expected": "17:26"
-    },
-    {
-     "place": "Wroclaw",
-     "flight": "FR8213",
-     "sched": "17:50",
-     "status": "Estimated",
-     "expected": "17:35"
-    },
-    {
      "place": "Belfast",
      "flight": "U2232",
      "sched": "18:00",
-     "status": "Estimated",
-     "expected": "17:39"
+     "status": "Landed",
+     "expected": "17:38"
     },
     {
      "place": "Enontekio",
      "flight": "E43192",
      "sched": "18:17",
      "status": "Estimated",
-     "expected": "18:21"
+     "expected": "18:26"
     },
     {
      "place": "Tenerife",
      "flight": "LS1892",
      "sched": "18:20",
      "status": "Estimated",
-     "expected": "18:25"
+     "expected": "18:31"
     },
     {
      "place": "Berlin",
      "flight": "U22934",
      "sched": "18:25",
      "status": "Estimated",
-     "expected": "18:42"
+     "expected": "18:41"
     },
     {
      "place": "Edinburgh",
      "flight": "U2220",
      "sched": "18:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "18:25"
     },
     {
      "place": "Madrid",
@@ -79,8 +51,8 @@
      "place": "Krakow/Balice",
      "flight": "FR5518",
      "sched": "18:45",
-     "status": "Estimated",
-     "expected": "18:36"
+     "status": "Landed",
+     "expected": "18:35"
     },
     {
      "place": "Paris",
@@ -94,7 +66,7 @@
      "flight": "LS1824",
      "sched": "19:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "18:55"
     },
     {
      "place": "Malaga",
@@ -108,13 +80,13 @@
      "flight": "BY6115",
      "sched": "19:55",
      "status": "Estimated",
-     "expected": "19:58"
+     "expected": "20:05"
     },
     {
      "place": "Cork",
      "flight": "EA3842",
      "sched": "19:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -122,55 +94,55 @@
      "flight": "LS1826",
      "sched": "20:00",
      "status": "Estimated",
-     "expected": "20:08"
+     "expected": "20:11"
     },
     {
      "place": "Prague",
      "flight": "LS1834",
      "sched": "20:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "20:08"
     },
     {
      "place": "Barcelona",
      "flight": "EC7203",
      "sched": "20:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "20:09"
     },
     {
      "place": "Strasbourg",
      "flight": "U22764",
      "sched": "20:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Edinburgh",
      "flight": "U2218",
      "sched": "20:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Porto",
      "flight": "FR1332",
      "sched": "21:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "21:20"
     },
     {
      "place": "Geneva",
      "flight": "U22892",
      "sched": "21:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Madrid",
      "flight": "U22708",
      "sched": "21:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -205,15 +177,15 @@
      "place": "Rome",
      "flight": "U22838",
      "sched": "22:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Alicante",
      "flight": "FR2291",
      "sched": "22:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:10"
     },
     {
      "place": "Amsterdam",
@@ -247,7 +219,7 @@
      "place": "Rovaniemi",
      "flight": "U22760",
      "sched": "22:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -268,7 +240,7 @@
      "place": "Fuerteventura",
      "flight": "U22720",
      "sched": "22:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -282,7 +254,7 @@
      "place": "Tenerife",
      "flight": "U22740",
      "sched": "22:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -337,130 +309,74 @@
    ],
    "dep": [
     {
-     "place": "Malaga",
-     "flight": "U22715",
-     "sched": "17:00",
-     "status": "Estimated",
-     "expected": "17:10"
-    },
-    {
-     "place": "Lisbon",
-     "flight": "U22867",
-     "sched": "17:05",
-     "status": "Estimated",
-     "expected": "17:15"
-    },
-    {
-     "place": "Geneva",
-     "flight": "U22891",
-     "sched": "17:05",
-     "status": "Departed",
-     "expected": "17:10"
-    },
-    {
-     "place": "Nowy Dwor Mazowiecki",
-     "flight": "FR1574",
-     "sched": "17:35",
-     "status": "Estimated",
-     "expected": "17:45"
-    },
-    {
-     "place": "Faro",
-     "flight": "FR4147",
-     "sched": "17:35",
-     "status": "Estimated",
-     "expected": "17:45"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1082",
-     "sched": "17:35",
-     "status": "Estimated",
-     "expected": "17:35"
-    },
-    {
-     "place": "Alicante",
-     "flight": "U22723",
-     "sched": "17:40",
-     "status": "Estimated",
-     "expected": "17:40"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "U2217",
-     "sched": "17:55",
-     "status": "Estimated",
-     "expected": "18:04"
-    },
-    {
      "place": "Prague",
      "flight": "FR749",
      "sched": "18:15",
      "status": "Estimated",
-     "expected": "18:25"
+     "expected": "18:26"
     },
     {
      "place": "Bydgoszcz",
      "flight": "FR9503",
      "sched": "18:15",
-     "status": "Estimated",
-     "expected": "18:25"
+     "status": "Departed",
+     "expected": "18:22"
     },
     {
      "place": "Amsterdam",
      "flight": "U22923",
      "sched": "18:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:50"
     },
     {
      "place": "Madrid",
      "flight": "FR155",
      "sched": "19:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:15"
     },
     {
      "place": "Dublin",
      "flight": "FR507",
      "sched": "19:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:10"
     },
     {
      "place": "Newcastle",
      "flight": "U2239",
      "sched": "19:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:10"
     },
     {
      "place": "Paris",
      "flight": "U22775",
      "sched": "19:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:23"
     },
     {
      "place": "Glasgow",
      "flight": "U2205",
      "sched": "19:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:57"
     },
     {
      "place": "Malaga",
      "flight": "FR4121",
      "sched": "19:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:45"
     },
     {
      "place": "Belfast",
      "flight": "U2223",
      "sched": "19:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:50"
     },
     {
      "place": "Dublin",
