@@ -11,6 +11,16 @@ const IS_HOST = APT.icao === SITE_HOST, EMBED = location.hash.startsWith('#embed
 const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
+// going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
+function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao); else location.href = url; }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  let u; try { u = new URL(a.href, location.href); } catch (_) { return; }
+  if (u.origin !== location.origin || u.pathname === location.pathname) return;
+  const ic = Object.keys(SITE).find(k => { try { return new URL(SITE[k], location.href).pathname === u.pathname; } catch (_) { return false; } });
+  if (ic && window.cwNav) { e.preventDefault(); goAirport(a.href, ic); }
+});
+
 // the airport a block of the site belongs to: its data-apt, or the airport briefing page it sits on
 const blockAp = el => { const a = el.closest('[data-apt]'); if (a) return a.dataset.apt; const p = el.closest('[data-page]'); return p && LIVE_APS.find(k => AP_ROUTE[k] === p.dataset.page) || null; };
 if (otherPage(location.hash.slice(1))) location.replace(otherPage(location.hash.slice(1)));
@@ -18,7 +28,7 @@ if (!EMBED) try { localStorage.setItem('cw-airport', APT.icao); } catch(e) {}
 let curRoute = null;
 function go(r){
   if (!ROUTES.includes(r)) r = 'home';
-  { const o = otherPage(r); if (o) { location.href = o; return; } }
+  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao); else location.href = o; return; } }
   if (r === curRoute) return;
   const prev = curRoute; curRoute = r;
   document.body.dataset.route = r;
@@ -679,7 +689,7 @@ function renderScenarios(){
   for (const [k, v] of Object.entries(P || {})) {
     const b = document.createElement('button'); b.type = 'button';
     b.innerHTML = `<span class="nm">${esc(v.short)}</span><span class="ds">${esc((SCEN_TEXT[ic] || {})[k] || v.name)}</span><span class="mt">${esc(v.metar.replace(/^[A-Z]{4} \d{6}Z /, ''))}</span><span class="go">Open position ›</span>`;
-    b.onclick = () => here ? openScenario(k) : (location.href = SITE[ic] + '#wx/' + k);
+    b.onclick = () => here ? openScenario(k) : goAirport(SITE[ic] + '#wx/' + k, ic);
     g.appendChild(b);
   } });
 }
@@ -954,7 +964,7 @@ function runCoachCmd(c){ for (const t of [].concat(c)) command(t); }
 S.listeners.push(ev => { if (ev === 'start') { const m = S.mode; if (COACH[m]) coachStart(m); else { coach.ex = null; $('coach').hidden = true; } } else if (coach.ex) coachCheck(); });
 
 function startExercise(ex){
-  if (!EXERCISES[ex]) { const ic = Object.keys(ENDORSE).find(k => ENDORSE[k].ex.includes(ex)); if (ic && ic !== APT.icao) location.href = SITE[ic] + '#ex/' + ex; return; }
+  if (!EXERCISES[ex]) { const ic = Object.keys(ENDORSE).find(k => ENDORSE[k].ex.includes(ex)); if (ic && ic !== APT.icao) goAirport(SITE[ic] + '#ex/' + ex, ic); return; }
   $('trafficSel').value = ex; $('wxPaste').value = '';
   S.running = false; resetSession();
   location.hash = 'sim'; go('sim');

@@ -9,6 +9,115 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clearway">
 <script>if ('serviceWorker' in navigator && window.top === window && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}));</script>
+<script>
+// ═════════════════════ the loading screen: shown the moment an airport is chosen, until its page is ready ═════════════════════
+// An airport is a page of about 3 MB, so picking one means a wait. This puts a full-screen loading screen up at once (on the page you
+// leave, and again on the page that opens, carried across in sessionStorage) with a progress bar and a night-time airfield with
+// aircraft moving on it, and takes it away when the page has loaded. cwNav(url, name) is how site.js changes airport.
+(function(){
+  if (window.cwLoading) return;
+  var KEY = 'cw-loading', el = null, raf = 0, prog = 0, shown = 0, doneAt = 0, tipN = 0;
+  var TIPS = [
+    'Hold short means stop at the line until you are told to cross.',
+    'Give each arrival a speed and a heading, and keep three miles between them on final.',
+    'Cleared to land is given only when the runway is clear or will be.',
+    'Press H in the strip bay to hand a flight on to the next controller.',
+    'Departures need a gap: one in the air before the next one rolls.',
+    'A go-around is not your fault: give it a heading and another approach.',
+    'Read the ATIS: the runway in use follows the wind.'
+  ];
+  var CSS = '#cwldg{position:fixed;inset:0;z-index:2147483000;background:#06101c;color:#e8eef7;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .45s}' +
+    '#cwldg.out{opacity:0;pointer-events:none}#cwldg canvas{position:absolute;inset:0;width:100%;height:100%}' +
+    '#cwldg .box{position:relative;text-align:center;padding:28px 34px;background:rgba(6,16,28,.82);border:1px solid rgba(120,160,220,.25);border-radius:14px;min-width:min(420px,86vw);backdrop-filter:blur(3px)}' +
+    '#cwldg .k{letter-spacing:.18em;font-size:11px;color:#7fa6e6;text-transform:uppercase}#cwldg h2{margin:6px 0 2px;font-size:26px;font-weight:650;color:#fff;letter-spacing:0}' +
+    '#cwldg .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px 0 10px}#cwldg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b78ff,#6fd0ff);border-radius:3px;transition:width .25s}' +
+    '#cwldg .st{font-size:13px;color:#9fb3cc}#cwldg .tip{margin-top:14px;font-size:13px;color:#c5d3e6;min-height:2.6em}';
+  function build(name, icao){
+    el = document.createElement('div'); el.id = 'cwldg';
+    el.innerHTML = '<style>' + CSS + '<\/style><canvas></canvas><div class="box"><div class="k">Clearway ATC</div><h2></h2><div class="bar"><i></i></div><div class="st">Loading the airfield</div><div class="tip"></div></div>';
+    el.querySelector('h2').textContent = name ? name + (icao ? ' · ' + icao : '') : 'Loading';
+    (document.body || document.documentElement).appendChild(el);
+    el.querySelector('.tip').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
+    el.cv = el.querySelector('canvas'); el.bar = el.querySelector('.bar i'); el.st = el.querySelector('.st'); el.tip = el.querySelector('.tip');
+  }
+  // the airfield: two runways and a taxiway in grid lines; aircraft land, taxi and take off along them
+  var AC = [];
+  function mkAc(){
+    var kind = Math.random() < 0.45 ? 'land' : Math.random() < 0.6 ? 'dep' : 'taxi';
+    var y = kind === 'taxi' ? 0.64 : kind === 'land' ? 0.44 : 0.44, dir = Math.random() < 0.5 ? 1 : -1;
+    return { kind: kind, t: 0, v: kind === 'taxi' ? 0.035 : 0.12 + Math.random()*0.05, dir: dir, y: y, s: 0.8 + Math.random()*0.5, ph: Math.random()*6 };
+  }
+  function planePath(a){   // position and heading along its path, t from 0 to 1
+    var dir = a.dir, x, y, h, W = el.cv.width, H = el.cv.height;
+    if (a.kind === 'taxi') { x = dir > 0 ? a.t : 1 - a.t; y = 0.64; h = dir > 0 ? 90 : 270; }
+    else if (a.kind === 'land') { var u = a.t; x = dir > 0 ? -0.1 + u*1.2 : 1.1 - u*1.2; y = 0.44 - Math.max(0, 0.18*(1 - u*1.6)); h = dir > 0 ? 90 : 270; }
+    else { var u2 = a.t; x = dir > 0 ? -0.05 + u2*1.15 : 1.05 - u2*1.15; y = 0.44 - Math.max(0, (u2 - 0.55)*0.5); h = dir > 0 ? 90 : 270; }
+    return [x*W, y*H, h, a.kind === 'land' ? 1 - Math.max(0, 1 - a.t*1.6)*0.5 : a.kind === 'dep' ? 0.6 + Math.max(0, a.t - 0.55)*0.8 : 0.6];
+  }
+  function plane(cx, x, y, h, sc, time, ph){
+    cx.save(); cx.translate(x, y); cx.rotate(h*Math.PI/180); cx.scale(sc, sc);
+    cx.fillStyle = 'rgba(235,242,252,.95)';
+    cx.beginPath(); cx.moveTo(0,-15); cx.lineTo(2,-6); cx.lineTo(16,2); cx.lineTo(16,5); cx.lineTo(2,2); cx.lineTo(2,9); cx.lineTo(6,13); cx.lineTo(6,15); cx.lineTo(0,13); cx.lineTo(-6,15); cx.lineTo(-6,13); cx.lineTo(-2,9); cx.lineTo(-2,2); cx.lineTo(-16,5); cx.lineTo(-16,2); cx.lineTo(-2,-6); cx.closePath(); cx.fill();
+    cx.fillStyle = 'rgba(255,70,70,.95)'; cx.fillRect(-17,2,2,2); cx.fillStyle = 'rgba(70,255,120,.95)'; cx.fillRect(15,2,2,2);
+    if (Math.sin(time*5 + ph) > 0.7) { cx.fillStyle = 'rgba(255,255,255,.95)'; cx.beginPath(); cx.arc(0, 0, 2.2, 0, 7); cx.fill(); }
+    cx.restore();
+  }
+  var last = 0;
+  function frame(now){
+    raf = requestAnimationFrame(frame); if (!el || !el.cv) return;
+    var cv = el.cv, w = el.clientWidth, h = el.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== (w*dpr|0) || cv.height !== (h*dpr|0)) { cv.width = w*dpr|0; cv.height = h*dpr|0; }
+    var dt = Math.min(0.1, (now - last)/1000); last = now; var cx = cv.getContext('2d'), W = cv.width, H = cv.height, time = now/1000;
+    cx.fillStyle = '#06101c'; cx.fillRect(0, 0, W, H);
+    // grid and range rings
+    cx.strokeStyle = 'rgba(80,130,200,.10)'; cx.lineWidth = 1; var g = 60*dpr; cx.beginPath();
+    for (var x = 0; x < W; x += g) { cx.moveTo(x, 0); cx.lineTo(x, H); } for (var y = 0; y < H; y += g) { cx.moveTo(0, y); cx.lineTo(W, y); } cx.stroke();
+    // runway, taxiway and parallel taxiway
+    cx.fillStyle = 'rgba(50,70,100,.55)'; cx.fillRect(0, H*0.44 - 9*dpr, W, 18*dpr);
+    cx.strokeStyle = 'rgba(230,235,245,.55)'; cx.setLineDash([22*dpr, 18*dpr]); cx.lineWidth = 2*dpr; cx.beginPath(); cx.moveTo(0, H*0.44); cx.lineTo(W, H*0.44); cx.stroke(); cx.setLineDash([]);
+    cx.strokeStyle = 'rgba(240,190,60,.55)'; cx.lineWidth = 2*dpr; cx.beginPath(); cx.moveTo(0, H*0.64); cx.lineTo(W, H*0.64); cx.stroke();
+    cx.beginPath(); cx.moveTo(W*0.3, H*0.64); cx.lineTo(W*0.3, H*0.44); cx.moveTo(W*0.72, H*0.64); cx.lineTo(W*0.72, H*0.44); cx.stroke();
+    // terminal block and stands
+    cx.fillStyle = 'rgba(70,95,130,.45)'; cx.fillRect(W*0.12, H*0.80, W*0.76, H*0.06);
+    cx.fillStyle = 'rgba(255,255,255,.35)'; for (var i = 0; i < 9; i++) cx.fillRect(W*(0.16 + i*0.085), H*0.77, 3*dpr, H*0.03);
+    // aircraft
+    if (AC.length < 5 && Math.random() < 0.03) AC.push(mkAc());
+    for (var k = AC.length - 1; k >= 0; k--) {
+      var a = AC[k]; a.t += a.v*dt; if (a.t > 1) { AC.splice(k, 1); continue; }
+      var p = planePath(a); plane(cx, p[0], p[1], p[2], p[3]*dpr*1.1, time, a.ph);
+    }
+    // progress: eases towards 90% while the page downloads, completes on load
+    if (doneAt) prog += (1 - prog)*Math.min(1, dt*6); else prog += (0.9 - prog)*Math.min(1, dt*0.35);
+    el.bar.style.width = (prog*100).toFixed(1) + '%';
+    var rs = document.readyState; el.st.textContent = doneAt ? 'Ready' : rs === 'loading' ? 'Downloading the airport' : rs === 'interactive' ? 'Building the airfield' : 'Starting up';
+    if (!doneAt && rs === 'interactive' && prog < 0.7) prog += dt*0.2;
+    if (Math.floor(time/6) !== tipN) { tipN = Math.floor(time/6); el.tip.textContent = TIPS[tipN % TIPS.length]; }
+    if (doneAt && now - doneAt > 450 && prog > 0.97) { el.classList.add('out'); setTimeout(remove, 500); cancelAnimationFrame(raf); raf = 0; doneAt = -1; }
+  }
+  function remove(){ if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
+  function show(name, icao){
+    if (el) return; shown = Date.now(); prog = 0.02; doneAt = 0; AC = [mkAc(), mkAc()]; AC[0].t = 0.2; AC[1].t = 0.55; AC[1].kind = 'taxi'; AC[1].v = 0.035;
+    build(name, icao); last = performance.now(); raf = requestAnimationFrame(frame);
+  }
+  function hide(){ if (el && !doneAt) doneAt = performance.now(); }
+  window.cwLoading = { show: show, hide: hide };
+  // the page that opens: the loading screen carried over from the page that was left
+  var carried = null; try { carried = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
+  if (carried && Date.now() - carried.t < 30000) {
+    show(carried.name, carried.icao);
+    var fin = function(){ setTimeout(hide, 350); };
+    if (document.readyState === 'complete') fin(); else window.addEventListener('load', fin);
+    setTimeout(hide, 25000);   // never stuck behind it
+  }
+  // leaving for another airport: the screen goes up at once and the next page picks it up
+  window.cwNav = function(url, name, icao){
+    if (name) { try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', t: Date.now() })); } catch (e) {} show(name, icao); setTimeout(function(){ location.href = url; }, 60); }
+    else location.href = url;
+  };
+  window.addEventListener('pageshow', function(e){ if (e.persisted) { hide(); } });   // back button
+})();
+
+</script>
 <meta name="description" content="Clearway: air traffic control at Madeira (LPMA), with the real procedures, wind limits and live traffic.">
 <link rel="canonical" href="https://www.clearway-atc.co.uk/lpma/">
 <meta name="theme-color" content="#0b2a4a">
@@ -11344,12 +11453,21 @@ function drawAirport(){
 // the aircraft's real outline (shapes.js) at its true wingspan and length; never smaller than AC_MIN_PX across, so a
 // light aircraft stays visible when zoomed out
 const AC_MIN_PX = 11;
+// the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
+// corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
+function drawnHdg(ac){
+  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
+  const now = performance.now();
+  if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
+  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, ac.hdg)*(1 - Math.exp(-dt/0.3))); ac.dhT = now; }
+  return ac.dh;
+}
 function silhouette(ac, X, Y, mpx, col, shadow){
-  const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size);
-  drawShape(sh, X, Y, ac.hdg, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
+  const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
+  drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
-    cx.save(); cx.translate(X, Y); cx.rotate(ac.hdg*D2R);
+    cx.save(); cx.translate(X, Y); cx.rotate(H*D2R);
     const lr = Math.max(1.2, 0.8*mpx), [tx, ty] = sh.tip.map(v => v*m);
     cx.fillStyle = 'rgba(255,60,60,.95)'; cx.beginPath(); cx.arc(-tx, ty, lr, 0, 7); cx.fill();
     cx.fillStyle = 'rgba(60,255,120,.95)'; cx.beginPath(); cx.arc(tx, ty, lr, 0, 7); cx.fill();
@@ -20162,6 +20280,22 @@ function inEnglish(t){
     .replace(/\d+/g, digWords)
     .replace(/\bQNH\b/g, 'Q N H').replace(/\bILS\b/g, 'I L S').replace(/\bSID\b/g, 'sid');
 }
+// how a controller or crew says the abbreviations (the speech engine would otherwise read ILS as a word, "Israeli", and METAR
+// as "meter"): letters spelled out, or the way the word is said on the radio
+const SPOKEN = { ILS: 'I L S', LOC: 'localizer', DME: 'D M E', VOR: 'vor', NDB: 'N D B', RNAV: 'R nav', RNP: 'R N P', GPS: 'G P S', GNSS: 'G N S S',
+  QNH: 'Q N H', QFE: 'Q F E', QDM: 'Q D M', ATIS: 'ay tiss', METAR: 'meet ar', SPECI: 'spesh ee', TCAS: 'tee cas', ACAS: 'ay cas', SID: 'sid', STAR: 'star',
+  APREQ: 'ap req', CTOT: 'C tot', EAT: 'E A T', ACC: 'A C C', TMA: 'T M A', CTR: 'C T R', MSA: 'M S A', MVA: 'M V A', MEA: 'M E A', VFR: 'V F R', IFR: 'I F R',
+  NOTAM: 'notam', UTC: 'zulu', ADS: 'A D S', ATC: 'A T C', ILSS: 'I L S', LVP: 'L V P', RVR: 'R V R', RWY: 'runway', TWR: 'tower', GND: 'ground',
+  APP: 'approach', DEP: 'departure', PAN: 'pan pan', MAYDAY: 'mayday', CAVOK: 'cav oh kay', NOSIG: 'no sig', TAF: 'taff', GA: 'G A', APU: 'A P U',
+  ATZ: 'A T Z', FIR: 'F I R', AMSL: 'A M S L', AGL: 'A G L', HP: 'H P', IAF: 'I A F', FAF: 'F A F', IAS: 'I A S', MDA: 'M D A', DH: 'D H', RA: 'R A', TA: 'T A',
+  TRA: 'T R A', ETA: 'E T A', ETD: 'E T D', ATA: 'A T A', ATD: 'A T D', FMS: 'F M S', GS: 'G S', APV: 'A P V', LPV: 'L P V', SRA: 'S R A', PAR: 'P A R' };
+function atcWords(t){
+  t = t.replace(/\bCAT ?(III|II|I)\b/g, (m, r) => 'category ' + { I: 'one', II: 'two', III: 'three' }[r])
+    .replace(/\bCAT ?([123])\b/g, (m, n) => 'category ' + EN_DIG[n])
+    .replace(/\bI L S\b/g, 'ILS').replace(/\bILS\b ?\/ ?\bLOC\b/g, 'I L S')
+    .replace(/\b(\d+) ?kt\b/g, '$1 knots').replace(/\b(\d+) ?ft\b/g, '$1 feet').replace(/\b(\d+(?:\.\d+)?) ?NM\b/g, '$1 miles').replace(/\bhPa\b/g, 'hectopascals').replace(/\bkm\b/g, 'kilometres');
+  return t.replace(/\b[A-Z]{2,6}\b/g, w => SPOKEN[w] || w);
+}
 const isEnglishVoice = v => !v || /^en/i.test(v.lang);
 // replaces the plain speaker: accent by airline, steadier controller, slight per-crew pitch and pace
 let spkQ = 0;
@@ -20171,8 +20305,8 @@ say = function(text, who){
   // only pilots, tugs and other stations are heard
   if (who === 'atc') return;
   try {
-    const u = new SpeechSynthesisUtterance(text.replace(/FL(\d+)/g, (m,a) => 'flight level '+a.split('').map(d=>DIG[d]).join(' ')).replace(/\bLINK(\w)\b/g, 'link $1'));
-    const v = voiceFor(who); if (v) { u.voice = v; u.lang = v.lang; if (!isEnglishVoice(v)) u.text = inEnglish(u.text); }
+    const u = new SpeechSynthesisUtterance(atcWords(text.replace(/FL(\d+)/g, (m,a) => 'flight level '+a.split('').map(d=>DIG[d]).join(' ')).replace(/\bLINK(\w)\b/g, 'link $1')));
+    const v = voiceFor(who); u.text = inEnglish(u.text); if (v) { u.voice = v; u.lang = v.lang; }   // every voice reads the radio digit by digit, "two six left", not "twenty-six L"
     u.rate = who === 'atc' ? 1.1 : 1.05 + (hash(who) % 20)/100; u.pitch = who === 'atc' ? 1 : 0.85 + (hash(who+'p') % 30)/100;
     // the speech keeps up with the radio: at high speed, or on a crowded frequency, lines that would only be heard long after
     // they were said are left written in the log and not spoken
@@ -22415,6 +22549,16 @@ const IS_HOST = APT.icao === SITE_HOST, EMBED = location.hash.startsWith('#embed
 const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
+// going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
+function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao); else location.href = url; }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  let u; try { u = new URL(a.href, location.href); } catch (_) { return; }
+  if (u.origin !== location.origin || u.pathname === location.pathname) return;
+  const ic = Object.keys(SITE).find(k => { try { return new URL(SITE[k], location.href).pathname === u.pathname; } catch (_) { return false; } });
+  if (ic && window.cwNav) { e.preventDefault(); goAirport(a.href, ic); }
+});
+
 // the airport a block of the site belongs to: its data-apt, or the airport briefing page it sits on
 const blockAp = el => { const a = el.closest('[data-apt]'); if (a) return a.dataset.apt; const p = el.closest('[data-page]'); return p && LIVE_APS.find(k => AP_ROUTE[k] === p.dataset.page) || null; };
 if (otherPage(location.hash.slice(1))) location.replace(otherPage(location.hash.slice(1)));
@@ -22422,7 +22566,7 @@ if (!EMBED) try { localStorage.setItem('cw-airport', APT.icao); } catch(e) {}
 let curRoute = null;
 function go(r){
   if (!ROUTES.includes(r)) r = 'home';
-  { const o = otherPage(r); if (o) { location.href = o; return; } }
+  { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao); else location.href = o; return; } }
   if (r === curRoute) return;
   const prev = curRoute; curRoute = r;
   document.body.dataset.route = r;
@@ -23083,7 +23227,7 @@ function renderScenarios(){
   for (const [k, v] of Object.entries(P || {})) {
     const b = document.createElement('button'); b.type = 'button';
     b.innerHTML = `<span class="nm">${esc(v.short)}</span><span class="ds">${esc((SCEN_TEXT[ic] || {})[k] || v.name)}</span><span class="mt">${esc(v.metar.replace(/^[A-Z]{4} \d{6}Z /, ''))}</span><span class="go">Open position ›</span>`;
-    b.onclick = () => here ? openScenario(k) : (location.href = SITE[ic] + '#wx/' + k);
+    b.onclick = () => here ? openScenario(k) : goAirport(SITE[ic] + '#wx/' + k, ic);
     g.appendChild(b);
   } });
 }
@@ -23358,7 +23502,7 @@ function runCoachCmd(c){ for (const t of [].concat(c)) command(t); }
 S.listeners.push(ev => { if (ev === 'start') { const m = S.mode; if (COACH[m]) coachStart(m); else { coach.ex = null; $('coach').hidden = true; } } else if (coach.ex) coachCheck(); });
 
 function startExercise(ex){
-  if (!EXERCISES[ex]) { const ic = Object.keys(ENDORSE).find(k => ENDORSE[k].ex.includes(ex)); if (ic && ic !== APT.icao) location.href = SITE[ic] + '#ex/' + ex; return; }
+  if (!EXERCISES[ex]) { const ic = Object.keys(ENDORSE).find(k => ENDORSE[k].ex.includes(ex)); if (ic && ic !== APT.icao) goAirport(SITE[ic] + '#ex/' + ex, ic); return; }
   $('trafficSel').value = ex; $('wxPaste').value = '';
   S.running = false; resetSession();
   location.hash = 'sim'; go('sim');

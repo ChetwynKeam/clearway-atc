@@ -141,6 +141,9 @@ def page(icao, A):
 <title>{A['title']}</title>
 <link rel="icon" type="image/svg+xml" href="{fav}">
 @@PWA@@
+<script>
+{r('loader.js')}
+</script>
 <meta name="description" content="{A['desc']}">
 {seo(icao, A)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
