@@ -629,7 +629,7 @@ const APT = {
   toVis: 125,
   lvp: w => w.vis < 550 || w.ceil < 200, lvpNote: 'CAT II on 04L, CAT III on 22L; "runway vacated" only once on taxiway A (04L) or B (22L); in CAT III vacate by B1, B3 or B4 only; stop bars in use',
   arrAlt: { ...ARR_ALT },
-  icao: 'EKCH', name: 'Copenhagen', coordName: 'Copenhagen', radarName: 'Copenhagen', utcOff: 1, tz: 'Europe/Copenhagen',
+  icao: 'EKCH', deice: { mode: 'pad', pads: ['DA1', 'DA2', 'DA3'] }, name: 'Copenhagen', coordName: 'Copenhagen', radarName: 'Copenhagen', utcOff: 1, tz: 'Europe/Copenhagen',
   radar: [EKCH.UNITS.app.name, EKCH.UNITS.app.freq], depRadar: [EKCH.UNITS.dep.name, EKCH.UNITS.dep.freq],
   get tower(){ return [EKCH.UNITS.twr.name, twrOf(S.rwy)]; },
   gnd: [EKCH.UNITS.gnd.name, EKCH.UNITS.gnd.freq],

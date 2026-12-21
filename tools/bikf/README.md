@@ -45,8 +45,10 @@ text pages, which are not among the charts, would name the stands or areas used)
   strip button **De-ice**, or `DEICE`); the trucks take 6-9 min (Type I) or 10-15 min (Type I then Type IV in snow or freezing fog);
   the holdover time (15 min heavy snow or freezing rain, 25 min snow or freezing fog, 45 min otherwise) starts when the last fluid
   goes on and runs through the push-back and the taxi; one that waits past it is refused take-off.
-- `'pad'` is **not built yet**: for airports that have pads (taxi to the pad, a queue, holdover by fluid type; EKCH's DA1-DA3
-  lanes would move to it). `DEICE.pads` is reserved for that.
+- `'pad'` (EKCH: `deice: { mode: 'pad', pads: ['DA1', 'DA2', 'DA3'] }` in `ekch-engine.js`; `pads` are intermediate holding point ids):
+  asks once ready to taxi; on `DEICE` it taxis to the nearest free pad (`GO`), or waits for one (`QUEUE`, refusing `TAXI` meanwhile and
+  sent automatically when a pad frees), is treated on the pad 6-9 min (9-13 in snow, two steps), then asks to taxi with the
+  holdover time running. For another airport with pads: map them as IHPs and set the `deice` config in its engine.
 
 ## Assumptions (not in the charts)
 
