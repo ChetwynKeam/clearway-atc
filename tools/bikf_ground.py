@@ -472,7 +472,18 @@ for sid in []: AIP.pop(sid, None)
 # the parking charts' stand coordinates (AD 2 BIKF 2-5, 2-7: the stop position of each stand) replace OpenStreetMap's where both
 # have the stand, and add the many stands OpenStreetMap maps only as a point or not at all
 _CH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bikf', 'charts.json')))['stands']
-for _sid, (_la, _lo) in _CH.items(): AIP[_sid.upper()] = en(_la, _lo)
+# The charts' coordinates do not register with the mapped stands (a median 50 m apart, by up to 110 m, in a different direction
+# on each apron), but OpenStreetMap has duplicated and misplaced stands of its own. So every stand keeps the charts' spacing and
+# is moved by the median shift between chart and map of its nearest OTHER mapped stands (up to 7 within 250 m), which lays
+# each row on the apron OpenStreetMap draws.
+_OSM = dict(AIP); _CHP = {k.upper(): en(la, lo) for k, (la, lo) in _CH.items()}
+_PAIR = [(k, _CHP[k], _OSM[k]) for k in _CHP if k in _OSM]
+for _sid, _p in _CHP.items():
+    _nb = sorted((t for t in _PAIR if t[0] != _sid and math.dist(t[1], _p) < 250), key=lambda t: math.dist(t[1], _p))[:7]
+    if _nb:
+        _dx = sorted(t[2][0] - t[1][0] for t in _nb)[len(_nb)//2]; _dy = sorted(t[2][1] - t[1][1] for t in _nb)[len(_nb)//2]
+        _p = (_p[0] + _dx, _p[1] + _dy)
+    AIP[_sid] = _p
 STAND_IDS = sorted(AIP)
 TAKEN = {tname(w['tags'].get('ref') or '') for w in taxi} | {re.sub(r'~\d+$', '', k) for k in holds} | {v for v in HP.values() if v} | set(STAND_IDS)
 for n, ref in HP.items():
