@@ -362,7 +362,7 @@ const APT = {
   radar: [LEMD.UNITS.app.name, LEMD.UNITS.app.freq], depRadar: [LEMD.UNITS.dep.name, LEMD.UNITS.dep.freq.west],
   // Barajas Tower has a frequency for each runway pair: the one for the flow's west landing runway
   get tower(){ return [LEMD.UNITS.twr.name, LEMD.UNITS.twr.freq[S.rwy] || LEMD.UNITS.twr.freq['32L']]; },
-  gnd: [LEMD.UNITS.gnd.name, LEMD.UNITS.gnd.freq],
+  gnd: [LEMD.UNITS.gnd.name, LEMD.UNITS.gnd.freq], del: LEMD.UNITS.del ? [LEMD.UNITS.del.name, LEMD.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 30,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: LEMD.TA, initClimb: 13000, gaAlt: 5000, appAlt: 5000, handoffNM: 15, climbFL: 200, divertAlt: 10000,

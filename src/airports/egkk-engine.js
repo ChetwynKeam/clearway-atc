@@ -306,7 +306,7 @@ const APT = {
   arrAlt: { ...arrAltOf(GATES.map(STAR_OF)), ...FEED_ALT },   // STAR levels, then the downwind and base
   icao: 'EGKK', name: 'London Gatwick', coordName: 'Gatwick', radarName: 'LGW', utcOff: 1, tz: 'Europe/London',
   radar: [EGKK.UNITS.app.name, EGKK.UNITS.app.freq], depRadar: ['London Control', '134.125'],
-  tower: [EGKK.UNITS.twr.name, EGKK.UNITS.twr.freq],
+  tower: [EGKK.UNITS.twr.name, EGKK.UNITS.twr.freq], del: EGKK.UNITS.del ? [EGKK.UNITS.del.name, EGKK.UNITS.del.freq] : null,
   runways: RWY_LIST, bigGround: true, rwyHalfWidth: 23,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: EGKK.TA, initClimb: 6000, gaAlt: 3000, appAlt: 3000, handoffNM: 12, climbFL: 150, divertAlt: 7000,

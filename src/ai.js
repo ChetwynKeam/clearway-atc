@@ -342,6 +342,7 @@ function aiTaxiCmd(ac){
 }
 function aiGround(ac){
   const n = ac.need || '';
+  if (n === 'Request clearance' && ac.state === 'PARKED') { if (aiDue(ac, n, 4, 10)) aiDo('GND', ac, 'CLR'); return; }
   if (n === 'Request start-up' && ac.state === 'PARKED') {
     if (!aiDue(ac, n, 5, 12)) return;
     if (typeof dmanHoldStart === 'function' && dmanHoldStart(ac)) return;   // the departure manager's start-up time (dman.js)
@@ -1301,6 +1302,7 @@ function stepAI(dt){
     if (ac.emerg && !ac.emerg.ack) { if (aiDue(ac, 'rog', 2, 5)) aiDo(s, ac, 'ROG'); continue; }
     if (n === 'Say again' && ac.lastCmd) { if (aiDue(ac, n + ac.lastCmd, 2, 4)) aiDo(s, ac, ac.lastCmd); continue; }
     if (n === 'Back on frequency' && ac.airborne && s !== 'APP') { if (aiDue(ac, n, 2, 5)) aiDo(s, ac, 'HO'); continue; }
+    if (n === 'Radio check') { if (aiDue(ac, n, 2, 5)) aiDo(s, ac, 'RC'); continue; }
     if (s === 'GND') aiGround(ac);
     else if (s === 'TWR') aiTower(ac);
     else if (s === 'DEP') aiDeparture(ac);

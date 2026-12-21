@@ -495,7 +495,7 @@ const APT = {
   get utcOff(){ const t = clockMs(); return EGLL.londonOff(t == null ? Date.now() : t)/60; },   // BST or GMT
   radar: [EGLL.UNITS.app.name, EGLL.UNITS.app.freq], depRadar: ['London Control', EGLL.CTR.w[1]],
   tower: [EGLL.UNITS.twr.name, EGLL.UNITS.twr.freq],
-  gnd: [EGLL.UNITS.gnd.name, EGLL.UNITS.gnd.freq],
+  gnd: [EGLL.UNITS.gnd.name, EGLL.UNITS.gnd.freq], del: EGLL.UNITS.del ? [EGLL.UNITS.del.name, EGLL.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 25,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: EGLL.TA, initClimb: 6000, gaAlt: 3000, appAlt: 3000, handoffNM: 12, climbFL: 150, divertAlt: 7000,

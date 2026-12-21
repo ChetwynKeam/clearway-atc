@@ -625,7 +625,7 @@ const APT = {
   icao: 'BIKF', deice: { mode: BIKF.DEICE.mode, pads: G.gates.filter(g => BIKF.DEICE.padStands.includes(g[0])).map(g => ({ id: g[0], node: g[3] })) }, name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',
   radar: [BIKF.UNITS.app.name, BIKF.UNITS.app.freq], depRadar: [BIKF.UNITS.dep.name, BIKF.UNITS.dep.freq],
   get tower(){ return [BIKF.UNITS.twr.name, twrOf(S.rwy)]; },
-  gnd: [BIKF.UNITS.gnd.name, BIKF.UNITS.gnd.freq],
+  gnd: [BIKF.UNITS.gnd.name, BIKF.UNITS.gnd.freq], del: BIKF.UNITS.del ? [BIKF.UNITS.del.name, BIKF.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 30, holdSigns: true,
   ihps: IHP_LIST.map(({ id, node, tw, at, alias }) => ({ id, node, tw, at, alias })),
   // one runway at a time: no parallel pairs

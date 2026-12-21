@@ -1579,3 +1579,5 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .pl-jb { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 
 .rwsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.rwsel span{font-size:12px;color:var(--mut,#8aa3ba);margin-right:4px}.rwsel button{padding:6px 11px;border-radius:6px;border:1px solid #3a5470;background:transparent;color:inherit;font-weight:600;cursor:pointer}.rwsel button.on{background:#2d7ff0;border-color:#2d7ff0;color:#fff}
+.cmd .rbtog{font:600 10px/1 inherit;padding:2px 5px;margin:0 6px 0 -2px;border:1px solid #8a94a6;border-radius:4px;background:transparent;color:inherit;cursor:pointer;opacity:.75}
+.cmd .rbtog.on{background:#c2410c;border-color:#c2410c;color:#fff;opacity:1}

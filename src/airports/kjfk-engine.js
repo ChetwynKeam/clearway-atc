@@ -359,7 +359,7 @@ const APT = {
   radar: [KJFK.UNITS.app.name, KJFK.UNITS.app.freq], depRadar: [KJFK.UNITS.dep.name, KJFK.UNITS.dep.freq],
   // two tower frequencies: 119.1 for 4R/22L and 13L/31R, 123.9 for 4L/22R and 13R/31L. Arrivals call the one for their runway.
   get tower(){ return [KJFK.UNITS.twr.name, KJFK.UNITS.twr.freq[RWYS_BY_END(S.rwy).id]]; },
-  gnd: [KJFK.UNITS.gnd.name, KJFK.UNITS.gnd.freq],
+  gnd: [KJFK.UNITS.gnd.name, KJFK.UNITS.gnd.freq], del: KJFK.UNITS.del ? [KJFK.UNITS.del.name, KJFK.UNITS.del.freq] : null,
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
   xing: false, drawnTown: false, ta: KJFK.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 100, div: 45 }, roll: [70, RWY_M - 70], defRwy: '22L', defWx: 'sw',

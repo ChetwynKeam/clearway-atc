@@ -584,7 +584,7 @@ const APT = {
   icao: 'EIDW', name: 'Dublin', coordName: 'Dublin', radarName: 'Dublin', utcOff: 1, tz: 'Europe/Dublin',
   radar: [EIDW.UNITS.app.name, EIDW.UNITS.app.freq], depRadar: [EIDW.UNITS.app.name, EIDW.UNITS.app.freq],
   get tower(){ return [EIDW.UNITS.twr.name, EIDW.UNITS.twr.freq[RWYS_BY_END(S.rwy).id] || '118.605']; },
-  gnd: [EIDW.UNITS.gnd.name, EIDW.UNITS.gnd.freq],
+  gnd: [EIDW.UNITS.gnd.name, EIDW.UNITS.gnd.freq], del: EIDW.UNITS.del ? [EIDW.UNITS.del.name, EIDW.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 22.5, holdSigns: true,
   // every intermediate holding point, to taxi to or hold at: Venus and Neptune on N (the chart's names), the rest by
   // taxiway and number (FINNER1, FOUTER2, LINK2A), and the CAT II/III holding positions (S4CAT3, no sign of their own)

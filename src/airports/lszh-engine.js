@@ -630,7 +630,7 @@ const APT = {
   icao: 'LSZH', deice: { mode: 'pad', pads: [{ id: 'F', node: 'n300' }, { id: 'C', node: 'n379' }] }, name: 'Zurich', coordName: 'Zurich', radarName: 'Zurich', utcOff: 1, tz: 'Europe/Zurich',
   radar: [LSZH.UNITS.app.name, LSZH.UNITS.app.freq], depRadar: [LSZH.UNITS.dep.name, LSZH.UNITS.dep.freq],
   get tower(){ return [LSZH.UNITS.twr.name, twrOf(S.rwy)]; },
-  gnd: [LSZH.UNITS.gnd.name, LSZH.UNITS.gnd.freq],
+  gnd: [LSZH.UNITS.gnd.name, LSZH.UNITS.gnd.freq], del: LSZH.UNITS.del ? [LSZH.UNITS.del.name, LSZH.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 22.5, holdSigns: true,
   ihps: IHP_LIST.map(({ id, node, tw, at, alias }) => ({ id, node, tw, at, alias })),
   // no independent parallels at Zurich: 14 and 16 converge, and 10/28 crosses 16/34, so the engine's own separation holds

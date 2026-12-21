@@ -379,7 +379,7 @@ const APT = {
   icao: 'EGCC', deice: { mode: 'pad', pads: [{ id: '1', node: 'n161' }] }, name: 'Manchester', coordName: 'Manchester', radarName: 'MAN', utcOff: 1, tz: 'Europe/London',
   radar: [EGCC.UNITS.app.name, EGCC.UNITS.app.freq], depRadar: [EGCC.UNITS.app.name, EGCC.UNITS.app.freq],
   tower: [EGCC.UNITS.twr.name, EGCC.UNITS.twr.freq],
-  gnd: [EGCC.UNITS.gnd.name, EGCC.UNITS.gnd.freq],
+  gnd: [EGCC.UNITS.gnd.name, EGCC.UNITS.gnd.freq], del: EGCC.UNITS.del ? [EGCC.UNITS.del.name, EGCC.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 22.5,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: EGCC.TA, initClimb: 5000, gaAlt: 3500, appAlt: 3500, handoffNM: 12, climbFL: 150, divertAlt: 7000,
