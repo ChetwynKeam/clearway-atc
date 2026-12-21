@@ -104,8 +104,8 @@ function tag() {
     S.seats[k] = hostSide ? (os.every(o => o === 'AI') ? 'AI' : 'ME') : (os.some(o => o === me) ? 'ME' : 'AI');
   }
   for (const a of S.acs) {
-    const k = seatOf(a); if (!k) { if (!hostSide) a.aiSeat = a.meSeat = null; continue; }
-    const o = ownerOf(a);
+    const k = seatOf(a); if (!k) { a.peer = false; if (!hostSide) a.aiSeat = a.meSeat = null; continue; }
+    const o = ownerOf(a); a.peer = !!o && o !== 'AI' && o !== me;
     if (o === 'AI') { a.aiSeat = k; a.meSeat = null; } else if (o === me || (hostSide && o)) { a.meSeat = k; a.aiSeat = null; } else { a.aiSeat = k; a.meSeat = null; }
   }
 }

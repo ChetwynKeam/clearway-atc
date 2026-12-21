@@ -519,7 +519,7 @@ function fxDrawLivery(sh, X, Y, hdg, m, L, edge, o){
 { const si = silhouette; silhouette = function(ac, X, Y, mpx, col, shadow){
   const big = ac.ground && !shadow && fxField() && (Math.max(ac.perf.span || 30, ac.perf.len || 30)*mpx >= 12);
   if (big) { const parked = (ac.state === 'PARKED' || ac.state === 'ONSTAND') && !ac.need && S.sel !== ac, dark = C.name === 'dark';
-    FX.liv = fxLivery(ac); FX.edge = parked ? (dark ? 'rgba(0,0,0,.7)' : 'rgba(40,50,60,.55)') : dark ? col : (ac.kind === 'ARR' ? C.arr : C.dep); FX.edgeW = parked ? 0.7 : 1.5; }
+    FX.liv = fxLivery(ac); FX.edge = parked ? (dark ? 'rgba(0,0,0,.7)' : 'rgba(40,50,60,.55)') : ac.faded ? lighter(ac.kind === 'ARR' ? C.arr : C.dep, 0.35) : dark ? col : (ac.kind === 'ARR' ? C.arr : C.dep); FX.edgeW = parked ? 0.7 : 1.5; }
   try { return si.apply(this, arguments); } finally { FX.liv = null; } }; }
 
 // ═════════ passengers on foot and by bus ═════════

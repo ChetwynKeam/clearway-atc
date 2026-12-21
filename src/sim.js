@@ -2693,7 +2693,7 @@ function stepNose(ac, dt){
 // dragged after it, cutting slightly inside the turn, so the tail never swings out. ac.mg is the main gear point and
 // ac.bh the body heading (main gear to nose) the icon is drawn along; ac.hdg stays the nosewheel's direction of travel.
 function stepBody(ac, dt){
-  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; return; }
+  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; ac.wide = null; return; }
   const L = ac.nose*1.1*M2NM, along = () => [ac.x - Math.sin(ac.hdg*D2R)*L, ac.y - Math.cos(ac.hdg*D2R)*L];
   if (!ac.mg || Math.abs(angDiff(ac.bh ?? ac.hdg, ac.hdg)) > 150) ac.mg = along();
   let vx = ac.mg[0] - ac.x, vy = ac.mg[1] - ac.y;
@@ -2703,10 +2703,23 @@ function stepBody(ac, dt){
   // the nosewheel can't steer more than about 60 degrees off the body: past that the body swings round with it
   const lag = angDiff(ac.hdg, bh); if (Math.abs(lag) > 60) bh = norm(ac.hdg + Math.sign(lag)*60);
   ac.bh = bh; ac.mg = [ac.x - Math.sin(bh*D2R)*L, ac.y - Math.cos(bh*D2R)*L];
+  oversteer(ac, dt);
+}
+// Judgmental oversteer: on a tight bend the crew takes the nose a little wide of the centreline, so the main gear, which
+// cuts inside, stays nearer it. ac.wide is how far the whole aircraft is carried to the outside ([x, y] in the sim's
+// units): half of what the gear cuts at the angle the body now trails (wheelbase x tan(angle/2)), no more than OVS_MAX
+// metres so the nose wheel stays on the pavement, and nothing on gentle curves. The nosewheel's steering is unchanged.
+const OVS_K = 0.5, OVS_MAX = 6;
+function oversteer(ac, dt){
+  if (ac.gs < 1) return;   // stopped part-way round: it stays where it is
+  const lag = angDiff(ac.bh, ac.hdg), tight = clamp((Math.abs(lag) - 10)/15, 0, 1);
+  const off = Math.min(OVS_MAX, OVS_K*ac.nose*1.1*Math.tan(Math.min(Math.abs(lag), 60)*D2R/2))*tight*M2NM, out = (ac.hdg - Math.sign(lag)*90)*D2R;
+  const w = ac.wide || [0, 0], k = Math.min(1, dt*1.5);
+  ac.wide = [w[0] + (Math.sin(out)*off - w[0])*k, w[1] + (Math.cos(out)*off - w[1])*k];
 }
 const bodyHdg = ac => ac.nose && ac.bh != null ? ac.bh : ac.hdg;
 // where the middle of the aircraft is (draw the icon there, and hit-test clicks there)
-const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; return [ac.x - Math.sin(h)*ac.nose*M2NM, ac.y - Math.cos(h)*ac.nose*M2NM]; };
+const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; const w = ac.wide || [0, 0]; return [ac.x + w[0] - Math.sin(h)*ac.nose*M2NM, ac.y + w[1] - Math.cos(h)*ac.nose*M2NM]; };
 // ── meeting nose to nose. Two aircraft taxiing towards each other on the same stretch, each stopped for the other,
 // would otherwise only part by one rolling through the other. Instead the one giving way is pushed back by a tug along
 // the way it came (its trail) until it is clear of the other's route (off at a junction, at least 40 m from it), and

@@ -464,8 +464,13 @@ function liveJoin(late){
   if (typeof renderStrips === 'function') renderStrips(true);
 }
 const liveHidden = (a, p) => LIVE.bound.has(a.hex) || a.gnd || (a.alt != null && a.alt < 3500 && Math.hypot(p[0] - RADAR_REF[0], p[1] - RADAR_REF[1]) < 6) || S.acs.some(x => x.cs === a.cs);
+// the grey real aircraft that aren't yours: off unless switched on in the menu (remembered)
+let showOthers = false; try { showOthers = localStorage.getItem('cwOthers') === '1'; } catch(_) {}
+const othersBtn = () => { const b = $('tgOthers'); b.classList.toggle('on', showOthers); b.setAttribute('aria-pressed', showOthers); b.textContent = showOthers ? 'Other traffic · on' : 'Other traffic · off'; };
+$('tgOthers').onclick = () => { showOthers = !showOthers; try { localStorage.setItem('cwOthers', showOthers ? '1' : '0'); } catch(_) {} othersBtn(); sys(!showOthers ? 'Other live traffic hidden.' : isLiveMode() ? 'Other live traffic shown in grey.' : 'Other live traffic will show in grey in a real-world session.'); };
+othersBtn();
 function drawLive(){
-  if (!S.running || !isLiveMode() || !LIVE.ac.size) return;
+  if (!showOthers || !S.running || !isLiveMode() || !LIVE.ac.size) return;
   const col = C.name === 'dark' ? '#9fb3c8' : '#5d6f84';
   for (const a of LIVE.ac.values()) {
     const ll = liveLL(a), p = xy(...ll); if (liveHidden(a, p)) continue;
