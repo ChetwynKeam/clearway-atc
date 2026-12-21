@@ -650,7 +650,7 @@ const APT = {
   toVis: 125,
   lvp: w => w.vis < 550 || w.ceil < 200, lvpNote: 'stop bars at every runway entry, exit and crossing; intersection take-offs not allowed',
   arrAlt: { ...ARR_ALT },
-  icao: 'EHAM', name: 'Schiphol', coordName: 'Schiphol', radarName: 'Schiphol', utcOff: 1, tz: 'Europe/Amsterdam',
+  icao: 'EHAM', deice: { mode: 'pad', pads: G.gates.filter(g => g[7] === 'DI').map(g => ({ id: g[0], node: g[3] })) }, name: 'Schiphol', coordName: 'Schiphol', radarName: 'Schiphol', utcOff: 1, tz: 'Europe/Amsterdam',
   radar: [EHAM.UNITS.app.name, EHAM.UNITS.app.freq], depRadar: [EHAM.UNITS.dep.name, EHAM.UNITS.dep.freq],
   get tower(){ return [EHAM.UNITS.twr.name, twrOf(S.rwy)]; },
   gnd: [EHAM.UNITS.gnd.name, EHAM.UNITS.gnd.freq],

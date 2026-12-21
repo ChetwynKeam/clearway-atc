@@ -182,6 +182,7 @@ const AP_DATA = {ap_data};
 {r('dman.js')}
 {r('mixmode.js')}
 {r('holdfuel.js')}
+{r('storm.js')}
 {r('equip.js')}
 {r('vfr.js')}
 {r('ojti.js')}

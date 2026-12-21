@@ -1640,20 +1640,21 @@ function removeAc(ac){
 // past it is not allowed to take off and asks to be de-iced again.
 function deiceNeeded(){
   const w = S.wx, wxs = (w.wx || []).join(' ') + ' ' + w.raw;
-  return w.temp <= 3 && (/\b[-+]?(SN|SG|FZ[A-Z]*|GS|PL|IC)\b/.test(wxs) || (w.temp <= 0 && w.temp - w.dew <= 2 && w.vis < 5000));
+  return w.temp <= 3 && (/\b[-+]?(SN|SG|FZ[A-Z]*|GS|PL|IC)\b/.test(wxs) || (w.temp <= 0 && w.temp - w.dew <= 2));   // precipitation that freezes, freezing fog, or frost (at or below zero and within 2 degrees of the dew point)
 }
 const deiceHoldover = () => /\+SN|\+FZ|FZRA|FZDZ/.test(S.wx.raw) ? 15 : /SN|FZ/.test(S.wx.raw) ? 25 : 45;
 const deiceWords = () => 'ground,';
 // where an airport de-ices (APT.deice.mode, from the airport's profile):
-//   'ready'  (the default) a timer after push-back: the aircraft asks once it is ready to taxi
-//   'stand'  at the stand, before push-back, as at airports with no de-icing pad: the crew asks with its start-up request,
+//   'ready'  a timer after push-back: the aircraft asks once it is ready to taxi
+//   'stand'  (the default for an airport with no pads configured; only when deiceNeeded() says the temperature and weather require it)
+//            at the stand, before push-back, as at airports with no de-icing pad: the crew asks with its start-up request,
 //            the trucks come to the stand (two steps in snow or freezing fog: Type I to clear it, Type IV to protect it),
 //            the holdover time starts when the last fluid goes on and runs through the push-back and the taxi
-const deiceMode = () => (typeof APT !== 'undefined' && APT.deice && APT.deice.mode) || 'ready';
+const deiceMode = () => (typeof APT !== 'undefined' && APT.deice && APT.deice.mode) || 'stand';
 //   'pad'    at a de-icing pad: asks once ready to taxi (as 'ready'); on DEICE it taxis to a free pad (APT.deice.pads: IHP ids),
 //            queues for one when they are all busy, is treated there for 7-12 min (two steps in snow), and asks to taxi from the
 //            pad with the holdover time running
-const deicePads = () => ((APT.deice && APT.deice.pads) || []).map(id => IHPS[id]).filter(Boolean);
+const deicePads = () => ((APT.deice && APT.deice.pads) || []).map(p => typeof p === 'string' ? IHPS[p] : p && GN[p.node] ? p : null).filter(Boolean);   // an IHP id, or { id, node }
 const padFree = p => !S.acs.some(o => o.deice && o.deice.pad === p.id && (o.deice.st === 'ON' || o.deice.st === 'GO'));
 // to a pad: the shortest taxi route from where it is
 function deicePadSend(ac){
@@ -2252,6 +2253,7 @@ function step(dt){
   if (typeof blkStep === 'function') blkStep();   // aircraft parked in the way of a departure moved first (standblock.js)
   if (typeof eqStep === 'function') eqStep();
   if (typeof vfrStep === 'function') vfrStep(dt);
+  if (typeof stormStep === 'function') stormStep(dt);   // thunderstorm cells (storm.js)
   if (typeof ojtiStep === 'function') ojtiStep();
   if (typeof fxStep === 'function') fxStep(dt);   // runway condition, jet blast (fieldfx.js)
   stepWindShift(); stepReadbacks(); stepSimilarCs(); stepCsErr();

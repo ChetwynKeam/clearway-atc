@@ -350,6 +350,7 @@ const BIKF = (() => {
   const AIRLINE_ICAO = { FI: 'ICE', U2: 'EZY', W6: 'WZZ', SK: 'SAS', HV: 'TRA', BY: 'TOM', '7L': 'AZG', BA: 'BAW', NO: 'NOS', '4Y': 'OCN', AY: 'FIN', EC: 'EJU', VY: 'VLG', LO: 'LOT', D0: 'DHK', ZT: 'AWC', CN: 'CNK' };
   const AIRLINE_TYPE = { ICE: 'A21N', EZY: 'A320', WZZ: 'A21N', SAS: 'A20N', BAW: 'A320', FIN: 'A320', TRA: 'B738', TOM: 'B738', NOS: 'B38M', OCN: 'A320', EJU: 'A320', VLG: 'A320', LOT: 'E195', DHK: 'B752', AZG: 'B744' };
   const TYPES = {
+    CRJ9: { name: 'CRJ900',        wake: 'M', vapp: 135, vr: 140, climb: 2500, desc: 2000, cruise: 280, span: 24.9, len: 36.2, shape: 'jet' },
     BCS3: { name: 'A220-300',      wake: 'M', vapp: 132, vr: 140, climb: 2600, desc: 2000, cruise: 290, span: 35.1, len: 38.7, shape: 'jet' },
     A321: { name: 'A321',          wake: 'M', vapp: 140, vr: 150, climb: 2100, desc: 2000, cruise: 290, span: 34.1, len: 44.5, shape: 'jet' },
     E195: { name: 'Embraer 195',   wake: 'M', vapp: 130, vr: 138, climb: 2400, desc: 2000, cruise: 280, span: 28.7, len: 38.7, shape: 'jet' },

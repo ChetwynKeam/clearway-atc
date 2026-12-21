@@ -78,3 +78,17 @@ text pages, which are not among the charts, would name the stands or areas used)
 - De-icing: the charts show no de-icing pad and mention none; the stands (terminal apron 1-14, 40-46, remote west 51-61, 67, 69, remote
   east 70-81, maintenance apron 62-63, east apron 101-140) are the places aircraft would be de-iced. The AD 2.x text pages (not part
   of the 62 charts) will say which stands and areas are used.
+
+## Storms (all airports: `src/storm.js`)
+
+Thunderstorm cells appear when the weather has TS, CB or TCU (the new "Thunderstorms: cells to direct traffic round" scenario at every airport, or any
+METAR with them): 2-3 cells form 30-55 NM upwind and drift across the field at 10-20 kt for 40-90 min, drawn on the radar as green, yellow and red
+returns with their tops. An aircraft whose track runs into one calls "weather ahead, request heading X" (strip button, or give any heading); one
+that is not turned by 5 NM from the edge deviates by itself and asks for direct once clear (the AI's aircraft resume their route on their own).
+Entering a cell is an infringement (-20 points). A cell over the field stops take-offs and sends arrivals on final round.
+
+## De-icing for every airport
+
+An airport with no `deice` config now de-ices at the stand (`'stand'` mode) whenever the weather requires it (at or below 3 C with freezing
+precipitation, snow or freezing fog, or at or below 0 C within 2 degrees of the dew point: frost). Airports with pads use `'pad'` mode:
+EKCH (DA1-DA3) and EHAM (P10-P16). Hot airports never meet the conditions.

@@ -64,6 +64,7 @@ function draw(){
   for (const l of COAST) { poly(l, false); cx.stroke(); } cx.restore(); }
   cx.globalAlpha = 1;
   if (!ground) drawRadarMap(); else if (!img) drawRockRelief();
+  if (typeof drawStorms === 'function') drawStorms();   // thunderstorm cells (storm.js)
   if (S.showProc && sc >= 3) drawProcedures();
   drawAirport();
   if (typeof fxDrawField === 'function') fxDrawField();
@@ -1272,6 +1273,8 @@ function stripNext(ac){
   const n = ac.need || '';
   if (n === 'Request start-up' && ac.state === 'PARKED') return { cmd: 'PUSH', label: 'Push', to: 'push' };
   if (n === 'Request EAT' || (n === 'Minimum fuel' && ac.mode === 'HOLD' && !ac.eat)) return { cmd: 'EAT', label: 'EAT' };
+  if (n === 'Weather ahead' && ac.stormHdg) return { cmd: 'H' + String(ac.stormHdg).padStart(3, '0'), label: 'Heading ' + String(ac.stormHdg).padStart(3, '0') };
+  if (n === 'Clear of weather' && ac.stormFix) return { cmd: 'DCT ' + ac.stormFix, label: 'Direct ' + ac.stormFix };
   if (n === 'Request de-icing') return { cmd: 'DEICE', label: 'De-ice' };
   if (n === 'Ready to taxi') return { cmd: 'TAXI', label: 'Taxi', to: 'taxi' };
   if (n === 'Request taxi' && ac.kind === 'ARR' && ac.stand && !standHeld(ac)) return { cmd: 'TAXI', label: 'Taxi in', to: 'taxi' };
