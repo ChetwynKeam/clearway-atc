@@ -7558,8 +7558,9 @@ function giveStar(ac, name, quiet){
   ac.gate = c.g;
   // on its way already: it joins the new route at the nearest fix that doesn't take it back out
   if (ac.state !== 'PRE' && ac.route && ac.route.length) {
-    const nr = ARR_ROUTE[c.g][arrKey(ac)], far = dist(ac.x, ac.y, ...RADAR_REF) + 3;
-    let j = 0, bd = Infinity; nr.forEach((id, i) => { const w = WP[id]; if (!w || dist(...w.p, ...RADAR_REF) > far) return; const d = dist(ac.x, ac.y, ...w.p); if (d < bd) { bd = d; j = i; } });
+    // (at a fix of the new arrival itself, never straight onto the downwind or base that follows it)
+    const nr = ARR_ROUTE[c.g][arrKey(ac)], st = Object.entries(STAR_TABLE || {}).find(([k, v]) => (v.name || k) === c.name), own = new Set(st ? st[1].pts.map(p => p[0]) : []);
+    let j = 0, bd = Infinity; nr.forEach((id, i) => { const w = WP[id]; if (!w || !own.has(id)) return; const d = dist(ac.x, ac.y, ...w.p); if (d < bd) { bd = d; j = i; } });
     ac.route = nr.slice(j);
   }
   if (!quiet) { sys(`${ac.cs}: re-cleared via the ${c.name} arrival, coordinated with ${NEXT_UNIT && NEXT_UNIT[ac.gate] ? NEXT_UNIT[ac.gate][0] : 'the previous sector'}.`); coord(`${ac.cs} now via ${c.name}`, 'AREA'); }
