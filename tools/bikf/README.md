@@ -1,18 +1,70 @@
-# Keflavík (BIKF) build — in progress
+# Keflavík (BIKF) build
 
-Sources: the user's 62 AIP Iceland BIKF charts (aerodrome chart 2-1, code F ground movement chart 2-3, parking charts 2-5 and 2-7,
-RNAV STARs 5-1 to 5-24, ILS/RNP/VOR/NDB/military VORTAC approaches 6 and 8, RNAV SIDs and omni-directional departures 7,
-MVA and VFR routes 8, RNAV waypoint coordinates 4-1), OpenStreetMap (map API), later the avionio KEF boards and a METAR archive.
+Sources: the AIP Iceland BIKF charts (62 PDFs: aerodrome chart 2-1, code F ground movement chart 2-3, parking charts 2-5 and 2-7,
+RNAV STARs 5-1 to 5-24 with their coding tables, ILS/RNP/VOR/NDB/military VORTAC approaches 6 and 8, RNAV SIDs and omni-directional
+departures 7, MVA and VFR routes 8, RNAV waypoint coordinates 4-1), OpenStreetMap (map API), the avionio KEF boards, Natural Earth
+(the coast). The charts were turned to text with `pdftotext -layout`; the parser reads the text, not the pictures.
 
-Done:
-1. `osm_fetch.py aerodrome.json` — the aerodrome from OpenStreetMap (bbox -22.700..-22.570, 63.950..64.012). Result: 4 runway ways,
-   155 taxiway ways (refs match the charts: A, A1, B1, C3, D, D1, E1-E4, G1, G2, H1, H2, K1-K4, M, M1, N1-N4, N11-N14, S1-S4), 85
-   parking positions, 45 aprons, 18 gates and jet bridges. Only 4 holding-position nodes are mapped (they will be derived).
-   No de-icing feature is mapped (no taxiway=deice, no pad).
-2. `parse_charts.py <txt dir> > charts.json` — 158 fix coordinates (WPT list), every STAR (01, 10, 19, 28) and SID (01, 10, 28)
-   coding table, and 103 stand coordinates from the two parking charts. Runway 19 has only SID chart 7-17 (no coding table yet parsed).
+Pipeline (run from `tools/bikf` unless a path is given):
+1. `osm_fetch.py aerodrome.json`: the aerodrome from OpenStreetMap (bbox -22.700..-22.570, 63.950..64.012): 155 taxiway ways whose
+   refs match the charts, 85 parking positions, 45 aprons, 18 gates and jet bridges; only 4 holding positions are mapped, so
+   `../bikf_ground.py` derives the rest 90 m from each runway centreline. No de-icing feature is mapped.
+2. `parse_charts.py <txt dir> > charts.json`: 159 fixes (waypoint list), 8 STARs per runway, 7 SIDs for each of 01, 10 and 28, 103
+   stands with chart coordinates. Runway 19's three SIDs (DELES 2C, RALOV 3C, SORIR 2C) have no coding table and are laid by hand in
+   `make_profile.py` from the chart (KF285 -> KF289 -> exit).
+3. `make_ground_script.py` writes `../bikf_ground.py` from `../ekch_ground.py` by string patches; `python3 ../bikf_ground.py
+   aerodrome.json ../../src/airports/bikf-ground.js` makes the aerodrome (runways, taxiway graph, 22 holds, 6 runway crossings, 101
+   stands). `plot_ground.py` draws it.
+4. `make_profile.py > ../../src/airports/bikf.js` from `bikf.template.js`: runways, ILS (CI/CF fixes on the extended centrelines),
+   STARs by entry and runway (`STAR_OF[entry][rwy]`), SIDs, holds, preferential runway use (`PREF`: one runway at a time), the
+   timetable from `boards.json` (avionio KEF, Sunday 20 December 2026: 79 arrivals and 79 departures, 94 rotations, 156 movements)
+   and the arrival and departure banks.
+5. `make_engine.py` writes `../../src/airports/bikf-engine.js` from `ekch-engine.js` by string patches: two crossing runways, UTC all
+   year, STARs by `STAR_OF`, the Keflavik stand areas (T terminal apron, W west, R remote east, E east, M maintenance), the hot
+   spots HS1 and HS2, the runway chosen by headwind (19 preferred by 4 kt).
+6. `make_geo.py ne_10m_land.geojson > ../../src/airports/bikf.geo.json`: the approach map from Natural Earth 1:10m land.
+7. `../vehicles_osm.py BIKF aerodrome.json ../../src/airports/bikf-veh.js`: airside roads (66.7 km), the fire station, the fuel farm,
+   58 hangars and the 18 OSM jet bridges (`build.py` includes `<icao>-veh.js` by name).
+8. `wxclim.py`: the "Typical" weather. The IEM archive was not reachable when this was built, so `src/airports/bikf-wx.js` is a
+   SYNTHETIC climatology (1,440 METAR-shaped reports from Keflavik's published climate), labelled as such in the file and in the
+   weather list ("modelled"). Re-run against the real archive (station BIKF, network IS__ASOS) when it can be fetched.
+9. `bikf/flights.json` (the boards for Live now and the timetable, refreshed by `.github/workflows/flights.yml`), `bikf/metar.txt`
+   (refreshed by `metar.yml`), `bikf/index.html` (the built page: `cp dist/bikf/index.html bikf/index.html`).
 
-Facts from the charts (for the profile):
+Checks: `node tools/ground-audit.cjs bikf` (101 stands, score 0, no issues), `node tools/ground-smoke.cjs bikf 60` (7 pushes, 4
+departures, 7 arrivals on stand in an hour, no errors; one TURNABOUT after a vacate).
+
+## De-icing
+
+The aerodrome chart (2-1), the ground movement chart (2-3) and both parking charts show no de-icing pad, and OpenStreetMap maps none,
+so BIKF de-ices **at the stand** (`BIKF.DEICE = { mode: 'stand', pads: [], standAreas: [...] }` in `bikf.template.js`; the AD 2.x
+text pages, which are not among the charts, would name the stands or areas used). `src/sim.js` has the per-airport mode
+`APT.deice.mode`:
+- `'ready'` (the default, every other airport today): the old timer, after push-back, when the aircraft is ready to taxi;
+- `'stand'` (BIKF): in freezing conditions the crew asks for de-icing at the stand with its start-up call (`Request de-icing`, the
+  strip button **De-ice**, or `DEICE`); the trucks take 6-9 min (Type I) or 10-15 min (Type I then Type IV in snow or freezing fog);
+  the holdover time (15 min heavy snow or freezing rain, 25 min snow or freezing fog, 45 min otherwise) starts when the last fluid
+  goes on and runs through the push-back and the taxi; one that waits past it is refused take-off.
+- `'pad'` is **not built yet**: for airports that have pads (taxi to the pad, a queue, holdover by fluid type; EKCH's DA1-DA3
+  lanes would move to it). `DEICE.pads` is reserved for that.
+
+## Assumptions (not in the charts)
+
+- Runway use: 19 preferred, then the runway with most headwind (25 kt crosswind limit, 5 kt tailwind, 3 kt on a wet runway), one
+  runway for landings and take-offs. The AIP AD 2.x text (runway-use rules, noise, capacity) was not among the charts.
+- The ILS intermediate (CI) and final approach (CF) fixes are placed on the extended centrelines at 10 NM and the chart's D5.x.
+- The holds at the STAR entry fixes: inbound track = the STAR's leg course, right turns, FL160-FL300, 230 kt.
+- Take-off run available from intersections (S-1/S-2 for 01 is 1,980 m on the ADC table) is not yet in `bikf_ground.py`:
+  intersection departures are not offered.
+- Elevations: 01 135 ft, 19 170 ft (read from the ADC labels); `make_ground_script.py` still has 116/169 for the runway frames.
+
+## Not done
+
+- IHPs, intersection take-offs, the Academy checklist sections of `site.html` (the airport page and briefing are there), screenshots
+  with the street map (those in `shots/` were taken without map tiles; the `Website screenshots` workflow re-takes them).
+- Pad-mode de-icing (above).
+
+## Facts from the charts
 - Runways 01/19 3054x60 m and 10/28 3065x60 m cross at the ARP (63°59'06"N 022°36'20"W), elevation 170 ft, variation 12°W, transition
   altitude 7000 ft. TWR 118.300, GND 121.900, ATIS 128.300, Delivery 121.000, APP 119.300, ACC 119.700.
 - STAR entry points DEVUD, NASBU, ASRUN, BASLU (east/south) and BIRNA, ELDIS, GIRUG, INGAN (west); the runway 01 STARs end at DEXON
