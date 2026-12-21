@@ -8,6 +8,7 @@
     <a href="@@AREA@@">Area Control</a>
     <a href="#training" data-route="training">Academy</a>
     <a href="#career" data-route="career">Career</a>
+    <a href="#airports" data-tutorial>Tutorial</a>
   </nav>
   <div class="status">
     <span class="live clk"><i></i><span id="topClock">--:--Z</span></span>
@@ -391,8 +392,69 @@
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a><a href="#training">Academy</a></div>
     <div class="fcol"><div class="lbl">Open now</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
-    <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span></div>
+    <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
+</section>
+
+<!-- ═════════════════════ CREDITS AND SOURCES ═════════════════════ -->
+<section class="page" id="page-credits" data-page="credits" hidden>
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow">Credits and sources</div>
+    <h1>Where the data comes from</h1>
+    <p class="lede">Clearway is a free training game. It is built on public data, and every source is listed here with its licence. It is not for real-world navigation and is not connected to any airport, air navigation service provider, airline or authority.</p>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Maps and geometry</h2>
+    <div class="tbl"><table>
+      <tr><th>Data</th><th>Source</th><th>Licence and how it is used</th></tr>
+      <tr><td>Runways, taxiways, aprons, stands, buildings, roads, the street map under the scope</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, from the OpenStreetMap map and Overpass APIs, and the tiles at tile.openstreetmap.org</td><td><a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database Licence (ODbL) 1.0</a>. Each map view carries the credit "© OpenStreetMap contributors". The airfield layouts built from it are shared under the same licence.</td></tr>
+      <tr><td>Coastlines and land for the approach maps</td><td><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (1:10m land)</td><td>Public domain.</td></tr>
+      <tr><td>Satellite imagery (an option kept in the code, not shown by default)</td><td>Esri, Maxar, Earthstar Geographics</td><td>Credited on screen when used, under Esri's terms.</td></tr>
+    </table></div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Charts and procedures</h2>
+    <p>Runways, holds, arrivals, departures, approaches and frequencies are read from the published charts of each country's aeronautical information service. They are facts about the airspace, entered by hand or by script into the game's own data files; the charts themselves are not copied or shown. The airport pages list the exact charts used.</p>
+    <div class="tbl"><table>
+      <tr><th>Airport</th><th>Source</th></tr>
+      <tr><td>New York JFK, Atlanta</td><td>US Federal Aviation Administration, Digital Terminal Procedures Publication (d-TPP) and the coded instrument flight procedures (public domain, US government work). The Atlanta charts used are the February 2014 cycle.</td></tr>
+      <tr><td>Gibraltar</td><td>UK Military Aeronautical Information Publication (AD 2 LXGB), Crown copyright, used for the facts of the procedures.</td></tr>
+      <tr><td>London City, Gatwick, Heathrow, Manchester, Bristol, Newcastle, Belfast, Edinburgh</td><td>UK Aeronautical Information Publication (NATS AIS), AD 2 pages and charts.</td></tr>
+      <tr><td>Madeira</td><td>AIP Portugal (NAV Portugal), AD 2 LPMA.</td></tr>
+      <tr><td>Innsbruck</td><td>AIP Austria (Austro Control), AD 2 LOWI.</td></tr>
+      <tr><td>Madrid-Barajas</td><td>AIP España (ENAIRE), AD 2 LEMD.</td></tr>
+      <tr><td>Geneva, Zurich</td><td>AIP Switzerland (skyguide), AD 2 LSGG and LSZH.</td></tr>
+      <tr><td>Sydney</td><td>Aeronautical Information Package (Airservices Australia), DAP and ERSA.</td></tr>
+      <tr><td>Dublin</td><td>AIP Ireland (AirNav Ireland), EIDW.</td></tr>
+      <tr><td>Dubai</td><td>AIP United Arab Emirates (GCAA), OMDB.</td></tr>
+      <tr><td>Amsterdam</td><td>AIP Netherlands (LVNL), EHAM.</td></tr>
+      <tr><td>Copenhagen</td><td>AIP Denmark (Naviair), EKCH.</td></tr>
+      <tr><td>Keflavik</td><td>AIP Iceland (Isavia ANS), BIKF.</td></tr>
+    </table></div>
+    <p class="note">Approximations are stated on each airport's page under "What is real and what is modelled". Where a chart could not be read or was out of date, the page says so.</p>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Live data</h2>
+    <div class="tbl"><table>
+      <tr><th>Feed</th><th>Source</th><th>Terms</th></tr>
+      <tr><td>Weather reports (METAR)</td><td><a href="https://aviationweather.gov/" target="_blank" rel="noopener">NOAA Aviation Weather Center</a>, with the VATSIM METAR service as a fall-back</td><td>NOAA data is public domain. Used for the weather in training only.</td></tr>
+      <tr><td>Aircraft positions</td><td><a href="https://adsb.lol/" target="_blank" rel="noopener">adsb.lol</a> and <a href="https://adsb.fi/" target="_blank" rel="noopener">adsb.fi</a> open ADS-B networks</td><td>Open data under the networks' published terms (ODbL). Credited here.</td></tr>
+      <tr><td>Flight schedules in "Live now"</td><td>Public airport arrivals and departures boards of <a href="https://www.avionio.com/" target="_blank" rel="noopener">avionio.com</a></td><td>Only flight numbers, places, scheduled and expected times are read, a few times an hour, to name the traffic in a practice session. They are never republished as a data set. If you run avionio and want this stopped, tell us and it will be removed.</td></tr>
+      <tr><td>Typical weather</td><td>Iowa Environmental Mesonet ASOS archive, where available</td><td>Public data. Keflavik's typical weather is modelled, and labelled so.</td></tr>
+    </table></div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Everything else</h2>
+    <ul>
+      <li><b>Fonts</b>: Inter and others from Google Fonts, under the SIL Open Font Licence.</li>
+      <li><b>Aircraft shapes, icons, sounds and the loading pictures</b> are drawn for Clearway or taken from its own screenshots of the OpenStreetMap-based maps above. No airline, manufacturer or airport logo is used.</li>
+      <li><b>Names</b>: airline names and call signs, aircraft types and airport names are used only to identify real things, as in any timetable. All trademarks belong to their owners. Clearway is not affiliated with, endorsed by or sponsored by any of them, nor by the FAA, EASA, ICAO, any air navigation service provider or any airport operator.</li>
+      <li><b>Voices</b> are the speech voices built into your own browser or device.</li>
+      <li><b>Not for real-world use</b>: this is a game. Do not use it to plan or fly any flight, or to control any real traffic.</li>
+      <li><b>Corrections and takedowns</b>: if you hold rights in something used here, or find an error, open an issue at <a href="https://github.com/ChetwynKeam/clearway-atc/issues" target="_blank" rel="noopener">github.com/ChetwynKeam/clearway-atc</a> and it will be fixed or removed.</li>
+    </ul>
+  </div></div>
+  <footer class="footer"><div class="wrap"><span>Clearway · Credits and sources</span><span>Map data © OpenStreetMap contributors, ODbL.</span></div></footer>
 </section>
 
 <!-- ═════════════════════ CAREER LOG ═════════════════════ -->

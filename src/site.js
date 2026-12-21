@@ -1,5 +1,5 @@
 // ═════════════════════════ site: routing, overview, training, coach ═════════════════════════
-const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career'];
+const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career', 'credits'];
 // One website: SITE_HOST's page (index.html) shows the whole site, with every airport's briefing and the whole Academy.
 // Every other airport's page (SITE, from build.py) only runs its simulator: #sim, #ex/<exercise>, #wx/<preset>, #live, #resume.
 // Anything else there goes to the host page. #embed turns a page into a map renderer for the host (see embedDraw).
@@ -11,6 +11,29 @@ const IS_HOST = APT.icao === SITE_HOST, EMBED = location.hash.startsWith('#embed
 const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
+
+// ── the tutorial: three short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways)
+const TUT = ['bdep', 'barr', 'bmix'];
+function tutorialStart(){
+  try { localStorage.setItem('cw-tut', TUT[0]); localStorage.setItem('cw-tut-seen', '1'); } catch (_) {}
+  closeTutorialOffer();
+  if (APT.icao === 'EGGD') startExercise(TUT[0]); else goAirport(SITE.EGGD + '#ex/' + TUT[0], 'EGGD');
+}
+function closeTutorialOffer(){ const m = document.getElementById('tutOffer'); if (m) m.remove(); try { localStorage.setItem('cw-tut-seen', '1'); } catch (_) {} }
+function tutorialOffer(){
+  if (document.getElementById('tutOffer')) return;
+  const m = document.createElement('div'); m.id = 'tutOffer';
+  m.setAttribute('style', 'position:fixed;inset:0;z-index:900;background:rgba(8,18,32,.55);display:flex;align-items:center;justify-content:center;padding:20px');
+  m.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Tutorial" style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:28px 30px;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+    <div class="eyebrow">New here?</div><h2 style="margin:6px 0 10px;font-size:28px">Play the tutorial first</h2>
+    <p style="margin:0 0 10px">You are the air traffic controller. Aircraft ask you for things; you answer with commands. The tutorial takes about ten minutes at Bristol, a small airport with one runway, and tells you each step as it comes:</p>
+    <ol style="margin:0 0 18px;padding-left:20px"><li>Taxi an aircraft out, line it up and clear it for take-off</li><li>Bring an arrival onto the ILS, clear it to land and taxi it to its stand</li><li>Work both together on the one runway</li></ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="tutGo">Play the tutorial</button><button class="btn" id="tutSkip">Not now</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#tutGo').onclick = tutorialStart; m.querySelector('#tutSkip').onclick = closeTutorialOffer;
+  m.addEventListener('click', e => { if (e.target === m) closeTutorialOffer(); });
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tutorial]'); if (t) { e.preventDefault(); tutorialOffer(); } });
 // going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
 // the airport's own screenshots (the site's shots folder, beside the main page) for the loading screen's background
 function apShots(ic){ try { const base = new URL(SITE[SITE_HOST], location.href), k = ic.toLowerCase(); return ['vibe-1', 'vibe-2', 'vibe-3'].map(x => new URL('shots/' + k + '-' + x + '.jpg', base).href); } catch (_) { return []; } }
@@ -42,6 +65,7 @@ function go(r){
   if (r === 'home' || isApRoute(r)) requestAnimationFrame(renderThumbs);
   if (r === 'training') requestAnimationFrame(() => { renderFigure(); spy(); });
   if (r === 'career') renderCareer();
+  if (r === 'airports' && !EMBED) { let seen = false; try { seen = localStorage.getItem('cw-tut-seen'); } catch (_) {} if (!seen) setTimeout(tutorialOffer, 600); }
   if (r === 'airports' && apf.view === 'map') requestAnimationFrame(wmRender);
   window.scrollTo(0, 0);
 }
@@ -949,14 +973,19 @@ function renderCoach(){
   el.dataset.sig = coachSig(); el.hidden = coach.hidden || curRoute !== 'sim';
   const bars = L.map((_, j) => `<i class="${j < coach.i ? 'done' : j === coach.i ? 'cur' : ''}"></i>`).join('');
   if (done) careerExercise(coach.ex);
+  // the tutorial runs the three Bristol exercises one after the other
+  const ti = TUT.indexOf(coach.ex), tutOn = localStorage.getItem('cw-tut') && ti >= 0;
+  const tutBtn = done && tutOn ? (ti < TUT.length - 1 ? `<button class="btn primary" data-c="tutnext">Next: ${esc(EXERCISES[TUT[ti+1]].name)}</button>` : `<button class="btn primary" data-c="tutend">Finish the tutorial</button>`) : '';
   el.innerHTML = done
-    ? `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · complete</div><h4>Well controlled.</h4><div class="steps">${bars}</div><p>Score <b>${S.score.pts}</b> points, ${S.score.incidents} incidents. Try the next exercise, or open a full session with real traffic.</p><div class="row"><a class="btn primary" href="#training" data-hash="${({ LPMA: 'm-exercises', EGLC: 'c-exercises', LOWI: 'i-exercises', KJFK: 'k-exercises', EGKK: 'g-exercises', LEMD: 'md-exercises', EGCC: 'mc-exercises', EGLL: 'hl-exercises', EGGD: 'bd-exercises' })[APT.icao] || 't-exercises'}">Next exercise</a><button class="btn" data-c="session">Full session</button><button class="btn" data-c="hide">Close</button></div>`
+    ? `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · complete</div><h4>Well controlled.</h4><div class="steps">${bars}</div><p>Score <b>${S.score.pts}</b> points, ${S.score.incidents} incidents. Try the next exercise, or open a full session with real traffic.</p><div class="row">${tutBtn}<a class="btn${tutBtn ? '' : ' primary'}" href="#training" data-hash="${({ LPMA: 'm-exercises', EGLC: 'c-exercises', LOWI: 'i-exercises', KJFK: 'k-exercises', EGKK: 'g-exercises', LEMD: 'md-exercises', EGCC: 'mc-exercises', EGLL: 'hl-exercises', EGGD: 'bd-exercises' })[APT.icao] || 't-exercises'}">Next exercise</a><button class="btn" data-c="session">Full session</button><button class="btn" data-c="hide">Close</button></div>`
     : `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · step ${coach.i + 1} of ${n}</div><h4>${s.h}</h4><div class="steps">${bars}</div><p>${s.p}</p><div class="row">${canDo(s) ? `<button class="btn" data-c="do">Do it for me</button>` : ''}${s.road ? `<button class="btn" data-c="road">Press it for me</button>` : ''}<button class="btn" data-c="hide">Hide</button></div>`;
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     const c = b.dataset.c;
     if (c === 'do') runCoachCmd(s.cmd);
     if (c === 'road') toggleXing();
     if (c === 'hide') { coach.hidden = true; el.hidden = true; }
+    if (c === 'tutnext') { const nx = TUT[TUT.indexOf(coach.ex) + 1]; try { localStorage.setItem('cw-tut', nx); } catch (_) {} startExercise(nx); return; }
+    if (c === 'tutend') { try { localStorage.removeItem('cw-tut'); localStorage.setItem('cw-tut-done', '1'); } catch (_) {} coach.ex = null; el.hidden = true; location.hash = 'airports'; return; }
     if (c === 'session') { coach.ex = null; el.hidden = true; $('trafficSel').value = 'real'; S.running = false; resetSession(); openSetup(); }
     coachCheck();
   });
