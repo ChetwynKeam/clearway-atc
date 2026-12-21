@@ -12,8 +12,8 @@ const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
 
-// ── the tutorial: three short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways)
-const TUT = ['bdep', 'barr', 'bmix'];
+// ── the tutorial: five short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways, ground and tower skills, radar skills)
+const TUT = ['bdep', 'barr', 'bmix', 'bgnd', 'brad'];
 function tutorialStart(){
   try { localStorage.setItem('cw-tut', TUT[0]); localStorage.setItem('cw-tut-seen', '1'); } catch (_) {}
   closeTutorialOffer();
@@ -770,7 +770,7 @@ const ENDORSE = {
   EGLL: { name: 'London Heathrow', ex: ['hdep', 'harr', 'hmix'], badge: 'heathrow', p: 'Segregated mode on two parallel runways and the 15:00 alternation, arrivals from the Bovingdon, Lambourne, Biggin and Ockham stacks, Terminal 5 departures taxiing the length of the airport and Terminal 4 arrivals crossing the departure runway.' },
   EGAA: { name: 'Belfast', ex: ['fdep', 'farr', 'fmix'], badge: 'aldergrove', p: 'Two airfields on one approach: Aldergrove 07/25 with the ILS 25 and the RNP 07, Belfast City 04/22 over the Lough, vectors in place of STARs, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
   LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
-  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
+  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },
   YSSY: { name: 'Sydney', ex: ['ydep', 'yarr', 'ymix'], badge: 'kingsford', p: 'Three runways on Botany Bay: the long 16R/34L for departures and the short 16L/34R for landings, the crossing 07/25, RNAV SIDs and STARs, apron taxiing and a curfew at 23:00.' },
@@ -789,7 +789,7 @@ function renderHub(){
   const done = k => !!(CAR.ex && CAR.ex[k]);
   const card = (ic, E) => { const n = E.ex.filter(done).length, here = ic === endorse, got = CAR.badges && CAR.badges[E.badge], b = BADGES.find(x => x.id === E.badge);
     return `<div class="hubcard${here ? ' here' : ''}"><div class="lbl">${ic} · endorsement</div><h3>${E.name}</h3><p>${E.p}</p>
-      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of 3 exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
+      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of ${E.ex.length} exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
       <a class="btn${here ? ' primary' : ''}" href="#${firstSec(ic) ? firstSec(ic).id : 'training'}">${here ? 'Read the briefing' : 'Open ' + E.name}</a></div>`; };
   const core = guideSecs().find(s => s.dataset.track === 'core');
   h.innerHTML = `<div class="hubcard"><div class="lbl">Every airport</div><h3>Core course</h3><p>The scope, strips and side panel, the radio, every command, emergencies and how scoring works.</p><div class="hubprog"><span>${guideSecs().filter(s => s.dataset.track === 'core').length} lessons</span></div><a class="btn" href="#${core ? core.id : ''}">Start the core course</a></div>`
@@ -973,7 +973,7 @@ function renderCoach(){
   el.dataset.sig = coachSig(); el.hidden = coach.hidden || curRoute !== 'sim';
   const bars = L.map((_, j) => `<i class="${j < coach.i ? 'done' : j === coach.i ? 'cur' : ''}"></i>`).join('');
   if (done) careerExercise(coach.ex);
-  // the tutorial runs the three Bristol exercises one after the other
+  // the tutorial runs the five Bristol exercises one after the other
   const ti = TUT.indexOf(coach.ex), tutOn = localStorage.getItem('cw-tut') && ti >= 0;
   const tutBtn = done && tutOn ? (ti < TUT.length - 1 ? `<button class="btn primary" data-c="tutnext">Next: ${esc(EXERCISES[TUT[ti+1]].name)}</button>` : `<button class="btn primary" data-c="tutend">Finish the tutorial</button>`) : '';
   el.innerHTML = done

@@ -3389,7 +3389,11 @@ const EGGD = (() => {
     dep: { name: 'Bristol 1 · Off 27 from the West Apron', wx: 'west', rwy: '27', sched: [{ cs: 'EZY6201', t: 'A320', k: 'DEP', d: 'LEMG', m: 0, stand: '31' }] },
     arr: { name: 'Bristol 2 · From the ICTAM arrival to the ILS 27', wx: 'west', rwy: '27', sched: [{ cs: 'KLM1081', t: 'E190', k: 'ARR', o: 'EHAM', m: 0 }] },
     mix: { name: 'Bristol 3 · One runway, both ways', wx: 'west', rwy: '27', sched: [{ cs: 'EXS1885', t: 'B738', k: 'ARR', o: 'GCTS', m: 0 },
-      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] }
+      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] },
+    gnd: { name: 'Bristol 4 · Ground and Tower: routes, holds and departures', wx: 'west', rwy: '27', sched: [
+      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] },
+    rad: { name: 'Bristol 5 · Radar: vectors, speed, holds and go-arounds', wx: 'west', rwy: '27', sched: [
+      { cs: 'KLM1081', t: 'E190', k: 'ARR', o: 'EHAM', m: 0 }, { cs: 'EXS1885', t: 'B738', k: 'ARR', o: 'GCTS', m: 0 }] }
   };
   const WX_PRESETS = {
     west:  { name: 'South-westerly, runway 27',                          short: 'Westerly',  metar: 'EGGD 111250Z 24012KT 9999 FEW022 SCT040 15/10 Q1014' },

@@ -12314,7 +12314,11 @@ const EGGD = (() => {
     dep: { name: 'Bristol 1 · Off 27 from the West Apron', wx: 'west', rwy: '27', sched: [{ cs: 'EZY6201', t: 'A320', k: 'DEP', d: 'LEMG', m: 0, stand: '31' }] },
     arr: { name: 'Bristol 2 · From the ICTAM arrival to the ILS 27', wx: 'west', rwy: '27', sched: [{ cs: 'KLM1081', t: 'E190', k: 'ARR', o: 'EHAM', m: 0 }] },
     mix: { name: 'Bristol 3 · One runway, both ways', wx: 'west', rwy: '27', sched: [{ cs: 'EXS1885', t: 'B738', k: 'ARR', o: 'GCTS', m: 0 },
-      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] }
+      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] },
+    gnd: { name: 'Bristol 4 · Ground and Tower: routes, holds and departures', wx: 'west', rwy: '27', sched: [
+      { cs: 'RYR4122', t: 'B38M', k: 'DEP', d: 'LEMG', m: 0, stand: '9' }, { cs: 'EZY6233', t: 'A20N', k: 'DEP', d: 'LPFR', m: 0, stand: '24' }] },
+    rad: { name: 'Bristol 5 · Radar: vectors, speed, holds and go-arounds', wx: 'west', rwy: '27', sched: [
+      { cs: 'KLM1081', t: 'E190', k: 'ARR', o: 'EHAM', m: 0 }, { cs: 'EXS1885', t: 'B738', k: 'ARR', o: 'GCTS', m: 0 }] }
   };
   const WX_PRESETS = {
     west:  { name: 'South-westerly, runway 27',                          short: 'Westerly',  metar: 'EGGD 111250Z 24012KT 9999 FEW022 SCT040 15/10 Q1014' },
@@ -17768,6 +17772,7 @@ function viaAlt(ac){
   return ceil === Infinity ? null : Math.max(floor === -Infinity ? 0 : Math.min(floor, ac.alt), ceil);
 }
 
+let TAXI_ALPHA = window.__TA ?? 8, TAXI_K = window.__TK ?? 6, TAXI_LEAD = window.__TL ?? 1.2;
 function step(dt){
   S.t += dt;
   if (typeof recStep === 'function') recStep();
@@ -18288,7 +18293,7 @@ function stepGround(ac, dt){
       else if (p.hs && ac.path.pts.length && hsEnters([p, ...ac.path.pts], 0)) { ac.xing = ac.xcross = p.hs; if (activeRwy(p.hs)) { ac.onRwy = true; ac.rwyId = p.hs; } if (ac.hsAt === p.hs) { ac.hsAt = null; if (ac.need && ac.need.startsWith('Holding short')) ac.need = null; } }
       if (!ac.path.pts.length) { const cb = ac.path.onDone, v0 = ac.path.thru || ac.path.roll ? ac.gs : 0; ac.path = null; ac.gs = 0; cb && runDone(ac, cb, v0); }
     };
-    if (v <= 0) {}
+    if (v <= 0) { ac.tw = 0; }
     else if (ac.path.reverse) {   // pushed by the tug: straight back along the push line
       const b = brg(ac.x, ac.y, ...tgt); ac.hdg = norm(ac.hdg + clamp(angDiff(ac.hdg, norm(b+180)), -25*dt, 25*dt));
       if (d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } else { ac.x += (tgt[0]-ac.x)/d*mv; ac.y += (tgt[1]-ac.y)/d*mv; }
@@ -18307,7 +18312,13 @@ function stepGround(ac, dt){
         return L > 1e-6 ? [from[0] + (from[0]-a[0])/L*rem, from[1] + (from[1]-a[1])/L*rem] : from; })();
       const err = angDiff(ac.hdg, d > 0.0005 ? brg(ac.x, ac.y, ...aim) : want), errT = angDiff(ac.hdg, want);
       const rate = Math.max(v*0.5144/R*R2D, 4);
-      ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
+      // the nose wheel is steered smoothly: the heading rate builds up and eases off (TAXI_ALPHA deg/s per second) instead of
+      // switching between zero and the full rate, so the aircraft swings into and out of a turn
+      if (TAXI_ALPHA > 0) {
+        const wd = clamp(err*TAXI_K, -rate, rate), w = ac.tw || 0, nw = w + clamp(wd - w, -TAXI_ALPHA*dt, TAXI_ALPHA*dt);
+        let dh = nw*dt; if (Math.abs(dh) > Math.abs(err) && dh*err > 0) dh = err;
+        ac.tw = nw; ac.hdg = norm(ac.hdg + dh);
+      } else ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
       const last = ac.path.pts.length === 1;
       if (last && d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); }
       else {
@@ -18316,7 +18327,7 @@ function stepGround(ac, dt){
         if (last) { if (d2 < (ac.path.fine || ac.path.thru ? mv : 0.0015) || (Math.abs(errT) > 90 && d2 < 0.01)) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } }
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
-          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), dist(...tgt, ...nxt)/2);
+          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
           if (d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
         }
       }
@@ -30489,8 +30500,8 @@ const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
 
-// ── the tutorial: three short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways)
-const TUT = ['bdep', 'barr', 'bmix'];
+// ── the tutorial: five short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways, ground and tower skills, radar skills)
+const TUT = ['bdep', 'barr', 'bmix', 'bgnd', 'brad'];
 function tutorialStart(){
   try { localStorage.setItem('cw-tut', TUT[0]); localStorage.setItem('cw-tut-seen', '1'); } catch (_) {}
   closeTutorialOffer();
@@ -31247,7 +31258,7 @@ const ENDORSE = {
   EGLL: { name: 'London Heathrow', ex: ['hdep', 'harr', 'hmix'], badge: 'heathrow', p: 'Segregated mode on two parallel runways and the 15:00 alternation, arrivals from the Bovingdon, Lambourne, Biggin and Ockham stacks, Terminal 5 departures taxiing the length of the airport and Terminal 4 arrivals crossing the departure runway.' },
   EGAA: { name: 'Belfast', ex: ['fdep', 'farr', 'fmix'], badge: 'aldergrove', p: 'Two airfields on one approach: Aldergrove 07/25 with the ILS 25 and the RNP 07, Belfast City 04/22 over the Lough, vectors in place of STARs, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
   LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
-  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
+  EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },
   YSSY: { name: 'Sydney', ex: ['ydep', 'yarr', 'ymix'], badge: 'kingsford', p: 'Three runways on Botany Bay: the long 16R/34L for departures and the short 16L/34R for landings, the crossing 07/25, RNAV SIDs and STARs, apron taxiing and a curfew at 23:00.' },
@@ -31266,7 +31277,7 @@ function renderHub(){
   const done = k => !!(CAR.ex && CAR.ex[k]);
   const card = (ic, E) => { const n = E.ex.filter(done).length, here = ic === endorse, got = CAR.badges && CAR.badges[E.badge], b = BADGES.find(x => x.id === E.badge);
     return `<div class="hubcard${here ? ' here' : ''}"><div class="lbl">${ic} · endorsement</div><h3>${E.name}</h3><p>${E.p}</p>
-      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of 3 exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
+      <div class="hubprog">${E.ex.map(k => `<i class="${done(k) ? 'done' : ''}"></i>`).join('')}<span>${n} of ${E.ex.length} exercises${got ? ` · <b>${esc(b.name)}</b> earned` : ''}</span></div>
       <a class="btn${here ? ' primary' : ''}" href="#${firstSec(ic) ? firstSec(ic).id : 'training'}">${here ? 'Read the briefing' : 'Open ' + E.name}</a></div>`; };
   const core = guideSecs().find(s => s.dataset.track === 'core');
   h.innerHTML = `<div class="hubcard"><div class="lbl">Every airport</div><h3>Core course</h3><p>The scope, strips and side panel, the radio, every command, emergencies and how scoring works.</p><div class="hubprog"><span>${guideSecs().filter(s => s.dataset.track === 'core').length} lessons</span></div><a class="btn" href="#${core ? core.id : ''}">Start the core course</a></div>`
@@ -31450,7 +31461,7 @@ function renderCoach(){
   el.dataset.sig = coachSig(); el.hidden = coach.hidden || curRoute !== 'sim';
   const bars = L.map((_, j) => `<i class="${j < coach.i ? 'done' : j === coach.i ? 'cur' : ''}"></i>`).join('');
   if (done) careerExercise(coach.ex);
-  // the tutorial runs the three Bristol exercises one after the other
+  // the tutorial runs the five Bristol exercises one after the other
   const ti = TUT.indexOf(coach.ex), tutOn = localStorage.getItem('cw-tut') && ti >= 0;
   const tutBtn = done && tutOn ? (ti < TUT.length - 1 ? `<button class="btn primary" data-c="tutnext">Next: ${esc(EXERCISES[TUT[ti+1]].name)}</button>` : `<button class="btn primary" data-c="tutend">Finish the tutorial</button>`) : '';
   el.innerHTML = done
