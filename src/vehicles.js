@@ -586,10 +586,21 @@ function taEnd(ac){
 
 // ── the tug: at the nose when it pushes or tows (it comes to the stand a few minutes before, and leaves after)
 const TUG_STATES = new Set(['PUSH', 'PULL', 'TOW']);
+// The tug is not welded to the aircraft: it sits ahead of the nose wheel on its towbar and steers. Pulling, it leads the
+// way the nose wheel goes; pushing, it swings out the opposite way to turn the aircraft (never more than 65 degrees).
 function tugPose(ac){
   const P = ac.perf, M = acMid(ac), h = bodyHdg(ac), towing = ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign;
-  const f = P.len/2 + 2.2 + VTYPES.tug.len/2;
-  return { p: [M[0] + Math.sin(h*D2R)*f*VM, M[1] + Math.cos(h*D2R)*f*VM], h: towing ? h : norm(h + 180) };
+  const lead = P.len*0.33, L = P.len/2 - lead + 2.2 + VTYPES.tug.len/2;
+  const ng = [M[0] + Math.sin(h*D2R)*lead*VM, M[1] + Math.cos(h*D2R)*lead*VM];
+  const T = ac.tugT || (ac.tugT = { ng, a: 0 });
+  const moved = dist(...T.ng, ...ng)/VM;
+  if (moved > 30) { T.ng = ng; T.a = 0; }
+  else if (moved > 0.4) {
+    let dir = brg(...T.ng, ...ng); if (Math.abs(angDiff(h, dir)) > 90) dir = norm(dir + 180);   // backwards: the towbar points the other way
+    T.a += (clamp(angDiff(h, dir)*1.5, -65, 65) - T.a)*Math.min(1, moved/3); T.ng = ng;
+  } else if (!ac.path) T.a *= 0.9;
+  const th = norm(h + T.a);
+  return { p: [ng[0] + Math.sin(th*D2R)*L*VM, ng[1] + Math.cos(th*D2R)*L*VM], h: towing ? th : norm(th + 180) };
 }
 function stepTugs(){
   for (const ac of S.acs) {
@@ -604,7 +615,7 @@ function stepTugs(){
       }
       const pose = tugPose(ac); v.attached = true; v.x = pose.p[0]; v.y = pose.p[1]; v.hdg = pose.h; v.v = ac.gs || 0; v.pts = []; v.parked = false;
     } else if (v) {
-      ac.tugV = null; v.attached = false; v.ac = null;
+      ac.tugV = null; v.attached = false; v.ac = null; ac.tugT = null;
       // the towbar off and the headset in: it backs away and drives off
       if (!v.gone) { v.hdg = norm(v.hdg + 180); if (!nextTow(v)) sendHome(v, rnd(15, 30)); }
     }
@@ -782,9 +793,10 @@ function driveStep(v, dt){
   const acc = top >= v.v ? 2.4 : 5; v.v = top >= v.v ? Math.min(top, v.v + acc*dt) : Math.max(top, v.v - acc*dt);
   const mv = v.v*0.5144*dt*VM;
   if (mv <= 0) return;
-  const want = brg(v.x, v.y, ...tgt), rate = Math.max(30, v.v*0.5144/6*R2D);
+  // a vehicle turns as fast as it rolls (about a 6 m turning circle), not on the spot
+  const want = brg(v.x, v.y, ...tgt), rate = Math.max(12, v.v*0.5144/6*R2D);
   v.hdg = norm(v.hdg + clamp(angDiff(v.hdg, want), -rate*dt, rate*dt));
-  if (d <= mv || (d < 3*VM && Math.abs(angDiff(v.hdg, want)) > 100)) { v.x = tgt[0]; v.y = tgt[1]; if (tgt.stop && !tgt.stop.ok) { v.v = 0; vehAsk(v, tgt.stop); return; } v.pts.shift(); if (!v.pts.length && v.endH != null && !v.home) v.hdg = v.endH; if (tgt.cb) for (const [k, a] of tgt.cb) VEH_AT[k](v, a); }
+  if (d <= mv || (d < 7*VM && Math.abs(angDiff(v.hdg, want)) > 70)) { v.x = tgt[0]; v.y = tgt[1]; if (tgt.stop && !tgt.stop.ok) { v.v = 0; vehAsk(v, tgt.stop); return; } v.pts.shift(); if (!v.pts.length && v.endH != null && !v.home) v.hdg = v.endH; if (tgt.cb) for (const [k, a] of tgt.cb) VEH_AT[k](v, a); }
   else { v.x += Math.sin(v.hdg*D2R)*mv; v.y += Math.cos(v.hdg*D2R)*mv; }
   if (v.T.carts) { const t = v.trail, p = t[0]; if (!p || dist(...p, v.x, v.y) > 0.8*VM) { t.unshift([v.x, v.y]); if (t.length > 40) t.pop(); } }
 }
