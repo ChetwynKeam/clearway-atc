@@ -25,6 +25,7 @@ const AIRPORTS = [
   { k: 'lsgg', twr: 1.5, gnd: 1.5, file: 'geneva-atc.html', mins: 40, hour: '12' },
   { k: 'omdb', twr: 1.1, gnd: 1.4, file: 'dubai-atc.html', mins: 40, hour: '08' },
   { k: 'egph', twr: 1.3, gnd: 1.6, file: 'edinburgh-atc.html', mins: 40, hour: '12' },
+  { k: 'katl', twr: 1.2, gnd: 1.6, file: 'atlanta-atc.html', mins: 40, hour: '16' },
   { k: 'bikf', twr: 1.2, gnd: 1.5, file: 'keflavik-atc.html', mins: 40, hour: '8', ai: true },   // the morning transatlantic bank: the AI works every seat
   { k: 'eham', twr: 1.0, gnd: 1.3, file: 'amsterdam-atc.html', mins: 40, hour: '11', ai: true },   // Schiphol's peak is too busy for the bot: the AI works every seat
   { k: 'lszh', twr: 1.2, gnd: 1.5, file: 'zurich-atc.html', mins: 40, hour: '10', ai: true },    // Zurich's hub waves: the AI works every seat

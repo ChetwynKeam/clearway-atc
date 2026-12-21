@@ -34,3 +34,10 @@ Approximations and gaps (be honest about these):
   (placeholder fixes I27R and F27R).
 - The charts are the 2014 cycle. No live flights or METAR feed (`katl/flights.json`, `katl/metar.txt`, the workflows and `api/flights.js` have no KATL
   entry yet), no typical-weather file, no website page (`page-katl`), airport card or Academy briefing, no screenshots, no hot-spot markers for HS 2 to 4.
+
+## Website page and live feed
+
+- `src/site.js` / `src/site.html`: route `katl`, airport card, weather scenario texts, exercise entry, the `page-katl` page, position briefing, and the Academy sections `a-*` (`data-apt="KATL"`).
+- Live feed: `katl/flights.json` (avionio ATL boards, refreshed by `flights.yml`), `katl/metar.txt` (refreshed by `metar.yml`; the committed one is a placeholder until the first run), `api/flights.js` entry `KATL`.
+- Screenshots (`shots/katl-*.jpg`) are produced by the `Website screenshots` workflow, which runs on a push that touches `tools/shots/`; until it has run the page images are missing.
+- Not done: career badge, home-page feature block.
