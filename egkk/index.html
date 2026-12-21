@@ -15297,12 +15297,14 @@ function amanPlan(list){
     const T = S.acs.filter(o => o.kind === 'ARR' && o.airborne && o.app && o.state !== 'MISSED' && o.state !== 'DIVERTING' && !o.handed && sameRwy(R, rwyOf(landRw(o)).id))
       .map(o => { let t; try { t = S.t + eta(o)*amanK(); } catch (e) { t = S.t; } return { ac: o, t, fixed: true }; }).sort((a, b) => a.t - b.t);
     const dg = depGapS(R), held = c.filter(x => x.ac.mode === 'HOLD').length;
+    // departures queueing at the holding points: they get every other slot, not every third, so the queue (and the aprons behind it) clears
+    const qd = S.acs.filter(o => o.kind === 'DEP' && o.ground && o.state === 'HOLDPT' && sameRwy(R, rwyOf(depRw(o)).id)).length;
     let run = (S.aiRun || {})[R.id] || 0, last = null, n = 0;
     for (const x of c) {
       const ac = x.ac;
       // a departure's gap ahead of this one (mixed mode): as holdGap gives them, every landing while the holds are quiet,
       // every second or third while they are busy
-      const mk = typeof mixOf === 'function' && mixOf(R), dep = dg > 0 && (mk ? mk === 'alt' : (held < 2 || run >= (held >= 4 ? 3 : 2)));   // (a mixed-mode spacing: mixmode.js)
+      const mk = typeof mixOf === 'function' && mixOf(R), dep = dg > 0 && (mk ? mk === 'alt' : (held < 2 || run >= (qd >= 3 ? 1 : held >= 4 ? 3 : 2)));   // (a mixed-mode spacing: mixmode.js)
       const before = s => Math.max(amanGap(s.ac, ac, R), dep ? dg : 0);
       let t0 = S.t + x.tMin;
       if (last) t0 = Math.max(t0, last.t + before(last));
@@ -15589,6 +15591,9 @@ function aiDeparture(ac){
     if (ac.aiLev && ac.alt < 5000) { ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 240) return; }
     // a hold ahead above it: kept on its level and on frequency until it is past (the next unit would climb it through)
     const st = stackAhead(ac); if (st) { ac.aiWhy = `staying below the hold, ${st.cs} above`; ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 600) return; }
+    // a hold on or near the way out: not handed on to a unit that will climb it through the stack; it stays under the hold (capped below)
+    // until it is past it
+    { const cp = depHoldCap(ac); if (cp != null) { ac.aiWhy = 'kept below a hold on its way out'; ac.aiNeedT = ac.aiNeedT || S.t; if (S.t - ac.aiNeedT < 900) return; } }
     return aiDo('DEP', ac, 'HO');
   }
   // a hold on or near its way out (Heathrow's Detling departures pass BIG): stopped a level under the lowest one there
@@ -15711,7 +15716,16 @@ function aiProbe(){
     } else if (ac.aiLev && S.t - ac.aiLev.t > 40) {
       // clear again: back down the published profile, or on with the climb (if that is clear too)
       if (ac.kind === 'ARR' && ac.app && ac.mode !== 'FINAL') { if (depUnder(ac)) ac.aiLev.t = S.t - 20; else { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, 'APP'); } }
-      else if (ac.kind === 'DEP') { const top = ac.reqClimb ? climbTop() : sidTop(ac); if (safeLevel(ac, [top]) != null && !stackAhead(ac)) { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, `C${Math.round(top/100)}`); } else ac.aiLev.t = S.t - 20; }
+      else if (ac.kind === 'DEP') {
+        // on with the climb: to its top level if that is clear, else to the highest level above it that is (a thousand feet at a time),
+        // rather than sitting at the level it was stopped at until the whole way up is clear
+        const top = ac.reqClimb ? climbTop() : sidTop(ac), base = Math.floor(ac.alt/1000)*1000, up = [];
+        for (let l = Math.floor(top/1000)*1000; l >= base + 1000; l -= 1000) up.push(l);
+        const lv = stackAhead(ac) ? null : safeLevel(ac, up);
+        if (lv != null && lv >= top - 50) { ac.aiLev = null; ac.aiWhy = ''; aiDo(s, ac, `C${Math.round(top/100)}`); }
+        else if (lv != null && lv > (ac.tgtAlt ?? ac.alt) + 400) { if (aiDo(s, ac, `A${Math.round(lv/100)}`)) { ac.aiLev.t = S.t - 20; ac.aiWhy = 'stepping up clear of traffic'; } }
+        else ac.aiLev.t = S.t - 20;
+      }
       else { ac.aiLev = null; ac.aiWhy = ''; }
     }
   }
