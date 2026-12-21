@@ -292,6 +292,7 @@ function fxRtoStep(ac, dt){
 // ── 6. typical weather from real reports ──────────────────
 // the airport's own climatology file: eggd-wx.js (EGGD_WXCLIM), lszh-wx.js (LSZH_WXCLIM) or ekch-wx.js (EKCH_WXCLIM)
 const FX_CLIM = typeof LSZH_WXCLIM !== 'undefined' && APT.icao === 'LSZH' ? LSZH_WXCLIM : typeof EKCH_WXCLIM !== 'undefined' && APT.icao === 'EKCH' ? EKCH_WXCLIM
+  : typeof BIKF_WXCLIM !== 'undefined' && APT.icao === 'BIKF' ? BIKF_WXCLIM
   : typeof EGGD_WXCLIM !== 'undefined' ? EGGD_WXCLIM : null;
 if (FX_CLIM && typeof WX_PRESETS !== 'undefined') {
   const pick = () => { const L = FX_CLIM.m[new Date().getUTCMonth()] || FX_CLIM.m[0]; return APT.icao + ' ' + L[Math.floor(Math.random()*L.length)]; };

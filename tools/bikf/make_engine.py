@@ -46,6 +46,9 @@ i = s.index("// the STAR designator for a landing runway"); j = s.index("const I
 s = s[:i] + "// the STAR of an entry for a landing runway (BIKF.STAR_OF: DEVUD5N for runway 01, DEVUD3K for 19 ...)\nconst starOf = (g, rw) => BIKF.STARS[((BIKF.STAR_OF[g] || BIKF.STAR_OF.DEVUD)[rw || S.rwy])];\n" + s[j:]
 sub("(starOf(g, rw) || {}).iaf || 'SOPUL'", "(starOf(g, rw) || {}).iaf || 'DEXON'")
 sub("const heavy = ac.perf && (ac.perf.wake === 'H' || ac.perf.wake === 'J'), P = cfgNow();\n  if (heavy && ['12', '30'].includes(D[0])) { const long = P.c.s.find(r => !['12', '30'].includes(r)); if (long && !rwyBanned(long, 'dep') && windOk(S.wx, long, 25)) return long; }\n", "")
+# the runway with the most headwind first (the table's first entry, 19, gets 4 kt of preference: the usual runway)
+sub("function bestPref(w = S.wx, M = modeNow(), T = tableOf(periodNow())){\n  for (const [L, m, single, strict] of [[T, M, false, true], [T, M, true, true], [T, M, false, false], [T, M, true, false]]) {\n    const c = L.find(c => prefOk(c, w, m, single, strict)); if (c) return { c, single }; }",
+    "const ranked = (L, w) => L.map((c, i) => [c, windComp(gustOf(w), crsOf(c.l[0])).headG + (i ? 0 : 4)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);\nfunction bestPref(w = S.wx, M = modeNow(), T = tableOf(periodNow())){\n  for (const [L, m, single, strict] of [[T, M, false, true], [T, M, true, true], [T, M, false, false], [T, M, true, false]]) {\n    const c = ranked(L, w).find(c => prefOk(c, w, m, single, strict)); if (c) return { c, single }; }")
 # stands
 sub("const AREA_OF = { A: 'civil', B: 'civil', C: 'civil', D: 'civil', E: 'civil', F: 'civil', H: 'civil', R: 'remote', G: 'east', CARGO: 'cargo' };",
     "const AREA_OF = { T: 'civil', W: 'remote', R: 'remote', E: 'east', M: 'cargo' };")
@@ -160,6 +163,7 @@ APT.vfrTypes = [
 ''' + s[j:]
 sub("APT.figView = v => { const c = EN(-1200, -800); v.cx = c[0]; v.cy = c[1]; v.scale = Math.min(W/(5200*M2NM), H/(4600*M2NM)); };", "APT.figView = v => { const c = EN(-300, 0); v.cx = c[0]; v.cy = c[1]; v.scale = Math.min(W/(5400*M2NM), H/(5400*M2NM)); };")
 sub("// the Academy's aerodrome figure: all three runways", "// the Academy's aerodrome figure: both runways")
+
 (root/'src/airports/bikf-engine.js').write_text(s)
 left = [m.group(0) for m in re.finditer(r'.{0,50}(EKCH|ekch|Copenhagen|22L|22R|04L|04R|SAS|Kastrup).{0,50}', s)]
 print(len(s.split('\n')), 'lines;', len(left), 'left:'); print('\n'.join(left))

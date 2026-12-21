@@ -106,9 +106,10 @@ function prefOk(c, w, M, single, strict = true){
 }
 // the preference the rules give: the first of the table in force that passes, in full, then with one runway each way;
 // then whatever restriction it breaks; at worst the one with the least crosswind and tailwind
+const ranked = (L, w) => L.map((c, i) => [c, windComp(gustOf(w), crsOf(c.l[0])).headG + (i ? 0 : 4)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 function bestPref(w = S.wx, M = modeNow(), T = tableOf(periodNow())){
   for (const [L, m, single, strict] of [[T, M, false, true], [T, M, true, true], [T, M, false, false], [T, M, true, false]]) {
-    const c = L.find(c => prefOk(c, w, m, single, strict)); if (c) return { c, single }; }
+    const c = ranked(L, w).find(c => prefOk(c, w, m, single, strict)); if (c) return { c, single }; }
   const bad = r => { const k = windComp(gustOf(w), crsOf(r)); return k.crossG - Math.min(0, k.headG)*3; };
   return { c: T.slice().sort((a, b) => Math.max(bad(a.l[0]), bad(a.s[0])) - Math.max(bad(b.l[0]), bad(b.s[0])))[0], single: true };
 }

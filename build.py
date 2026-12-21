@@ -80,7 +80,7 @@ AIRPORTS = {
                  geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
                  data=('EKCH', 'airports/ekch.js')),
     'BIKF': dict(title='Keflavik · Clearway ATC Simulator', desc='Clearway: air traffic control at Keflavik (BIKF), Iceland: two crossing runways, 01/19 and 10/28, one in use at a time, the RNAV STARs from DEVUD, NASBU, ASRUN, BASLU, BIRNA, ELDIS, GIRUG and INGAN to the ILS, the LUTER, OSKUM, PIXUM, RIMUM, DELES, RALOV and SORIR SIDs, the terminal, west and east aprons with their real stands, winter weather with de-icing at the stand and a real day of Icelandair, Wizz and transatlantic traffic.',
-                 geo='airports/bikf.geo.json', profile=['airports/bikf.js', 'airports/bikf-ground.js', 'airports/bikf-engine.js'], site=['airports/bikf-site.js'], artifact='keflavik-atc.html', page='bikf/index.html',
+                 geo='airports/bikf.geo.json', profile=['airports/bikf.js', 'airports/bikf-ground.js', 'airports/bikf-wx.js', 'airports/bikf-engine.js'], site=['airports/bikf-site.js'], artifact='keflavik-atc.html', page='bikf/index.html',
                  data=('BIKF', 'airports/bikf.js')),
 }
 # One website: the airport whose page is index.html hosts every page of the site (home, airports, every briefing, the
