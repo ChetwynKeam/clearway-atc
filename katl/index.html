@@ -7517,6 +7517,54 @@ function expectRwy(ac, rw, quiet){
   if (!quiet) { sys(`${ac.cs}: expects runway ${rw}, coordinated with ${NEXT_UNIT && NEXT_UNIT[ac.gate] ? NEXT_UNIT[ac.gate][0] : 'the previous sector'}.`); coord(`${ac.cs} will expect runway ${rw}`, 'AREA'); }
   return true;
 }
+// a push back is an arc, not a corner: the tail comes off the stand line and sweeps round onto the taxilane on a radius
+function pushArc(ac, pts){
+  const P = [[ac.x, ac.y], ...pts], out = [];
+  for (let i = 1; i < P.length - 1; i++) {
+    const a = out.length ? out[out.length-1] : P[0], b = P[i], c = P[i+1], ab = dist(...a, ...b), bc = dist(...b, ...c);
+    const T = Math.min(28*M2NM, ab*0.95, bc*0.65);
+    if (T < 3*M2NM) { out.push(b); continue; }
+    const p1 = [b[0] - (b[0]-a[0])/ab*T, b[1] - (b[1]-a[1])/ab*T], p2 = [b[0] + (c[0]-b[0])/bc*T, b[1] + (c[1]-b[1])/bc*T];
+    for (let k = 0; k <= 12; k++) { const t = k/12, u = 1 - t; out.push([u*u*p1[0] + 2*u*t*b[0] + t*t*p2[0], u*u*p1[1] + 2*u*t*b[1] + t*t*p2[1]]); }
+  }
+  out.push(P[P.length-1]);
+  return out;
+}
+// STAR <name>: an arrival is re-cleared onto another arrival route, one that comes in from the same side of the field.
+// Each entry gate has its own route; its STAR is named from the airport's table (the one whose fixes the route follows).
+let STAR_TABLE;
+function starName(g, key){
+  if (STAR_TABLE === undefined) { try { STAR_TABLE = new Function(`return typeof ${APT.icao} !== 'undefined' ? ${APT.icao}.STARS : null`)(); } catch (e) { STAR_TABLE = null; } }
+  const rt = ARR_ROUTE[g] && ARR_ROUTE[g][key]; if (!rt || !STAR_TABLE) return null;
+  let best = null, bn = 1;
+  for (const [k, st] of Object.entries(STAR_TABLE)) {
+    if (st.rwy && st.rwy !== key) continue;
+    let j = 0, n = 0; for (const p of st.pts) { const at = rt.indexOf(p[0], j); if (at >= 0) { n++; j = at + 1; } }
+    if (n > bn) { bn = n; best = st.name || k; }
+  }
+  return best;
+}
+const starKey = n => String(n).toUpperCase().replace(/\s+/g, '');
+function starChoices(ac){
+  if (ac.state !== 'PRE' && dist(ac.x, ac.y, ...RADAR_REF) < 25) return [];   // close in, it is off the arrival route and on its way to the runway
+  const key = arrKey(ac), side = g => brg(...RADAR_REF, ...ENTRY[g]), own = starName(ac.gate, key), seen = new Set([own]);
+  return Object.keys(ARR_ROUTE).filter(g => g !== ac.gate && ENTRY[g] && ENTRY[ac.gate] && Math.abs(angDiff(side(ac.gate), side(g))) <= 100)
+    .map(g => ({ g, name: starName(g, key) })).filter(c => c.name && !seen.has(c.name) && seen.add(c.name));
+}
+function giveStar(ac, name, quiet){
+  if (ac.app) { sys(`${ac.cs} is already cleared for its approach: it is past the arrival route.`, true); return null; }
+  const c = starChoices(ac).find(c => starKey(c.name) === starKey(name));
+  if (!c) { const L = starChoices(ac).map(c => c.name); sys(`${ac.cs}: no ${name} arrival from that side. ${L.length ? 'Choose ' + L.join(', ') + '.' : 'There is no other arrival route from there.'}`, true); return null; }
+  ac.gate = c.g;
+  // on its way already: it joins the new route at the nearest fix that doesn't take it back out
+  if (ac.state !== 'PRE' && ac.route && ac.route.length) {
+    const nr = ARR_ROUTE[c.g][arrKey(ac)], far = dist(ac.x, ac.y, ...RADAR_REF) + 3;
+    let j = 0, bd = Infinity; nr.forEach((id, i) => { const w = WP[id]; if (!w || dist(...w.p, ...RADAR_REF) > far) return; const d = dist(ac.x, ac.y, ...w.p); if (d < bd) { bd = d; j = i; } });
+    ac.route = nr.slice(j);
+  }
+  if (!quiet) { sys(`${ac.cs}: re-cleared via the ${c.name} arrival, coordinated with ${NEXT_UNIT && NEXT_UNIT[ac.gate] ? NEXT_UNIT[ac.gate][0] : 'the previous sector'}.`); coord(`${ac.cs} now via ${c.name}`, 'AREA'); }
+  return c.name;
+}
 function rbApply(ac, tok, reads){
   const kind = rbKind(tok), right = rbVal(tok); let wrong, text;
   if (kind === 'alt') {
@@ -7557,6 +7605,7 @@ function commandRun(str){
   if (toks.length === 1 && /^(REMOVE|DELETE|DEL)$/.test(toks[0])) { removeAc(ac); return; }   // works on any flight, yours or not
   if (outOfCtl(ac)) { sys(`${ac.cs} has been transferred to ${NEXT_UNIT[ac.gate][0]}: it is no longer under your control.`); return; }
   if (!aiCtx && aiOwns(ac)) takeOver(ac);   // an instruction to a flight the AI is working: you take it back
+  if (ac.state === 'PRE' && toks[0] === 'STAR' && toks.length > 1 && ac.kind === 'ARR') { if (!aiCtx) select(ac); giveStar(ac, toks.slice(1).join('')); renderSel(); return; }
   if (ac.state === 'PRE' && toks.length === 2 && toks[0] === 'EXP' && ac.kind === 'ARR') { if (!aiCtx) select(ac); expectRwy(ac, toks[1]); return; }
   if (ac.state === 'PRE') { if (!aiCtx) select(ac); sys(`${ac.cs} is not on your frequency yet: it calls ${APT.radar[0]} at ${ARR_ROUTE[ac.gate][arrKey(ac)][0] ? 'the boundary' : 'entry'}.`); return; }
   if (!aiCtx) select(ac);
@@ -7612,6 +7661,12 @@ function commandRun(str){
       if (ac.kind === 'DEP' && ac.need && ac.need.startsWith('Request')) ac.need = null;
       if (ac.diverting && id === ac.diverting) { ac.need = null; ac.state = 'DIVERTING'; }
       said.push(`proceed direct ${id}`); reads.push(`direct ${id}`);
+    } else if (t === 'STAR' && air && ac.kind === 'ARR') {
+      // two words ("NUGRA 2H") or one
+      const two = toks[i+2] && starChoices(ac).some(c => starKey(c.name) === starKey(toks[i+1] + toks[i+2]));
+      const nm = two ? toks[i+1] + toks[i+2] : toks[i+1]; if (!nm) continue; i += two ? 2 : 1;
+      const got = giveStar(ac, nm, true); if (!got) continue;
+      said.push(`cleared via the ${got} arrival`); reads.push(`${got} arrival`);
     } else if (t === 'EXP' && air && ac.kind === 'ARR') {
       // expect a runway: the approach to plan for, before it is cleared for it. The crew replans its route onto it.
       const rw = toks[i+1]; if (!rw || !expectRwy(ac, rw, true)) continue; i++;
@@ -7702,7 +7757,7 @@ function commandRun(str){
       // pushed back off the stand first, where it is on one; then towed along its route at a tug's pace
       const tow = onDone => {
         const pts = raw ? raw.map((p, k) => { const q = [p[0], p[1]]; if (k) q.tight = true; return q; }) : plan.pts, o = raw ? {} : { inR: plan.inR };
-        if (plan && plan.push) { ac.towNext = plan.pts; setPath(ac, plan.push, 3, ['towOn', { pts, done: onDone, o }], { reverse: true }); } else setPath(ac, pts, TOW_KT, onDone, o);
+        if (plan && plan.push) { ac.towNext = plan.pts; setPath(ac, pushArc(ac, plan.push), 3, ['towOn', { pts, done: onDone, o }], { reverse: true }); } else setPath(ac, pts, TOW_KT, onDone, o);
       };
       if (hold) tow(['towHeld', { hold, H }]);
       else tow(['towIn', { to, was: ac.towWas, then: ac.tow.then }]);
@@ -7745,7 +7800,7 @@ function commandRun(str){
       const dir = pushDir(ac, toks[i+1]); if (dir) i++;
       { const why = typeof blkPushCheck === 'function' && blkPushCheck(ac, dir || pushFace(ac)); if (why) { sys(why, true); continue; } }   // something parked in the way (standblock.js)
       const face = dir || pushFace(ac); ac.state = 'PUSH'; ac.need = null; ac.face = face; ac.sid = sidName(ac.gate, depRw(ac), ac);
-      ac.pushPts = pushPath(ac, face);
+      ac.pushPts = pushArc(ac, pushPath(ac, face));
       setPath(ac, ac.pushPts, 3, ['pushed'], { reverse: true });
       const dn = AP[ac.d] ? AP[ac.d][2] : ac.d;
       if (ac.clrd && !clrNow) { said.push(`start-up and push back approved, facing ${faceSay(ac, face)}, ${PH.altim()}`); reads.push(`start and push approved, facing ${faceSay(ac, face)}, ${PH.altim()}`); }
@@ -8628,7 +8683,11 @@ function stepGround(ac, dt){
     };
     if (v <= 0) { ac.tw = 0; }
     else if (ac.path.reverse) {   // pushed by the tug: straight back along the push line
-      const b = brg(ac.x, ac.y, ...tgt); ac.hdg = norm(ac.hdg + clamp(angDiff(ac.hdg, norm(b+180)), -25*dt, 25*dt));
+      // (the way the leg runs, not the bearing to the next point: that swings wildly in the last few centimetres of each)
+      const from = ac.path.prev || [ac.x, ac.y], b = dist(...from, ...tgt) > 0.5/1852 ? brg(...from, ...tgt) : d > 0.5/1852 ? brg(ac.x, ac.y, ...tgt) : norm(ac.hdg + 180);
+      // eased into the next leg's direction along the way, so an arc of short legs turns smoothly instead of in steps
+      const nx = ac.path.pts[1], turn = nx ? angDiff(b, brg(...tgt, ...nx)) : 0, frac = clamp(dist(...from, ac.x, ac.y)/Math.max(1e-9, dist(...from, ...tgt)), 0, 1);
+      ac.hdg = norm(ac.hdg + clamp(angDiff(ac.hdg, norm(b + (Math.abs(turn) < 40 ? turn*frac : 0) + 180)), -12*dt, 12*dt));
       if (d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } else { ac.x += (tgt[0]-ac.x)/d*mv; ac.y += (tgt[1]-ac.y)/d*mv; }
     } else {
       // steered like a nosewheel: it rolls along its heading, turning no tighter than its radius allows, and starts each
@@ -9397,36 +9456,18 @@ function drawAirport(){
 const AC_MIN_PX = 11;
 // the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
 // corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
-// Taxiing like a real aircraft: the nose wheel is steered along the line and the main wheels follow it, so the body swings
-// round the main gear and the tail sweeps wide on a tight turn. The sim steers the aircraft's reference point; here
-// that point stands in for the nose wheel (a little ahead of centre) and the main gear is pulled along behind it at a
-// fixed wheelbase. The drawn heading is the direction from the main gear to the nose wheel. Drawing only: the sim is unchanged.
-function taxiPose(ac){
-  const P = ac.perf, len = (P && P.len || 40) * M2NM, Lw = 0.43 * len, h = ac.hdg * D2R, ux = Math.sin(h), uy = Math.cos(h);
-  const nx = ac.x + ux * 0.38 * len, ny = ac.y + uy * 0.38 * len;
-  let m = ac._tp;
-  const reset = () => { ac._tp = { nx, ny, gx: nx - ux * Lw, gy: ny - uy * Lw }; return null; };
-  if (!ac.ground || ac.airborne || (ac.gs || 0) < 0.3 || !m) return reset();
-  const mx = nx - m.nx, my = ny - m.ny;
-  if (mx * ux + my * uy < 0 || Math.hypot(mx, my) > len) return reset();   // reversing (push back, tug) or jumped
-  const dx = nx - m.gx, dy = ny - m.gy, d = Math.hypot(dx, dy) || 1e-9;
-  m.gx = nx - dx / d * Lw; m.gy = ny - dy / d * Lw; m.nx = nx; m.ny = ny;
-  const bx = nx - m.gx, by = ny - m.gy, hd = norm(Math.atan2(bx, by) * R2D);
-  if (Math.abs(angDiff(hd, ac.hdg)) > 60) return reset();
-  const bl = Math.hypot(bx, by) || 1e-9, c = 0.05 * len;
-  return { h: hd, dx: m.gx + bx / bl * c - ac.x, dy: m.gy + by / bl * c - ac.y };
-}
+// The heading an aircraft is drawn along: on the move, the body heading from the sim's main gear (ac.bh: the nose wheel
+// follows the line, the main wheels trail inside the turn), eased a little so it never steps.
 function drawnHdg(ac){
-  { const tp = taxiPose(ac); if (tp) { ac.dh = tp.h; ac.dhT = performance.now(); ac._tpv = tp; return tp.h; } ac._tpv = null; }
-  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
+  const h = bodyHdg(ac);
+  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = h; return h; }
   const now = performance.now();
-  if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
-  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, ac.hdg)*(1 - Math.exp(-dt/0.3))); ac.dhT = now; }
+  if (ac.dh == null || Math.abs(angDiff(ac.dh, h)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = h; ac.dhT = now; return h; }
+  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, h)*(1 - Math.exp(-dt/0.2))); ac.dhT = now; }
   return ac.dh;
 }
 function silhouette(ac, X, Y, mpx, col, shadow){
   const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
-  if (ac._tpv && mpx > 0) { X += ac._tpv.dx / M2NM * mpx; Y -= ac._tpv.dy / M2NM * mpx; }
   drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
@@ -9770,7 +9811,7 @@ function renderSel(){
     el.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => cycleSel(+b.dataset.nav));
     const r = el.querySelector('[data-rm]'); if (r) { r.classList.add('rm-end'); el.appendChild(r); }   // away from the flight buttons, the way back to the map and the strips
     if (r) r.onclick = () => { if (performance.now() - selStamp < 900) return; if (confirm(`Remove ${ac.cs} from the session? Use this if it is stuck: its stand and anything it was blocking are freed.`)) command(ac.cs + ' REMOVE'); }; };
-  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div>${ac.kind === 'ARR' ? `<div class="btns"><span class="lbl">Expect</span>${(APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, r, true, landRw(ac)===r?'on':'')).join('')}</div>` : ''}<p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); el.querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => command(ac.cs + ' ' + bt.dataset.c)); return; }
+  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div>${ac.kind === 'ARR' ? `<div class="btns"><span class="lbl">Expect</span>${(APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, r, true, landRw(ac)===r?'on':'')).join('')}</div>` : ''}${ac.kind === 'ARR' && starChoices(ac).length ? `<div class="btns"><span class="lbl">Arrival: ${starName(ac.gate, arrKey(ac)) || '–'}. Re-clear via</span>${starChoices(ac).map(c => b('STAR '+starKey(c.name), c.name)).join('')}</div>` : ''}<p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); el.querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => command(ac.cs + ' ' + bt.dataset.c)); return; }
   if (air) {
     html += `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft ${ac.vs > 300 ? ICON.up : ac.vs < -300 ? ICON.dn : ''}→ ${ac.mode === 'FINAL' ? (ac.appId ? finOf(ac).short : APT.appShort) + ' profile' : (ac.tgtAlt ?? '–') + (ac.via && ac.app ? ' via procedure' : '')}</span><span>HDG <b>${hdg3(ac.hdg)}</b></span><span>IAS <b>${Math.round(ac.ias)}</b></span><span>GS <b>${Math.round(ac.gs)}</b></span></div>
     ${ac.route.length || ac.mode === 'HOLD' || ac.onSid ? `<div class="meta">${ac.onSid ? ac.sid + ' departure, initial turn, then ' + exitRouteOf(ac).join(' › ') : ac.route.length ? 'Route '+ac.route.filter(k => !WP[k].hide).join(' › ') : ''}${ac.mode === 'HOLD' ? 'Holding at '+ac.hold.name : ''}</div>` : ''}
@@ -9781,6 +9822,7 @@ function renderSel(){
     // the exit to vacate by after landing, once it is cleared for an approach: only those it can still make
     if (ac.kind === 'ARR' && ac.app && !['MISSED', 'DIVERTING'].includes(ac.state)) { const ch = vacChoices(ac); if (ac.reqExit && !ch.includes(ac.reqExit)) ch.unshift(ac.reqExit);
       html += ch.map(h => b('VAC '+h, vacLabel(ac, h), true, ac.reqExit === h ? 'on' : '')).join(''); }
+    if (ac.kind === 'ARR' && !ac.app) html += starChoices(ac).map(c => b('STAR '+starKey(c.name), 'Via '+c.name)).join('');
     if (ac.kind === 'ARR' && !ac.app) html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, 'Expect '+r, true, landRw(ac)===r?'on':'')).join('');
     if (ac.kind === 'ARR') html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('APP '+r, APT.appShort+' '+r, true, landRw(ac)===r?'on':'')).join('') + (APT.rnp ? APT.rnpButtons(S.rwy).map(([c, l]) => b(c, l, true, ac.need === 'Request RNP approach' ? 'go' : '')).join('') : '') + b('HO','To Tower', ac.freq !== 'TWR') + b('CTL','Cleared to land', true, 'go') + b('GA','Go around', true, 'danger') + b('HOLD','Hold');
     else html += b('HO', ac.freq === 'TWR' ? `To ${(APT.depRadar || APT.radar)[0].split(' ').pop()} ${(APT.depRadar || APT.radar)[1]}` : `To ${NEXT_UNIT[ac.gate][0].split(' ')[0]} ${NEXT_UNIT[ac.gate][1]}`, true, 'go') + b('DCT '+exitRouteOf(ac)[0], 'Direct '+exitRouteOf(ac)[0]) + b('A'+APT.climbFL, 'Climb FL'+APT.climbFL);
@@ -12059,10 +12101,21 @@ function taEnd(ac){
 
 // ── the tug: at the nose when it pushes or tows (it comes to the stand a few minutes before, and leaves after)
 const TUG_STATES = new Set(['PUSH', 'PULL', 'TOW']);
+// The tug is not welded to the aircraft: it sits ahead of the nose wheel on its towbar and steers. Pulling, it leads the
+// way the nose wheel goes; pushing, it swings out the opposite way to turn the aircraft (never more than 65 degrees).
 function tugPose(ac){
   const P = ac.perf, M = acMid(ac), h = bodyHdg(ac), towing = ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign;
-  const f = P.len/2 + 2.2 + VTYPES.tug.len/2;
-  return { p: [M[0] + Math.sin(h*D2R)*f*VM, M[1] + Math.cos(h*D2R)*f*VM], h: towing ? h : norm(h + 180) };
+  const lead = P.len*0.33, L = P.len/2 - lead + 2.2 + VTYPES.tug.len/2;
+  const ng = [M[0] + Math.sin(h*D2R)*lead*VM, M[1] + Math.cos(h*D2R)*lead*VM];
+  const T = ac.tugT || (ac.tugT = { ng, a: 0 });
+  const moved = dist(...T.ng, ...ng)/VM;
+  if (moved > 30) { T.ng = ng; T.a = 0; }
+  else if (moved > 0.4) {
+    let dir = brg(...T.ng, ...ng); if (Math.abs(angDiff(h, dir)) > 90) dir = norm(dir + 180);   // backwards: the towbar points the other way
+    T.a += (clamp(angDiff(h, dir)*1.5, -65, 65) - T.a)*Math.min(1, moved/3); T.ng = ng;
+  } else if (!ac.path) T.a *= 0.9;
+  const th = norm(h + T.a);
+  return { p: [ng[0] + Math.sin(th*D2R)*L*VM, ng[1] + Math.cos(th*D2R)*L*VM], h: towing ? th : norm(th + 180) };
 }
 function stepTugs(){
   for (const ac of S.acs) {
@@ -12077,7 +12130,7 @@ function stepTugs(){
       }
       const pose = tugPose(ac); v.attached = true; v.x = pose.p[0]; v.y = pose.p[1]; v.hdg = pose.h; v.v = ac.gs || 0; v.pts = []; v.parked = false;
     } else if (v) {
-      ac.tugV = null; v.attached = false; v.ac = null;
+      ac.tugV = null; v.attached = false; v.ac = null; ac.tugT = null;
       // the towbar off and the headset in: it backs away and drives off
       if (!v.gone) { v.hdg = norm(v.hdg + 180); if (!nextTow(v)) sendHome(v, rnd(15, 30)); }
     }
@@ -12255,9 +12308,10 @@ function driveStep(v, dt){
   const acc = top >= v.v ? 2.4 : 5; v.v = top >= v.v ? Math.min(top, v.v + acc*dt) : Math.max(top, v.v - acc*dt);
   const mv = v.v*0.5144*dt*VM;
   if (mv <= 0) return;
-  const want = brg(v.x, v.y, ...tgt), rate = Math.max(30, v.v*0.5144/6*R2D);
+  // a vehicle turns as fast as it rolls (about a 6 m turning circle), not on the spot
+  const want = brg(v.x, v.y, ...tgt), rate = Math.max(12, v.v*0.5144/6*R2D);
   v.hdg = norm(v.hdg + clamp(angDiff(v.hdg, want), -rate*dt, rate*dt));
-  if (d <= mv || (d < 3*VM && Math.abs(angDiff(v.hdg, want)) > 100)) { v.x = tgt[0]; v.y = tgt[1]; if (tgt.stop && !tgt.stop.ok) { v.v = 0; vehAsk(v, tgt.stop); return; } v.pts.shift(); if (!v.pts.length && v.endH != null && !v.home) v.hdg = v.endH; if (tgt.cb) for (const [k, a] of tgt.cb) VEH_AT[k](v, a); }
+  if (d <= mv || (d < 7*VM && Math.abs(angDiff(v.hdg, want)) > 70)) { v.x = tgt[0]; v.y = tgt[1]; if (tgt.stop && !tgt.stop.ok) { v.v = 0; vehAsk(v, tgt.stop); return; } v.pts.shift(); if (!v.pts.length && v.endH != null && !v.home) v.hdg = v.endH; if (tgt.cb) for (const [k, a] of tgt.cb) VEH_AT[k](v, a); }
   else { v.x += Math.sin(v.hdg*D2R)*mv; v.y += Math.cos(v.hdg*D2R)*mv; }
   if (v.T.carts) { const t = v.trail, p = t[0]; if (!p || dist(...p, v.x, v.y) > 0.8*VM) { t.unshift([v.x, v.y]); if (t.length > 40) t.pop(); } }
 }

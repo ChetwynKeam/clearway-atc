@@ -540,36 +540,18 @@ function drawAirport(){
 const AC_MIN_PX = 11;
 // the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
 // corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
-// Taxiing like a real aircraft: the nose wheel is steered along the line and the main wheels follow it, so the body swings
-// round the main gear and the tail sweeps wide on a tight turn. The sim steers the aircraft's reference point; here
-// that point stands in for the nose wheel (a little ahead of centre) and the main gear is pulled along behind it at a
-// fixed wheelbase. The drawn heading is the direction from the main gear to the nose wheel. Drawing only: the sim is unchanged.
-function taxiPose(ac){
-  const P = ac.perf, len = (P && P.len || 40) * M2NM, Lw = 0.43 * len, h = ac.hdg * D2R, ux = Math.sin(h), uy = Math.cos(h);
-  const nx = ac.x + ux * 0.38 * len, ny = ac.y + uy * 0.38 * len;
-  let m = ac._tp;
-  const reset = () => { ac._tp = { nx, ny, gx: nx - ux * Lw, gy: ny - uy * Lw }; return null; };
-  if (!ac.ground || ac.airborne || (ac.gs || 0) < 0.3 || !m) return reset();
-  const mx = nx - m.nx, my = ny - m.ny;
-  if (mx * ux + my * uy < 0 || Math.hypot(mx, my) > len) return reset();   // reversing (push back, tug) or jumped
-  const dx = nx - m.gx, dy = ny - m.gy, d = Math.hypot(dx, dy) || 1e-9;
-  m.gx = nx - dx / d * Lw; m.gy = ny - dy / d * Lw; m.nx = nx; m.ny = ny;
-  const bx = nx - m.gx, by = ny - m.gy, hd = norm(Math.atan2(bx, by) * R2D);
-  if (Math.abs(angDiff(hd, ac.hdg)) > 60) return reset();
-  const bl = Math.hypot(bx, by) || 1e-9, c = 0.05 * len;
-  return { h: hd, dx: m.gx + bx / bl * c - ac.x, dy: m.gy + by / bl * c - ac.y };
-}
+// The heading an aircraft is drawn along: on the move, the body heading from the sim's main gear (ac.bh: the nose wheel
+// follows the line, the main wheels trail inside the turn), eased a little so it never steps.
 function drawnHdg(ac){
-  { const tp = taxiPose(ac); if (tp) { ac.dh = tp.h; ac.dhT = performance.now(); ac._tpv = tp; return tp.h; } ac._tpv = null; }
-  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
+  const h = bodyHdg(ac);
+  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = h; return h; }
   const now = performance.now();
-  if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
-  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, ac.hdg)*(1 - Math.exp(-dt/0.3))); ac.dhT = now; }
+  if (ac.dh == null || Math.abs(angDiff(ac.dh, h)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = h; ac.dhT = now; return h; }
+  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, h)*(1 - Math.exp(-dt/0.2))); ac.dhT = now; }
   return ac.dh;
 }
 function silhouette(ac, X, Y, mpx, col, shadow){
   const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
-  if (ac._tpv && mpx > 0) { X += ac._tpv.dx / M2NM * mpx; Y -= ac._tpv.dy / M2NM * mpx; }
   drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
@@ -913,7 +895,7 @@ function renderSel(){
     el.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => cycleSel(+b.dataset.nav));
     const r = el.querySelector('[data-rm]'); if (r) { r.classList.add('rm-end'); el.appendChild(r); }   // away from the flight buttons, the way back to the map and the strips
     if (r) r.onclick = () => { if (performance.now() - selStamp < 900) return; if (confirm(`Remove ${ac.cs} from the session? Use this if it is stuck: its stand and anything it was blocking are freed.`)) command(ac.cs + ' REMOVE'); }; };
-  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div>${ac.kind === 'ARR' ? `<div class="btns"><span class="lbl">Expect</span>${(APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, r, true, landRw(ac)===r?'on':'')).join('')}</div>` : ''}<p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); el.querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => command(ac.cs + ' ' + bt.dataset.c)); return; }
+  if (ac.state === 'PRE') { el.innerHTML = html + `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft</span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${Math.round(Math.hypot(ac.x-RADAR_REF[0], ac.y-RADAR_REF[1]))}</b> NM</span></div>${ac.kind === 'ARR' ? `<div class="btns"><span class="lbl">Expect</span>${(APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, r, true, landRw(ac)===r?'on':'')).join('')}</div>` : ''}${ac.kind === 'ARR' && starChoices(ac).length ? `<div class="btns"><span class="lbl">Arrival: ${starName(ac.gate, arrKey(ac)) || '–'}. Re-clear via</span>${starChoices(ac).map(c => b('STAR '+starKey(c.name), c.name)).join('')}</div>` : ''}<p class="empty">Not on your frequency yet. It is still with the previous sector and ${ac.slotHold ? 'is holding outside your airspace until you release it on the Flights board' : `calls ${APT.radar[0]} at the boundary, about ${Math.max(1, Math.round((ac.preAt - S.t)/60))} min from now`}.</p>`; wireRm(); el.querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => command(ac.cs + ' ' + bt.dataset.c)); return; }
   if (air) {
     html += `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft ${ac.vs > 300 ? ICON.up : ac.vs < -300 ? ICON.dn : ''}→ ${ac.mode === 'FINAL' ? (ac.appId ? finOf(ac).short : APT.appShort) + ' profile' : (ac.tgtAlt ?? '–') + (ac.via && ac.app ? ' via procedure' : '')}</span><span>HDG <b>${hdg3(ac.hdg)}</b></span><span>IAS <b>${Math.round(ac.ias)}</b></span><span>GS <b>${Math.round(ac.gs)}</b></span></div>
     ${ac.route.length || ac.mode === 'HOLD' || ac.onSid ? `<div class="meta">${ac.onSid ? ac.sid + ' departure, initial turn, then ' + exitRouteOf(ac).join(' › ') : ac.route.length ? 'Route '+ac.route.filter(k => !WP[k].hide).join(' › ') : ''}${ac.mode === 'HOLD' ? 'Holding at '+ac.hold.name : ''}</div>` : ''}
@@ -924,6 +906,7 @@ function renderSel(){
     // the exit to vacate by after landing, once it is cleared for an approach: only those it can still make
     if (ac.kind === 'ARR' && ac.app && !['MISSED', 'DIVERTING'].includes(ac.state)) { const ch = vacChoices(ac); if (ac.reqExit && !ch.includes(ac.reqExit)) ch.unshift(ac.reqExit);
       html += ch.map(h => b('VAC '+h, vacLabel(ac, h), true, ac.reqExit === h ? 'on' : '')).join(''); }
+    if (ac.kind === 'ARR' && !ac.app) html += starChoices(ac).map(c => b('STAR '+starKey(c.name), 'Via '+c.name)).join('');
     if (ac.kind === 'ARR' && !ac.app) html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('EXP '+r, 'Expect '+r, true, landRw(ac)===r?'on':'')).join('');
     if (ac.kind === 'ARR') html += (APT.appRwys ? APT.appRwys() : [RW_HI, RW_LO]).map(r => b('APP '+r, APT.appShort+' '+r, true, landRw(ac)===r?'on':'')).join('') + (APT.rnp ? APT.rnpButtons(S.rwy).map(([c, l]) => b(c, l, true, ac.need === 'Request RNP approach' ? 'go' : '')).join('') : '') + b('HO','To Tower', ac.freq !== 'TWR') + b('CTL','Cleared to land', true, 'go') + b('GA','Go around', true, 'danger') + b('HOLD','Hold');
     else html += b('HO', ac.freq === 'TWR' ? `To ${(APT.depRadar || APT.radar)[0].split(' ').pop()} ${(APT.depRadar || APT.radar)[1]}` : `To ${NEXT_UNIT[ac.gate][0].split(' ')[0]} ${NEXT_UNIT[ac.gate][1]}`, true, 'go') + b('DCT '+exitRouteOf(ac)[0], 'Direct '+exitRouteOf(ac)[0]) + b('A'+APT.climbFL, 'Climb FL'+APT.climbFL);

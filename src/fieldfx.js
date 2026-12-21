@@ -333,6 +333,7 @@ function fxSuggest(){
     return out.slice(0, 10); }
   if (ac.fxGA && ac.kind === 'ARR' && prev === undefined) add('TAXI', 'to the southside');
   if (ac.kind === 'ARR' && air && !ac.app) add('EXP', 'expect a runway');
+  if (ac.kind === 'ARR' && air && !ac.app && typeof starChoices === 'function') starChoices(ac).forEach(c => add('STAR ' + starKey(c.name), 're-clear via ' + c.name));
   add('RBC', 'readback correct'); add('RC', 'radio check: five by five'); add('NORB', 'no readback required'); add('RB', 'readbacks required again');
   if (!air) {
     if (st === 'PARKED' && ac.kind === 'DEP' && ac.need === 'Request clearance') { add('CLR', 'IFR clearance as suggested'); add('CLR A50', 'amend initial climb'); add('CLR SQK 4521', 'amend squawk'); }
