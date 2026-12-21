@@ -54,13 +54,12 @@ text pages, which are not among the charts, would name the stands or areas used)
   runway for landings and take-offs. The AIP AD 2.x text (runway-use rules, noise, capacity) was not among the charts.
 - The ILS intermediate (CI) and final approach (CF) fixes are placed on the extended centrelines at 10 NM and the chart's D5.x.
 - The holds at the STAR entry fixes: inbound track = the STAR's leg course, right turns, FL160-FL300, 230 kt.
-- Take-off run available from intersections (S-1/S-2 for 01 is 1,980 m on the ADC table) is not yet in `bikf_ground.py`:
-  intersection departures are not offered.
-- Elevations: 01 135 ft, 19 170 ft (read from the ADC labels); `make_ground_script.py` still has 116/169 for the runway frames.
+- Intersection take-off: only the one on the chart's table, 01 from S-1 (S1E/S1W) with 1,980 m; the rest of the AD 2.x take-off distances are unknown.
+- Elevations: 01 116 ft, 19 169 ft (the thresholds on the ADC); 135 ft on the chart is not a threshold.
 
 ## Not done
 
-- IHPs, intersection take-offs, the Academy checklist sections of `site.html` (the airport page and briefing are there), screenshots
+- IHPs (the chart gives no intermediate holding positions), the Academy checklist sections of `site.html` (the airport page and briefing are there), screenshots
   with the street map (those in `shots/` were taken without map tiles; the `Website screenshots` workflow re-takes them).
 - Pad-mode de-icing (above).
 

@@ -63,7 +63,7 @@ _waysof''')
 # Copenhagen-only: the stands' G prefix for numbers, its take-off table, the B4/C stop-bar stretches, the de-icing lanes
 sub("('G' if r.strip().isdigit() else '') + ", "")
 cut("INTX = {'22R'", "# 04L from A10", "") if False else None
-i = s.index("INTX = {'22R'"); j = s.index("\n", s.index("('30', 'G1'): 2365}", i)); s = s[:i] + "INTX = {}\nTORA = {}" + s[j:]
+i = s.index("INTX = {'22R'"); j = s.index("\n", s.index("('30', 'G1'): 2365}", i)); s = s[:i] + "INTX = {'01': ['S1E', 'S1W']}\nTORA = {('01', 'S1E'): 1980, ('01', 'S1W'): 1980}" + s[j:]
 cut("# the rapid exit B4 meets C at the 04R/22L edge", "print('crossings'", "")
 cut("# ── between the stop bars of B4 and C", "# ── waiting places off", "_gone = []\n")
 cut("# ── waiting places off the through taxiways", "out = {'runways'", "")

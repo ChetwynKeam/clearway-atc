@@ -941,8 +941,8 @@ print('crossings redrawn', len(xs))
 # 2,800 m), K2 (2,695 m), K3 (2,485 m: the noise rule's take-off point for jets by day), D (1,800 m); 30 from G1 (2,365 m)
 # (V2 is left out of the game's intersections: its stop bar shares its node with the I crossing of 22L, and a queue there
 # would block the crossing)
-INTX = {}
-TORA = {}
+INTX = {'01': ['S1E', 'S1W']}
+TORA = {('01', 'S1E'): 1980, ('01', 'S1W'): 1980}
 # K3 is the runway 12 take-off point the noise rules name (10-1P8): its link turns both ways onto 12/30
 for k, h in holds.items():
     if k.split('~')[0] == 'K3' and '12' not in h[5].split(','): h[5] = ','.join(sorted(set(h[5].split(',')) | {'12', '30'}))

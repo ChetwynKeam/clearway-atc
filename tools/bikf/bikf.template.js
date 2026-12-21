@@ -24,7 +24,7 @@ const BIKF = (() => {
 
   // ── runways (AD 2 BIKF 2-1): thresholds at the pavement ends; elevations (ft) from the chart
   const RWY = {
-    elev: { '01': 135, '19': 170, '10': 109, '28': 169 },
+    elev: { '01': 116, '19': 169, '10': 109, '28': 169 },
     names: { '0119': 'runway 01/19', '1028': 'runway 10/28' },
     land: ['01', '19', '10', '28'], dep: ['01', '19', '10', '28'], var: VAR
   };
