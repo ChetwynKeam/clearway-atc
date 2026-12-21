@@ -168,7 +168,9 @@ const BIKF = (() => {
   const ALTERNATES = [['Akureyri', 'BIAR', 'DEVUD'], ['Egilsstaðir', 'BIEG', 'NASBU'], ['Reykjavík', 'BIRK', 'ELDIS'], ['Glasgow', 'EGPF', 'ASRUN']];
 
   // ── de-icing: BIKF has no de-icing pad on the charts (AD 2 BIKF 2-1 to 2-7): aircraft are de-iced at the stand before push-back
-  const DEICE = { mode: 'stand', pads: [], standAreas: ['T', 'W', 'R', 'E'] };
+  // Winter de-icing at pads: the four 80 m stands on the west apron's southern row (52, 54, 56, 58), nearest the runway-10/28 holds, are
+  // kept free of parked aircraft and used as de-icing pads (the AIP charts show no marked pad: this is an assumed use of the remote apron).
+  const DEICE = { mode: 'pad', padStands: ['52', '54', '56', '58'], standAreas: ['T', 'W', 'R', 'E'] };
 
   return {
     icao: 'BIKF', iata: 'KEF', name: 'Keflavik', city: 'Reykjavik', country: 'Iceland', arp: P(63 + 59/60 + 6/3600, -(22 + 36/60 + 20/3600)), elev: 170,
