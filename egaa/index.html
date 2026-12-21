@@ -8473,7 +8473,8 @@ function viaAlt(ac){
   return ceil === Infinity ? null : Math.max(floor === -Infinity ? 0 : Math.min(floor, ac.alt), ceil);
 }
 
-let TAXI_ALPHA = window.__TA ?? 8, TAXI_K = window.__TK ?? 6, TAXI_LEAD = window.__TL ?? 1.2;
+let TAXI_LOOK = window.__TO ?? 0.28;
+let TAXI_ALPHA = window.__TA ?? 20, TAXI_K = window.__TK ?? 8, TAXI_LEAD = window.__TL ?? 0.3;
 function step(dt){
   S.t += dt;
   if (typeof recStep === 'function') recStep();
@@ -9015,7 +9016,7 @@ function stepGround(ac, dt){
       // steer for a point a little way ahead along the route (about two thirds of a turn radius), not the next point
       // itself: on a curve drawn as many short legs it then follows the curve instead of weaving across it
       // past the end it looks on along the last leg, so the aircraft finishes lined up with it
-      const aim = (() => { let rem = Math.max(6, R*0.65)/1852, from = [ac.x, ac.y], back = ac.path.prev || from;
+      const aim = (() => { let rem = Math.max(4, R*TAXI_LOOK)/1852, from = [ac.x, ac.y], back = ac.path.prev || from;
         for (const p of ac.path.pts) { const sg = dist(...from, ...p); if (sg >= rem) return [from[0] + (p[0]-from[0])*rem/sg, from[1] + (p[1]-from[1])*rem/sg]; rem -= sg; from = p; }
         const P = ac.path.pts, a = P.length > 1 ? P[P.length-2] : back, L = dist(...a, ...from);
         return L > 1e-6 ? [from[0] + (from[0]-a[0])/L*rem, from[1] + (from[1]-a[1])/L*rem] : from; })();
