@@ -8,7 +8,7 @@ EGGD: dist/eggd/index.html and dist/bristol-atc.html; LSGG: dist/lsgg/index.html
 EIDW: dist/eidw/index.html and dist/dublin-atc.html; OMDB: dist/omdb/index.html and dist/dubai-atc.html;
 EGPH: dist/egph/index.html and dist/edinburgh-atc.html; EHAM: dist/eham/index.html and dist/amsterdam-atc.html;
 EGNT: dist/egnt/index.html and dist/newcastle-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
-EKCH: dist/ekch/index.html and dist/copenhagen-atc.html."""
+EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html."""
 import pathlib
 root = pathlib.Path(__file__).parent
 src = root/'src'
@@ -79,6 +79,9 @@ AIRPORTS = {
     'EKCH': dict(title='Copenhagen · Clearway ATC Simulator', desc='Clearway: air traffic control at Copenhagen Kastrup (EKCH): the staggered parallels 04L/22R and 04R/22L and the crossing 12/30, the preferential runway system with dependent parallel approaches in SAS\'s banks, the ERNOV, MONAK, TESPI, TUDLO and TIDVU arrivals, twelve SID exits off every runway, Piers A to F with their real stands and a real day of SAS hub traffic.',
                  geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
                  data=('EKCH', 'airports/ekch.js')),
+    'BIKF': dict(title='Keflavik · Clearway ATC Simulator', desc='Clearway: air traffic control at Keflavik (BIKF), Iceland: two crossing runways, 01/19 and 10/28, one in use at a time, the RNAV STARs from DEVUD, NASBU, ASRUN, BASLU, BIRNA, ELDIS, GIRUG and INGAN to the ILS, the LUTER, OSKUM, PIXUM, RIMUM, DELES, RALOV and SORIR SIDs, the terminal, west and east aprons with their real stands, winter weather with de-icing at the stand and a real day of Icelandair, Wizz and transatlantic traffic.',
+                 geo='airports/bikf.geo.json', profile=['airports/bikf.js', 'airports/bikf-ground.js', 'airports/bikf-engine.js'], site=['airports/bikf-site.js'], artifact='keflavik-atc.html', page='bikf/index.html',
+                 data=('BIKF', 'airports/bikf.js')),
 }
 # One website: the airport whose page is index.html hosts every page of the site (home, airports, every briefing, the
 # whole Academy, Career). The other airports' pages only run their simulator (#sim, #ex/<key>, #wx/<preset>, #live)
