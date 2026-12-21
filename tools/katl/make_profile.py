@@ -109,10 +109,10 @@ const KATL = (() => {{
   }};
   // the four corner posts: the STAR an arrival flies, where the simulator picks it up, the departure exit (the SID's direction) and the Atlanta Center sector
   const DIR = {{
-    NE: {{ star: 'WHINZ2', entry: 'BEBAD', exit: 'SPA', route: ['SPA'], rnav: 'DAWGS6', ctr: 'ne', name: 'the North-East, New York, Boston and Europe' }},
-    SE: {{ star: 'SINCA6', entry: 'DBN', exit: 'DBN', route: ['DBN'], rnav: 'JCKTS7', ctr: 'se', name: 'Florida, the Caribbean and South America' }},
+    NE: {{ star: 'WHINZ2', entry: 'RUBIE', exit: 'SPA', route: ['SPA'], rnav: 'DAWGS6', ctr: 'ne', name: 'the North-East, New York, Boston and Europe' }},
+    SE: {{ star: 'SINCA6', entry: 'RIPPI', exit: 'DBN', route: ['DBN'], rnav: 'JCKTS7', ctr: 'se', name: 'Florida, the Caribbean and South America' }},
     SW: {{ star: 'LGC4', entry: 'LGC', exit: 'LGC', route: ['LGC'], rnav: 'COKEM7', ctr: 'sw', name: 'New Orleans, Texas and Mexico' }},
-    NW: {{ star: 'ROME5', entry: 'DRAKK', exit: 'RMG', route: ['RMG'], rnav: 'RMBLN7', ctr: 'nw', name: 'Chicago, the Midwest and the West Coast' }}
+    NW: {{ star: 'ROME5', entry: 'RMG', exit: 'RMG', route: ['RMG'], rnav: 'RMBLN7', ctr: 'nw', name: 'Chicago, the Midwest and the West Coast' }}
   }};
   const PLACE_DIR = {{
     KJFK: 'NE', KLGA: 'NE', KEWR: 'NE', KBOS: 'NE', KPHL: 'NE', KBWI: 'NE', KDCA: 'NE', KIAD: 'NE', KPIT: 'NE', KBUF: 'NE', KPVD: 'NE', KPWM: 'NE', KRDU: 'NE', KCLT: 'NE', KCLE: 'NE', KCMH: 'NE', CYYZ: 'NE', CYUL: 'NE', KORF: 'NE', KRIC: 'NE',

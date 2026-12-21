@@ -252,7 +252,7 @@ const starFrom = g => { const pts = STAR_OF(g).pts.map(p => p[0]); return pts.sl
 // holds at the end of each STAR, inbound along its last leg
 for (const s of Object.values(KATL.STARS)) { const n = s.pts.length, a = WP[s.pts[n-2][0]].p, b = WP[s.pts[n-1][0]].p; WP[s.pts[n-1][0]].hold = { inb: Math.round(brg(...a, ...b)), min: 6000, left: false }; }
 const ENTRY = Object.fromEntries(GATES.map(g => [g, WP[KATL.DIR[g].entry].p]));
-const ENTRY_ALT = { NE: 14000, SE: 12000, SW: 14000, NW: 15000 };
+const ENTRY_ALT = { NE: 11000, SE: 9000, SW: 12000, NW: 11000 };
 const PRE_ALT = { NE: 29000, SE: 27000, SW: 27000, NW: 29000 };
 
 // ── ILS approaches: the localiser from 3 NM outside the intermediate fix, the 3° glideslope from the platform altitude

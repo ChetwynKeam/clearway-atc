@@ -13,9 +13,24 @@ Done:
    (concourses T, A-F; remote ramps R), 14 IHPs. Runway elevations from the plates (8L 1015, 8R 1024, 9L 1019, 9R 1026, 10 1000, 26R
    990, 26L 995, 27R 977, 27L 985, 28 998). `ground-audit.cjs` has `katl` in ALL but needs the built page (not yet).
 
-To do: profile (`katl.js`: ILS/RNP approaches, STARs from p126-142 whose waypoint coordinates are printed in the text, SIDs p2-35,
-runway-use table for west/east flow with the five parallels), engine (`katl-engine.js` from the LEMD/EKCH engine: parallel arrival and
-departure runways, midfield crossings, the 'Dixie' and 'Victor' taxiways), site, vehicles (`vehicles_osm.py`), weather, geo, `build.py`
-entry, airport page and cards, flights board, workflows.
+3. `make_profile.py > ../../src/airports/katl.js` (the profile, in the shape of `kjfk.js`): ten ILS approaches (localiser ident and frequency, the intermediate
+   fix near 15 DME and the final approach fix near 7 DME from the plates; positions on the extended centrelines, the antenna being at the far end), four
+   STARs from the charts that print their fix coordinates (WHINZ TWO from the north-east, SINCA SIX from the south-east, ROME FIVE from the north-west,
+   LAGRANGE FOUR from the south-west), six RNAV SIDs by name (DAWGS SIX, MUNSN SIX, JCKTS SEVEN, COKEM SEVEN, RMBLN SEVEN; ATL SIX for the initial
+   headings), units and frequencies from the diagram, a Delta-bank timetable (representative, not published) and weather presets.
+4. `make_engine.py` writes `../../src/airports/katl-engine.js` from `kjfk-engine.js` by string patches: runways 9R/27L, 9L/27R, 8R/26L, 8L/26R, 10/28,
+   concourses T, A-F and the remote ramps, one runway pair in use at a time (west flow 26R/26L or 27L/27R, east flow 8L/8R or 9R/9L).
+5. `katl-site.js` (Academy exercises adep, aarr, across), `katl-veh.js` (`../vehicles_osm.py`: jet bridges and hangars only; the trimmed `aerodrome.json`
+   has no roads), `katl.geo.json` (a land box, towns and nearby airfields: no coast), `build.py` entry, `katl/index.html` (the built page).
 
-Note: the charts are the 2014 cycle (the user knows); procedure names and fixes will differ from today's.
+Checks: `node tools/ground-audit.cjs katl` (score 64: 28 dead-end lanes, 1 crossing without a junction, 18 long and 10 turning departure routes; no islands and no
+stand without a route), `node tools/ground-smoke.cjs katl 25` (4 pushes, 2 departures, 2 arrivals on stand, no errors).
+
+Approximations and gaps (be honest about these):
+- SID exit fixes are the VORs the charts print coordinates for (SPA, IRQ, DBN, LGC, RMG) in the direction of each real SID, not the SIDs' own fixes; only
+  the SID names and the runway-heading start are taken from the charts. STAR altitudes are rounded; STARs end at the last fix and the sim vectors to final.
+- Only one runway pair works at a time, where the real airport lands on both outer runways and departs on both inner ones at once. 10/28 is not used for
+  arrivals or departures yet (the ILS data are there). CAT II/III is not modelled. The 27R displaced threshold is in the ground data but its ILS plate was not parsed
+  (placeholder fixes I27R and F27R).
+- The charts are the 2014 cycle. No live flights or METAR feed (`katl/flights.json`, `katl/metar.txt`, the workflows and `api/flights.js` have no KATL
+  entry yet), no typical-weather file, no website page (`page-katl`), airport card or Academy briefing, no screenshots, no hot-spot markers for HS 2 to 4.

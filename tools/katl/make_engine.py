@@ -36,7 +36,7 @@ sub("n.adj.some(([, e]) => e.tw === 'K') && n.adj.some(([, e]) => e.tw === 'J')"
 sub("cx.fillStyle = C.paint; cx.strokeStyle = C.paint;\n    for (const R of RWY_LIST) {\n      const hw", "cx.fillStyle = C.paint; cx.strokeStyle = C.paint;\n    for (const R of RWY_LIST) {\n      const hw") if False else None
 sub("/^(DEEZZ|SKORR|GAYEL|COATE|MERIT|GREKI|BETTE|WAVEY|RNGRR|CRAIL)$/.test(id)", "false")
 sub("const RADAR_REF = WP.JFK.p;", "const RADAR_REF = WP.ATL.p;")
-sub("const ENTRY_ALT = { N: 13000, NE: 14000, E: 14000, S: 12000, SW: 12000, W: 13000, NW: 13000 };\nconst PRE_ALT = { N: 27000, NE: 29000, E: 33000, S: 27000, SW: 25000, W: 29000, NW: 29000 };", "const ENTRY_ALT = { NE: 14000, SE: 12000, SW: 14000, NW: 15000 };\nconst PRE_ALT = { NE: 29000, SE: 27000, SW: 27000, NW: 29000 };")
+sub("const ENTRY_ALT = { N: 13000, NE: 14000, E: 14000, S: 12000, SW: 12000, W: 13000, NW: 13000 };\nconst PRE_ALT = { N: 27000, NE: 29000, E: 33000, S: 27000, SW: 25000, W: 29000, NW: 29000 };", "const ENTRY_ALT = { NE: 11000, SE: 9000, SW: 12000, NW: 11000 };\nconst PRE_ALT = { NE: 29000, SE: 27000, SW: 27000, NW: 29000 };")
 sub("...(/^22/.test(rw) && STAR_OF(g).rw22 ? STAR_OF(g).rw22 : [])", "")
 sub("// 13R has no ILS: in the south-east flow it is the departure runway. Its arrivals would fly the VOR/DME or Parkway Visual.\n", "")
 sub("// the departure runway may be 13R (no ILS): an arrival's route for it is the 13L one\nfor (const g of GATES) ARR_ROUTE[g]['13R'] = ARR_ROUTE[g]['13L'];\n", "")
