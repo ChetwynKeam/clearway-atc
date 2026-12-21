@@ -199,6 +199,7 @@ const AP_DATA = {ap_data};
 {r('standblock.js')}
 {r('radio.js')}
 {r('pilot.js')}
+{r('mp.js')}
 {fx}
 {r('site.js')}
 {site}
@@ -268,3 +269,6 @@ def area_page():
 area_page()
 (root/'dist'/'manifest.webmanifest').write_text(manifest())
 (root/'dist'/'sw.js').write_text(r('sw.js'))
+
+import shutil
+if (root/'vendor').exists(): shutil.copytree(root/'vendor', root/'dist'/'vendor', dirs_exist_ok=True)
