@@ -10,24 +10,44 @@ def dms(s, hemi):
     v = deg + mn/60 + sc/3600
     return -v if hemi in 'SW' else v
 fixes = {}
-for m in re.finditer(r'^\s+([A-Z][A-Z0-9]{3,5})\s+(\d{6}(?:\.\d+)?)([NS])\s+(\d{7}(?:\.\d+)?)([EW])', (d/'BIKF_4_RNAV_SID_STAR_WPT.txt').read_text(), re.M):
+for m in re.finditer(r'^\s+([A-Z][A-Z0-9]{3,5})\s+(\d{6}(?:\.\d+)?)\s?([NS])\s+(\d{7}(?:\.\d+)?)([EW])', (d/'BIKF_4_RNAV_SID_STAR_WPT.txt').read_text(), re.M):
     fixes[m.group(1)] = [round(dms(m.group(2), m.group(3)), 6), round(dms(m.group(4), m.group(5)), 6)]
 ROW = re.compile(r'^\s*(\d{3})\s+(IF|TF|CF|DF|RF|FA|VA|CA|VI|VM)\s+(\S+)\s+-\s+(.*)$')
 HDR = re.compile(r'^\s*([A-Z]{5})\s?(\d[A-Z])\s*$')
 def tables(f):
     out, cur = {}, None
-    for line in (d/f).read_text().splitlines():
+    lines = (d/f).read_text().splitlines()
+    TOK = re.compile(r'^\s+([FA]\d+[+-]?)\s*$')
+    hasalt = lambda s: re.search(r'[FA]\d+', s or '')
+    items = []
+    for line in lines:
         h = HDR.match(line)
-        if h: cur = h.group(1) + h.group(2); out[cur] = []; continue
+        if h: items.append(('H', h.group(1) + h.group(2))); continue
         r = ROW.match(line)
-        if r and cur:
-            rest = r.group(4).replace('( ', '(')
-            crs = re.match(r'(\d{3}) \((\d{3}\.\d)\)', rest)
-            nums = re.sub(r'^\d{3} \(\d{3}\.\d\)\s*', '', rest)
-            m = re.match(r'([+-]\d+\.\d)\s*(\d+\.\d)?\s*([LR])?\s*(.*?)\s*RNAV', nums)
-            leg = dict(pd=r.group(2), wp=r.group(3), mag=int(crs.group(1)) if crs else None, tru=float(crs.group(2)) if crs else None)
-            if m: leg.update(dist=float(m.group(2)) if m.group(2) else None, turn=m.group(3), res=m.group(4).strip())
-            out[cur].append(leg)
+        if r: items.append(('R', r)); continue
+        k = TOK.match(line)
+        if k: items.append(('T', k.group(1)))
+    for n, (kind, v) in enumerate(items):
+        if kind == 'H': cur = v; out[cur] = []; continue
+        if kind != 'R' or not cur: continue
+        r = v
+        rest = r.group(4).replace('( ', '(')
+        crs = re.match(r'(\d{3}) \((\d{3}\.\d)\)', rest)
+        nums = re.sub(r'^\d{3} \(\d{3}\.\d\)\s*', '', rest)
+        m = re.match(r'([+-]\d+\.\d)\s*(\d+\.\d)?\s*(?:([LR])\s+)?(.*?)\s*(?:RNAV|$)', nums)
+        leg = dict(pd=r.group(2), wp=r.group(3), mag=int(crs.group(1)) if crs else None, tru=float(crs.group(2)) if crs else None)
+        res_ = m.group(4).strip() if m else ''
+        if m: leg.update(dist=float(m.group(2)) if m.group(2) else None, turn=m.group(3))
+        # a window (F130- over F100+) is printed on the lines above and below the row when the row has no altitude of its own
+        toks = [res_] if hasalt(res_) else []
+        if not hasalt(res_) and r.group(2) != 'IF':
+            if n > 0 and items[n-1][0] == 'T': toks.insert(0, items[n-1][1]); items[n-1] = ('X', None)
+            if n + 1 < len(items) and items[n+1][0] == 'T': toks.append(items[n+1][1]); items[n+1] = ('X', None)
+            sp = re.search(r'-\d{3}\b', res_)
+            if sp: toks.append(sp.group(0))
+        else: sp = None
+        leg['res'] = ' '.join(toks) if toks else res_
+        out[cur].append(leg)
     return out
 res = {'fixes': fixes, 'star': {}, 'sid': {}}
 for rw in ('01', '10', '19', '28'):
