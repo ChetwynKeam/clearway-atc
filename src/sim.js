@@ -519,7 +519,7 @@ function restrLines(ac){
   if (ac.kind === 'ARR') L.push('Holds: 230 kt max (below FL140)');
   return L;
 }
-const sidTop = ac => APT.sidAlt && ac.sid ? APT.sidAlt(ac) : APT.initClimb;
+const sidTop = ac => ac.clrAlt || (APT.sidAlt && ac.sid ? APT.sidAlt(ac) : APT.initClimb);
 function requestRelease(ac){
   const who = relUnit(ac), sid = sidName(ac.gate, depRw(ac), ac);
   ac.rel = { st: 'REQ', at: S.t + rnd(35, 110) };
@@ -616,8 +616,8 @@ function makeInbound(ac, keepAlt){
   while (ac.route.length > 1 && WP[ac.route[0]] && dist(ac.x, ac.y, ...WP[ac.route[0]].p) < 2) ac.route.shift();
   const to = WP[ac.route[0]] || first;
   ac.ias = 260; if (!ac.fromPre && dist(ac.x, ac.y, ...to.p) > 0.2) ac.hdg = brg(ac.x, ac.y, ...to.p); ac.trk = ac.hdg;   // (one handed over from outside keeps flying its heading and turns onto the first leg, no snap)
-  pilot(ac, PH.checkIn(ac));
-  ac.need = 'Initial call';
+  if (Math.random() < 0.04 && !ac.emerg) { pilot(ac, `${APT.radar[0]}, ${ac.cs}, radio check`); ac.need = 'Radio check'; ac.rcReq = true; }
+  else { pilot(ac, PH.checkIn(ac)); ac.need = 'Initial call'; }
 }
 // someone already near this point (within nm) and level with it (within ft): a new arrival can't be handed over there yet
 const entryBusy = (ac, p, alt, nm = 6, ft = 1000) => S.acs.some(o => o !== ac && o.airborne && o.state !== 'PRE' && Math.hypot(o.x - p[0], o.y - p[1]) < nm && Math.abs(o.alt - alt) < ft);
@@ -1882,8 +1882,36 @@ function commandRun(str){
       say(`Tug with ${spoken(ac.cs)}, ${hold ? `tow to holding point ${hpWords(hold.id)}${via.length ? ', via ' + via.map(t => PHON[t] || t).join(', ') : ''}, hold there` : `${heldAt && !ac.emgTow ? 'continue tow' : 'tow approved'} to ${towDest(to)}${via.length ? ', via ' + via.map(t => PHON[t] || t).join(', ') : ''}`}`, 'atc');
       ac.emgTow = false;
       return renderSel && renderSel();
+    } else if (t === 'CLR' && !air) {
+      // IFR clearance from Delivery: the suggested one (SID, initial climb, squawk), or amended: CLR A50, CLR SQK 4521, CLR A50 SQK 4521
+      if (ac.kind !== 'DEP' || ac.state !== 'PARKED' || ac.clrd) { sys(`${ac.cs} ${ac.clrd ? 'already has its clearance' : 'does not need a clearance now'}.`); continue; }
+      let alt = null, sqk = null;
+      for (let m; i + 1 < toks.length && ((m = toks[i+1].match(/^A(\d{2,3})$/)) || /^SQK$/.test(toks[i+1]) || /^[0-7]{4}$/.test(toks[i+1])); i++) {
+        if (m) alt = +m[1] * 100; else if (toks[i+1] === 'SQK') { if (/^[0-7]{4}$/.test(toks[i+2] || '')) { sqk = toks[i+2]; i++; } } else sqk = toks[i+1];
+      }
+      if (alt != null && (alt < 2000 || alt > Math.max(APT.initClimb, 6000) + 6000)) { sys(`${ac.cs}: ${altShort(alt)} is not a sensible initial climb (the standard is ${altShort(APT.initClimb)}).`, true); continue; }
+      ac.sid = sidName(ac.gate, depRw(ac), ac); if (alt != null) ac.clrAlt = alt; if (sqk) ac.sqk = sqk;
+      ac.clrd = true; ac.need = null; ac.reqAt = S.t + rnd(20, 50);
+      const dn = AP[ac.d] ? AP[ac.d][2] : ac.d, up = sidTop(ac), amd = alt != null || sqk ? 'amended, ' : '';
+      said.push(`${amd}cleared to ${dn} via ${sidSpoken(ac.sid)} departure, runway ${depRw(ac)}, climb ${altWords(up)}, squawk ${ac.sqk}, contact ${(APT.gnd || APT.tower)[0]} when ready for start-up`);
+      reads.push(`cleared ${dn}, ${sidSpoken(ac.sid)}, runway ${depRw(ac)}, ${altShort(up)}, squawk ${ac.sqk}`);
+    } else if (t === 'RC' || t === 'RADIOCHECK') {
+      // radio check: "read you five by five" (readability and signal strength, 1 to 5; weaker the further and lower it is)
+      const q = rdyRatio(ac), r = q > 1.15 ? 3 : q > 0.85 ? 4 : 5, W = ['', 'unreadable', 'readable now and then', 'readable but with difficulty', 'readable', 'perfectly readable'], N = ['', 'one', 'two', 'three', 'four', 'five'];
+      said.push(r === 5 ? 'read you five by five' : `read you ${N[r]} by ${N[r]}, ${W[r]}`); reads.push(r === 5 ? 'five by five, loud and clear' : `${N[r]} by ${N[r]}, thanks`);
+    } else if (t === 'RBC') {
+      // readback correct: the controller confirms the crew's last readback; confirming a wrong one is an error
+      if (!ac.rbAt || ac.rbConf) { sys(`${ac.cs}: no new readback to confirm.`); continue; }
+      ac.rbConf = true; said.push('readback correct'); reads.push('roger');
+      if (ac.rbErr) { SC(ac).pts -= 10; SC(ac).infr++; sys(`${ac.cs} read back ${ac.rbErr.kind === 'alt' ? altShort(ac.rbErr.wrong) : ac.rbErr.kind === 'spd' ? ac.rbErr.wrong + ' kt' : 'heading ' + ac.rbErr.wrong}, not ${ac.rbErr.kind === 'alt' ? altShort(ac.rbErr.right) : ac.rbErr.kind === 'spd' ? ac.rbErr.right + ' kt' : 'heading ' + ac.rbErr.right}: you confirmed a wrong readback.`, true); }
+      else SC(ac).pts += 2;
+    } else if (t === 'NORB' || t === 'RB') {
+      const k = seatOf(ac); if (!k) { sys('That flight is not on one of your frequencies.'); continue; }
+      (S.noRb ||= {})[k] = t === 'NORB'; said.push(t === 'NORB' ? 'no readback required' : 'readbacks required'); reads.push(t === 'NORB' ? 'wilco, no readback' : 'roger, readbacks');
     } else if (t === 'PUSH') {
       if (ac.state !== 'PARKED' || !ac.need || ac.need === 'Request tow') { sys(`${ac.cs} has not asked for start-up.`); continue; }
+      // PUSH before the clearance was given: Delivery and Ground in one, the full clearance goes out with the push (see CLR to give or amend it first)
+      const clrNow = ac.need === 'Request clearance';
       if (driveOut(ac)) { sys(`${APT.standWord === 'gate' ? 'Gate' : 'Stand'} ${ac.stand.id} is a taxi-in, taxi-out stand: no push back. Give ${ac.cs} its taxi (TAXI) and it taxis out forwards.`); continue; }
       const dir = pushDir(ac, toks[i+1]); if (dir) i++;
       { const why = typeof blkPushCheck === 'function' && blkPushCheck(ac, dir || pushFace(ac)); if (why) { sys(why, true); continue; } }   // something parked in the way (standblock.js)
@@ -1891,7 +1919,9 @@ function commandRun(str){
       ac.pushPts = pushPath(ac, face);
       setPath(ac, ac.pushPts, 3, ['pushed'], { reverse: true });
       const dn = AP[ac.d] ? AP[ac.d][2] : ac.d;
-      { const [sa, ra] = PH.push(ac, dn, face); said.push(sa); reads.push(ra); }
+      if (ac.clrd && !clrNow) { said.push(`start-up and push back approved, facing ${faceSay(ac, face)}, ${PH.altim()}`); reads.push(`start and push approved, facing ${faceSay(ac, face)}, ${PH.altim()}`); }
+      else { const [sa, ra] = PH.push(ac, dn, face); said.push(sa); reads.push(ra); }
+      if (clrNow) ac.clrd = true;
     } else if (t === 'PULL' || t === 'PULLBACK') {
       // pushed (or pushing) the wrong way: the tug tows it forward, back along the push line and onto its stand nose-in, to push again
       if (!['PUSH', 'READY'].includes(ac.state) || ac.leftStand || !ac.stand) { sys(`${ac.cs} ${ac.state === 'PARKED' ? 'is already on its ' + (APT.standWord || 'stand') : 'is not on push back'}: only an aircraft pushing or pushed back, and not yet taxiing, can be pulled forward.`); continue; }
@@ -2091,7 +2121,8 @@ function commandRun(str){
     pilot(ac, rdyRatio(ac) > 0.75 ? `${ac.unit()}, readability ${rdyRatio(ac) > 0.9 ? 'two' : 'three'}, say again` : SAY_AGAIN[Math.floor(Math.random()*SAY_AGAIN.length)]); ac.need = 'Say again';
     renderSel(); renderStrips(true); return;
   }
-  if (said.length) { if (ac.emerg && !ac.emerg.ack) { const a = emgAck(ac); if (a) { said.unshift(a); reads.unshift('roger'); } } atc(callTo, said.join(', ')); pilot(ac, reads.join(', ')); if (ac.need === 'Initial call' || ac.need === 'Back on frequency' || ac.need === 'Say again' || ac.need === 'No reply') ac.need = null; emit('cmd', { ac, toks }); }
+  if (said.length) { if (ac.emerg && !ac.emerg.ack) { const a = emgAck(ac); if (a) { said.unshift(a); reads.unshift('roger'); } } if (S.noRb && S.noRb[seatOf(callTo) || seatOf(ac)] && reads.length && !ac.emerg && !toks.includes('RC')) { reads.length = 0; reads.push('wilco'); }
+    atc(callTo, said.join(', ')); pilot(ac, reads.join(', ')); ac.rbAt = S.t; ac.rbConf = false; if (ac.need === 'Initial call' || ac.need === 'Back on frequency' || ac.need === 'Say again' || ac.need === 'No reply') ac.need = null; emit('cmd', { ac, toks }); if (ac.rcReq && toks.includes('RC')) { ac.rcReq = false; pilot(ac, PH.checkIn(ac)); ac.need = 'Initial call'; } }
   renderSel(); renderStrips(true);
 }
 function willIntercept(ac, F){
@@ -2667,6 +2698,10 @@ function faceOff(ac, o){
   return false;
 }
 function stepGround(ac, dt){
+  // at an airport with a Delivery frequency the crew asks for its IFR clearance first (CLR); the start-up request follows it
+  if (APT.del && ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.clrd && !ac.tow && S.t >= ac.reqAt && !(typeof PL !== 'undefined' && PL && PL.ac === ac)) {
+    ac.need = 'Request clearance'; pilot(ac, `${APT.del[0]}, ${ac.cs}, ${ac.perf.name} to ${ac.d}, stand ${ac.stand.id}, information ${phonetic(S.atis)}, request IFR clearance`);
+  }
   if (ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.tow && S.t >= ac.reqAt && !(ac.deice && ac.deice.st !== 'ASK')) {
     // at a stand-de-icing airport the crew asks for the trucks first, with its start-up request
     if (deiceMode() === 'stand' && ac.deiceChk == null) { ac.deiceChk = deiceNeeded() && Math.random() < 0.9; if (ac.deiceChk) ac.deice = { st: 'ASK' }; }

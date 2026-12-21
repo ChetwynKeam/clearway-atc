@@ -353,6 +353,7 @@ const APT = {
   // a tower and a ground frequency for each runway pair (airport diagram). Arrivals call the one for their runway.
   get tower(){ return [KATL.UNITS.twr.name, KATL.UNITS.twr.freq[RWYS_BY_END(S.rwy).id]]; },
   get gnd(){ return [KATL.UNITS.gnd.name, KATL.UNITS.gnd.freq[RWYS_BY_END(S.rwy).id]]; },
+  del: KATL.UNITS.del ? [KATL.UNITS.del.name, KATL.UNITS.del.freq] : null,
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 100, div: 45 }, roll: [70, RWY_M - 70], defRwy: '26R', defWx: 'sw',

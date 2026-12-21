@@ -632,7 +632,7 @@ const APT = {
   icao: 'EKCH', deice: { mode: 'pad', pads: ['DA1', 'DA2', 'DA3'] }, name: 'Copenhagen', coordName: 'Copenhagen', radarName: 'Copenhagen', utcOff: 1, tz: 'Europe/Copenhagen',
   radar: [EKCH.UNITS.app.name, EKCH.UNITS.app.freq], depRadar: [EKCH.UNITS.dep.name, EKCH.UNITS.dep.freq],
   get tower(){ return [EKCH.UNITS.twr.name, twrOf(S.rwy)]; },
-  gnd: [EKCH.UNITS.gnd.name, EKCH.UNITS.gnd.freq],
+  gnd: [EKCH.UNITS.gnd.name, EKCH.UNITS.gnd.freq], del: EKCH.UNITS.del ? [EKCH.UNITS.del.name, EKCH.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 22.5, holdSigns: true,
   ihps: IHP_LIST.map(({ id, node, tw, at, alias }) => ({ id, node, tw, at, alias })),
   // the parallels are 1.5 km apart: dependent parallel approaches (the engine's own separation holds between them)

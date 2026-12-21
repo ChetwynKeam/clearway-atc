@@ -492,7 +492,7 @@ const APT = {
   icao: 'OMDB', name: 'Dubai', coordName: 'Dubai', radarName: 'Dubai', utcOff: 4, tz: 'Asia/Dubai',
   radar: [OMDB.UNITS.app.name, OMDB.UNITS.app.freq], depRadar: ['Dubai Departures', OMDB.UNITS.dep.freq.n],
   get tower(){ return [OMDB.UNITS.twr.name, twrFreq()]; },
-  gnd: [OMDB.UNITS.gnd.name, OMDB.UNITS.gnd.freq],
+  gnd: [OMDB.UNITS.gnd.name, OMDB.UNITS.gnd.freq], del: OMDB.UNITS.del ? [OMDB.UNITS.del.name, OMDB.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 30, holdSigns: true,
   // every intermediate holding point by the stop bar chart's name (KB, MA, NC, ZF, J1A ...), and the CAT II/III stop bars
   ihps: IHP_LIST.map(({ id, node, quiet, alias }) => ({ id, node, quiet, alias })),

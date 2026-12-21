@@ -1310,6 +1310,7 @@ function makeStrip(ac, doc = document){
 function stripNext(ac){
   if (!ac || aiOwns(ac) || (ac.emerg && !ac.emerg.ack)) return null;
   const n = ac.need || '';
+  if (n === 'Request clearance' && ac.state === 'PARKED') return { cmd: 'CLR', label: 'Clearance', to: 'push' };
   if (n === 'Request start-up' && ac.state === 'PARKED') return { cmd: 'PUSH', label: 'Push', to: 'push' };
   if (n === 'Request EAT' || (n === 'Minimum fuel' && ac.mode === 'HOLD' && !ac.eat)) return { cmd: 'EAT', label: 'EAT' };
   if (n === 'Weather ahead' && ac.stormHdg) return { cmd: 'H' + String(ac.stormHdg).padStart(3, '0'), label: 'Heading ' + String(ac.stormHdg).padStart(3, '0') };
@@ -1322,6 +1323,7 @@ function stripNext(ac){
   if (/landing clearance|Short final/.test(n)) return { cmd: 'CTL', label: 'Land', to: 'final' };
   if (n === 'Request approach') return { cmd: 'APP', label: 'Approach', to: 'final' };
   if (/transfer/i.test(n)) return { cmd: 'HO', label: 'Transfer', to: 'off' };
+  if (n === 'Radio check') return { cmd: 'RC', label: 'Five by five', to: null };
   if (n === 'Initial call' || n === 'Back on frequency') return { cmd: 'IDENT', label: 'Identified', to: null };
   const m = n.match(/^Request direct (\S+)/); if (m) return { cmd: 'DCT ' + m[1], label: 'Direct ' + m[1], to: null };
   if (n === 'Request climb' && typeof climbTop === 'function') return { cmd: 'C' + Math.round(climbTop()/100), label: 'Climb', to: null };
@@ -1455,11 +1457,14 @@ function renderStripBoard(list){
 $('popStrips').onclick = openStripBoard;
 $('backStrips').onclick = () => { if (stripWin && !stripWin.closed) stripWin.close(); closeStripBoard(); };
 // your frequencies beside the command line: lit while someone is transmitting, with how busy each has been
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rb]'); if (!b) return; const k = b.dataset.rb; (S.noRb ||= {})[k] = !S.noRb[k];
+  sys(S.noRb[k] ? `${k}: no readback required. Crews acknowledge with "wilco" only; a wrong level or heading will not be heard.` : `${k}: readbacks required again.`); renderChannels(); });
 function renderChannels(){
   const el = $('chs'); if (!el) return;
   const mine = S.running ? AI_SEATS.filter(k => S.seats[k] !== 'AI' && CH[k]) : [];
   const html = mine.map(k => { const o = Math.round(chOcc(k)*100), on = chBusy(k), who = on ? CH[k].who : '';
-    return `<span class="ch${on ? ' on' : ''}${o >= 60 ? ' hot' : ''}" title="${AI_NAME[k]} frequency: in use ${o}% of the last ten minutes${who ? ', ' + esc(who) + ' transmitting' : ''}"><i></i>${k} ${o}%</span>`; }).join('');
+    const nr = !!(S.noRb && S.noRb[k]);
+    return `<span class="ch${on ? ' on' : ''}${o >= 60 ? ' hot' : ''}" title="${AI_NAME[k]} frequency: in use ${o}% of the last ten minutes${who ? ', ' + esc(who) + ' transmitting' : ''}"><i></i>${k} ${o}%</span><button type="button" class="rbtog${nr ? ' on' : ''}" data-rb="${k}" title="${nr ? 'No readback required on ' + k + ': crews only say wilco. Click to ask for readbacks again' : 'Readbacks on ' + k + '. Click when it gets busy: crews then only say wilco (NORB)'}">${nr ? 'No RB' : 'RB'}</button>`; }).join('');
   if (el.innerHTML !== html) el.innerHTML = html;
 }
 function renderScore(){

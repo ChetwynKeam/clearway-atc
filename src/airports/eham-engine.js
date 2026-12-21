@@ -653,7 +653,7 @@ const APT = {
   icao: 'EHAM', deice: { mode: 'pad', pads: G.gates.filter(g => g[7] === 'DI').map(g => ({ id: g[0], node: g[3] })) }, name: 'Schiphol', coordName: 'Schiphol', radarName: 'Schiphol', utcOff: 1, tz: 'Europe/Amsterdam',
   radar: [EHAM.UNITS.app.name, EHAM.UNITS.app.freq], depRadar: [EHAM.UNITS.dep.name, EHAM.UNITS.dep.freq],
   get tower(){ return [EHAM.UNITS.twr.name, twrOf(S.rwy)]; },
-  gnd: [EHAM.UNITS.gnd.name, EHAM.UNITS.gnd.freq],
+  gnd: [EHAM.UNITS.gnd.name, EHAM.UNITS.gnd.freq], del: EHAM.UNITS.del ? [EHAM.UNITS.del.name, EHAM.UNITS.del.freq] : null,
   runways: RWY_LIST, rwyHalfWidth: 22.5, holdSigns: true,
   ihps: IHP_LIST.map(({ id, node, tw, at, alias }) => ({ id, node, tw, at, alias })),
   // independent parallel runways (18R, 18C and 36R, 36C more than 1.5 km apart): a departure off one and an arrival on
