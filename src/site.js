@@ -1,5 +1,5 @@
 // ═════════════════════════ site: routing, overview, training, coach ═════════════════════════
-const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career', 'credits'];
+const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'career', 'credits'];
 // One website: SITE_HOST's page (index.html) shows the whole site, with every airport's briefing and the whole Academy.
 // Every other airport's page (SITE, from build.py) only runs its simulator: #sim, #ex/<exercise>, #wx/<preset>, #live, #resume.
 // Anything else there goes to the host page. #embed turns a page into a map renderer for the host (see embedDraw).
@@ -739,7 +739,7 @@ function renderPicker(){
 }
 const guideSecs = () => [...document.querySelectorAll('#page-training section[data-track]')].filter(s => !s.dataset.apt || s.dataset.apt === endorse);
 function buildToc(){
-  const box = $('tocList'); box.innerHTML = '';
+  const box = $('tocList'); if (!box) return; box.innerHTML = '';
   const groups = [['core', 'Core course'], ['ap', `${ENDORSE[endorse].name} endorsement`]];
   let n = 0;
   for (const [tr, title] of groups) {

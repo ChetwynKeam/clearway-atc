@@ -1143,6 +1143,13 @@ function openPushPop(ac, anchor){
     S.preview = { pts: opts.find(o => o.rec).pts, label: 'Push · face ' + faceSay(ac, rec) };
   });
 }
+// the runways a departure could be sent to from here: the ends facing the way the airport is working (within 30 degrees)
+function depChoices(ac){
+  if (!(RWYS.length > 1) || ac.kind !== 'DEP') return [];
+  const base = S.depRwy || S.rwy, h = e => (parseInt(e, 10) || 0) * 10;
+  const L = RW_ENDS.filter(e => Math.abs(angDiff(h(e), h(base))) <= 30);
+  return L.length > 1 ? L : [];
+}
 function openTaxiPop(ac, anchor){
   const south = ac.stand && ac.stand.area === 'south' && !ac.leftStand || (ac.leftStand && offOf([ac.x, ac.y]) < 0);
   const hps = APT.taxiHolds(south, ac), rec = depHold(ac);
@@ -1155,7 +1162,8 @@ function openTaxiPop(ac, anchor){
   const ihp = ihpOptions(...taxiStart(ac)).filter(a => goesOn(a.o.nodes, HOLDS[rec].node)); ihp.forEach(a => all.push(a));
   const H = (hp, o) => { const pts = [...pre, ...o.nodes.map(id => GN[id].p)]; if (ac.pushed && !ac.leftStand && pts.length > 2 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[2]))) < 90) pts.splice(1, 1); return straightCross(pts); };
   const len = o => Math.round(o.len / M2NM / 10) * 10;
-  showPop(ac, anchor, `<div class="lbl">Taxi clearance · runway ${depRw(ac)}</div><h4>${ac.cs} <span>${ac.stand && !ac.leftStand ? 'stand ' + ac.stand.id : 'on the move'} · ${ac.t}</span></h4>
+  const rwc = ac.state === 'PARKED' || ac.state === 'READY' ? depChoices(ac) : [];
+  showPop(ac, anchor, `<div class="lbl">Taxi clearance · runway ${depRw(ac)}</div>${rwc.length ? `<div class="rwsel"><span>Departure runway</span>${rwc.map(e => `<button type="button" data-rw="${e}" class="${e === depRw(ac) ? 'on' : ''}">${e}</button>`).join('')}</div>` : ''}<h4>${ac.cs} <span>${ac.stand && !ac.leftStand ? 'stand ' + ac.stand.id : 'on the move'} · ${ac.t}</span></h4>
     <p class="hint">Pick a holding point and the routing. Hover to preview it on the scope. ${APT.taxiHint(depRw(ac))}</p>
     ${groups.map(g => `<div class="grp"><div class="gh"><b>Holding point ${PHON[g.hp]}</b><span>${HOLDS[g.hp].rgl ? 'Guard lights' : ''}${g.hp === rec ? ' · runway ' + depRw(ac) + ' departure point' : HOLDS[g.hp].end && HOLDS[g.hp].end !== depRw(ac) ? ' · runway ' + HOLDS[g.hp].end : ''}${APT.holdNote ? APT.holdNote(g.hp, depRw(ac)) : ''}</span></div>
       ${g.opts.map(o => { const j = all.findIndex(a => a.o === o); const a = all[j]; return `<button class="opt row${a.rec ? ' rec' : ''}" data-j="${j}"><span class="hp">${g.hp.replace(/~\d+$/, '')}</span><b>via ${(o.via.length ? o.via : [g.hp]).map(t => PHON[t]).join(', ')}</b><span class="ln">${len(o)} m</span>${a.rec ? '<i>Recommended</i>' : ''}</button>`; }).join('')}</div>`).join('')}
@@ -1163,6 +1171,7 @@ function openTaxiPop(ac, anchor){
     <div class="phr">“${spoken(ac.cs)}, ${APT.phr && APT.phr.taxiPop ? APT.phr.taxiPop() : `taxi to holding point <em></em>, runway ${depRw(ac)}, ${PH.altim()}`}”</div>`, () => {
     const say = a => pop.querySelector('.phr em').textContent = a.ihp ? hpWords(a.hp) + (a.o.via.length ? ' via ' + a.o.via.map(t => PHON[t] || t).join(', ') : '') : APT.phr && APT.phr.taxiPop ? [...a.o.via, HOLDS[a.hp].ref].map(t => PHON[t] || t).join(', ')
       : PHON[a.hp] + (a.o.via.length ? ' via ' + a.o.via.map(t => PHON[t]).join(', ') : '');
+    pop.querySelectorAll('[data-rw]').forEach(bt => bt.onclick = () => { ac.depPick = bt.dataset.rw === (S.depRwy || S.rwy) ? null : bt.dataset.rw; closePop(); openTaxiPop(ac, anchor); });
     pop.querySelectorAll('.opt').forEach(bt => {
       const a = all[+bt.dataset.j];
       const pv = () => { S.preview = { pts: H(a.hp, a.o), label: 'Hold ' + a.hp + (a.o.via.length ? ' via ' + a.o.via.join(' ') : '') }; say(a); };

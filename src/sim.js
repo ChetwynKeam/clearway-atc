@@ -117,7 +117,7 @@ const emit = (ev, data) => { for (const f of S.listeners) try { f(ev, data); } c
 // the field elevation an aircraft stands at: one value, except where two airfields share a session (Belfast)
 const gElev = ac => (APT.elevOf && APT.elevOf(ac)) ?? ELEV;
 // once lined up it keeps the runway of the holding point it entered from, even if the departure runway in use is changed meanwhile
-const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.depRwyLock && ['LINEUP', 'LINEDUP', 'TAKEOFF'].includes(ac.state) && ac.depRwy) || (ac && APT.depRwyOf && APT.depRwyOf(ac)) || S.depRwy || S.rwy;
+const depRw = ac => (ac && ac.kind === 'DEP' && ac.ground && ac.depRwy && ac.depRwyLock && ['LINEUP', 'LINEDUP', 'TAKEOFF'].includes(ac.state) && ac.depRwy) || (ac && ac.kind === 'DEP' && ac.ground && ac.depPick) || (ac && APT.depRwyOf && APT.depRwyOf(ac)) || S.depRwy || S.rwy;
 // a parallel runway: 27L for 27R (another pavement with an approach of its own), or null
 const parallelEnd = rw => { const m = /^(\d\d)([LRC])$/.exec(rw || ''); if (!m) return null; for (const s of 'LRC') { const p = m[1] + s; if (p !== rw && FINAL[p] && rwyOf(p).id !== rwyOf(rw).id) return p; } return null; };
 // the runway an arrival expects: its approach's, else the airport's; while that one is closed, its parallel if there is one
