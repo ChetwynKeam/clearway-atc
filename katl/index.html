@@ -1747,6 +1747,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
     <a href="../area/">Area Control</a>
     <a href="#training" data-route="training">Academy</a>
     <a href="#career" data-route="career">Career</a>
+    <a href="#airports" data-tutorial>Tutorial</a>
   </nav>
   <div class="status">
     <span class="live clk"><i></i><span id="topClock">--:--Z</span></span>
@@ -1760,378 +1761,139 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   <div class="phero">
     <div class="wrap">
       <div class="phero-copy">
-        <a class="pill" href="../area/"><b>New</b>Area Control is open: work a sector of London or Scottish Control</a>
-        <h1>Real airports. Real charts. <em>Your frequency.</em></h1>
-        <p class="lede">Clearway puts you on the radar, tower and ground positions of real airports, rebuilt from their published charts and open mapping. Every clearance is read back. The weather comes from the live METAR, and the traffic is either the real flights in the air right now or a weekly airline timetable, tracked from origin to destination.</p>
+        <h1>Clearway: an air traffic control game</h1>
+        <p class="lede">You are the controller. Real airports, built from their published charts and open maps, with real airline schedules. Aircraft call you; you answer with clearances and keep them apart and moving. It runs in your browser and it is free.</p>
         <div class="ctas">
-          <a class="btn primary" href="#airports"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Find the next airport to play</a>
+          <button class="btn primary" type="button" data-tutorial>Play the tutorial</button>
+          <a class="btn" href="#airports">Choose an airport</a>
+          <a class="btn" href="../area/">Area control</a>
         </div>
+        <p class="fine" style="margin-top:14px">New? The tutorial takes about ten minutes at Bristol and teaches taxiing, take-off and landing step by step.</p>
       </div>
       <div class="frame">
-        <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">KJFK · New York Approach and Kennedy Tower</span><span class="tabs"><b>Live</b><span>Street map</span></span></div>
-        <a class="frame-shot" href="shots/kjfk-console.jpg" target="_blank" rel="noopener"><img src="shots/kjfk-console.jpg" width="1600" height="960" alt="The Clearway console during a session at New York JFK: the approach radar over the OpenStreetMap street map of New York, the selected arrival cleared to land on 22L, and the flight progress strips"></a>
+        <a class="frame-shot" href="shots/kjfk-console.jpg" target="_blank" rel="noopener"><img src="shots/kjfk-console.jpg" width="1600" height="960" alt="The game screen during a session at New York JFK: the map with aircraft, the strip bay on the left and the selected flight on the right"></a>
       </div>
     </div>
-    <div class="wrap"><div class="stats">
-      <div><b id="statAirports">12</b><span>Airports in the network</span></div>
-      <div><b id="statLive">1</b><span>Open for controlling now</span></div>
-      <div><b>3</b><span>Positions: approach, tower, ground</span></div>
-      <div><b>AIP</b><span>Procedures from published charts, layouts from OpenStreetMap</span></div>
-    </div></div>
   </div>
 
   <div class="section"><div class="wrap">
     <div class="section-head">
-      <div><div class="eyebrow">How it works</div><h2>Open a position and work the traffic.</h2></div>
-      <p>You are the approach, tower and ground controller at once. The crews fly what you clear, and they call you when they need something.</p>
+      <div><div class="eyebrow">Two ways to play</div><h2>Airport control or area control</h2></div>
+      <p>The same game at two scales. Pick the one you want to learn first; you can switch at any time.</p>
     </div>
-    <ol class="how">
-      <li><b>Pick an airport and an hour</b><span>Choose any day and hour from the airline timetable, or Live now to work the flights that are really in the air. Add charters for a busier session, and choose how often emergencies happen.</span></li>
-      <li><b>Set the weather</b><span>Use the live METAR, paste your own or pick a scenario. The wind sets the runway in use, and low cloud, crosswind and turbulence change what the crews can accept.</span></li>
-      <li><b>Give the clearances</b><span>Click the buttons on a flight, type short commands like <code>JBU702 APP</code>, or hold to talk and say them. Descend, sequence, clear to land, push, taxi, get the release, clear for take-off and hand off. Flights waiting on you are marked <b class="need-dot">◆</b>.</span></li>
-      <li><b>Keep it safe and get scored</b><span>Keep aircraft 3 NM or 1,000 ft apart, keep the runway clear and answer every call. Separation losses, go-arounds and late clearances cost points, and every session goes into your logbook.</span></li>
-    </ol>
-  </div></div>
-
-  <div class="section"><div class="wrap">
-    <div class="areapromo">
-      <div><div class="eyebrow">New · Area Control</div><h2>Take a sector at London or Scottish Control.</h2>
-        <p>The en-route side of the job: the UK’s real airways, sectors and standing agreements, from the Channel to the North Atlantic. Accept flights from Paris, Brest, Shannon and the terminal sectors, climb and descend them, keep 5 NM or 1,000 ft, hold them when an airport backs up, divert them when it closes, and hand every one on to the next sector. Live traffic or the airline timetables, on the same console you know from the airports.</p>
-        <div class="ctas"><a class="btn primary" href="../area/">Open Area Control</a></div></div>
-      <ul class="steps3">
-        <li><b>Eight positions</b><span>London South, Central, West, North and East, the whole London bandbox, Manchester and Scottish Control.</span></li>
-        <li><b>Live or planned</b><span>The aircraft in the air right now over the UK, or the timetables of Heathrow, Gatwick, Manchester, Bristol and London City plus the other flows.</span></li>
-        <li><b>Delays and disruption</b><span>Airports holding and closing, flow restrictions next door, thunderstorms, turbulence and emergencies, or set them off yourself.</span></li>
-      </ul>
+    <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="feature"><h3>Airport control</h3>
+        <p><b>What you do:</b> you run one airport. You push aircraft back, taxi them to the runway, clear them for take-off, bring arrivals down the ILS, clear them to land and taxi them to the gate. You work approach, tower and ground together.</p>
+        <p><b>It feels like:</b> a busy hour on one map. Lots of small decisions: who goes first, when to cross a runway, when to send a go-around.</p>
+        <p><b>Best for:</b> learning, and short sessions of 15 to 30 minutes.</p>
+        <div class="ctas"><a class="btn primary" href="#airports">Choose an airport</a></div></div>
+      <div class="feature"><h3>Area control</h3>
+        <p><b>What you do:</b> you run a sector of en-route airspace, such as London or Scottish Control. You keep aircraft apart by climbing, descending, turning and sending them direct to waypoints, then hand them to the next sector.</p>
+        <p><b>It feels like:</b> a radar screen. Fewer details, bigger picture, longer plans.</p>
+        <p><b>Best for:</b> once you know the basics of separation and radio calls.</p>
+        <div class="ctas"><a class="btn primary" href="../area/">Open area control</a></div></div>
     </div>
   </div></div>
 
   <div class="section alt"><div class="wrap">
     <div class="section-head">
-      <div><div class="eyebrow">Inside the console</div><h2>A busy hour at New York JFK.</h2></div>
-      <p>Every picture here is taken straight from the simulator during a timetable session at JFK, on the OpenStreetMap street map that sits under every view.</p>
+      <div><div class="eyebrow">How a session works</div><h2>Four steps</h2></div>
     </div>
-    <div class="shots">
-      <figure><a href="shots/kjfk-tower.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-tower.jpg" width="1216" height="772" alt="JFK's four runways and taxiways drawn over the street map, with departures pushing back and an arrival taxiing in"></a><figcaption><b>Tower</b>Four runways over Jamaica Bay. Arrivals on 22L cross 22R only when you clear them.</figcaption></figure>
-      <figure><a href="shots/kjfk-ground.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-ground.jpg" width="1216" height="772" alt="Close-up of the JFK terminals with every stand, taxiway and holding point labelled"></a><figcaption><b>Ground</b>Every stand, taxiway and holding point. You give each arrival its gate, the airline’s usual terminal first, then taxi it there over the real taxiway network.</figcaption></figure>
-      <figure class="wide"><a href="shots/kjfk-strips.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-strips.jpg" width="1960" height="540" alt="The pop-out strip board with bays for pending, approach and radar, runway, holding points, ground movement, stands and transferred flights"></a><figcaption><b>Strip board</b>Pop the flight progress strips out to a second window, sorted into bays like a real tower: pending, approach, runway, holding points, ground, stands and transferred.</figcaption></figure>
-      <figure class="wide"><a href="shots/kjfk-slots.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-slots.jpg" width="1560" height="900" alt="The Flights board with the slot editor open on a departure: off-blocks time, CTOT, delay reason, gate, hold and cancel"></a><figcaption><b>Slot control</b>Click any flight on the board to retime it, delay it with a reason, give it a CTOT, change its gate, hold it or cancel it.</figcaption></figure>
-      <figure><a href="shots/kjfk-flights.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-flights.jpg" width="1560" height="720" alt="The pop-out flights board listing arrivals and departures with times, stands and status"></a><figcaption><b>Flights board</b>The day's arrivals and departures with their stands, in a window of its own.</figcaption></figure>
-      <figure><a href="shots/kjfk-console-dark.jpg" target="_blank" rel="noopener"><img loading="lazy" src="shots/kjfk-console-dark.jpg" width="1600" height="960" alt="The console in the dark theme, with the approach radar over a dimmed street map"></a><figcaption><b>Night mode</b>Switch the whole console to dark for a radar-room look.</figcaption></figure>
-    </div>
+    <ol class="steps3" style="list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <li><b>1 · Choose</b><span>Pick an airport, a day and time from the airline timetable (or Live now, to use today's real flights), and the weather.</span></li>
+      <li><b>2 · Read the board</b><span>Each flight is a strip on the left and an aircraft on the map. The strip says what it wants: push, taxi, approach, land.</span></li>
+      <li><b>3 · Answer</b><span>Click a flight and press a button, or type a command like <code>BAW12 TAXI</code>. The crew reads it back, as in real life.</span></li>
+      <li><b>4 · Score</b><span>Points for smooth, safe traffic. Losing separation or crossing an active runway costs points. Your career log keeps your records and badges.</span></li>
+    </ol>
+    <div class="ctas" style="margin-top:20px"><button class="btn primary" type="button" data-tutorial>Play the tutorial</button><a class="btn" href="#training">Open the Academy</a></div>
   </div></div>
 
   <div class="section"><div class="wrap">
     <div class="section-head">
-      <div><div class="eyebrow">The network</div><h2>Choose your airport.</h2></div>
-      <p>Each airport is built separately from its own aerodrome charts, procedures and local rules. Gibraltar, Madeira, London City, Innsbruck, New York JFK and London Gatwick are open now. The rest are on the roadmap.</p>
+      <div><div class="eyebrow">Airports</div><h2>Choose your airport.</h2></div>
+      <p>Each airport is built from its own charts, procedures and local rules. Smaller airports are easier; the big hubs have several runways and a lot more traffic.</p>
     </div>
     <div class="apgrid" id="apFeatured"></div>
     <div class="more"><a class="btn" href="#airports">View all airports</a></div>
   </div></div>
 
-  <div class="section"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/kjfk-slots-close.jpg" width="780" height="488" alt="The slot editor open on a departure: off-blocks time, CTOT, delay reason, gate, hold and cancel, over the arrivals board"><span class="fa-tag">FLIGHTS BOARD · SLOT CONTROL</span></div>
-      <div>
-        <div class="eyebrow">New</div>
-        <h2>Run the schedule, not just the frequency.</h2>
-        <p>The Flights board is also your flow desk. Click any flight to move its time, delay it with a reason, give a departure a CTOT slot, change its stand, hold it, cancel it or divert an inbound. Everything follows: a held arrival orbits outside your airspace, a slotted departure calls for start-up to make its slot, and the tug comes for remote-stand aircraft in time.</p>
-        <p>Switch on Airline delays and about one flight in five runs late for its own reasons, from a technical fault to late passengers. At Gibraltar, Innsbruck, JFK and London City some aircraft wait in a hangar and are towed out before they leave. Arrivals wait for you to give them a stand, with the airline’s usual terminal offered first.</p>
-        <div class="kv"><span>Retime <b>±5 to +60 min</b></span><span>Departure slots <b>CTOT</b></span><span>Delays <b>10 reasons</b></span><span>Inbounds <b>hold or divert</b></span></div>
-      </div>
-    </div>
-  </div></div>
-
   <div class="section alt"><div class="wrap">
     <div class="section-head">
-      <div><div class="eyebrow">The simulator</div><h2>Built like an operations room.</h2></div>
-      <p>One console covers the whole job, from start-up to the handoff to the next unit, with the same tools at every airport.</p>
+      <div><div class="eyebrow">Good to know</div><h2>What is real and what is a game</h2></div>
     </div>
-    <div class="features">
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26h24M8 26V10h16v16"/><path d="M12 14h3M17 14h3M12 19h3M17 19h3"/></svg><h3>Chart-accurate aerodromes</h3><p>Runways, taxiways, holding points, stands, guard lights and hot spots are mapped to scale from OpenStreetMap and checked against the aerodrome chart, over a live street map. Taxi routing runs over the real taxiway network. Arrivals vacate at the real exits and stop at the holding point until you give them a taxi clearance.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 16l8-8"/></svg><h3>One map, radar to stand</h3><p>Scroll from the approach radar down to a single stand on one zoomable map. Aircraft bank into their turns at realistic rates, fly curved RNP approaches along the arcs, and keep flying their route from origin to destination when they leave you.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22c4-3 8-3 12 0s8 3 12 0M4 15c4-3 8-3 12 0s8 3 12 0"/><path d="M8 8h16" stroke-dasharray="2 3"/></svg><h3>Weather that matters</h3><p>Use the live METAR, refreshed every 30 minutes, paste your own or pick a scenario. A flashing ATIS warning tells you when it changes. Wind sets the runway, crosswind and turbulence limits make crews refuse approaches, and low cloud forces holds and diversions.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9h22M5 16h16M5 23h19"/><circle cx="26" cy="16" r="2"/></svg><h3>A radio that sounds real</h3><p>Every clearance is spoken in standard phraseology with airline telephony, and crews read it back with squelch and static. Crews ask you to say again, two stations block each other, and the full ATIS is there to read. Hold to talk to give clearances by voice: the command box shows what it hears as you speak, and only the pilot’s reply is played back.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M5 12h22M11 6v20"/></svg><h3>Flight progress strips</h3><p>Paper-style strips sort the flights waiting on you to the top, and a flight waiting on you carries a one-tap button for the obvious next instruction (Push, Taxi, Line up, Land, Transfer), or drag its strip to the bay it moves on to. Click a strip for push-back and taxi pop-outs that preview the route on the map before you clear it. Pop the strips out into a strip board on a second screen, and the Flights board too, where you can edit any flight’s time, slot, stand or status.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h14l6 6v14H6z"/><path d="M20 6v6h6M10 17h12M10 21h8"/></svg><h3>Academy and scoring</h3><p>A written guide for each airport, step-by-step exercises with an on-scope coach, and a score that counts separation, late road closures and airspace infringements.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 4l13 23H3z"/><path d="M16 13v6M16 23v.5"/></svg><h3>Emergencies and surprises</h3><p>MAYDAYs, medical diversions, bird strikes, debris closing the runway, a pedestrian over the barrier on short final and windshear reports in the levanter. Choose how often things go wrong.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 5h5l2 6-3 2a15 15 0 0 0 8 8l2-3 6 2v5a2 2 0 0 1-2 2A21 21 0 0 1 5 7a2 2 0 0 1 2-2z"/></svg><h3>Coordination with the next unit</h3><p>Departures fly named routes and need a release on the landline before take-off: from Sevilla or Casablanca at Gibraltar, Lisboa at Madeira, London Control at London City, and New York Center for JFK’s busy routes. Releases take time and expire, and each flight is handed on to the right frequency.</p></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26V6M6 26h20"/><path d="M10 21l5-6 4 3 6-8"/></svg><h3>Career logbook, anywhere</h3><p>One logbook for every airport: your hours on frequency, score history and badges, with new ones to earn at each airport. The console reshapes itself for phones and tablets, with the scope on top and a tab bar for the panels.</p></div>
-    </div>
+    <ul>
+      <li>Runways, taxiways, stands, procedures and radio frequencies follow the real airports. Traffic is a thinned airline timetable, or real flights with <b>Live now</b>.</li>
+      <li>It is a training game. It is not for real navigation or real air traffic control, and has no connection with any airport, airline or authority.</li>
+      <li>Every source of data, with its licence, is on the <a href="#credits">credits and sources</a> page.</li>
+    </ul>
   </div></div>
-
-  <div class="section live-sec"><div class="wrap">
-    <div class="academy">
-      <div><div class="eyebrow"><span class="live-dot"></span>Live now</div><h2>Control the flights that are really in the air.</h2><p>Open the position and you are working the real day at Gibraltar, Madeira, London City, Innsbruck, New York JFK or London Gatwick. The flights on your strips are the ones on the airport’s departures board, the targets on your radar are where the aircraft really are, and the wind is the wind outside.</p><div class="ctas"><a class="btn primary" href="#sim" data-live>Control live traffic</a></div></div>
-      <ol class="steps3">
-        <li><b>Today’s real schedule</b><span>Each airport’s own arrivals and departures, refreshed every 15 minutes, with their real expected times and delays. Each arrival turns round into its real return leg.</span></li>
-        <li><b>Aircraft in the air right now</b><span>Live ADS-B positions from the adsb.lol and adsb.fi networks. When a real inbound comes within range, it becomes your flight to bring in.</span></li>
-        <li><b>The weather outside</b><span>The live METAR sets the runway and the ATIS. A new report mid-session flashes the ATIS warning, just as it would on shift.</span></li>
-      </ol>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EHAM"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/eham-tower.jpg" width="1216" height="772" alt="Amsterdam Schiphol in the simulator, over the street map"><span class="fa-tag">LIVE · EHAM TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Amsterdam Schiphol, six runways below sea level.</h2>
-        <p>KLM's hub on the bed of a drained lake: the Polderbaan far out to the north-west, five more runways round the piers, and the preferential runway system choosing which land and which depart by the wind, the daylight and the noise rules. Two landing runways in the inbound peaks, two take-off runways in the outbound ones, the night runways from 23:00, and a full real day of more than 1,200 movements.</p>
-        <div class="kv"><span>RWY <b>6</b></span><span>Polderbaan <b>3,800 m</b></span><span>Elev <b>−11 ft</b></span><span>Peak <b>68 arr · 74 dep</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#eham">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LSZH"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lszh-tower.jpg" width="1240" height="737" alt="Zurich in the simulator, over the street map"><span class="fa-tag">LIVE · LSZH TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Zurich: three runways and a border.</h2>
-        <p>Swiss's hub at Kloten. 14/32 and 16/34 converge at their north ends and 10/28 crosses 16/34, so the runways are run by fixed operating concepts rather than the wind alone: land 14 and depart 28 by day, land 28 and depart 32 in the evening, land 34 in the early morning, because the German ordinance closes the approaches over southern Germany at night. Dock E sits out in the middle of the field, across runway 28 from everything else.</p>
-        <div class="kv"><span>RWY <b>3</b></span><span>16/34 <b>3,700 m</b></span><span>Elev <b>1,417 ft</b></span><span>Concepts <b>north · east · south</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lszh">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EKCH"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/ekch-tower.jpg" width="1240" height="737" alt="Copenhagen in the simulator, over the street map"><span class="fa-tag">LIVE · EKCH TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Copenhagen: SAS's hub on the Øresund.</h2>
-        <p>Kastrup, on the island of Amager. Two staggered parallels, 04L/22R and 04R/22L, and 12/30 crossing the eastern one, run by the preferential runway system: land 22L and depart 22R (or land 04L and depart 04R), open the second parallel for SAS's arrival and departure banks, and turn to 30 or 12 only in a crosswind of more than 15 kt. At night 22L does everything. Every taxi between the piers and the parallels crosses 12/30.</p>
-        <div class="kv"><span>RWY <b>3</b></span><span>04L/22R <b>3,600 m</b></span><span>Elev <b>17 ft</b></span><span>Runways <b>22 · 04 · 30 · 12</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#ekch">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGLL"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egll-tower.jpg" width="1216" height="772" alt="London Heathrow in the simulator, over the street map"><span class="fa-tag">LIVE · EGLL TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>London Heathrow, the busiest two runways in Europe.</h2>
-        <p>One runway lands, the other departs, and they swap at 15:00 every day so the towns under the approaches get a break. Four holding stacks at Bovingdon, Lambourne, Biggin and Ockham, CAT III ILS on all four runway ends, 24 SIDs that all stop at 6,000 ft, 252 stands at five terminals, and Terminal 5 departures taxiing the length of the airport while Terminal 4 arrivals cross the departure runway.</p>
-        <div class="kv"><span>RWY <b>2 · parallel</b></span><span>Length <b>3,902 m</b></span><span>Elev <b>83 ft</b></span><span>Approach <b>ILS CAT III</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egll">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGCC"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egcc-tower.jpg" width="1216" height="772" alt="Manchester in the simulator, over the street map"><span class="fa-tag">LIVE · EGCC TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Manchester, two runways in segregated mode.</h2>
-        <p>Arrivals land on runway 1 by the terminals while departures leave from runway 2, beyond it: every departure crosses the landing runway on its way out, between the arrivals. ILS approaches from the ROSUN, MIRSI and DAYNE holds, 20 SIDs on eight routes that all stop at 5,000 ft, the Pennines to the east and Scottish Control above.</p>
-        <div class="kv"><span>RWY <b>2 · parallel</b></span><span>Length <b>3,050 m</b></span><span>Elev <b>257 ft</b></span><span>Approach <b>ILS · RNP</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egcc">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGPH"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egph-tower.jpg" width="1216" height="772" alt="Edinburgh in the simulator, over the street map"><span class="fa-tag">LIVE · EGPH TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Edinburgh, one runway on the Forth.</h2>
-        <p>Scotland's busiest airport: one runway, 06/24, with taxiway Alfa along its whole south side, the terminal, the pier and six aprons. Arrivals come off five STARs to the TARTN and STIRA holds and onto a CAT III ILS; departures fly conventional SIDs with an early noise turn over the Forth, all stopping at 6,000 ft. Fit the departures between the landings, and watch for the haar.</p>
-        <div class="kv"><span>RWY <b>1 · 06/24</b></span><span>Length <b>2,558 m</b></span><span>Elev <b>112 ft</b></span><span>Approach <b>ILS CAT III</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egph">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGGD"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/eggd-tower.jpg" width="1216" height="772" alt="Bristol in the simulator, over the street map"><span class="fa-tag">LIVE · EGGD TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Bristol, one runway on a hilltop.</h2>
-        <p>Bristol sits on Broadfield Down, 622 ft up in the hills south of the city: one runway, 09/27, with taxiway Zulu along its north side and three aprons by the terminal. Arrivals come off six STARs to the BRI hold over the field and onto the ILS; departures fly conventional SIDs that all stop at 6,000 ft. Fit the departures between the landings, and watch for the hill fog.</p>
-        <div class="kv"><span>RWY <b>1 · 09/27</b></span><span>Length <b>2,011 m</b></span><span>Elev <b>622 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#eggd">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGNT"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egnt-tower.jpg" width="1240" height="770" alt="Newcastle in the simulator, over the street map"><span class="fa-tag">LIVE · EGNT TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Newcastle, one runway in the north-east.</h2>
-        <p>Newcastle sits at Woolsington, north-west of the city: one runway, 07/25, with taxiway Delta along its whole north side and the terminal's pier and aprons in the middle. Arrivals come up the RNAV STARs to the ETSES hold and onto the ILS, or straight in from Scottish Control; departures fly the GIRLI SIDs or the omni-directional departure to flight level 80, and every one needs a release from Newcastle Radar. Taxiway Bravo crosses the runway to the GA and Golf aprons on the south side.</p>
-        <div class="kv"><span>RWY <b>1 · 07/25</b></span><span>Length <b>2,330 m</b></span><span>Elev <b>266 ft</b></span><span>Approach <b>ILS · RNP</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egnt">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGAA"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egaa-tower.jpg" width="1216" height="772" alt="Belfast International and Belfast City in the simulator, over the street map"><span class="fa-tag">LIVE · EGAA TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Belfast, two airfields on one approach.</h2>
-        <p>Belfast International (Aldergrove) and Belfast City sit 14 miles apart and share one approach. There are no SIDs or STARs: arrivals from Great Britain and Europe cross Belfast Lough and are vectored onto short finals, and departures leave by airway. You work both airfields at once, with the BEL, HB and MAGEE holds, and a runway of your own choosing at each.</p>
-        <div class="kv"><span>RWY <b>07/25 · 04/22</b></span><span>Elev <b>268 ft · 15 ft</b></span><span>Approach <b>ILS · RNP</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egaa">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LSGG"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lsgg-tower.jpg" width="1216" height="772" alt="Geneva in the simulator, over the street map"><span class="fa-tag">LIVE · LSGG TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Geneva, one runway between the Jura and the Alps.</h2>
-        <p>Geneva runs everything on one long runway, 04/22, with Outer and Inner along the aprons, three round satellites whose stands are taxi-in, taxi-out, and the North Apron for business aviation across the runway. Arrivals come off six STARs onto the ILS; departures fly RNAV SIDs into Switzerland and France. Fit the departures between the landings, and watch for the bise.</p>
-        <div class="kv"><span>RWY <b>1 · 04/22</b></span><span>Length <b>3,900 m</b></span><span>Elev <b>1,411 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lsgg">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LEMD"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lemd-tower.jpg" width="1216" height="772" alt="Madrid-Barajas in the simulator, over the street map"><span class="fa-tag">LIVE · LEMD TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Madrid-Barajas, four runways at once.</h2>
-        <p>Two parallel landing runways and two parallel take-off runways, all in use together. Independent ILS approaches to 32L and 32R, departures off 36L and 36R on 32 RNAV SIDs, a north and a south flow, arrivals crossing 18R/36L between Terminals 4 and 4S, and every holding point from the chart.</p>
-        <div class="kv"><span>RWY <b>4 · two pairs</b></span><span>Longest <b>4,179 m</b></span><span>Elev <b>1,998 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lemd">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGKK"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/egkk-tower.jpg" width="1216" height="772" alt="London Gatwick in the simulator, over the street map"><span class="fa-tag">LIVE · EGKK TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>London Gatwick, the world’s busiest single runway.</h2>
-        <p>Arrivals and departures share runway 08R/26L, so every take-off has to fit between two landings. The old 08L/26R is now part of taxiway Juliett. ILS approaches from the TIMBA and WILLO holds, twelve RNAV departures each with its own stop altitude, every holding point and hot spot from the chart, and the North and South Terminals.</p>
-        <div class="kv"><span>RWY <b>08R/26L</b></span><span>Length <b>3,316 m</b></span><span>Elev <b>203 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#egkk">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="KJFK"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/kjfk-tower.jpg" width="1216" height="772" alt="New York JFK in the simulator, over the street map"><span class="fa-tag">LIVE · KJFK TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>New York JFK, four runways on Jamaica Bay.</h2>
-        <p>Two pairs of parallel runways with the terminals in the middle. In the usual south-west flow arrivals land 22L and departures leave from 22R, so almost every arrival crosses the departure runway on its way to the gate. ILS approaches from the CAMRN, PARCH, PAWLN and PUCKY arrivals, the Kennedy Five departure, calls for release on the busy routes to Boston and Washington, and FAA phraseology throughout.</p>
-        <div class="kv"><span>RWY <b>4L/22R · 4R/22L · 13L/31R · 13R/31L</b></span><span>Longest <b>14,511 ft</b></span><span>Elev <b>13 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#kjfk">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EIDW"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/eidw-tower.jpg" width="1216" height="772" alt="Dublin in the simulator, over the street map"><span class="fa-tag">LIVE · EIDW TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Dublin, two runways and point merge.</h2>
-        <p>The south runway and the North Runway 1.6 km apart, with the four piers between them and 16/34 crossing both. Land 28L and depart 28R in the westerly, sequence the arrivals off the point merge arcs over the Irish Sea, fly separate RNAV SIDs for jets and turboprops, and park a real day of Ryanair and Aer Lingus traffic on every AIP stand.</p>
-        <div class="kv"><span>RWY <b>10R/28L · 10L/28R · 16/34</b></span><span>Longest <b>3,110 m</b></span><span>Elev <b>243 ft</b></span><span>Approach <b>ILS CAT III</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#eidw">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="OMDB"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/omdb-tower.jpg" width="1216" height="772" alt="Dubai International in the simulator, over the street map"><span class="fa-tag">LIVE · OMDB TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Dubai, two runways and the trombone.</h2>
-        <p>Two parallel runways 384 m apart, one for landing and one for take-off, Terminal 2 on one side and Terminal 3's concourses on the other. Bring the Emirates and flydubai banks down the long downwind legs of the RNAV STARs and turn each one in when the gap is right, then clear them stop bar by stop bar across a ground layout where every holding point has the name on the AIP chart.</p>
-        <div class="kv"><span>RWY <b>12L/30R · 12R/30L</b></span><span>Longest <b>4,447 m</b></span><span>Elev <b>62 ft</b></span><span>Approach <b>ILS CAT III</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#omdb">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="YSSY"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/yssy-tower.jpg" width="1216" height="772" alt="Sydney in the simulator, over the street map"><span class="fa-tag">LIVE · YSSY TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Sydney, three runways on Botany Bay.</h2>
-        <p>Two parallel runways and a crossing third, with the terminals between them. In the northerly flow the short runway 34R lands and the long 34L departs, taxiing aircraft cross the others on the way, and the curfew closes the airport at 23:00. ILS approaches from the Mepil, Boree, Rivet, Akmir and Marlin arrivals, RNAV SIDs to 5,000 ft, and every bay from the AIP apron charts.</p>
-        <div class="kv"><span>RWY <b>07/25 · 16L/34R · 16R/34L</b></span><span>Longest <b>3,962 m</b></span><span>Elev <b>21 ft</b></span><span>Approach <b>ILS</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#yssy">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LOWI"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lowi-tower.jpg" width="1216" height="772" alt="Innsbruck in the simulator, over the street map"><span class="fa-tag">LIVE · LOWI TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Innsbruck, at the bottom of an Alpine valley.</h2>
-        <p>A 2,000 m runway in the Inn valley with peaks over 2,000 m on both sides. Arrivals come down the valley from the east on the offset LOC/DME East, with no glidepath. Departures leave the other way, towards them. Föhn gales over the Brenner bring turbulence and go-arounds, and with an easterly wind the approach ends in a circling to runway 08.</p>
-        <div class="kv"><span>RWY <b>08/26</b></span><span>Length <b>2,000 m</b></span><span>Elev <b>1,907 ft</b></span><span>Approach <b>LOC/DME East</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lowi">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="EGLC"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/eglc-tower.jpg" width="1216" height="772" alt="London City in the simulator, over the street map"><span class="fa-tag">LIVE · EGLC TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>London City, where everything comes down steep.</h2>
-        <p>A single 1,508 m runway between two docks, six miles from the Bank of England. The ILS glidepath is 5.5°, almost twice the usual angle, so only steep-approach approved types come in. Every departure squeezes under the Heathrow and Stansted traffic at 3,000 ft and needs a release from London Control before it rolls.</p>
-        <div class="kv"><span>RWY <b>09/27</b></span><span>Length <b>1,508 m</b></span><span>Elev <b>20 ft</b></span><span>Approach <b>ILS 5.5°</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#eglc">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LPMA"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lpma-tower.jpg" width="1216" height="772" alt="Madeira in the simulator, over the street map"><span class="fa-tag">LIVE · LPMA TOWER</span></div>
-      <div>
-        <div class="eyebrow">New airport</div>
-        <h2>Madeira, where the wind decides.</h2>
-        <p>Runway 05/23 sits on columns over the sea at the foot of the island’s cliffs. There is no straight-in approach to 05: arrivals circle past Rosário onto a short final, and when the wind at either anemometer goes over the published limits, the airport stops and the hold at PILIM fills up.</p>
-        <div class="kv"><span>RWY <b>05/23</b></span><span>LDA <b>2,481 m</b></span><span>Elev <b>191 ft</b></span><span>Approach <b>VOR circling</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lpma">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="section feat-ap" data-apt="LXGB"><div class="wrap">
-    <div class="fa-grid">
-      <div class="fa-shot"><img loading="lazy" src="shots/lxgb-tower.jpg" width="1216" height="772" alt="Gibraltar in the simulator, over the street map"><span class="fa-tag">LIVE · LXGB TOWER</span></div>
-      <div>
-        <div class="eyebrow">Featured airport</div>
-        <h2>Gibraltar, where a road crosses the runway.</h2>
-        <p>Winston Churchill Avenue runs across the middle of runway 09/27. You close it to traffic for every movement. The levanter curls off the Rock onto final, and Spanish restricted airspace starts at the frontier fence a few hundred metres from the threshold.</p>
-        <div class="kv"><span>RWY <b>09/27</b></span><span>LDA <b>1,528 m</b></span><span>Elev <b>12 ft</b></span><span>Approach <b>SRA only</b></span></div>
-        <div class="ctas"><a class="btn primary" href="#sim">Open the position</a><a class="btn" href="#lxgb">Airport briefing</a></div>
-      </div>
-    </div>
-  </div></div>
-
-  <div class="section"><div class="wrap">
-    <div class="academy">
-      <div><div class="eyebrow">Academy</div><h2>New to the frequency? Start here.</h2><p>Each airport comes with a written briefing and guided exercises. A coach card on the scope tells you what the crew wants and which command does it, then moves on once you have done it.</p><a class="btn" href="#training">Open the Academy</a></div>
-      <ol class="steps3">
-        <li><b>Read the briefing</b><span>Aerodrome, procedures, weather and phraseology, in the order you meet them on shift.</span></li>
-        <li><b>Earn the endorsements</b><span>A core course for every airport, then three guided exercises at each one: a departure, an arrival, and the weather it is known for.</span></li>
-        <li><b>Take a full session</b><span>Pick any day and hour from the timetable, or Live now, and run the rest of the day. Every session goes into your career logbook.</span></li>
-      </ol>
-    </div>
-  </div></div>
-  <div class="section" style="padding-top:0"><div class="wrap"><div class="cta-band">
-    <div><h2>Take the frequency at Gibraltar, Madeira, London City, Innsbruck, New York JFK, London Gatwick, Madrid-Barajas, Manchester, London Heathrow or Bristol.</h2><p>Nothing to download. Open the position in your browser on a computer, tablet or phone, pick the weather and start working traffic.</p></div>
-    <div class="ctas"><a class="btn primary" href="#sim">Launch the simulator</a><a class="btn ghost" href="#training">Start with the Academy</a></div>
-  </div></div></div>
   <footer class="footer2"><div class="wrap">
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a><a href="#training">Academy</a></div>
     <div class="fcol"><div class="lbl">Open now</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
-    <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span></div>
+    <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
+</section>
+
+<!-- ═════════════════════ CREDITS AND SOURCES ═════════════════════ -->
+<section class="page" id="page-credits" data-page="credits" hidden>
+  <div class="pagehead"><div class="wrap">
+    <div class="eyebrow">Credits and sources</div>
+    <h1>Where the data comes from</h1>
+    <p class="lede">Clearway is a free training game. It is built on public data, and every source is listed here with its licence. It is not for real-world navigation and is not connected to any airport, air navigation service provider, airline or authority.</p>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Maps and geometry</h2>
+    <div class="tbl"><table>
+      <tr><th>Data</th><th>Source</th><th>Licence and how it is used</th></tr>
+      <tr><td>Runways, taxiways, aprons, stands, buildings, roads, the street map under the scope</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, from the OpenStreetMap map and Overpass APIs, and the tiles at tile.openstreetmap.org</td><td><a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database Licence (ODbL) 1.0</a>. Each map view carries the credit "© OpenStreetMap contributors". The airfield layouts built from it are shared under the same licence.</td></tr>
+      <tr><td>Coastlines and land for the approach maps</td><td><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (1:10m land)</td><td>Public domain.</td></tr>
+      <tr><td>Satellite imagery (an option kept in the code, not shown by default)</td><td>Esri, Maxar, Earthstar Geographics</td><td>Credited on screen when used, under Esri's terms.</td></tr>
+    </table></div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Charts and procedures</h2>
+    <p>Runways, holds, arrivals, departures, approaches and frequencies are read from the published charts of each country's aeronautical information service. They are facts about the airspace, entered by hand or by script into the game's own data files; the charts themselves are not copied or shown. The airport pages list the exact charts used.</p>
+    <div class="tbl"><table>
+      <tr><th>Airport</th><th>Source</th></tr>
+      <tr><td>New York JFK, Atlanta</td><td>US Federal Aviation Administration, Digital Terminal Procedures Publication (d-TPP) and the coded instrument flight procedures (public domain, US government work). The Atlanta charts used are the February 2014 cycle.</td></tr>
+      <tr><td>Gibraltar</td><td>UK Military Aeronautical Information Publication (AD 2 LXGB), Crown copyright, used for the facts of the procedures.</td></tr>
+      <tr><td>London City, Gatwick, Heathrow, Manchester, Bristol, Newcastle, Belfast, Edinburgh</td><td>UK Aeronautical Information Publication (NATS AIS), AD 2 pages and charts.</td></tr>
+      <tr><td>Madeira</td><td>AIP Portugal (NAV Portugal), AD 2 LPMA.</td></tr>
+      <tr><td>Innsbruck</td><td>AIP Austria (Austro Control), AD 2 LOWI.</td></tr>
+      <tr><td>Madrid-Barajas</td><td>AIP España (ENAIRE), AD 2 LEMD.</td></tr>
+      <tr><td>Geneva, Zurich</td><td>AIP Switzerland (skyguide), AD 2 LSGG and LSZH.</td></tr>
+      <tr><td>Sydney</td><td>Aeronautical Information Package (Airservices Australia), DAP and ERSA.</td></tr>
+      <tr><td>Dublin</td><td>AIP Ireland (AirNav Ireland), EIDW.</td></tr>
+      <tr><td>Dubai</td><td>AIP United Arab Emirates (GCAA), OMDB.</td></tr>
+      <tr><td>Amsterdam</td><td>AIP Netherlands (LVNL), EHAM.</td></tr>
+      <tr><td>Copenhagen</td><td>AIP Denmark (Naviair), EKCH.</td></tr>
+      <tr><td>Keflavik</td><td>AIP Iceland (Isavia ANS), BIKF.</td></tr>
+    </table></div>
+    <p class="note">Approximations are stated on each airport's page under "What is real and what is modelled". Where a chart could not be read or was out of date, the page says so.</p>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Live data</h2>
+    <div class="tbl"><table>
+      <tr><th>Feed</th><th>Source</th><th>Terms</th></tr>
+      <tr><td>Weather reports (METAR)</td><td><a href="https://aviationweather.gov/" target="_blank" rel="noopener">NOAA Aviation Weather Center</a>, with the VATSIM METAR service as a fall-back</td><td>NOAA data is public domain. Used for the weather in training only.</td></tr>
+      <tr><td>Aircraft positions</td><td><a href="https://adsb.lol/" target="_blank" rel="noopener">adsb.lol</a> and <a href="https://adsb.fi/" target="_blank" rel="noopener">adsb.fi</a> open ADS-B networks</td><td>Open data under the networks' published terms (ODbL). Credited here.</td></tr>
+      <tr><td>Flight schedules in "Live now"</td><td>Public airport arrivals and departures boards of <a href="https://www.avionio.com/" target="_blank" rel="noopener">avionio.com</a></td><td>Only flight numbers, places, scheduled and expected times are read, a few times an hour, to name the traffic in a practice session. They are never republished as a data set. If you run avionio and want this stopped, tell us and it will be removed.</td></tr>
+      <tr><td>Typical weather</td><td>Iowa Environmental Mesonet ASOS archive, where available</td><td>Public data. Keflavik's typical weather is modelled, and labelled so.</td></tr>
+    </table></div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <h2 style="font-size:28px">Everything else</h2>
+    <ul>
+      <li><b>Fonts</b>: Inter and others from Google Fonts, under the SIL Open Font Licence.</li>
+      <li><b>Aircraft shapes, icons, sounds and the loading pictures</b> are drawn for Clearway or taken from its own screenshots of the OpenStreetMap-based maps above. No airline, manufacturer or airport logo is used.</li>
+      <li><b>Names</b>: airline names and call signs, aircraft types and airport names are used only to identify real things, as in any timetable. All trademarks belong to their owners. Clearway is not affiliated with, endorsed by or sponsored by any of them, nor by the FAA, EASA, ICAO, any air navigation service provider or any airport operator.</li>
+      <li><b>Voices</b> are the speech voices built into your own browser or device.</li>
+      <li><b>Not for real-world use</b>: this is a game. Do not use it to plan or fly any flight, or to control any real traffic.</li>
+      <li><b>Corrections and takedowns</b>: if you hold rights in something used here, or find an error, open an issue at <a href="https://github.com/ChetwynKeam/clearway-atc/issues" target="_blank" rel="noopener">github.com/ChetwynKeam/clearway-atc</a> and it will be fixed or removed.</li>
+    </ul>
+  </div></div>
+  <footer class="footer"><div class="wrap"><span>Clearway · Credits and sources</span><span>Map data © OpenStreetMap contributors, ODbL.</span></div></footer>
 </section>
 
 <!-- ═════════════════════ CAREER LOG ═════════════════════ -->
@@ -22644,7 +22406,7 @@ window.__PL = PL; window.__plEnter = plEnter;
 
 
 // ═════════════════════════ site: routing, overview, training, coach ═════════════════════════
-const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career'];
+const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career', 'credits'];
 // One website: SITE_HOST's page (index.html) shows the whole site, with every airport's briefing and the whole Academy.
 // Every other airport's page (SITE, from build.py) only runs its simulator: #sim, #ex/<exercise>, #wx/<preset>, #live, #resume.
 // Anything else there goes to the host page. #embed turns a page into a map renderer for the host (see embedDraw).
@@ -22656,6 +22418,29 @@ const IS_HOST = APT.icao === SITE_HOST, EMBED = location.hash.startsWith('#embed
 const SIM_HASH = /^(sim|ex\/|wx\/|live$|resume$)/;
 const otherPage = h => IS_HOST || EMBED || SIM_HASH.test(h) ? null : SITE[SITE_HOST] + '#' + (h || HOME_RT);
 const isApRoute = r => Object.values(AP_ROUTE).includes(r);
+
+// ── the tutorial: three short guided exercises at Bristol (taxi and take off, land and taxi in, one runway both ways)
+const TUT = ['bdep', 'barr', 'bmix'];
+function tutorialStart(){
+  try { localStorage.setItem('cw-tut', TUT[0]); localStorage.setItem('cw-tut-seen', '1'); } catch (_) {}
+  closeTutorialOffer();
+  if (APT.icao === 'EGGD') startExercise(TUT[0]); else goAirport(SITE.EGGD + '#ex/' + TUT[0], 'EGGD');
+}
+function closeTutorialOffer(){ const m = document.getElementById('tutOffer'); if (m) m.remove(); try { localStorage.setItem('cw-tut-seen', '1'); } catch (_) {} }
+function tutorialOffer(){
+  if (document.getElementById('tutOffer')) return;
+  const m = document.createElement('div'); m.id = 'tutOffer';
+  m.setAttribute('style', 'position:fixed;inset:0;z-index:900;background:rgba(8,18,32,.55);display:flex;align-items:center;justify-content:center;padding:20px');
+  m.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Tutorial" style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:28px 30px;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+    <div class="eyebrow">New here?</div><h2 style="margin:6px 0 10px;font-size:28px">Play the tutorial first</h2>
+    <p style="margin:0 0 10px">You are the air traffic controller. Aircraft ask you for things; you answer with commands. The tutorial takes about ten minutes at Bristol, a small airport with one runway, and tells you each step as it comes:</p>
+    <ol style="margin:0 0 18px;padding-left:20px"><li>Taxi an aircraft out, line it up and clear it for take-off</li><li>Bring an arrival onto the ILS, clear it to land and taxi it to its stand</li><li>Work both together on the one runway</li></ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="tutGo">Play the tutorial</button><button class="btn" id="tutSkip">Not now</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#tutGo').onclick = tutorialStart; m.querySelector('#tutSkip').onclick = closeTutorialOffer;
+  m.addEventListener('click', e => { if (e.target === m) closeTutorialOffer(); });
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tutorial]'); if (t) { e.preventDefault(); tutorialOffer(); } });
 // going to another airport's page (about 3 MB): the loading screen goes up at once (loader.js), then the page opens
 // the airport's own screenshots (the site's shots folder, beside the main page) for the loading screen's background
 function apShots(ic){ try { const base = new URL(SITE[SITE_HOST], location.href), k = ic.toLowerCase(); return ['vibe-1', 'vibe-2', 'vibe-3'].map(x => new URL('shots/' + k + '-' + x + '.jpg', base).href); } catch (_) { return []; } }
@@ -22687,6 +22472,7 @@ function go(r){
   if (r === 'home' || isApRoute(r)) requestAnimationFrame(renderThumbs);
   if (r === 'training') requestAnimationFrame(() => { renderFigure(); spy(); });
   if (r === 'career') renderCareer();
+  if (r === 'airports' && !EMBED) { let seen = false; try { seen = localStorage.getItem('cw-tut-seen'); } catch (_) {} if (!seen) setTimeout(tutorialOffer, 600); }
   if (r === 'airports' && apf.view === 'map') requestAnimationFrame(wmRender);
   window.scrollTo(0, 0);
 }
@@ -22799,7 +22585,7 @@ function renderAirports(){
   const list = AIRPORTS_NET.filter(a => (apf.region === 'All' || a.region === apf.region) && (!apf.live || a.status === 'live') && (!q || [a.icao, a.iata, a.name, a.ctry].join(' ').toLowerCase().includes(q)));
   $('apGrid').innerHTML = list.map(apCard).join(''); $('apEmpty').hidden = list.length > 0;
   WM.list = list; if (apf.view === 'map') wmRender();
-  $('statAirports').textContent = AIRPORTS_NET.length; $('statLive').textContent = AIRPORTS_NET.filter(a => a.status === 'live').length;
+  if ($('statAirports')) { $('statAirports').textContent = AIRPORTS_NET.length; $('statLive').textContent = AIRPORTS_NET.filter(a => a.status === 'live').length; }
 }
 $('apSearch').addEventListener('input', e => { apf.q = e.target.value; renderAirports(); });
 $('apLiveOnly').addEventListener('change', e => { apf.live = e.target.checked; renderAirports(); });
@@ -23594,14 +23380,19 @@ function renderCoach(){
   el.dataset.sig = coachSig(); el.hidden = coach.hidden || curRoute !== 'sim';
   const bars = L.map((_, j) => `<i class="${j < coach.i ? 'done' : j === coach.i ? 'cur' : ''}"></i>`).join('');
   if (done) careerExercise(coach.ex);
+  // the tutorial runs the three Bristol exercises one after the other
+  const ti = TUT.indexOf(coach.ex), tutOn = localStorage.getItem('cw-tut') && ti >= 0;
+  const tutBtn = done && tutOn ? (ti < TUT.length - 1 ? `<button class="btn primary" data-c="tutnext">Next: ${esc(EXERCISES[TUT[ti+1]].name)}</button>` : `<button class="btn primary" data-c="tutend">Finish the tutorial</button>`) : '';
   el.innerHTML = done
-    ? `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · complete</div><h4>Well controlled.</h4><div class="steps">${bars}</div><p>Score <b>${S.score.pts}</b> points, ${S.score.incidents} incidents. Try the next exercise, or open a full session with real traffic.</p><div class="row"><a class="btn primary" href="#training" data-hash="${({ LPMA: 'm-exercises', EGLC: 'c-exercises', LOWI: 'i-exercises', KJFK: 'k-exercises', EGKK: 'g-exercises', LEMD: 'md-exercises', EGCC: 'mc-exercises', EGLL: 'hl-exercises', EGGD: 'bd-exercises' })[APT.icao] || 't-exercises'}">Next exercise</a><button class="btn" data-c="session">Full session</button><button class="btn" data-c="hide">Close</button></div>`
+    ? `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · complete</div><h4>Well controlled.</h4><div class="steps">${bars}</div><p>Score <b>${S.score.pts}</b> points, ${S.score.incidents} incidents. Try the next exercise, or open a full session with real traffic.</p><div class="row">${tutBtn}<a class="btn${tutBtn ? '' : ' primary'}" href="#training" data-hash="${({ LPMA: 'm-exercises', EGLC: 'c-exercises', LOWI: 'i-exercises', KJFK: 'k-exercises', EGKK: 'g-exercises', LEMD: 'md-exercises', EGCC: 'mc-exercises', EGLL: 'hl-exercises', EGGD: 'bd-exercises' })[APT.icao] || 't-exercises'}">Next exercise</a><button class="btn" data-c="session">Full session</button><button class="btn" data-c="hide">Close</button></div>`
     : `<div class="lbl">${esc(EXERCISES[coach.ex].name)} · step ${coach.i + 1} of ${n}</div><h4>${s.h}</h4><div class="steps">${bars}</div><p>${s.p}</p><div class="row">${canDo(s) ? `<button class="btn" data-c="do">Do it for me</button>` : ''}${s.road ? `<button class="btn" data-c="road">Press it for me</button>` : ''}<button class="btn" data-c="hide">Hide</button></div>`;
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     const c = b.dataset.c;
     if (c === 'do') runCoachCmd(s.cmd);
     if (c === 'road') toggleXing();
     if (c === 'hide') { coach.hidden = true; el.hidden = true; }
+    if (c === 'tutnext') { const nx = TUT[TUT.indexOf(coach.ex) + 1]; try { localStorage.setItem('cw-tut', nx); } catch (_) {} startExercise(nx); return; }
+    if (c === 'tutend') { try { localStorage.removeItem('cw-tut'); localStorage.setItem('cw-tut-done', '1'); } catch (_) {} coach.ex = null; el.hidden = true; location.hash = 'airports'; return; }
     if (c === 'session') { coach.ex = null; el.hidden = true; $('trafficSel').value = 'real'; S.running = false; resetSession(); openSetup(); }
     coachCheck();
   });

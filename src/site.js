@@ -178,7 +178,7 @@ function renderAirports(){
   const list = AIRPORTS_NET.filter(a => (apf.region === 'All' || a.region === apf.region) && (!apf.live || a.status === 'live') && (!q || [a.icao, a.iata, a.name, a.ctry].join(' ').toLowerCase().includes(q)));
   $('apGrid').innerHTML = list.map(apCard).join(''); $('apEmpty').hidden = list.length > 0;
   WM.list = list; if (apf.view === 'map') wmRender();
-  $('statAirports').textContent = AIRPORTS_NET.length; $('statLive').textContent = AIRPORTS_NET.filter(a => a.status === 'live').length;
+  if ($('statAirports')) { $('statAirports').textContent = AIRPORTS_NET.length; $('statLive').textContent = AIRPORTS_NET.filter(a => a.status === 'live').length; }
 }
 $('apSearch').addEventListener('input', e => { apf.q = e.target.value; renderAirports(); });
 $('apLiveOnly').addEventListener('change', e => { apf.live = e.target.checked; renderAirports(); });
