@@ -42,6 +42,22 @@ function inEnglish(t){
     .replace(/\d+/g, digWords)
     .replace(/\bQNH\b/g, 'Q N H').replace(/\bILS\b/g, 'I L S').replace(/\bSID\b/g, 'sid');
 }
+// how a controller or crew says the abbreviations (the speech engine would otherwise read ILS as a word, "Israeli", and METAR
+// as "meter"): letters spelled out, or the way the word is said on the radio
+const SPOKEN = { ILS: 'I L S', LOC: 'localizer', DME: 'D M E', VOR: 'vor', NDB: 'N D B', RNAV: 'R nav', RNP: 'R N P', GPS: 'G P S', GNSS: 'G N S S',
+  QNH: 'Q N H', QFE: 'Q F E', QDM: 'Q D M', ATIS: 'ay tiss', METAR: 'meet ar', SPECI: 'spesh ee', TCAS: 'tee cas', ACAS: 'ay cas', SID: 'sid', STAR: 'star',
+  APREQ: 'ap req', CTOT: 'C tot', EAT: 'E A T', ACC: 'A C C', TMA: 'T M A', CTR: 'C T R', MSA: 'M S A', MVA: 'M V A', MEA: 'M E A', VFR: 'V F R', IFR: 'I F R',
+  NOTAM: 'notam', UTC: 'zulu', ADS: 'A D S', ATC: 'A T C', ILSS: 'I L S', LVP: 'L V P', RVR: 'R V R', RWY: 'runway', TWR: 'tower', GND: 'ground',
+  APP: 'approach', DEP: 'departure', PAN: 'pan pan', MAYDAY: 'mayday', CAVOK: 'cav oh kay', NOSIG: 'no sig', TAF: 'taff', GA: 'G A', APU: 'A P U',
+  ATZ: 'A T Z', FIR: 'F I R', AMSL: 'A M S L', AGL: 'A G L', HP: 'H P', IAF: 'I A F', FAF: 'F A F', IAS: 'I A S', MDA: 'M D A', DH: 'D H', RA: 'R A', TA: 'T A',
+  TRA: 'T R A', ETA: 'E T A', ETD: 'E T D', ATA: 'A T A', ATD: 'A T D', FMS: 'F M S', GS: 'G S', APV: 'A P V', LPV: 'L P V', SRA: 'S R A', PAR: 'P A R' };
+function atcWords(t){
+  t = t.replace(/\bCAT ?(III|II|I)\b/g, (m, r) => 'category ' + { I: 'one', II: 'two', III: 'three' }[r])
+    .replace(/\bCAT ?([123])\b/g, (m, n) => 'category ' + EN_DIG[n])
+    .replace(/\bI L S\b/g, 'ILS').replace(/\bILS\b ?\/ ?\bLOC\b/g, 'I L S')
+    .replace(/\b(\d+) ?kt\b/g, '$1 knots').replace(/\b(\d+) ?ft\b/g, '$1 feet').replace(/\b(\d+(?:\.\d+)?) ?NM\b/g, '$1 miles').replace(/\bhPa\b/g, 'hectopascals').replace(/\bkm\b/g, 'kilometres');
+  return t.replace(/\b[A-Z]{2,6}\b/g, w => SPOKEN[w] || w);
+}
 const isEnglishVoice = v => !v || /^en/i.test(v.lang);
 // replaces the plain speaker: accent by airline, steadier controller, slight per-crew pitch and pace
 let spkQ = 0;
@@ -51,8 +67,8 @@ say = function(text, who){
   // only pilots, tugs and other stations are heard
   if (who === 'atc') return;
   try {
-    const u = new SpeechSynthesisUtterance(text.replace(/FL(\d+)/g, (m,a) => 'flight level '+a.split('').map(d=>DIG[d]).join(' ')).replace(/\bLINK(\w)\b/g, 'link $1'));
-    const v = voiceFor(who); if (v) { u.voice = v; u.lang = v.lang; if (!isEnglishVoice(v)) u.text = inEnglish(u.text); }
+    const u = new SpeechSynthesisUtterance(atcWords(text.replace(/FL(\d+)/g, (m,a) => 'flight level '+a.split('').map(d=>DIG[d]).join(' ')).replace(/\bLINK(\w)\b/g, 'link $1')));
+    const v = voiceFor(who); u.text = inEnglish(u.text); if (v) { u.voice = v; u.lang = v.lang; }   // every voice reads the radio digit by digit, "two six left", not "twenty-six L"
     u.rate = who === 'atc' ? 1.1 : 1.05 + (hash(who) % 20)/100; u.pitch = who === 'atc' ? 1 : 0.85 + (hash(who+'p') % 30)/100;
     // the speech keeps up with the radio: at high speed, or on a crowded frequency, lines that would only be heard long after
     // they were said are left written in the log and not spoken
