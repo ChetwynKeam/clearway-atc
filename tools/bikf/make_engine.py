@@ -77,6 +77,7 @@ rx(r"// Schengen or not \(Pier D.*?\n// since 2025\); the Faroe Islands \(EKVG\)
 sub("&& o !== 'EKVG')", ")") if "&& o !== 'EKVG')" in s else None
 # APT
 sub("icao: 'EKCH', name: 'Copenhagen', coordName: 'Copenhagen', radarName: 'Copenhagen', utcOff: 1, tz: 'Europe/Copenhagen',", "icao: 'BIKF', name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',")
+sub("icao: 'BIKF', name: 'Keflavik',", "icao: 'BIKF', deice: BIKF.DEICE, name: 'Keflavik',")
 sub("lvpNote: 'CAT II on 04L, CAT III on 22L; \"runway vacated\" only once on taxiway A (04L) or B (22L); in CAT III vacate by B1, B3 or B4 only; stop bars in use'", "lvpNote: 'CAT II on 10 and 19; stop bars in use'")
 sub("runways: RWY_LIST, rwyHalfWidth: 22.5,", "runways: RWY_LIST, rwyHalfWidth: 30,")
 sub("indepArr: (arr, dep) => ['22L|22R', '04L|04R', '22R|22L', '04R|04L'].includes(arr + '|' + dep),", "indepArr: (arr, dep) => false,")

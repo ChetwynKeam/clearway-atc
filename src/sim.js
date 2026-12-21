@@ -1097,7 +1097,7 @@ vacated: ac => { ac.vacated = true; ac.onRwy = false; ac.vacDec = null; if (!ac.
   atIhp: (ac, { ihp }) => { ac.holdAt = ihp.id; ac.need = `Holding at ${ihp.id}`; pilot(ac, PH.atHoldPt(ac, ihp)); },
   atHp: (ac, { hp }, v) => { ac.state = 'HOLDPT'; if (ac.luAfter) { ac.gs = ac.ias = 0; return; } if (!ac.cto && !ac.luq) { ac.need = 'Ready for departure'; pilot(ac, PH.atHold(ac, hp)); } else startLineUp(ac, v); },
   pushed: ac => { ac.state = 'READY'; ac.pushed = true; ac.readyAt = S.t + (ac.perf.shape === 'prop' ? rnd(40, 90) : rnd(60, 150));   // the engines started and the after-start checks done, the tug disconnected and clear (props are quicker)
-    if (deiceNeeded() && Math.random() < 0.85) ac.deice = { st: 'ASK' }; },
+    if (deiceMode() === 'ready' && deiceNeeded() && Math.random() < 0.85) ac.deice = { st: 'ASK' }; },
   pulled: (ac, { st }) => { ac.state = 'PARKED'; ac.hdg = st.hdg; ac.face = null; ac.pushPts = null; ac.reqAt = S.t + rnd(20, 45); sys(`${ac.cs} is back on ${APT.standWord || 'stand'} ${st.id}.`); },
   // a tow: pushed back off the stand first (towOn), then towed along its route at a tug's pace
   towOn: (ac, { pts, done, o }) => { ac.towNext = null; setPath(ac, pts, TOW_KT, done, o); },
@@ -1643,8 +1643,20 @@ function deiceNeeded(){
 }
 const deiceHoldover = () => /\+SN|\+FZ|FZRA|FZDZ/.test(S.wx.raw) ? 15 : /SN|FZ/.test(S.wx.raw) ? 25 : 45;
 const deiceWords = () => 'ground,';
+// where an airport de-ices (APT.deice.mode, from the airport's profile):
+//   'ready'  (the default) a timer after push-back: the aircraft asks once it is ready to taxi
+//   'stand'  at the stand, before push-back, as at airports with no de-icing pad: the crew asks with its start-up request,
+//            the trucks come to the stand (two steps in snow or freezing fog: Type I to clear it, Type IV to protect it),
+//            the holdover time starts when the last fluid goes on and runs through the push-back and the taxi
+const deiceMode = () => (typeof APT !== 'undefined' && APT.deice && APT.deice.mode) || 'ready';
+const deiceFluid = () => /SN|SG|FZ|GS|PL|IC|\+/.test(S.wx.raw) ? 'Type I and Type IV, two steps' : 'Type I';
 function deiceStart(ac, said, reads){
   if (!ac.deice || ac.deice.st === 'DONE') { sys(`${ac.cs} does not need de-icing.`); return; }
+  if (deiceMode() === 'stand' && ac.state === 'PARKED') {
+    const mins = /Type IV/.test(deiceFluid()) ? rnd(10, 15) : rnd(6, 9);
+    ac.deice = { st: 'ON', end: S.t + mins*60, stand: true }; ac.need = null;
+    said.push(`de-icing at the stand approved, ${deiceFluid()}, report when complete`); reads.push(`de-icing at the stand, will call when complete`); return;
+  }
   const mins = ac.state === 'READY' ? rnd(7, 11) : rnd(3, 5);
   ac.deice = { st: 'ON', end: S.t + mins*60 }; ac.need = null;
   said.push('cleared to the de-icing pad, report when complete'); reads.push(`to the de-icing pad, will call when complete`);
@@ -2625,11 +2637,21 @@ function faceOff(ac, o){
   return false;
 }
 function stepGround(ac, dt){
-  if (ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.tow && S.t >= ac.reqAt) { ac.need = 'Request start-up'; pilot(ac, PH.startReq(ac)); }
+  if (ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.tow && S.t >= ac.reqAt && !(ac.deice && ac.deice.st !== 'ASK')) {
+    // at a stand-de-icing airport the crew asks for the trucks first, with its start-up request
+    if (deiceMode() === 'stand' && ac.deiceChk == null) { ac.deiceChk = deiceNeeded() && Math.random() < 0.9; if (ac.deiceChk) ac.deice = { st: 'ASK' }; }
+    if (ac.deice && ac.deice.st === 'ASK') { ac.need = 'Request de-icing'; const t = PH.startReq(ac); pilot(ac, /request push and start$/.test(t) ? t.replace(/request push and start$/, 'request de-icing at the stand, then push and start') : t + ', request de-icing at the stand first'); }
+    else { ac.need = 'Request start-up'; pilot(ac, PH.startReq(ac)); }
+  }
   if (ac.deice && ac.deice.st === 'ON' && S.t >= ac.deice.end) {   // de-icing finished: the holdover time starts now
-    const hold = deiceHoldover(); ac.deice = { st: 'DONE', until: S.t + hold*60 };
-    pilot(ac, `de-icing complete, holdover time ${hold} minutes, ${ac.state === 'READY' ? 'ready to taxi' : 'ready for departure'}`);
-    ac.need = ac.state === 'READY' ? 'Ready to taxi' : 'Ready for departure'; SC(ac).pts += 5;
+    const hold = deiceHoldover(); ac.deice = { st: 'DONE', until: S.t + hold*60, stand: ac.deice.stand };
+    if (ac.deice.stand && ac.state === 'PARKED') {
+      pilot(ac, `de-icing complete at the stand, ${deiceFluid()}, holdover time ${hold} minutes from now, request push and start`);
+      ac.need = 'Request start-up'; SC(ac).pts += 5;
+    } else {
+      pilot(ac, `de-icing complete, holdover time ${hold} minutes, ${ac.state === 'READY' ? 'ready to taxi' : 'ready for departure'}`);
+      ac.need = ac.state === 'READY' ? 'Ready to taxi' : 'Ready for departure'; SC(ac).pts += 5;
+    }
   }
   if (ac.state === 'READY' && !ac.need && S.t >= ac.readyAt && !(ac.deice && ac.deice.st === 'ON')) {
     if (ac.deice && ac.deice.st === 'ASK') { ac.need = 'Request de-icing'; pilot(ac, `${deiceWords()} request de-icing before taxi`); }

@@ -621,7 +621,7 @@ const APT = {
   toVis: 125,
   lvp: w => w.vis < 550 || w.ceil < 200, lvpNote: 'CAT II on 10 and 19; stop bars in use',
   arrAlt: { ...ARR_ALT },
-  icao: 'BIKF', name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',
+  icao: 'BIKF', deice: BIKF.DEICE, name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',
   radar: [BIKF.UNITS.app.name, BIKF.UNITS.app.freq], depRadar: [BIKF.UNITS.dep.name, BIKF.UNITS.dep.freq],
   get tower(){ return [BIKF.UNITS.twr.name, twrOf(S.rwy)]; },
   gnd: [BIKF.UNITS.gnd.name, BIKF.UNITS.gnd.freq],
