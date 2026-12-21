@@ -65,7 +65,7 @@ AIRPORTS = {
                  geo='airports/egaa.geo.json', profile=['airports/egaa.js', 'airports/egaa-ground.js', 'airports/egaa-engine.js'], site=['airports/egaa-site.js'], artifact='belfast-atc.html', page='egaa/index.html',
                  data=('EGAA', 'airports/egaa.js')),
     'EGGD': dict(title='Bristol · Clearway ATC Simulator', desc='Clearway: air traffic control at Bristol (EGGD), on Broadfield Down: one runway, 09/27, with a parallel taxiway, the BRI hold over the field, conventional SIDs, ILS approaches and live traffic.',
-                 geo='airports/eggd.geo.json', profile=['airports/eggd.js', 'airports/eggd-ground.js', 'airports/eggd-engine.js'], site=['airports/eggd-site.js'], fx=['airports/eggd-wx.js', 'fieldfx.js'], artifact='bristol-atc.html', page='eggd/index.html',
+                 geo='airports/eggd.geo.json', profile=['airports/eggd.js', 'airports/eggd-ground.js', 'airports/eggd-engine.js'], site=['airports/eggd-site.js'], artifact='bristol-atc.html', page='eggd/index.html',
                  data=('EGGD', 'airports/eggd.js')),
     'LSGG': dict(title='Geneva · Clearway ATC Simulator', desc='Clearway: air traffic control at Geneva (LSGG), between the Jura and the Alps: one runway, 04/22, three round satellites with taxi-in, taxi-out stands and apron buses, RNAV SIDs, ILS approaches and live traffic.',
                  geo='airports/lsgg.geo.json', profile=['airports/lsgg.js', 'airports/lsgg-ground.js', 'airports/lsgg-engine.js'], site=['airports/lsgg-site.js'], artifact='geneva-atc.html', page='lsgg/index.html',
@@ -74,10 +74,10 @@ AIRPORTS = {
                  geo='airports/egnt.geo.json', profile=['airports/egnt.js', 'airports/egnt-ground.js', 'airports/egnt-engine.js'], site=['airports/egnt-site.js'], artifact='newcastle-atc.html', page='egnt/index.html',
                  data=('EGNT', 'airports/egnt.js')),
     'LSZH': dict(title='Zurich · Clearway ATC Simulator', desc='Clearway: air traffic control at Zurich (LSZH): three runways, 14/32, 16/34 and the crossing 10/28, the north, east and south concepts and the German ordinance, RNAV STARs to GIPOL, AMIKI and RILAX, the DEGES, GERSA and VEBIT SIDs, Docks A, B and E with their real stands and a real day of Swiss hub traffic.',
-                 geo='airports/lszh.geo.json', profile=['airports/lszh.js', 'airports/lszh-ground.js', 'airports/lszh-engine.js'], site=['airports/lszh-site.js'], fx=['airports/lszh-wx.js', 'fieldfx.js'], artifact='zurich-atc.html', page='lszh/index.html',
+                 geo='airports/lszh.geo.json', profile=['airports/lszh.js', 'airports/lszh-ground.js', 'airports/lszh-engine.js'], site=['airports/lszh-site.js'], artifact='zurich-atc.html', page='lszh/index.html',
                  data=('LSZH', 'airports/lszh.js')),
     'EKCH': dict(title='Copenhagen · Clearway ATC Simulator', desc='Clearway: air traffic control at Copenhagen Kastrup (EKCH): the staggered parallels 04L/22R and 04R/22L and the crossing 12/30, the preferential runway system with dependent parallel approaches in SAS\'s banks, the ERNOV, MONAK, TESPI, TUDLO and TIDVU arrivals, twelve SID exits off every runway, Piers A to F with their real stands and a real day of SAS hub traffic.',
-                 geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], fx=['airports/ekch-wx.js', 'fieldfx.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
+                 geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
                  data=('EKCH', 'airports/ekch.js')),
 }
 # One website: the airport whose page is index.html hosts every page of the site (home, airports, every briefing, the
