@@ -538,12 +538,21 @@ function drawAirport(){
 // the aircraft's real outline (shapes.js) at its true wingspan and length; never smaller than AC_MIN_PX across, so a
 // light aircraft stays visible when zoomed out
 const AC_MIN_PX = 11;
+// the heading it is drawn at: on the ground the nosewheel steers in 0.2 s steps and the heading follows the taxiway's polyline
+// corner by corner, so the drawn heading eases towards the real one (about 0.3 s behind), which turns kinks into arcs
+function drawnHdg(ac){
+  if (!ac.ground || (ac.gs || 0) < 0.3) { ac.dh = ac.hdg; return ac.hdg; }
+  const now = performance.now();
+  if (ac.dh == null || Math.abs(angDiff(ac.dh, ac.hdg)) > 50 || now - (ac.dhT || 0) > 400) { ac.dh = ac.hdg; ac.dhT = now; return ac.dh; }
+  if (now > ac.dhT) { const dt = Math.min(0.1, (now - ac.dhT)/1000)*Math.max(1, S.speed || 1); ac.dh = norm(ac.dh + angDiff(ac.dh, ac.hdg)*(1 - Math.exp(-dt/0.3))); ac.dhT = now; }
+  return ac.dh;
+}
 function silhouette(ac, X, Y, mpx, col, shadow){
-  const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size);
-  drawShape(sh, X, Y, ac.hdg, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
+  const P = ac.perf, sh = acShape(ac.t, P.span, P.len), m = Math.max(mpx, AC_MIN_PX/sh.size), H = drawnHdg(ac);
+  drawShape(sh, X, Y, H, m, col, { line: shadow ? null : 'rgba(0,0,0,.55)', lw: 0.8, shadow, detail: m > 0.9, spin: P.shape === 'prop' && ac.state !== 'PARKED' && ac.state !== 'ONSTAND' });
   // nav lights + beacon
   if (mpx > 0.12 && !shadow) {
-    cx.save(); cx.translate(X, Y); cx.rotate(ac.hdg*D2R);
+    cx.save(); cx.translate(X, Y); cx.rotate(H*D2R);
     const lr = Math.max(1.2, 0.8*mpx), [tx, ty] = sh.tip.map(v => v*m);
     cx.fillStyle = 'rgba(255,60,60,.95)'; cx.beginPath(); cx.arc(-tx, ty, lr, 0, 7); cx.fill();
     cx.fillStyle = 'rgba(60,255,120,.95)'; cx.beginPath(); cx.arc(tx, ty, lr, 0, 7); cx.fill();
