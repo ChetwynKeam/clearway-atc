@@ -235,7 +235,7 @@ for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;
 // piers do not all cross the runway; arrivals park there when the piers and the remote stands are full)
 // (the pier stands are the engine's 'civil' area: the one residents are towed to from the remote stands)
 const AREA_OF = { T: 'civil', W: 'remote', R: 'remote', E: 'east', M: 'cargo' };
-const STANDS = G.gates.filter(g => g[7] !== 'TT' && g[7] !== 'DI').map(g => { const [id, term, [e, n], node] = g, p = EN(e, n), sp = +g[6] || null;
+const STANDS = G.gates.filter(g => g[7] !== 'TT' && g[7] !== 'DI' && !BIKF.DEICE.padStands.includes(g[0])).map(g => { const [id, term, [e, n], node] = g, p = EN(e, n), sp = +g[6] || null;
   return { id, term, p, m: mOf(p), off: offOf(p), node, area: AREA_OF[term] || 'remote', occ: null, noLead: !g[5], line: g[5] ? g[5].map(([x, y]) => EN(x, y)) : null,
     use: g[7], h0: g[4], ...(sp ? { maxSpan: Math.round(sp*10)/10 } : {}), ...((G.vac || {})[id] ? { vacant: G.vac[id] } : {}) }; });
 // the AIP gives the stop position (the nose): the aircraft's middle is set back along the lead-in by half the length of
@@ -622,7 +622,7 @@ const APT = {
   toVis: 125,
   lvp: w => w.vis < 550 || w.ceil < 200, lvpNote: 'CAT II on 10 and 19; stop bars in use',
   arrAlt: { ...ARR_ALT },
-  icao: 'BIKF', deice: BIKF.DEICE, name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',
+  icao: 'BIKF', deice: { mode: BIKF.DEICE.mode, pads: G.gates.filter(g => BIKF.DEICE.padStands.includes(g[0])).map(g => ({ id: g[0], node: g[3] })) }, name: 'Keflavik', coordName: 'Keflavik', radarName: 'Keflavik', utcOff: 0, tz: 'Atlantic/Reykjavik',
   radar: [BIKF.UNITS.app.name, BIKF.UNITS.app.freq], depRadar: [BIKF.UNITS.dep.name, BIKF.UNITS.dep.freq],
   get tower(){ return [BIKF.UNITS.twr.name, twrOf(S.rwy)]; },
   gnd: [BIKF.UNITS.gnd.name, BIKF.UNITS.gnd.freq],

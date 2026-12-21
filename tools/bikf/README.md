@@ -36,12 +36,15 @@ departures, 7 arrivals on stand in an hour, no errors; one TURNABOUT after a vac
 
 ## De-icing
 
-The aerodrome chart (2-1), the ground movement chart (2-3) and both parking charts show no de-icing pad, and OpenStreetMap maps none,
-so BIKF de-ices **at the stand** (`BIKF.DEICE = { mode: 'stand', pads: [], standAreas: [...] }` in `bikf.template.js`; the AD 2.x
-text pages, which are not among the charts, would name the stands or areas used). `src/sim.js` has the per-airport mode
+The aerodrome chart (2-1), the ground movement chart (2-3) and both parking charts show no de-icing pad, and OpenStreetMap maps none.
+The AD 2.x text pages, which are not among the charts, would name the stands or areas used, so the pads are an **assumption**:
+`BIKF.DEICE = { mode: 'pad', padStands: ['52', '54', '56', '58'], ... }` in `bikf.template.js` makes the four 80 m stands in the west
+apron's southern row (nearest the 10/28 holds) the de-icing pads. `make_engine.py` takes them out of the stand list (nothing parks
+there) and writes them into `APT.deice.pads` as `{ id, node }`. Emptying `padStands` and setting `mode: 'stand'` gives de-icing at
+the stand again. `src/sim.js` has the per-airport mode
 `APT.deice.mode`:
-- `'ready'` (the default, every other airport today): the old timer, after push-back, when the aircraft is ready to taxi;
-- `'stand'` (BIKF): in freezing conditions the crew asks for de-icing at the stand with its start-up call (`Request de-icing`, the
+- `'ready'` (the old behaviour): the old timer, after push-back, when the aircraft is ready to taxi;
+- `'stand'` (the default for every airport with no pads configured): in freezing conditions the crew asks for de-icing at the stand with its start-up call (`Request de-icing`, the
   strip button **De-ice**, or `DEICE`); the trucks take 6-9 min (Type I) or 10-15 min (Type I then Type IV in snow or freezing fog);
   the holdover time (15 min heavy snow or freezing rain, 25 min snow or freezing fog, 45 min otherwise) starts when the last fluid
   goes on and runs through the push-back and the taxi; one that waits past it is refused take-off.
@@ -63,7 +66,6 @@ text pages, which are not among the charts, would name the stands or areas used)
 
 - IHPs (the chart gives no intermediate holding positions), the Academy checklist sections of `site.html` (the airport page and briefing are there), screenshots
   with the street map (those in `shots/` were taken without map tiles; the `Website screenshots` workflow re-takes them).
-- Pad-mode de-icing (above).
 
 ## Facts from the charts
 - Runways 01/19 3054x60 m and 10/28 3065x60 m cross at the ARP (63°59'06"N 022°36'20"W), elevation 170 ft, variation 12°W, transition
@@ -75,9 +77,8 @@ text pages, which are not among the charts, would name the stands or areas used)
   (3.3 % after) on the 28 SIDs; NADP-2; first CPDLC authority BIRD.
 - Ground: Code F ground movement chart with hot spots HS1 (taxiing east on N-4, missing the 19 holding point) and HS2 (simultaneous
   operation of the crossing runways). Aircraft larger than code D (52 m) may not use S-1 to or from the east apron.
-- De-icing: the charts show no de-icing pad and mention none; the stands (terminal apron 1-14, 40-46, remote west 51-61, 67, 69, remote
-  east 70-81, maintenance apron 62-63, east apron 101-140) are the places aircraft would be de-iced. The AD 2.x text pages (not part
-  of the 62 charts) will say which stands and areas are used.
+- De-icing: the charts show no de-icing pad and mention none; stands 52, 54, 56 and 58 on the west apron are used as pads (assumed).
+  The AD 2.x text pages (not part of the 62 charts) will say which stands and areas are really used.
 
 ## Storms (all airports: `src/storm.js`)
 
@@ -91,4 +92,9 @@ Entering a cell is an infringement (-20 points). A cell over the field stops tak
 
 An airport with no `deice` config now de-ices at the stand (`'stand'` mode) whenever the weather requires it (at or below 3 C with freezing
 precipitation, snow or freezing fog, or at or below 0 C within 2 degrees of the dew point: frost). Airports with pads use `'pad'` mode:
-EKCH (DA1-DA3) and EHAM (P10-P16). Hot airports never meet the conditions.
+EKCH (DA1-DA3), EHAM (P10-P16), BIKF (stands 52, 54, 56, 58, assumed), EGCC (one pad, OSM `aeroway=apron` "Aircraft De-icing Pad", node n161) and
+LSZH (pads F and C, OSM "De-Icing Pad F/C", nodes n300 and n379). Review of the other snowy airports: OpenStreetMap was scanned (map API,
+about 24-36 tiles of 0.02 degrees around each field) for any feature named de-ic/deicing: EGLL, EGKK, EGLC, EGGD, EGAA, EGPH, EGNT, EIDW, LSGG,
+LOWI, KJFK and LEMD have none mapped, so they stay on `'stand'` (the real fields do have remote de-icing; it is just not in the map data, so
+this is a data limit, not a statement that they have none). Add a pad by setting `deice: { mode: 'pad', pads: [{ id, node }] }` in the engine's
+`APT`. Hot airports never meet the conditions.

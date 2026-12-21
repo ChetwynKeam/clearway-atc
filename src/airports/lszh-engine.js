@@ -627,7 +627,7 @@ const APT = {
   toVis: 125,
   lvp: w => w.vis < 550 || w.ceil < 200, lvpNote: 'arrivals intercept the localiser at least 9 NM out; "runway vacated" only past the holding point; stop bars in use',
   arrAlt: { ...ARR_ALT },
-  icao: 'LSZH', name: 'Zurich', coordName: 'Zurich', radarName: 'Zurich', utcOff: 1, tz: 'Europe/Zurich',
+  icao: 'LSZH', deice: { mode: 'pad', pads: [{ id: 'F', node: 'n300' }, { id: 'C', node: 'n379' }] }, name: 'Zurich', coordName: 'Zurich', radarName: 'Zurich', utcOff: 1, tz: 'Europe/Zurich',
   radar: [LSZH.UNITS.app.name, LSZH.UNITS.app.freq], depRadar: [LSZH.UNITS.dep.name, LSZH.UNITS.dep.freq],
   get tower(){ return [LSZH.UNITS.twr.name, twrOf(S.rwy)]; },
   gnd: [LSZH.UNITS.gnd.name, LSZH.UNITS.gnd.freq],
