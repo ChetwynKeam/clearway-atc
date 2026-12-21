@@ -68,6 +68,82 @@ def tname(r):
 taxi = [w for w in ways if tagged(w, 'taxiway', 'taxilane') and 'geometry' in w and w.get('tags', {}).get('access') != 'no'
         and w.get('tags', {}).get('service') != 'drive-through' and not re.search(r'(?i)vehicle|road', w.get('tags', {}).get('name', ''))]
 taxi = [w for w in taxi if any(-3100 < NODE[n][0] < 1700 and -2700 < NODE[n][1] < 1900 for n in w['nodes'])]
+# OpenStreetMap maps many stands as a point with its own dead-end taxilane running to it: that lane, back to the first
+# junction, is the stand's painted lead-in (it gives the stop point and the heading), not a taxiway
+_used = collections.Counter(n for w in taxi for n in w['nodes'])
+STAND_LANE = {}
+for _e in E:
+    _t = _e.get('tags', {})
+    if _e['type'] != 'node' or _t.get('aeroway') != 'parking_position' or not _t.get('ref'): continue
+    _sid, _p, _best = _t['ref'].strip().upper().replace(' ', ''), NODE[_e['id']], None
+    for _w in taxi:
+        for _ns in (_w['nodes'], _w['nodes'][::-1]):
+            if len(_ns) > 1 and math.dist(NODE[_ns[0]], _p) < 6 and _used[_ns[0]] == 1:
+                _j = next((i for i in range(1, len(_ns)) if _used[_ns[i]] > 1), None)
+                if _j and (_best is None or math.dist(NODE[_ns[0]], _p) < _best[0]): _best = (math.dist(NODE[_ns[0]], _p), _w, _ns, _j)
+    if not _best: continue
+    _, _w, _ns, _j = _best
+    _lane = [NODE[n] for n in _ns[:_j + 1]][::-1]
+    if sum(math.dist(_lane[i], _lane[i+1]) for i in range(len(_lane) - 1)) < 15: continue
+    STAND_LANE[_sid] = _lane
+    _w['nodes'] = _ns[_j:]
+# 46's lane leaves N-12 at an angle an arrival from the south can't turn: its lead-in swings a little wide first
+if '46' in STAND_LANE: _j = STAND_LANE['46'][0]; STAND_LANE['46'].insert(1, (_j[0] - 20, _j[1] + 5))
+# other stands are drawn as their parking box (a closed way), which is not a lead-in line. The stop point is the chart's
+# (else the box's middle), reached by: a lane ending in the box; else a lane running through it (from its west end, that
+# lane then being the stand's own); else square off the nearest lane
+_boxes = {}
+for _w in E:
+    _t = _w.get('tags', {})
+    if _w['type'] == 'way' and _t.get('aeroway') == 'parking_position' and _t.get('ref') and len(_w['nodes']) > 3 and _w['nodes'][0] == _w['nodes'][-1]:
+        _boxes[_t['ref'].strip().upper().replace(' ', '')] = [NODE[n] for n in _w['nodes']]
+_CS = {k.upper(): en(la, lo) for k, (la, lo) in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bikf', 'charts.json')))['stands'].items()}
+def _inbox(p, poly):
+    c = False
+    for i in range(len(poly) - 1):
+        a, b = poly[i], poly[i+1]
+        if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0] + (b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1]): c = not c
+    return c
+def _proj(p, a, b):
+    ex, ey = b[0]-a[0], b[1]-a[1]; u = max(0, min(1, ((p[0]-a[0])*ex + (p[1]-a[1])*ey)/(ex*ex + ey*ey or 1)))
+    return (a[0] + ex*u, a[1] + ey*u)
+_used = collections.Counter(n for w in taxi for n in w['nodes'])
+for _sid, _box in sorted(_boxes.items()):
+    if _sid in STAND_LANE or _sid in ('139', '140'): continue   # (those two sit across the S-1 end: left as they were)
+    _mid = (sum(p[0] for p in _box[:-1])/(len(_box) - 1), sum(p[1] for p in _box[:-1])/(len(_box) - 1))
+    _stop = _CS[_sid] if _sid in _CS and math.dist(_CS[_sid], _mid) < 70 else _mid
+    _done = False
+    for _w in taxi:   # a lane ending in the box
+        for _ns in (_w['nodes'], _w['nodes'][::-1]):
+            if len(_ns) > 1 and _used[_ns[0]] == 1 and _inbox(NODE[_ns[0]], _box):
+                _j = next((i for i in range(1, len(_ns)) if _used[_ns[i]] > 1), None)
+                _pts = [NODE[n] for n in _ns[:(_j or 0) + 1]]
+                _others = any(_inbox((p0[0] + (p1[0]-p0[0])*k/10, p0[1] + (p1[1]-p0[1])*k/10), b2) for s2, b2 in _boxes.items() if s2 != _sid for p0, p1 in zip(_pts, _pts[1:]) for k in range(11))
+                if _j and not _others:
+                    STAND_LANE[_sid] = [NODE[n] for n in _ns[:_j + 1]][::-1]; _w['nodes'] = _ns[_j:]; _done = True
+                    break
+        if _done: break
+    if _done: continue
+    _best = None
+    for _w in taxi:
+        for _i in range(len(_w['nodes']) - 1):
+            a, b = NODE[_w['nodes'][_i]], NODE[_w['nodes'][_i+1]]; q = _proj(_stop, a, b); d = math.dist(q, _stop)
+            if _best is None or d < _best[0]: _best = (d, _w, _i, q)
+    if not _best: continue
+    d, _w, _i, q = _best
+    if d < 8:   # through the box: the lead-in is that lane, up to the stop point, from its western junction
+        _ns = _w['nodes']
+        if NODE[_ns[0]][0] > NODE[_ns[-1]][0]: _ns = _ns[::-1]; _i = len(_ns) - 2 - _i
+        _k = next((i for i in range(_i, -1, -1) if _used[_ns[i]] > 1), None)
+        _e = next((i for i in range(_i + 1, len(_ns)) if _used[_ns[i]] > 1), None)
+        if _k is None or _e is None: continue
+        STAND_LANE[_sid] = [NODE[n] for n in _ns[_k:_i + 1]] + [q]
+        _left, _right = _ns[:_k + 1], _ns[_e:]
+        _w['nodes'] = _left
+        if len(_right) > 1: _nw = dict(_w, id=_w['id']*1000 + _i, nodes=_right); taxi.append(_nw); WAY[_nw['id']] = _nw
+    elif d < 110:
+        STAND_LANE[_sid] = [q, _stop]
+taxi = [w for w in taxi if len(w['nodes']) > 1]
 def seg_d(p, a, b):
     dx, dy = b[0]-a[0], b[1]-a[1]; L2 = dx*dx + dy*dy or 1e-9; u = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2))
     return math.dist(p, (a[0] + dx*u, a[1] + dy*u))
@@ -462,6 +538,7 @@ osm_lines = collections.defaultdict(list)
 for w in ways:
     r = w.get('tags', {}).get('ref')
     if tagged(w, 'parking_position') and r and len(w['nodes']) > 1 and all(n in NODE for n in w['nodes']): osm_lines[r.strip().upper().replace(' ', '')].append([NODE[n] for n in w['nodes']])
+for _sid, _l in STAND_LANE.items(): osm_lines[_sid] = [_l]
 AIP = {}
 for sid, ls in osm_lines.items():
     q = max(ls, key=lambda q: math.dist(q[0], q[-1]))
@@ -478,6 +555,11 @@ _CH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'b
 # the charts. A stand only the charts have keeps the charts' spacing and is moved by the median chart-to-map shift of its nearest
 # mapped stands (up to 7 within 250 m), which lays its row on the apron OpenStreetMap draws.
 _OSM = dict(AIP); _CHP = {k.upper(): en(la, lo) for k, (la, lo) in _CH.items()}
+# the charts' L and R alternatives of a stand OpenStreetMap draws with its own lane are left out: their lead-ins are not mapped,
+# and laid by guesswork they cross the mapped ones
+_base = lambda k: re.sub(r'[LR]$', '', k)
+for _k in [k for k in _CHP if k not in _OSM and any(math.dist(_CHP[k], STAND_LANE[o][-1]) < (45 if _base(o) == _base(k) else 25) for o in STAND_LANE if o in _OSM)]:
+    print('chart-only alternative left out', _k); del _CHP[_k]
 _DUP = {k for k, p in _OSM.items() if any(o != k and math.dist(p, q) < 12 for o, q in _OSM.items())}
 _PAIR = [(k, _CHP[k], _OSM[k]) for k in _CHP if k in _OSM and k not in _DUP]
 for _sid, _p in _CHP.items():
