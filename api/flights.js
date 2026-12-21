@@ -27,6 +27,7 @@ const BOARDS = {
   EHAM: { codes: ['ams'], tz: 'Europe/Amsterdam', pages: [-1, 0, 1, 2, 3, 4] },
   LSZH: { codes: ['zrh'], tz: 'Europe/Zurich', pages: [-1, 0, 1, 2, 3] },
   EKCH: { codes: ['cph'], tz: 'Europe/Copenhagen', pages: [-1, 0, 1, 2, 3] },
+  KATL: { codes: ['atl'], tz: 'America/New_York', pages: [-1, 0, 1, 2, 3] },
   BIKF: { codes: ['kef'], tz: 'Atlantic/Reykjavik', pages: [-1, 0, 1, 2, 3] },
 };
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS' };

@@ -1,9 +1,9 @@
 // ═════════════════════════ site: routing, overview, training, coach ═════════════════════════
-const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'sim', 'training', 'career'];
+const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'sim', 'training', 'career'];
 // One website: SITE_HOST's page (index.html) shows the whole site, with every airport's briefing and the whole Academy.
 // Every other airport's page (SITE, from build.py) only runs its simulator: #sim, #ex/<exercise>, #wx/<preset>, #live, #resume.
 // Anything else there goes to the host page. #embed turns a page into a map renderer for the host (see embedDraw).
-const AP_ROUTE = { LXGB: 'lxgb', LPMA: 'lpma', EGLC: 'eglc', LOWI: 'lowi', KJFK: 'kjfk', EGKK: 'egkk', LEMD: 'lemd', EGCC: 'egcc', EGLL: 'egll', EGGD: 'eggd', EGNT: 'egnt', EGAA: 'egaa', LSGG: 'lsgg', YSSY: 'yssy', EIDW: 'eidw', OMDB: 'omdb', EGPH: 'egph', EHAM: 'eham', LSZH: 'lszh', EKCH: 'ekch', BIKF: 'bikf' }, HOME_RT = AP_ROUTE[APT.icao];
+const AP_ROUTE = { LXGB: 'lxgb', LPMA: 'lpma', EGLC: 'eglc', LOWI: 'lowi', KJFK: 'kjfk', EGKK: 'egkk', LEMD: 'lemd', EGCC: 'egcc', EGLL: 'egll', EGGD: 'eggd', EGNT: 'egnt', EGAA: 'egaa', LSGG: 'lsgg', YSSY: 'yssy', EIDW: 'eidw', OMDB: 'omdb', EGPH: 'egph', EHAM: 'eham', LSZH: 'lszh', EKCH: 'ekch', BIKF: 'bikf', KATL: 'katl' }, HOME_RT = AP_ROUTE[APT.icao];
 const LIVE_APS = Object.keys(AP_ROUTE);
 // an airport still in development (status 'dev' on the Airports list) shows in the Academy only on its own page
 const apShown = ic => (AIRPORTS_NET.find(a => a.icao === ic) || {}).status !== 'dev' || ic === APT.icao;
@@ -64,7 +64,7 @@ function topClock(){ const d = new Date(); $('topClock').textContent = 'UTC ' + 
 setInterval(topClock, 10000); topClock();
 
 // ── airport network ──
-// LXGB, LPMA, EGLC, LOWI, KJFK, EGKK, LEMD, EGCC, EGLL, EGGD, EGNT, EGAA, LSGG, YSSY, EIDW, OMDB, EGPH, EHAM, LSZH, EKCH and BIKF are built and open. The rest are the roadmap: real airports and runway designators, no invented performance data.
+// LXGB, LPMA, EGLC, LOWI, KJFK, EGKK, LEMD, EGCC, EGLL, EGGD, EGNT, EGAA, LSGG, YSSY, EIDW, OMDB, EGPH, EHAM, LSZH, EKCH, BIKF and KATL are built and open. The rest are the roadmap: real airports and runway designators, no invented performance data.
 // ll: aerodrome reference point [lat, lon], for the pins on the Airports map.
 const AIRPORTS_NET = [
   { icao:'LXGB', ll:[36.151, -5.349], iata:'GIB', name:'Gibraltar', ctry:'Gibraltar (UK)', region:'Europe', rwys:['09/27'], status:'live', pos:['APP','TWR','GND'], diff:4, blurb:'A public road across the runway, the levanter off the Rock, and Spanish restricted airspace at the fence.' },
@@ -85,6 +85,7 @@ const AIRPORTS_NET = [
   { icao:'LSZH', ll:[47.458, 8.548], iata:'ZRH', name:'Zurich', ctry:'Switzerland', region:'Europe', rwys:['14/32','16/34','10/28'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Swiss\u2019s hub: three runways, two converging and one crossing, run by fixed operating concepts (north by day, east in the evening, south in the early morning) because of the German ordinance over the border, RNAV STARs to GIPOL, AMIKI and RILAX, the DEGES, GERSA and VEBIT SIDs, and Dock E out in the middle of the field across runway 28.' },
   { icao:'EKCH', ll:[55.618, 12.656], iata:'CPH', name:'Copenhagen', ctry:'Denmark', region:'Europe', rwys:['04L/22R','04R/22L','12/30'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'SAS\u2019s hub on the Øresund: two staggered parallels and 12/30 crossing one of them, run by the preferential runway system: land 22L, depart 22R, the other parallel opened in SAS\u2019s banks, and 30 or 12 in a crosswind. Every taxi between the piers and the parallels crosses 12/30.' },
   { icao:'BIKF', ll:[63.985, -22.606], iata:'KEF', name:'Keflavik', ctry:'Iceland', region:'Europe', rwys:['01/19','10/28'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:3, blurb:'Iceland\u2019s gateway in the North Atlantic: two crossing runways, 01/19 and 10/28, one in use at a time as the wind turns, the transatlantic banks of Icelandair and the low-cost airlines, the DEVUD and BIRNA arrivals, and winter weather with de-icing at the stand.' },
+  { icao:'KATL', ll:[33.640, -84.428], iata:'ATL', name:'Atlanta', ctry:'United States', region:'North America', rwys:['08L/26R','08R/26L','09L/27R','09R/27L','10/28'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'The world\u2019s busiest airport: five parallel runways, a long taxiway crossing over the field, Delta\u2019s banks, the WHINZ, SINCA, ROME and LAGRANGE arrivals and FAA phraseology.' },
   { icao:'LSGG', ll:[46.238, 6.109], iata:'GVA', name:'Geneva', ctry:'Switzerland', region:'Europe', rwys:['04/22'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'One long runway between the Jura and the Alps, three round satellites whose stands are taxi-in, taxi-out with apron buses carrying the passengers, RNAV SIDs and STARs over the lake and the bise.' },
   { icao:'YSSY', ll:[-33.946, 151.177], iata:'SYD', name:'Sydney', ctry:'Australia', region:'Oceania', rwys:['07/25','16L/34R','16R/34L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'Three runways on Botany Bay: a long parallel for the heavy jets and a short one for the landings, the crossing 07/25, RNAV SIDs and STARs, and a curfew at 23:00.' },
   { icao:'EGKK', ll:[51.148, -0.19], iata:'LGW', name:'London Gatwick', ctry:'United Kingdom', region:'UK & Ireland', rwys:['08R/26L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'The world’s busiest single runway, in mixed mode: fit every departure into the gaps between arrivals from the TIMBA and WILLO holds. The old 08L/26R is now a taxiway.' },
@@ -614,6 +615,15 @@ const SCEN_TEXT = { LPMA: {
   fog: 'Fog over the Øresund. Low visibility procedures: CAT III only on 22L, vacate by B1, B3 or B4, stop bars everywhere.',
   snow: 'Snow showers from the north-east: braking action, runways 04, and de-icing for the departures.',
   calm: 'High pressure, light and variable: a quiet day to learn the piers, the crossings of 12/30 and the long taxi to the 22R end.'
+}, KATL: {
+  sw: 'The usual west flow. Land 26R, depart 26L, and cross the arrivals over 26L on their way to the concourses.',
+  ne: 'An easterly. Land 8L, depart 8R, with the arrivals crossing 8R at the end of their roll-out.',
+  nw: 'A gusty north-westerly behind a cold front. Land 27L, depart 27R, with the crosswind close to the limits.',
+  se: 'Low cloud on a south-easterly wind. Land the ILS 9R, depart 9L, and keep the spacing wide.',
+  ifr: 'Rain and a 400 ft ceiling, the ILS 26R close to its minimums. Expect missed approaches.',
+  storm: 'Summer thunderstorms over the field. Gusts and microburst alerts on final: some arrivals will go around.',
+  fog: 'Dense fog below the CAT I minimums. Hold arrivals and plan diversions to Charlotte and Birmingham.',
+  snow: 'Winter snow on a north-westerly. Low visibility, de-icing at the stand and a long wait for every departure.'
 }, BIKF: {
   south: 'The usual southerly or south-easterly. Runway 19 or 10 in use, the arrivals from DEVUD, NASBU and ASRUN to the ILS.',
   north: 'A northerly. Runway 01: the arrivals turn in from the south, the departures climb out over the sea to the north.',
@@ -733,6 +743,7 @@ const ENDORSE = {
   EHAM: { name: 'Amsterdam', ex: ['sdep', 'sarr', 'smix'], p: 'Six runways and the preferential runway system: the Polderbaan and its long taxi over the A5, arrivals from ARTIP, RIVER and SUGOL onto the ILS, intersection take-offs from the AIP list, and KLM, Transavia and easyJet at the piers.' },
   EKCH: { name: 'Copenhagen', ex: ['odep', 'oarr', 'omix'], p: 'Two staggered parallels and the crossing 12/30 under the preferential runway system: land 22L and depart 22R, the second parallel in SAS\'s banks, 30 or 12 in a crosswind, the ERNOV, MONAK, TESPI, TUDLO and TIDVU arrivals, and the crossings of 12/30 to the piers.' },
   BIKF: { name: 'Keflavik', ex: ['odep', 'oarr', 'omix'], p: 'Two crossing runways, 01/19 and 10/28, used one at a time: the arrivals from DEVUD, NASBU, ASRUN, BASLU, BIRNA, ELDIS, GIRUG and INGAN to the ILS, the LUTER, OSKUM, PIXUM, RIMUM, DELES, RALOV and SORIR departures, and de-icing on the remote apron in winter.' },
+  KATL: { name: 'Atlanta', ex: ['adep', 'aarr', 'across'], p: 'Five parallel runways used as a pair, the Dawgs and Atlanta departures, the WHINZ, SINCA, ROME and LAGRANGE arrivals, runway crossings and FAA phraseology.' },
   LSZH: { name: 'Zurich', ex: ['zdep', 'zarr', 'zmix'], p: 'Three runways and the operating concepts: land 14 and depart 28 by day, land 28 in the evening, land 34 in the early morning, the German ordinance, arrivals to GIPOL, AMIKI and RILAX and the crossings of 10/28 to Dock E.' },
   OMDB: { name: 'Dubai', ex: ['ddep', 'darr', 'dmix'], badge: 'garhoud', p: 'Two staggered parallel runways run dependent, one for landing and one for take-off, RNAV STARs whose long downwind legs you cut short, RNAV SIDs off both runways of a direction, and a ground layout of named stop bars you clear the traffic through one by one.' },
   KJFK: { name: 'New York JFK', ex: ['kdep', 'karr', 'kcross'], badge: 'kennedy', p: 'Four runways in two parallel pairs, the Kennedy Five, ILS approaches, runway crossings, calls for release on flow-restricted routes and FAA phraseology.' }
@@ -764,7 +775,7 @@ function renderFigure(){
   renderHub();
   document.querySelectorAll('canvas[data-fig="aerodrome"]').forEach(c => {
     const ap = blockAp(c) || APT.icao;
-    c.style.aspectRatio = ap === 'LPMA' ? '1.9 / 1' : ap === 'EGLC' ? '3.6 / 1' : ap === 'LOWI' ? '3 / 1' : ap === 'KJFK' ? '1.5 / 1' : ap === 'YSSY' ? '1.3 / 1' : ap === 'EIDW' ? '1.6 / 1' : ap === 'OMDB' ? '2.4 / 1' : ap === 'EGPH' ? '1.9 / 1' : ap === 'EHAM' ? '0.8 / 1' : ap === 'EKCH' ? '1.1 / 1' : ap === 'BIKF' ? '1.2 / 1' : ap === 'LSZH' ? '0.9 / 1' : ap === 'EGKK' ? '2.4 / 1' : ap === 'LEMD' ? '1.15 / 1' : ap === 'EGCC' ? '1 / 1' : ap === 'EGLL' ? '1.9 / 1' : ap === 'EGGD' ? '2.6 / 1' : ap === 'EGNT' ? '2.6 / 1' : ap === 'LSGG' ? '2 / 1' : ap === 'EGAA' ? '1.6 / 1' : '2.25 / 1';
+    c.style.aspectRatio = ap === 'LPMA' ? '1.9 / 1' : ap === 'EGLC' ? '3.6 / 1' : ap === 'LOWI' ? '3 / 1' : ap === 'KJFK' ? '1.5 / 1' : ap === 'YSSY' ? '1.3 / 1' : ap === 'EIDW' ? '1.6 / 1' : ap === 'OMDB' ? '2.4 / 1' : ap === 'EGPH' ? '1.9 / 1' : ap === 'EHAM' ? '0.8 / 1' : ap === 'EKCH' ? '1.1 / 1' : ap === 'BIKF' ? '1.2 / 1' : ap === 'KATL' ? '1.3 / 1' : ap === 'LSZH' ? '0.9 / 1' : ap === 'EGKK' ? '2.4 / 1' : ap === 'LEMD' ? '1.15 / 1' : ap === 'EGCC' ? '1 / 1' : ap === 'EGLL' ? '1.9 / 1' : ap === 'EGGD' ? '2.6 / 1' : ap === 'EGNT' ? '2.6 / 1' : ap === 'LSGG' ? '2 / 1' : ap === 'EGAA' ? '1.6 / 1' : '2.25 / 1';
     if (!c.getBoundingClientRect().width) return;
     if (ap === APT.icao) drawTo(c, 'gnd', { acs: [], proc: false, tweak: APT.figView });   // (APT.figView: the whole aerodrome where the ground view shows only part, Schiphol) else embedDraw(c, ap, 'fig');
   });
