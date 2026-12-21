@@ -332,6 +332,7 @@ function fxSuggest(){
     add('TG', 'touch and go'); add('CTL', 'land, full stop'); add('RF', 'report final'); add('ORB', 'orbit'); add('DEAD', 'to the deadside'); add('EXT', 'extend downwind'); add('BASE', 'turn base'); add('FS', 'make it a full stop'); add('GA', 'go around');
     return out.slice(0, 10); }
   if (ac.fxGA && ac.kind === 'ARR' && prev === undefined) add('TAXI', 'to the southside');
+  if (ac.kind === 'ARR' && air && !ac.app) add('EXP', 'expect a runway');
   add('RBC', 'readback correct'); add('RC', 'radio check: five by five'); add('NORB', 'no readback required'); add('RB', 'readbacks required again');
   if (!air) {
     if (st === 'PARKED' && ac.kind === 'DEP' && ac.need === 'Request clearance') { add('CLR', 'IFR clearance as suggested'); add('CLR A50', 'amend initial climb'); add('CLR SQK 4521', 'amend squawk'); }
