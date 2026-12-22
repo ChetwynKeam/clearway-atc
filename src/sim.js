@@ -498,7 +498,7 @@ function pilot(ac, text, again){
 // two (or more) calls at once: a squeal, nobody heard, and each crew tries again a little later
 function blockedTx(calls){
   const quiet = calls.every(c => aiOwns(c.ac) && !S.aiHear);
-  if (!quiet) { log('blk', 'two stations transmitting at once, blocked', '· · ·', null, calls.every(c => aiOwns(c.ac))); if (typeof radioFx === 'function') radioFx('blocked'); }
+  if (!quiet) { log('blk', 'two stations transmitting at once, blocked', '· · ·', null, calls.every(c => aiOwns(c.ac))); }
   const k = chOf(calls[0].ac); chUse(k, 1.5, '');
   for (const c of calls) (S.recalls ||= []).push({ at: S.t + rnd(4, 14), ac: c.ac, text: c.text, again: true });
 }

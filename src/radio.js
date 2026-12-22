@@ -1,43 +1,5 @@
 // ═════════════════════════ radio realism ═════════════════════════
-// Squelch clicks and band-limited hiss around each transmission, a heterodyne squeal when two stations transmit at
-// once, and the written ATIS broadcast. Sounds play only with Voice on, and only after the user has clicked something.
-let actx = null;
-function audio(){
-  if (!actx) try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
-  if (actx.state === 'suspended') actx.resume().catch(() => {});
-  return actx;
-}
-function noiseBuf(a){
-  if (a._nb) return a._nb;
-  const n = Math.floor(a.sampleRate*1.6), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = Math.random()*2 - 1;
-  return a._nb = b;
-}
-function radioFx(kind){
-  if (!S.voice) return;
-  const a = audio(); if (!a) return;
-  try {
-    const t = a.currentTime, out = a.createGain(); out.gain.value = 0.16; out.connect(a.destination);
-    // hiss: noise through a narrow "radio" band
-    const src = a.createBufferSource(); src.buffer = noiseBuf(a);
-    const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.9;
-    const g = a.createGain(); src.connect(bp); bp.connect(g); g.connect(out);
-    const dur = kind === 'close' ? 0.22 : kind === 'blocked' ? 1.5 : 0.1;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(kind === 'close' ? 0.9 : 0.55, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    src.start(t); src.stop(t + dur + 0.05);
-    // key-up / key-down click
-    const o = a.createOscillator(), og = a.createGain(); o.type = 'square'; o.frequency.value = kind === 'close' ? 820 : 1350;
-    og.gain.setValueAtTime(0.22, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.03); o.connect(og); og.connect(out); o.start(t); o.stop(t + 0.04);
-    if (kind === 'blocked') {   // two carriers beating against each other
-      for (const [f, w] of [[1020, 'sawtooth'], [1061, 'sawtooth'], [530, 'square']]) {
-        const h = a.createOscillator(), hg = a.createGain(); h.type = w; h.frequency.setValueAtTime(f, t); h.frequency.linearRampToValueAtTime(f*1.04, t + 1.3);
-        hg.gain.setValueAtTime(0.0001, t); hg.gain.linearRampToValueAtTime(0.07, t + 0.05); hg.gain.setValueAtTime(0.07, t + 1.2); hg.gain.exponentialRampToValueAtTime(0.001, t + 1.45);
-        h.connect(hg); hg.connect(out); h.start(t); h.stop(t + 1.5);
-      }
-    }
-  } catch(e) {}
-}
-['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { if (S.voice) audio(); }, { once: true, capture: true }));
+// The written ATIS broadcast. The only sounds are voices: instructions, readbacks and this broadcast when asked for.
 
 // ── written ATIS ──
 const cloudWords = c => { const m = /^(FEW|SCT|BKN|OVC)(\d{3})(CB|TCU)?/.exec(c); if (!m) return c; return `${{ FEW: 'few', SCT: 'scattered', BKN: 'broken', OVC: 'overcast' }[m[1]]} ${(+m[2]*100).toLocaleString('en-GB')} feet${m[3] === 'CB' ? ' cumulonimbus' : m[3] === 'TCU' ? ' towering cumulus' : ''}`; };

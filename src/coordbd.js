@@ -17,7 +17,7 @@ const cbMine = k => S.seats && S.seats[k] !== 'AI';
 function cbAdd(c){
   c.id = ++CB.id; c.t = S.t; c.st = c.opts ? 'RING' : 'INFO'; CB.calls.push(c);
   if (CB.calls.length > 200) CB.calls.shift();
-  if (c.opts) { cbToast(c); cbRing(); }
+  if (c.opts) { cbToast(c); }
   if (!CB.open) { CB.unread++; cbBadge(); }
   cbRender();
   return c;
@@ -106,11 +106,6 @@ S.listeners.push((ev, ac) => {
 });
 
 // ── notifications and the board
-function cbRing(){
-  if (!S.voice || typeof audio !== 'function') return;
-  const a = audio(); if (!a) return;
-  try { for (const k of [0, 0.25]) { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + k; o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.2); } } catch (e) {}
-}
 function cbCallHtml(c){
   return `<div class="cb-call ${c.st.toLowerCase()}" data-id="${c.id}"><div class="cb-h"><b>${esc(c.from)}</b><span>${zt(c.t).slice(0, 5)}</span>${c.st === 'RING' ? '<i class="cb-ring">ringing</i>' : c.st === 'MISSED' ? '<i class="cb-miss">missed</i>' : ''}</div>
     <p>${esc(c.text)}</p>${c.st === 'RING' ? `<div class="cb-opts">${c.opts.map((o, i) => `<button type="button" data-a="${c.id}:${i}">${esc(o.label)}</button>`).join('')}</div>` : c.ans ? `<p class="cb-ans">You: ${esc(c.ans)}</p>${c.reply ? `<p class="cb-ans">${esc(c.reply)}</p>` : ''}` : ''}</div>`;
