@@ -162,12 +162,10 @@ function drawKatl(){
     for (const e of GE) { if (e.tw !== 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     cx.lineWidth = lw(48); for (const s of STANDS) { pathP([s.lp, s.p], false); cx.stroke(); }
     cx.strokeStyle = C.asphalt; cx.lineWidth = lw(23);
-    for (const e of GE) { if (e.tw === 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
-    for (const k in FIL) { const R = rwyById(HOLDS[k].on); pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }
+    for (const [, pl] of G.paint) { pathP(pl.map(([e, n]) => EN(e, n)), false); cx.stroke(); }
   } else {
     // over the street map: taxiways at their real width, clear of the buildings; the ramps are the map's own aprons
-    const lines = GE.filter(e => e.tw !== 'APRON').map(e => ({ pts: [P2(GN[e.a].p), P2(GN[e.b].p)], w: paveWidth(e.tw) }));
-    for (const k in FIL) { const R = rwyById(HOLDS[k].on); lines.push({ pts: FIL[k].W.map(([m, o]) => P2(R.rm(m, o))), w: paveWidth() }); }
+    const lines = G.paint.map(([tw, pl]) => ({ pts: pl.map(([e, n]) => P2(EN(e, n))), w: paveWidth(tw) }));
     drawPavement(lines, G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n)))), mpx);
   }
   cx.fillStyle = C.rwy;
@@ -199,12 +197,8 @@ function drawKatl(){
       }
       for (const [rw, m0] of [[R.lo, R.thr[R.lo] + 70], [R.hi, R.thr[R.hi] - 70]]) drawRwyDesignator(...P2(R.rm(m0, 0)), rw, crsOf(rw), Math.max(9, 16*mpx));
     }
-    // lead-on and lead-off lines: the mapped fillet curves carried over the runway to its centreline
-    { const seen = new Set(), leads = []; for (const k in FIL) { const f = FIL[k].W, key = HOLDS[k].on + JSON.stringify(f); if (seen.has(key)) continue; seen.add(key);
-      const R = rwyById(HOLDS[k].on); leads.push(leadLine(f).map(p => P2(R.rm(...p)))); }
-      groundLines(lw(0.35), () => leads.forEach(strokeSmooth)); }
-    // taxiway centrelines, stopping at the runway edges
-    paintEdgeLines(lw(0.35));
+    // taxiway centrelines and the lead-on and lead-off curves onto the runways, as mapped
+    groundLines(lw(0.35), () => { for (const [, pl] of G.paint) { pathP(pl.map(([e, n]) => EN(e, n)), false); cx.stroke(); } });
     // runway holding positions: two solid and two dashed lines across the taxiway, parallel to the runway
     for (const [id, rid] of Object.entries(G.hs)) {
       const n = GN[id]; if (!n) continue; const R = rwyById(rid), m = R.mOf(n.p), o = R.offOf(n.p), s = Math.sign(o);
