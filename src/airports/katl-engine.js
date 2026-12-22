@@ -367,6 +367,9 @@ const APT = {
   get gnd(){ return [KATL.UNITS.gnd.name, KATL.UNITS.gnd.freq[RWYS_BY_END(S.rwy).id]]; },
   del: KATL.UNITS.del ? [KATL.UNITS.del.name, KATL.UNITS.del.freq] : null,
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
+  // Atlanta's runways are all parallel and it flies simultaneous approaches: two arrivals each established on the
+  // final approach to a different runway are not a loss of separation, however close they pass
+  sepOk: (a, b, d) => a.mode === 'FINAL' && b.mode === 'FINAL' && !!a.app && !!b.app && rwyOf(a.app).id !== rwyOf(b.app).id,
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 100, div: 45 }, roll: [70, RWY_M - 70], defRwy: '26R', defWx: 'sw',
   appName: 'ILS approach', appShort: 'ILS', minsText: 'weather below the ILS minimums', reqApp: rw => 'ILS approach',
