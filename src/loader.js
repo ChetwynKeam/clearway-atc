@@ -1,7 +1,7 @@
 // ═════════════════════ the loading screen: shown the moment an airport is chosen, until its page is ready ═════════════════════
 // An airport is a page of about 3 MB, so picking one means a wait. This puts a full-screen loading screen up at once (on the page you
 // leave, and again on the page that opens, carried across in sessionStorage). Going to an airport's simulator plays a 30-second film
-// of the real place (loading/<icao>.mp4, listed in src/loading.json) and always lasts those 30 seconds (film or not), however fast the page is;
+// of the real place (loading/<icao>.mp4, listed in src/loading.json) and always lasts those 30 seconds, however fast the page is (an airport with no film yet loads as fast as it can);
 // a slower page keeps it up until it is ready. The simulator's clock waits behind it (cwLoading.active(), in ui.js frame()).
 // Without a film (none for the airport, data saver, or it will not play) the airport's screenshots show instead, and under those a drawn airfield.
 // cwNav(url, name, icao, imgs) is how site.js changes airport; cwFilm(name, icao, imgs) shows it with no page change (the host's own airport).
@@ -135,7 +135,7 @@
   // a tab in the background draws no frames, so a timer closes the screen there
   setInterval(function(){ if (el && !out && ready && document.hidden && (!film || Date.now() - t0 >= FILM)) finish(); }, 1000);
   window.cwLoading = { show: show, hide: hide, active: function(){ return !!el && !out; } };
-  // only a page that opens a simulator (#sim, #ex/, #wx/, #live, #resume) holds for the 30 seconds; the site's other pages load as fast as they can
+  // only a page that opens a simulator (#sim, #ex/, #wx/, #live, #resume) plays the film and holds for the 30 seconds; the site's other pages load as fast as they can
   function toSim(url){ try { return /^#(sim|ex\/|wx\/|live$|resume$)/.test(new URL(url, location.href).hash); } catch (e) { return false; } }
   function filmFor(icao){
     try { return CLIPS[icao] ? new URL('loading/' + icao.toLowerCase() + '.mp4', new URL(SITE[SITE_HOST], location.href)).href : ''; } catch (e) { return ''; }
@@ -151,10 +151,10 @@
   // leaving for another airport: the screen goes up at once and the next page picks it up
   window.cwNav = function(url, name, icao, imgs){
     if (!name) { location.href = url; return; }
-    var hold = toSim(url), vid = hold ? filmFor(icao) : ''; show(name, icao, imgs, vid, 0, hold);
+    var vid = toSim(url) ? filmFor(icao) : '', hold = !!vid; show(name, icao, imgs, vid, 0, hold);
     try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', imgs: imgs || [], vid: vid, hold: hold, t: t0 })); } catch (e) {}
     setTimeout(function(){ location.href = url; }, 60);
   };
-  window.cwFilm = function(name, icao, imgs){ show(name, icao, imgs, filmFor(icao), 0, true); hide(); };
+  window.cwFilm = function(name, icao, imgs){ var vid = filmFor(icao); if (vid) { show(name, icao, imgs, vid, 0, true); hide(); } };
   window.addEventListener('pageshow', function(e){ if (e.persisted && el) remove(); });   // back button
 })();
