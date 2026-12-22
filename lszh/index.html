@@ -4648,7 +4648,7 @@ function standsClearLanes(){
     const clr = c => { const [nz, tl, wl, wr] = body(c, u); let m = Infinity; for (const e of lanes) { const a = GN[e.a].p, b = GN[e.b].p; m = Math.min(m, segSegM(nz, tl, a, b), segSegM(wl, wr, a, b)); } return m; };
     if (clr(t.p) >= 12) continue;
     const r0 = dist(...t.lp, ...t.p)*1852; let best = null;
-    for (let r = 22; r <= 95; r++) { const c = add(t.lp, u, r/1852), k = clr(c), sc = k >= 14 ? 1000 - Math.abs(r - r0) : k; if (!best || sc > best.sc) best = { sc, c }; }
+    for (let r = 22; r <= 95; r++) { const c = add(t.p, u, (r - r0)/1852), k = clr(c), sc = k >= 14 ? 1000 - Math.abs(r - r0) : k; if (!best || sc > best.sc) best = { sc, c }; }
     t.p = best.c; if (typeof mOf === 'function') { t.m = mOf(t.p); t.off = offOf(t.p); } n++;
   }
   return n;
@@ -9203,50 +9203,41 @@ function waitLoopWinner(ac, o){
   }
   return false;
 }
-// A taxiing aircraft's position (x, y) is its nose: it stops with the nose at a holding point line and turns where
-// the nose meets the turn, the body trailing behind. Parked, pushing or taking off, it is the middle of the aircraft.
+// A taxiing aircraft's position (x, y) is its nose wheel: that is what follows the line, the body trailing behind on its
+// main gear. Parked, pushing back or taking off, it is the middle of the aircraft (about where the main gear is).
 // ac.nose (metres) is how far the middle sits behind (x, y); it eases between the two so the icon never jumps.
 const NOSE_STATES = new Set(['TAXI', 'HOLDPT', 'HELD', 'VACATING', 'ROLLED', 'ROLLOUT', 'LINEUP', 'LINEDUP']);
+const noseGear = P => P.len/2 - Math.min(6, P.len*0.12);   // the nose wheel, metres ahead of the middle
+const wheelBase = P => P.len*0.39;                          // nose wheel to main gear
 function stepNose(ac, dt){
-  const want = ac.ground && NOSE_STATES.has(ac.state) ? ac.perf.len/2 : 0, cur = ac.nose || 0;
+  // under tow the tug leads the nose wheel round the line, as a taxiing crew would (but not while it is pushing back)
+  const lead = NOSE_STATES.has(ac.state) || (ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign);
+  const want = ac.ground && lead ? noseGear(ac.perf) : 0, cur = ac.nose || 0;
   if (cur !== want) {
     ac.nose = want > cur ? Math.min(want, cur + 4*dt) : Math.max(want, cur - 4*dt);
-    // moving off (after a push, or touching down), (x, y) runs forward to the nose so the icon doesn't roll backwards
-    if (want > cur) { const dn = (ac.nose - cur)*M2NM; ac.x += Math.sin(ac.hdg*D2R)*dn; ac.y += Math.cos(ac.hdg*D2R)*dn; }
+    // moving off (after a push, or touching down), or a tug starting to push, (x, y) moves so the icon stays where it is
+    if (want > cur || (ac.path && ac.path.reverse)) { const dn = (ac.nose - cur)*M2NM; ac.x += Math.sin(ac.hdg*D2R)*dn; ac.y += Math.cos(ac.hdg*D2R)*dn; }
   }
   stepBody(ac, dt);
 }
-// The body pivots on its main gear, a little behind the middle: the nose leads round the line and the main gear is
-// dragged after it, cutting slightly inside the turn, so the tail never swings out. ac.mg is the main gear point and
-// ac.bh the body heading (main gear to nose) the icon is drawn along; ac.hdg stays the nosewheel's direction of travel.
+// The body pivots on its main gear: the nose wheel leads round the line and the main gear is dragged after it, cutting
+// inside the turn. ac.mg is the main gear point and ac.bh the body heading (main gear to nose) the icon is drawn along;
+// ac.hdg stays the nose wheel's direction of travel.
 function stepBody(ac, dt){
-  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; ac.wide = null; return; }
-  const L = ac.nose*1.1*M2NM, along = () => [ac.x - Math.sin(ac.hdg*D2R)*L, ac.y - Math.cos(ac.hdg*D2R)*L];
+  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; return; }
+  const L = wheelBase(ac.perf)*M2NM, along = () => [ac.x - Math.sin(ac.hdg*D2R)*L, ac.y - Math.cos(ac.hdg*D2R)*L];
   if (!ac.mg || Math.abs(angDiff(ac.bh ?? ac.hdg, ac.hdg)) > 150) ac.mg = along();
   let vx = ac.mg[0] - ac.x, vy = ac.mg[1] - ac.y;
   // standing still, settle gently onto the heading (a heading set outright, e.g. lined up on the centreline)
   if (ac.gs < 1) { const a = along(), k = Math.min(1, dt*0.5); vx += (a[0] - ac.mg[0])*k; vy += (a[1] - ac.mg[1])*k; }
   let bh = brg(0, 0, -vx, -vy);
-  // the nosewheel can't steer more than about 60 degrees off the body: past that the body swings round with it
-  const lag = angDiff(ac.hdg, bh); if (Math.abs(lag) > 60) bh = norm(ac.hdg + Math.sign(lag)*60);
+  // the nose wheel can't steer more than about 65 degrees off the body: past that the body swings round with it
+  const lag = angDiff(ac.hdg, bh); if (Math.abs(lag) > 65) bh = norm(ac.hdg + Math.sign(lag)*65);
   ac.bh = bh; ac.mg = [ac.x - Math.sin(bh*D2R)*L, ac.y - Math.cos(bh*D2R)*L];
-  oversteer(ac, dt);
-}
-// Judgmental oversteer: on a tight bend the crew takes the nose a little wide of the centreline, so the main gear, which
-// cuts inside, stays nearer it. ac.wide is how far the whole aircraft is carried to the outside ([x, y] in the sim's
-// units): half of what the gear cuts at the angle the body now trails (wheelbase x tan(angle/2)), no more than OVS_MAX
-// metres so the nose wheel stays on the pavement, and nothing on gentle curves. The nosewheel's steering is unchanged.
-const OVS_K = 0.5, OVS_MAX = 6;
-function oversteer(ac, dt){
-  if (ac.gs < 1) return;   // stopped part-way round: it stays where it is
-  const lag = angDiff(ac.bh, ac.hdg), tight = clamp((Math.abs(lag) - 10)/15, 0, 1);
-  const off = Math.min(OVS_MAX, OVS_K*ac.nose*1.1*Math.tan(Math.min(Math.abs(lag), 60)*D2R/2))*tight*M2NM, out = (ac.hdg - Math.sign(lag)*90)*D2R;
-  const w = ac.wide || [0, 0], k = Math.min(1, dt*1.5);
-  ac.wide = [w[0] + (Math.sin(out)*off - w[0])*k, w[1] + (Math.cos(out)*off - w[1])*k];
 }
 const bodyHdg = ac => ac.nose && ac.bh != null ? ac.bh : ac.hdg;
 // where the middle of the aircraft is (draw the icon there, and hit-test clicks there)
-const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; const w = ac.wide || [0, 0]; return [ac.x + w[0] - Math.sin(h)*ac.nose*M2NM, ac.y + w[1] - Math.cos(h)*ac.nose*M2NM]; };
+const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; return [ac.x - Math.sin(h)*ac.nose*M2NM, ac.y - Math.cos(h)*ac.nose*M2NM]; };
 // ── meeting nose to nose. Two aircraft taxiing towards each other on the same stretch, each stopped for the other,
 // would otherwise only part by one rolling through the other. Instead the one giving way is pushed back by a tug along
 // the way it came (its trail) until it is clear of the other's route (off at a junction, at least 40 m from it), and
@@ -10660,7 +10651,7 @@ function drawTowRoute(ac){
   else { const k = T.to.id + '|' + (ac.towNode || ac.stand.id); if (T.pvKey !== k) { T.pvKey = k; try { T.pv = towPath(ac, T.to); } catch(e) { T.pv = null; } } pts = T.pv; }
   if (!pts || !pts.length || V.scale < 100) return;
   cx.save(); cx.globalAlpha = S.sel === ac || ac.state === 'TOW' ? 1 : 0.7;
-  drawPreview({ pts: [acMid(ac), ...pts], label: 'Tow ' + ac.cs + (ac.path && ac.towTgt ? ' to hold ' + ac.towTgt + ', then ' : ' to ') + towDest(T.to) }); cx.restore();
+  drawPreview({ pts: [[ac.x, ac.y], ...pts], label: 'Tow ' + ac.cs + (ac.path && ac.towTgt ? ' to hold ' + ac.towTgt + ', then ' : ' to ') + towDest(T.to) }); cx.restore();
 }
 // the selected aircraft's taxi route still to go, and where it ends
 function drawTaxiRoute(ac){
@@ -10669,7 +10660,7 @@ function drawTaxiRoute(ac){
   const end = ac.state === 'PUSH' ? 'Push back' : ac.state === 'PULL' ? 'Pull forward to ' + (APT.standWord || 'stand') + ' ' + ac.stand.id
     : ac.kind === 'ARR' ? (ac.taxiIn && ac.stand ? 'Taxi to ' + (APT.standWord || 'stand') + ' ' + ac.stand.id : ac.holdAt ? 'Hold ' + hp : 'Vacate ' + (ac.exit || '').replace(/~\d+$/, ''))
     : hp ? 'Taxi to hold ' + hp : 'Taxi';
-  drawPreview({ pts: [acMid(ac), ...ac.path.pts], label: ac.cs + ' · ' + end });
+  drawPreview({ pts: [[ac.x, ac.y], ...ac.path.pts], label: ac.cs + ' · ' + end });
 }
 // an arrival on final or rolling out: the exit you gave it (or the one you are pointing at on its card), from touchdown
 let vacHover = null;
@@ -12481,7 +12472,7 @@ const VTYPES = {
   gpu:    { name: 'Ground power unit',      len: 3.2,  wid: 1.7, col: '#e88c30', cab: '#8a4e14', kt: 8 },
   lav:    { name: 'Toilet service truck',   len: 6,    wid: 2.1, col: '#8495a8', cab: '#3d4855', kt: 12 },
   water:  { name: 'Water truck',            len: 6,    wid: 2.1, col: '#5aa0d8', cab: '#2a5578', kt: 12 },
-  tug:    { name: 'Pushback tug',           len: 6,    wid: 2.6, col: '#f2c230', cab: '#444', kt: 12 },
+  tug:    { name: 'Pushback tug',           len: 5.6,  wid: 2.8, col: '#f2c230', cab: '#3a3f47', kt: 12 },
   van:    { name: 'Engineers’ van',         len: 5.2,  wid: 2,   col: '#ffffff', cab: '#ff9d1c', kt: 16 },
   fire:   { name: 'Fire tender',            len: 11.5, wid: 3,   col: '#d8251d', cab: '#f2f2f2', kt: 20, blue: true },
   amb:    { name: 'Ambulance',              len: 6.5,  wid: 2.3, col: '#ffe600', cab: '#1f8f3a', kt: 18, blue: true },
@@ -12489,6 +12480,9 @@ const VTYPES = {
   follow: { name: 'Follow-me car',          len: 4.6,  wid: 1.9, col: '#ffd21a', cab: '#1a1a1a', kt: 18, check: true },
   crew:   { name: 'Crew minibus',           len: 6,    wid: 2.1, col: '#e9edf2', cab: '#2d5fa8', kt: 16 }
 };
+// the big aircraft's tug takes the nose wheel up into a cradle at its back (towbarless); smaller ones are on a tow bar
+const TBL_TUG = { name: 'Towbarless tug', len: 9.6, wid: 4.6, col: '#f2c230', cab: '#3a3f47', kt: 12, tbl: true };
+const towbarless = P => P.len >= 45;
 const VEH = { list: [], n: 0, tick: 0, nextRoam: 0, nextFire: 0, bridges: [], bridgeBy: new Map(), cap: 0 };
 try { VEH.autoTwy = localStorage.getItem('cw-veh-auto') === '1'; } catch (e) {}
 const vehUnder = () => VEH.list.length < VEH.cap;
@@ -12841,21 +12835,23 @@ function taEnd(ac){
 
 // ── the tug: at the nose when it pushes or tows (it comes to the stand a few minutes before, and leaves after)
 const TUG_STATES = new Set(['PUSH', 'PULL', 'TOW']);
-// The tug is not welded to the aircraft: it sits ahead of the nose wheel on its towbar and steers. Pulling, it leads the
-// way the nose wheel goes; pushing, it swings out the opposite way to turn the aircraft (never more than 65 degrees).
+// The tug is coupled at the nose wheel but points its own way: it leads the nose wheel where it is to go, whether it is
+// pulling or pushing. A towbarless tug carries the wheel itself; otherwise a tow bar runs from the wheel to the tug,
+// which angles a little further than the bar.
 function tugPose(ac){
-  const P = ac.perf, M = acMid(ac), h = bodyHdg(ac), towing = ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign;
-  const lead = P.len*0.33, L = P.len/2 - lead + 2.2 + VTYPES.tug.len/2;
-  const ng = [M[0] + Math.sin(h*D2R)*lead*VM, M[1] + Math.cos(h*D2R)*lead*VM];
+  const P = ac.perf, M = acMid(ac), h = bodyHdg(ac), towing = ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign, tbl = towbarless(P);
+  const gear = noseGear(P), ng = [M[0] + Math.sin(h*D2R)*gear*VM, M[1] + Math.cos(h*D2R)*gear*VM];
   const T = ac.tugT || (ac.tugT = { ng, a: 0 });
   const moved = dist(...T.ng, ...ng)/VM;
   if (moved > 30) { T.ng = ng; T.a = 0; }
   else if (moved > 0.4) {
-    let dir = brg(...T.ng, ...ng); if (Math.abs(angDiff(h, dir)) > 90) dir = norm(dir + 180);   // backwards: the towbar points the other way
-    T.a += (clamp(angDiff(h, dir)*1.5, -65, 65) - T.a)*Math.min(1, moved/3); T.ng = ng;
+    let dir = brg(...T.ng, ...ng); if (Math.abs(angDiff(h, dir)) > 90) dir = norm(dir + 180);   // backwards: the line of the wheel
+    T.a += (clamp(angDiff(h, dir), -65, 65) - T.a)*Math.min(1, moved/2); T.ng = ng;
   } else if (!ac.path) T.a *= 0.9;
-  const th = norm(h + T.a);
-  return { p: [ng[0] + Math.sin(th*D2R)*L*VM, ng[1] + Math.cos(th*D2R)*L*VM], h: towing ? th : norm(th + 180) };
+  const at = (p, a, d) => [p[0] + Math.sin(a*D2R)*d*VM, p[1] + Math.cos(a*D2R)*d*VM];
+  const th = norm(h + T.a), bar = tbl ? 0 : P.len/2 - gear + 1.2, hitch = at(ng, th, bar);
+  const own = tbl ? th : norm(h + clamp(T.a*1.4, -80, 80));
+  return { p: at(hitch, own, tbl ? TBL_TUG.len/2 - 1.8 : VTYPES.tug.len/2), h: towing ? own : norm(own + 180), ng, bar: tbl ? null : [ng, hitch] };
 }
 function stepTugs(){
   for (const ac of S.acs) {
@@ -12868,9 +12864,9 @@ function stepTugs(){
         const pose = tugPose(ac); v = w || newVeh('tug', pose.p, pose.h); v.ac = ac; ac.tugV = v;
         if (v.job) { v.job.done = true; v.job = null; }
       }
-      const pose = tugPose(ac); v.attached = true; v.x = pose.p[0]; v.y = pose.p[1]; v.hdg = pose.h; v.v = ac.gs || 0; v.pts = []; v.parked = false;
+      const pose = tugPose(ac); v.T = towbarless(ac.perf) ? TBL_TUG : VTYPES.tug; v.bar = pose.bar; v.attached = true; v.x = pose.p[0]; v.y = pose.p[1]; v.hdg = pose.h; v.v = ac.gs || 0; v.pts = []; v.parked = false;
     } else if (v) {
-      ac.tugV = null; v.attached = false; v.ac = null; ac.tugT = null;
+      ac.tugV = null; v.attached = false; v.ac = null; v.bar = null; ac.tugT = null;
       // the towbar off and the headset in: it backs away and drives off
       if (!v.gone) { v.hdg = norm(v.hdg + 180); if (!nextTow(v)) sendHome(v, rnd(15, 30)); }
     }
@@ -13115,6 +13111,82 @@ S.listeners.push((ev, ac) => {
 // ── drawing (under the aircraft: a bowser stands under the wing)
 const VEH_MIN_SCALE = 260;   // pixels per NM below which they are too small to see
 function vehBox(len, wid){ cx.beginPath(); const r = Math.min(wid, len)*0.18; cx.roundRect ? cx.roundRect(-wid/2, -len/2, wid, len, r) : cx.rect(-wid/2, -len/2, wid, len); }
+// Each vehicle seen from above, nose up: wheels, a cab with its windscreen, and the body that says what it is.
+// L, W are its length and width in screen pixels, m a metre in pixels.
+function vehRect(x, y, w, h, r, fill, line){
+  r = Math.min(r, w/2, h/2); cx.beginPath();
+  if (cx.roundRect) cx.roundRect(x, y, w, h, r); else cx.rect(x, y, w, h);
+  if (fill) { cx.fillStyle = fill; cx.fill(); }
+  if (line) { cx.strokeStyle = line; cx.stroke(); }
+}
+const VEH_EDGE = 'rgba(0,0,0,.6)', VEH_GLASS = '#1d2b3a';
+function vehArt(v, T, L, W, m){
+  const top = -L/2, x = -W/2, detail = L > 14;
+  const wheels = ys => { for (const y of ys) for (const s of [-1, 1]) vehRect(s*W/2 - W*0.11, top + L*y - L*0.07, W*0.22, L*0.14, W*0.08, '#14161a'); };
+  const body = (y, h, fill, r = W*0.18) => vehRect(x, top + L*y, W, L*h, r, fill, VEH_EDGE);
+  const cab = (y, h, fill = T.cab) => { body(y, h, fill, W*0.25); vehRect(x + W*0.1, top + L*y + L*h*0.14, W*0.8, L*h*0.36, W*0.1, VEH_GLASS); };
+  const lines = (n, y0, y1, w, col) => { cx.strokeStyle = col; cx.beginPath(); for (let i = 0; i <= n; i++) { const y = top + L*(y0 + (y1 - y0)*i/n); cx.moveTo(-w/2, y); cx.lineTo(w/2, y); } cx.stroke(); };
+  cx.lineWidth = Math.max(0.6, 0.12*m);
+  if (L < 9) { body(0, 1, T.col); vehRect(x + W*0.12, top + L*0.08, W*0.76, L*0.24, 1, T.cab); return; }
+  switch (v.type) {
+    case 'tug':
+      wheels([0.2, 0.8]);
+      if (T.tbl) {   // long and low, the wheel cradle cut into its back, a cab to one side of the nose
+        cx.beginPath(); cx.moveTo(x, top + L*0.08); cx.quadraticCurveTo(x, top, x + W*0.14, top); cx.lineTo(-x - W*0.14, top); cx.quadraticCurveTo(-x, top, -x, top + L*0.08);
+        cx.lineTo(-x, top + L); cx.lineTo(W*0.17, top + L); cx.lineTo(W*0.17, top + L*0.72); cx.lineTo(-W*0.17, top + L*0.72); cx.lineTo(-W*0.17, top + L); cx.lineTo(x, top + L); cx.closePath();
+        cx.fillStyle = T.col; cx.fill(); cx.strokeStyle = VEH_EDGE; cx.stroke();
+        vehRect(x + W*0.07, top + L*0.05, W*0.42, L*0.24, W*0.08, T.cab, VEH_EDGE); vehRect(x + W*0.11, top + L*0.07, W*0.34, L*0.09, 1, VEH_GLASS);
+        vehRect(W*0.08, top + L*0.08, W*0.33, L*0.2, 1, '#b8921f'); lines(3, 0.38, 0.62, W*0.6, 'rgba(0,0,0,.35)');
+      } else {   // short and heavy, a small cab, the hitch at its front
+        body(0.04, 0.92, T.col); vehRect(x + W*0.14, top + L*0.5, W*0.5, L*0.34, W*0.1, T.cab, VEH_EDGE); vehRect(x + W*0.19, top + L*0.53, W*0.4, L*0.11, 1, VEH_GLASS);
+        vehRect(-W*0.12, top - L*0.02, W*0.24, L*0.1, 1, '#2b2e33'); lines(3, 0.14, 0.38, W*0.62, 'rgba(0,0,0,.35)');
+      }
+      break;
+    case 'fuel':
+      wheels([0.14, 0.66, 0.84]); cab(0, 0.26); body(0.29, 0.69, '#cfd6d8', W*0.48);
+      vehRect(x + W*0.3, top + L*0.32, W*0.4, L*0.62, W*0.2, 'rgba(255,255,255,.55)'); lines(2, 0.45, 0.82, W, 'rgba(0,0,0,.3)');
+      vehRect(x, top + L*0.58, W, L*0.06, 0, '#2f7a43'); break;
+    case 'bus':
+      wheels([0.18, 0.8]); body(0, 1, T.col, W*0.28); vehRect(x + W*0.08, top + L*0.02, W*0.84, L*0.09, W*0.12, VEH_GLASS);
+      if (detail) for (let i = 0; i < 6; i++) for (const s of [x + W*0.04, -x - W*0.14]) vehRect(s, top + L*(0.16 + i*0.13), W*0.1, L*0.09, 1, VEH_GLASS);
+      vehRect(x + W*0.22, top + L*0.2, W*0.56, L*0.62, W*0.1, 'rgba(255,255,255,.22)', 'rgba(0,0,0,.25)'); break;
+    case 'cater':
+      wheels([0.14, 0.72, 0.86]); cab(0, 0.24); body(0.27, 0.73, '#f4f6f7', W*0.06);
+      lines(4, 0.36, 0.9, W*0.86, 'rgba(0,0,0,.18)'); vehRect(x + W*0.1, top + L*0.2, W*0.8, L*0.09, 1, '#8d949c', VEH_EDGE); break;
+    case 'bags':
+      wheels([0.22, 0.78]); body(0, 1, T.col, W*0.3); vehRect(x + W*0.14, top + L*0.1, W*0.72, L*0.18, 1, VEH_GLASS);
+      vehRect(x + W*0.18, top + L*0.34, W*0.64, L*0.3, W*0.12, '#2b2e33'); vehRect(x + W*0.1, top + L*0.72, W*0.8, L*0.2, 1, T.cab); break;
+    case 'belt':
+      wheels([0.2, 0.82]); body(0.1, 0.84, T.col, W*0.1); vehRect(x + W*0.06, top + L*0.14, W*0.3, L*0.24, 1, T.cab, VEH_EDGE);
+      vehRect(-W*0.06, top, W*0.48, L, W*0.06, '#2b2e33', VEH_EDGE); cx.save(); cx.translate(W*0.18, 0); lines(8, 0.06, 0.94, W*0.4, 'rgba(255,255,255,.3)'); cx.restore(); break;
+    case 'steps':
+      wheels([0.16, 0.84]); cab(0.76, 0.24); body(0.06, 0.68, '#d9dee2', W*0.06);
+      lines(8, 0.14, 0.7, W*0.7, 'rgba(0,0,0,.45)'); vehRect(x, top, W, L*0.1, 1, '#f2c230', VEH_EDGE);
+      cx.strokeStyle = VEH_EDGE; cx.beginPath(); for (const s of [x + W*0.1, -x - W*0.1]) { cx.moveTo(s, top + L*0.08); cx.lineTo(s, top + L*0.74); } cx.stroke(); break;
+    case 'gpu':
+      wheels([0.25, 0.75]); body(0.06, 0.88, T.col, W*0.14); vehRect(x + W*0.16, top + L*0.2, W*0.68, L*0.4, 1, T.cab); lines(3, 0.28, 0.52, W*0.56, 'rgba(255,255,255,.35)');
+      cx.strokeStyle = '#14161a'; cx.beginPath(); cx.arc(0, top + L*0.76, W*0.18, 0, 7); cx.stroke(); break;
+    case 'lav': case 'water':
+      wheels([0.18, 0.8]); cab(0, 0.3); body(0.33, 0.67, T.col, W*0.1); vehRect(x + W*0.12, top + L*0.37, W*0.76, L*0.46, W*0.36, T.cab, VEH_EDGE);
+      vehRect(x + W*0.26, top + L*0.4, W*0.16, L*0.38, W*0.08, 'rgba(255,255,255,.35)'); vehRect(x + W*0.2, top + L*0.86, W*0.6, L*0.09, 1, '#2b2e33'); break;
+    case 'fire':
+      wheels([0.14, 0.64, 0.84]); body(0, 1, T.col, W*0.2); vehRect(x + W*0.08, top + L*0.03, W*0.84, L*0.13, W*0.14, VEH_GLASS);
+      vehRect(x + W*0.08, top + L*0.19, W*0.84, L*0.08, 1, T.cab);
+      vehRect(-W*0.1, top + L*0.04, W*0.2, L*0.16, W*0.06, '#c9ced3', VEH_EDGE);   // the roof monitor
+      vehRect(x + W*0.14, top + L*0.32, W*0.24, L*0.62, 1, '#8d949c', VEH_EDGE); lines(7, 0.34, 0.92, W*0.5, 'rgba(255,255,255,.5)'); break;
+    case 'amb':
+      wheels([0.18, 0.8]); cab(0, 0.32, '#ffe600'); body(0.34, 0.66, T.col, W*0.1); vehRect(x, top + L*0.4, W*0.16, L*0.54, 0, T.cab); vehRect(-x - W*0.16, top + L*0.4, W*0.16, L*0.54, 0, T.cab);
+      vehRect(-W*0.08, top + L*0.52, W*0.16, L*0.3, 1, '#d8251d'); vehRect(-W*0.25, top + L*0.62, W*0.5, L*0.1, 1, '#d8251d'); break;
+    case 'crew':
+      wheels([0.2, 0.8]); body(0, 1, T.col, W*0.3); vehRect(x + W*0.1, top + L*0.14, W*0.8, L*0.18, W*0.12, VEH_GLASS);
+      vehRect(x + W*0.16, top + L*0.4, W*0.68, L*0.46, W*0.1, T.cab); vehRect(x + W*0.12, top + L*0.9, W*0.76, L*0.06, 1, VEH_GLASS); break;
+    default:   // cars and vans: bonnet, windscreen, roof, rear window
+      wheels([0.2, 0.8]); body(0, 1, T.col, W*0.34); vehRect(x + W*0.12, top + L*0.24, W*0.76, L*0.18, W*0.1, VEH_GLASS);
+      vehRect(x + W*0.14, top + L*0.45, W*0.72, L*0.34, W*0.1, v.type === 'van' ? T.col : '#f3c316', 'rgba(0,0,0,.3)'); vehRect(x + W*0.16, top + L*0.81, W*0.68, L*0.1, 1, VEH_GLASS);
+      if (T.check) { cx.fillStyle = '#1a1a1a'; for (let i = 0; i < 4; i++) for (const s of [0, 1]) cx.fillRect((s ? -x - W*0.13 : x), top + L*(0.18 + i*0.18), W*0.13, L*0.09); }
+      vehRect(x + W*0.22, top + L*0.5, W*0.56, L*0.07, 1, T.cab); break;
+  }
+}
 function drawVehicle(v, mpx){
   const T = v.T, X = sx(v.x), Y = sy(v.y); if (X < -60 || Y < -60 || X > W + 60 || Y > H + 60) return;
   const k = Math.max(mpx, 2.6/T.len*1.6), len = T.len*k, wid = Math.max(1.6, T.wid*k);
@@ -13123,23 +13195,19 @@ function drawVehicle(v, mpx){
     const n = v.carts || T.carts; let need = (T.len/2 + 2.4)*VM, acc = 0, prev = [v.x, v.y], placed = 0;
     for (const q of v.trail) { const sg = dist(...prev, ...q); acc += sg;
       while (acc >= need && placed < n) { const f = (acc - need)/sg, p = [q[0] + (prev[0] - q[0])*f, q[1] + (prev[1] - q[1])*f], hh = brg(...q, ...prev);
-        cx.save(); cx.translate(sx(p[0]), sy(p[1])); cx.rotate(hh*D2R); vehBox(3.2*k, Math.max(1.4, 1.7*k)); cx.fillStyle = '#d7dbe1'; cx.fill(); cx.strokeStyle = 'rgba(0,0,0,.55)'; cx.lineWidth = 0.6; cx.stroke(); cx.restore();
-        placed++; need += 3.8*VM; }
+        const cl = 3.2*k, cw = Math.max(1.4, 1.7*k);
+        cx.save(); cx.translate(sx(p[0]), sy(p[1])); cx.rotate(hh*D2R); cx.lineWidth = 0.6;
+        cx.strokeStyle = VEH_EDGE; cx.beginPath(); cx.moveTo(0, -cl/2); cx.lineTo(0, -cl/2 - 0.6*k); cx.stroke();   // its drawbar
+        vehRect(-cw/2, -cl/2, cw, cl, cw*0.12, '#aeb6bf', VEH_EDGE);
+        if (cl > 9) { vehRect(-cw*0.36, -cl*0.36, cw*0.72, cl*0.34, 1, '#4a5d75'); vehRect(-cw*0.36, cl*0.04, cw*0.72, cl*0.3, 1, '#6b4a3a'); }
+        cx.restore(); placed++; need += 3.8*VM; }
       prev = q; if (placed >= n) break; }
   }
+  // the tow bar, from the nose wheel to the tug
+  if (v.attached && v.bar) { const [a, b] = v.bar; cx.strokeStyle = '#1b1d21'; cx.lineWidth = Math.max(1.4, 0.45*k); cx.beginPath(); cx.moveTo(sx(a[0]), sy(a[1])); cx.lineTo(sx(b[0]), sy(b[1])); cx.stroke();
+    cx.strokeStyle = '#d9a514'; cx.lineWidth = Math.max(0.8, 0.22*k); cx.stroke(); }
   cx.save(); cx.translate(X, Y); cx.rotate(v.hdg*D2R);
-  vehBox(len, wid); cx.fillStyle = T.col; cx.fill(); cx.strokeStyle = 'rgba(0,0,0,.6)'; cx.lineWidth = 0.7; cx.stroke();
-  if (len > 5) {
-    // the cab at the front, and the body's own detail: the tank, the stairs, the box, the belt, the chequers
-    cx.fillStyle = T.cab; cx.fillRect(-wid/2 + 0.4, -len/2 + 0.4, wid - 0.8, Math.min(len*0.28, 2.2*k));
-    if (T.tank) { cx.fillStyle = 'rgba(40,110,60,.55)'; cx.fillRect(-wid*0.32, -len*0.12, wid*0.64, len*0.55); }
-    if (T.stairs) { cx.strokeStyle = 'rgba(40,40,40,.55)'; cx.lineWidth = 0.6; for (let i = 0; i < 6; i++) { const y = -len*0.1 + i*len*0.09; cx.beginPath(); cx.moveTo(-wid*0.4, y); cx.lineTo(wid*0.4, y); cx.stroke(); } }
-    if (T.box) { cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 0.6; cx.strokeRect(-wid*0.42, -len*0.15, wid*0.84, len*0.6); }
-    if (T.belt) { cx.fillStyle = '#333'; cx.fillRect(-wid*0.22, -len*0.2, wid*0.44, len*0.68); }
-    if (T.check) { cx.fillStyle = '#1a1a1a'; for (let i = 0; i < 4; i++) cx.fillRect(-wid/2 + (i % 2)*wid/2, -len*0.05 + Math.floor(i/2)*len*0.12, wid/2, len*0.12); }
-    if (v.type === 'fire') { cx.fillStyle = 'rgba(255,255,255,.75)'; cx.fillRect(-wid*0.12, -len*0.2, wid*0.24, len*0.62); }
-    if (v.type === 'amb') { cx.fillStyle = '#1f8f3a'; cx.fillRect(-wid/2, len*0.05, wid, len*0.1); }
-  }
+  vehArt(v, T, len, wid, k);
   // beacons: amber on the move round aircraft, blue for the emergency services on a call
   const blink = Math.floor(performance.now()/260 + v.id) % 2 === 0;
   if (blink && (v.v > 0.5 || v.attached || (T.blue && v.urgent))) {

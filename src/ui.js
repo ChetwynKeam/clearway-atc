@@ -1012,7 +1012,7 @@ function drawTowRoute(ac){
   else { const k = T.to.id + '|' + (ac.towNode || ac.stand.id); if (T.pvKey !== k) { T.pvKey = k; try { T.pv = towPath(ac, T.to); } catch(e) { T.pv = null; } } pts = T.pv; }
   if (!pts || !pts.length || V.scale < 100) return;
   cx.save(); cx.globalAlpha = S.sel === ac || ac.state === 'TOW' ? 1 : 0.7;
-  drawPreview({ pts: [acMid(ac), ...pts], label: 'Tow ' + ac.cs + (ac.path && ac.towTgt ? ' to hold ' + ac.towTgt + ', then ' : ' to ') + towDest(T.to) }); cx.restore();
+  drawPreview({ pts: [[ac.x, ac.y], ...pts], label: 'Tow ' + ac.cs + (ac.path && ac.towTgt ? ' to hold ' + ac.towTgt + ', then ' : ' to ') + towDest(T.to) }); cx.restore();
 }
 // the selected aircraft's taxi route still to go, and where it ends
 function drawTaxiRoute(ac){
@@ -1021,7 +1021,7 @@ function drawTaxiRoute(ac){
   const end = ac.state === 'PUSH' ? 'Push back' : ac.state === 'PULL' ? 'Pull forward to ' + (APT.standWord || 'stand') + ' ' + ac.stand.id
     : ac.kind === 'ARR' ? (ac.taxiIn && ac.stand ? 'Taxi to ' + (APT.standWord || 'stand') + ' ' + ac.stand.id : ac.holdAt ? 'Hold ' + hp : 'Vacate ' + (ac.exit || '').replace(/~\d+$/, ''))
     : hp ? 'Taxi to hold ' + hp : 'Taxi';
-  drawPreview({ pts: [acMid(ac), ...ac.path.pts], label: ac.cs + ' · ' + end });
+  drawPreview({ pts: [[ac.x, ac.y], ...ac.path.pts], label: ac.cs + ' · ' + end });
 }
 // an arrival on final or rolling out: the exit you gave it (or the one you are pointing at on its card), from touchdown
 let vacHover = null;

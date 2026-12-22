@@ -2676,50 +2676,41 @@ function waitLoopWinner(ac, o){
   }
   return false;
 }
-// A taxiing aircraft's position (x, y) is its nose: it stops with the nose at a holding point line and turns where
-// the nose meets the turn, the body trailing behind. Parked, pushing or taking off, it is the middle of the aircraft.
+// A taxiing aircraft's position (x, y) is its nose wheel: that is what follows the line, the body trailing behind on its
+// main gear. Parked, pushing back or taking off, it is the middle of the aircraft (about where the main gear is).
 // ac.nose (metres) is how far the middle sits behind (x, y); it eases between the two so the icon never jumps.
 const NOSE_STATES = new Set(['TAXI', 'HOLDPT', 'HELD', 'VACATING', 'ROLLED', 'ROLLOUT', 'LINEUP', 'LINEDUP']);
+const noseGear = P => P.len/2 - Math.min(6, P.len*0.12);   // the nose wheel, metres ahead of the middle
+const wheelBase = P => P.len*0.39;                          // nose wheel to main gear
 function stepNose(ac, dt){
-  const want = ac.ground && NOSE_STATES.has(ac.state) ? ac.perf.len/2 : 0, cur = ac.nose || 0;
+  // under tow the tug leads the nose wheel round the line, as a taxiing crew would (but not while it is pushing back)
+  const lead = NOSE_STATES.has(ac.state) || (ac.state === 'TOW' && !(ac.path && ac.path.reverse) && !ac.towAlign);
+  const want = ac.ground && lead ? noseGear(ac.perf) : 0, cur = ac.nose || 0;
   if (cur !== want) {
     ac.nose = want > cur ? Math.min(want, cur + 4*dt) : Math.max(want, cur - 4*dt);
-    // moving off (after a push, or touching down), (x, y) runs forward to the nose so the icon doesn't roll backwards
-    if (want > cur) { const dn = (ac.nose - cur)*M2NM; ac.x += Math.sin(ac.hdg*D2R)*dn; ac.y += Math.cos(ac.hdg*D2R)*dn; }
+    // moving off (after a push, or touching down), or a tug starting to push, (x, y) moves so the icon stays where it is
+    if (want > cur || (ac.path && ac.path.reverse)) { const dn = (ac.nose - cur)*M2NM; ac.x += Math.sin(ac.hdg*D2R)*dn; ac.y += Math.cos(ac.hdg*D2R)*dn; }
   }
   stepBody(ac, dt);
 }
-// The body pivots on its main gear, a little behind the middle: the nose leads round the line and the main gear is
-// dragged after it, cutting slightly inside the turn, so the tail never swings out. ac.mg is the main gear point and
-// ac.bh the body heading (main gear to nose) the icon is drawn along; ac.hdg stays the nosewheel's direction of travel.
+// The body pivots on its main gear: the nose wheel leads round the line and the main gear is dragged after it, cutting
+// inside the turn. ac.mg is the main gear point and ac.bh the body heading (main gear to nose) the icon is drawn along;
+// ac.hdg stays the nose wheel's direction of travel.
 function stepBody(ac, dt){
-  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; ac.wide = null; return; }
-  const L = ac.nose*1.1*M2NM, along = () => [ac.x - Math.sin(ac.hdg*D2R)*L, ac.y - Math.cos(ac.hdg*D2R)*L];
+  if (!ac.nose) { ac.mg = null; ac.bh = ac.hdg; return; }
+  const L = wheelBase(ac.perf)*M2NM, along = () => [ac.x - Math.sin(ac.hdg*D2R)*L, ac.y - Math.cos(ac.hdg*D2R)*L];
   if (!ac.mg || Math.abs(angDiff(ac.bh ?? ac.hdg, ac.hdg)) > 150) ac.mg = along();
   let vx = ac.mg[0] - ac.x, vy = ac.mg[1] - ac.y;
   // standing still, settle gently onto the heading (a heading set outright, e.g. lined up on the centreline)
   if (ac.gs < 1) { const a = along(), k = Math.min(1, dt*0.5); vx += (a[0] - ac.mg[0])*k; vy += (a[1] - ac.mg[1])*k; }
   let bh = brg(0, 0, -vx, -vy);
-  // the nosewheel can't steer more than about 60 degrees off the body: past that the body swings round with it
-  const lag = angDiff(ac.hdg, bh); if (Math.abs(lag) > 60) bh = norm(ac.hdg + Math.sign(lag)*60);
+  // the nose wheel can't steer more than about 65 degrees off the body: past that the body swings round with it
+  const lag = angDiff(ac.hdg, bh); if (Math.abs(lag) > 65) bh = norm(ac.hdg + Math.sign(lag)*65);
   ac.bh = bh; ac.mg = [ac.x - Math.sin(bh*D2R)*L, ac.y - Math.cos(bh*D2R)*L];
-  oversteer(ac, dt);
-}
-// Judgmental oversteer: on a tight bend the crew takes the nose a little wide of the centreline, so the main gear, which
-// cuts inside, stays nearer it. ac.wide is how far the whole aircraft is carried to the outside ([x, y] in the sim's
-// units): half of what the gear cuts at the angle the body now trails (wheelbase x tan(angle/2)), no more than OVS_MAX
-// metres so the nose wheel stays on the pavement, and nothing on gentle curves. The nosewheel's steering is unchanged.
-const OVS_K = 0.5, OVS_MAX = 6;
-function oversteer(ac, dt){
-  if (ac.gs < 1) return;   // stopped part-way round: it stays where it is
-  const lag = angDiff(ac.bh, ac.hdg), tight = clamp((Math.abs(lag) - 10)/15, 0, 1);
-  const off = Math.min(OVS_MAX, OVS_K*ac.nose*1.1*Math.tan(Math.min(Math.abs(lag), 60)*D2R/2))*tight*M2NM, out = (ac.hdg - Math.sign(lag)*90)*D2R;
-  const w = ac.wide || [0, 0], k = Math.min(1, dt*1.5);
-  ac.wide = [w[0] + (Math.sin(out)*off - w[0])*k, w[1] + (Math.cos(out)*off - w[1])*k];
 }
 const bodyHdg = ac => ac.nose && ac.bh != null ? ac.bh : ac.hdg;
 // where the middle of the aircraft is (draw the icon there, and hit-test clicks there)
-const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; const w = ac.wide || [0, 0]; return [ac.x + w[0] - Math.sin(h)*ac.nose*M2NM, ac.y + w[1] - Math.cos(h)*ac.nose*M2NM]; };
+const acMid = ac => { if (!ac.nose) return [ac.x, ac.y]; const h = bodyHdg(ac)*D2R; return [ac.x - Math.sin(h)*ac.nose*M2NM, ac.y - Math.cos(h)*ac.nose*M2NM]; };
 // ── meeting nose to nose. Two aircraft taxiing towards each other on the same stretch, each stopped for the other,
 // would otherwise only part by one rolling through the other. Instead the one giving way is pushed back by a tug along
 // the way it came (its trail) until it is clear of the other's route (off at a junction, at least 40 m from it), and
