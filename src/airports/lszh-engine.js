@@ -713,6 +713,9 @@ const APT = {
     return [...ends, ...intxHolds(rw).filter(k => !ac || ac.perf.wake === 'M' || intxRun(k, rw) >= 2800)]; },
   holdNote: (hp, rw) => intxHolds(rw).includes(hp) ? ` · intersection, ${(Math.round(intxRun(hp, rw)/10)*10).toLocaleString('en-GB')} m of runway ahead` : '',
   depHoldAs,
+  // runway 10's two full-length entries are either side of it: each runway crossing on the way counts as 0.8 NM more (four
+  // minutes), so B9 is for the stands north of it and L9 for those south
+  entryCost: (ac, k, from) => { if (HOLDS[k].end !== '10') return 0; const r = route(from, HOLDS[k].node); return r ? 0.8*r.nodes.filter(id => /^x/.test(id)).length : 0; },
   taxiCheck: (ac, hp) => { if (ac.kind !== 'DEP' || !HOLDS[hp]) return null; const rw = depRw(ac), ok = depHolds(rw);
     if (intxHolds(rw).includes(hp) && ac.perf.wake !== 'M' && intxRun(hp, rw) < 2800) return `${ac.cs} (${ac.t}, heavy) needs more runway than ${HOLDS[hp].ref} leaves (${intxRun(hp, rw).toLocaleString('en-GB')} m).`;
     if (ok.includes(hp)) return null;
@@ -722,7 +725,7 @@ const APT = {
     '16': 'Runway 16 departures enter at E1 or E2 at the north end (3,700 m), up taxiway E, or the intersection E3 (3,000 m).',
     '32': 'Runway 32 departures enter at H3 or C3 at the south-east end (3,300 m).',
     '34': 'Runway 34 departures enter at the south end by E11 (3,700 m) or at E8 (3,270 m).',
-    '10': 'Runway 10 departures enter at L9 at the west end, or the intersections L7 and ES.' })[rw] || '',
+    '10': 'Runway 10 departures enter at L9 or B9 at the west end, or the intersections B7, L7 and ES.' })[rw] || '',
   diverts: [{ cs: 'BAW714', t: 'A320', o: 'EGLL', gate: 'BLM', to: 'Basel' }, { cs: 'DLH5WN', t: 'A20N', o: 'EDDF', gate: 'RILAX', to: 'Stuttgart' }],
   airports: LSZH.AIRPORTS, via: {},
   airlineIcao: LSZH.AIRLINE_ICAO, airlineType: LSZH.AIRLINE_TYPE, defType: 'A320',
