@@ -1171,7 +1171,12 @@ body .app.tabbed button.danger { background: none; border-color: #5a2f2b; color:
 .sysbar .talk svg { width: 16px; height: 16px; pointer-events: none; }
 .app.tabbed .sysbar .talk.on { background: #d62d2d; border-color: #d62d2d; color: #fff; }
 .sb-clock { font-family: var(--font-data); font-size: 23px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sb-clock small { font-size: 14px; color: var(--dim); margin-left: 1px; }
+.sb-clock { display: inline-flex; align-items: stretch; height: 36px; border: 1px solid var(--line-2); border-radius: 6px; line-height: 1.1; }
+.sb-clock .ck { display: flex; flex-direction: column; justify-content: center; padding: 0 10px; }
+.sb-clock .ck + .ck { border-left: 1px solid var(--line-2); }
+.sb-clock i { font: normal 600 9.5px var(--font-body); letter-spacing: .08em; color: var(--dim); }
+.sb-clock b { font-weight: 600; font-size: 17px; }
+.sb-clock .z b { color: var(--amber); }
 .app.tabbed .sb-menu { width: 34px; height: 32px; padding: 0; display: grid; place-items: center; }
 .sb-menu svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .sb-menupop { position: absolute; top: 52px; right: 12px; z-index: 40; display: flex; flex-direction: column; gap: 6px; min-width: 210px; padding: 8px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.5); }
@@ -1265,7 +1270,8 @@ body .app.tabbed input, body .app.tabbed select { background: #0f1215; color: va
   .sysbar .exit svg { width: 16px; height: 16px; }
   .sb-atis .sb-c:nth-of-type(4), .sb-atis .sb-c:nth-of-type(5) { display: none; }
   .sb-atis .sb-c { padding: 0 9px; font-size: 12px; }
-  .sb-clock { font-size: 18px; } .sb-clock small { font-size: 11px; }
+  .sb-clock { flex-direction: column; justify-content: center; }
+  .sb-clock .ck { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 4px; padding: 0 5px; } .sb-clock .ck + .ck { border: 0; } .sb-clock b { font-size: 12px; } .sb-clock i { font-size: 7.5px; }
   .tabbed .toolbar { top: 8px; left: 8px; right: 54px; }
   .rwypills { top: 52px; left: 8px; font-size: 11px; }
   .maprail { top: 8px; right: 8px; }
@@ -1308,6 +1314,9 @@ body .app.tabbed button:disabled { opacity: .4; }
   .sysbar .sb-grow:first-of-type { display: none; }
 }
 @media (max-width: 430px) {
+  .app.tabbed .sysbar { gap: 5px; padding: 0 6px; }
+  .app.tabbed .sysbar #tgMp { font-size: 0; padding: 0 8px; } .app.tabbed .sysbar #tgMp::after { content: 'MP'; font-size: 12px; }
+  .sb-atis .sb-c { display: none; }
   .sysbar.has-road .sb-atis .sb-c { display: none; }
   body .app.tabbed .sb-road { padding: 0 8px; font-size: 11px; }
   .sb-atis .sb-c { padding: 0 7px; }
@@ -2313,7 +2322,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <div><b>5</b><span>Runways: 8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28</span></div>
       <div><b>12,390 ft</b><span>Runway 9L/27R, the longest, with a displaced threshold on 27R</span></div>
       <div><b>1,026 ft</b><span>Highest runway elevation, on 9R</span></div>
-      <div><b>26R / 26L</b><span>The usual west flow: land 26R, depart 26L</span></div>
+      <div><b>3 + 2</b><span>The usual west flow: land 26R, 27L and 28, depart 26L and 27R</span></div>
       <div><b>18,000 ft</b><span>Transition altitude: flight levels only above it, altimeter in inches</span></div>
       <div><b>Concourses</b><span>T, A, B, C, D, E and F, joined by the plane train and a taxiway over the field</span></div>
     </div></div>
@@ -2325,7 +2334,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <p>The runways, arrivals, departures and approaches come from the FAA’s terminal procedures for KATL: the airport diagram, the Atlanta Six and the RNAV departures, the WHINZ, SINCA, ROME and LAGRANGE arrivals and the ILS plates. The taxiway, gate and building layout follows OpenStreetMap, checked against the airport diagram.</p>
     </div>
     <div class="features">
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26L18 4M14 28L26 6"/><path d="M4 12h24"/></svg><h3>Five runways, one pair at a time</h3><p>8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28 run east–west. The wind picks the configuration: land 26R and depart 26L in the west flow, land 8L and depart 8R in the east, or the 27L/27R and 9R/9L pairs. The ATIS panel has separate landing and departure runway selectors.</p><div class="src">Airport diagram · ATIS</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26L18 4M14 28L26 6"/><path d="M4 12h24"/></svg><h3>All five runways at once</h3><p>8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28 run east–west. The wind picks the direction: land 26R, 27L and 28 and depart 26L and 27R in the west flow; land 8L, 9R and 10 and depart 8R and 9L in the east. Arrivals land on the side they come from, departures leave on the side they are going to, at about 110 movements an hour.</p><div class="src">Airport diagram · ATIS</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h26M3 22h26"/><path d="M16 4v24"/><path d="M12 8l4-4 4 4"/></svg><h3>Runway crossings</h3><p>The terminals lie between the arrival and the departure runways, so every arrival stops at the hold-short line of the departure runway and waits for you to say "cross runway two six left".</p><div class="src">Airport diagram · hot spots</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>Dawgs and Atlanta departures</h3><p>The conventional Atlanta Six flies an initial heading by flow, 091 east and 271 west. The RNAV DAWGS, MUNSON, JACKETS, COKEM and RAMBLIN departures take the traffic out to the north-east, south-east, south-west and north-west.</p><div class="src">ATL6 · DAWGS6 · MUNSN6 · JCKTS7 · COKEM7 · RMBLN7</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24h24"/><path d="M6 8l20 16"/><path d="M6 8l4 0M6 8l0 4"/></svg><h3>Four arrival gates</h3><p>Arrivals come in on the WHINZ Two from the north-east, the SINCA Six from the south-east, the ROME Five from the north-west and the LAGRANGE Four from the south-west. Approach vectors them onto the ILS.</p><div class="src">WHINZ2 · SINCA6 · ROME5 · LGC4 · ILS plates</div></div>
@@ -11368,13 +11377,16 @@ window.__S = S; window.__cmd = command; window.__step = step; window.__start = s
 // the system bar: ATIS letter, wind, QNH, visibility and the runways in use, the UTC clock; click it for the full ATIS
 function renderSysbar(d){
   const c = $('sbClock'); if (!c) return;
-  const t = d.toISOString().substr(11, 8); c.innerHTML = `${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span><small>Z</small>`;
+  // the airport's local time beside Zulu
+  const t = d.toISOString().substr(11, 8), lt = new Date(d.getTime() + tzOffH(d.getTime())*3600e3).toISOString().substr(11, 5);
+  c.innerHTML = `<span class="ck"><i>LOCAL</i><b>${lt}</b></span><span class="ck z"><i>ZULU</i><b>${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span></b></span>`;
   const w = S.wx, dep = typeof depRw === 'function' ? depRw() : S.rwy, warn = !!(S.emg && (S.emg.rwyBlock || S.emg.ws));
-  const rvr = S.rvr ? S.rvr.tdz : null, sig = [S.atis, w.raw, S.rwy, dep, S.atisAlert, warn, rvr, S.lvpOn].join('|');
+  const rvr = S.rvr ? S.rvr.tdz : null, land = APT.appRwys ? APT.appRwys() : [S.rwy], deps = APT.depRwys ? APT.depRwys() : [dep];
+  const sig = [S.atis, w.raw, S.rwy, dep, land, deps, S.atisAlert, warn, rvr, S.lvpOn].join('|');
   const a = $('sbAtis');
   if (a.dataset.sig !== sig) { a.dataset.sig = sig;
     const cell = (l, v) => `<span class="sb-c"><i>${l}</i>${v}</span>`;
-    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
+    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${land.length > 2 ? cell('ARR', land.join(' ')) + cell('DEP', deps.join(' ')) : cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
     a.classList.toggle('alert', !!S.atisAlert); }
   if (APT.xing) { // Gibraltar: the road across the runway, open or shut from the bar
     let rb = $('sbRoad'); if (!rb) { rb = document.createElement('button'); rb.type = 'button'; rb.id = 'sbRoad'; rb.className = 'sb-road'; rb.title = 'Winston Churchill Avenue: open or close the road'; rb.onclick = () => { const x = $('xBtn'); if (x) x.click(); }; a.after(rb); $('sysbar').classList.add('has-road'); }
