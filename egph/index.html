@@ -547,7 +547,6 @@ a.ap:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); transform
 .ap .dia svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--dim); background: var(--panel); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.badge.live { color: #0d7a52; background: #e3f6ee; border-color: #b8e6d2; }
 .badge.dev { color: var(--amber); background: var(--amber-soft); border-color: #f2d6a6; }
 .ap .bd { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .ap .id { display: flex; align-items: center; gap: 10px; }
@@ -1835,7 +1834,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   <footer class="footer2"><div class="wrap">
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a></div>
-    <div class="fcol"><div class="lbl">Open now</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
+    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
     <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
 </section>
@@ -1950,7 +1949,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Gibraltar</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LXGB</span><span class="iata">GIB</span><span class="badge live">Open now</span></div>
+          <div class="ap-id"><span class="icao">LXGB</span><span class="iata">GIB</span></div>
           <h1>Gibraltar International</h1>
           <p class="lede">A 1,798 m runway between the Rock and the Spanish frontier, with a public road across the middle. You work Gibraltar Radar and Gibraltar Tower combined, from 50 NM out to the stand.</p>
           <div class="kv"><span>Radar <b>122.800</b></span><span>Tower <b>131.200</b></span><span>TACAN <b>GBR 83X</b></span><span>TA <b>6000 ft</b></span><span>AIRAC <b>UK Mil AIP AD 2</b></span></div>
@@ -2039,7 +2038,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Madeira</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LPMA</span><span class="iata">FNC</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">LPMA</span><span class="iata">FNC</span><span class="badge new">New</span></div>
           <h1>Madeira Cristiano Ronaldo</h1>
           <p class="lede">A runway built out over the sea on 180 columns, between the cliffs of the island and the Atlantic. You work Madeira Approach and Madeira Tower combined, from the TMA boundary to the stand, with wind limits that can close the airport in minutes.</p>
           <div class="kv"><span>Approach <b>119.605</b></span><span>Tower <b>124.660</b></span><span>DVOR <b>FUN 112.2</b></span><span>TA <b>5000 ft</b></span><span>AIRAC <b>AIP Portugal AD 2</b></span></div>
@@ -2126,7 +2125,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>London City</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGLC</span><span class="iata">LCY</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGLC</span><span class="iata">LCY</span><span class="badge new">New</span></div>
           <h1>London City</h1>
           <p class="lede">A single runway on the old Royal Docks, with water on both sides and Canary Wharf two miles off the end. You work Thames Director and City Tower combined, from the holds over Essex and Kent to the stand, under the busiest airspace in Europe.</p>
           <div class="kv"><span>Thames Director <b>132.700</b></span><span>City Tower <b>118.080</b></span><span>ILS <b>5.5°</b></span><span>TA <b>6000 ft</b></span><span>AIRAC <b>UK AIP AD 2 EGLC</b></span></div>
@@ -2213,7 +2212,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>North America</span><span>›</span><b>New York JFK</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">KJFK</span><span class="iata">JFK</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">KJFK</span><span class="iata">JFK</span><span class="badge new">New</span></div>
           <h1>New York JFK</h1>
           <p class="lede">John F. Kennedy International, on the shore of Jamaica Bay in Queens. Four runways in two parallel pairs surround the terminals, so arrivals cross a runway in use on their way to the gate. You work New York Approach, Kennedy Tower and Kennedy Ground combined, from the four arrival gates to the gate and back out on the Kennedy Five.</p>
           <div class="kv"><span>NY Approach <b>128.125</b></span><span>Kennedy Tower <b>119.1 / 123.9</b></span><span>Ground <b>121.9</b></span><span>TA <b>18000 ft</b></span><span>Charts <b>FAA d-TPP</b></span></div>
@@ -2302,7 +2301,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>North America</span><span>›</span><b>Atlanta</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">KATL</span><span class="iata">ATL</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">KATL</span><span class="iata">ATL</span><span class="badge new">New</span></div>
           <h1>Atlanta</h1>
           <p class="lede">Hartsfield–Jackson Atlanta International, the busiest airport in the world. Five runways lie east–west in a row: arrivals land on the outer runway of a pair, cross the departure runway and taxi to the six concourses, T and A to F. You work Atlanta Approach, Atlanta Tower and Atlanta Ground combined, from the four arrival gates to the gate and back out on the Dawgs, Munson, Jackets, Cokem and Ramblin departures.</p>
           <div class="kv"><span>Atlanta Approach <b>127.9</b></span><span>Tower <b>119.1 / 125.325 / 123.85 / 119.3 / 119.5</b></span><span>Ground <b>121.9 / 121.75 / 121.65</b></span><span>TA <b>18000 ft</b></span><span>Charts <b>FAA d-TPP</b></span></div>
@@ -2388,7 +2387,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Dublin</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EIDW</span><span class="iata">DUB</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EIDW</span><span class="iata">DUB</span><span class="badge new">New</span></div>
           <h1>Dublin</h1>
           <p class="lede">Ireland's busiest airport, at Collinstown north of the city. The original south runway, 10R/28L, and the North Runway, 10L/28R, opened in 2022, lie 1.6 km apart with the four piers and two terminals between them, and the old crosswind runway 16/34 cuts across both. Arrivals come in over the Irish Sea on point merge arcs; departures fly RNAV SIDs drawn separately for jets and turboprops. You work Dublin Approach, Tower and Ground combined, with a full day of the real Ryanair and Aer Lingus traffic.</p>
           <div class="kv"><span>Approach <b>121.1</b></span><span>Director <b>119.93</b></span><span>Tower <b>118.605 / 124.68</b></span><span>Ground <b>121.805 / 125.885</b></span><span>TA <b>5000 ft</b></span><span>Charts <b>AIP Ireland</b></span></div>
@@ -2475,7 +2474,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Middle East</span><span>›</span><b>Dubai</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">OMDB</span><span class="iata">DXB</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">OMDB</span><span class="iata">DXB</span><span class="badge new">New</span></div>
           <h1>Dubai International</h1>
           <p class="lede">The world's busiest airport for international passengers, at Al Garhoud on the edge of the city. Two parallel runways only 384 m apart, staggered by 1.6 km: 12L/30R to the north with Terminal 2 beyond it, 12R/30L to the south with Terminal 3's Concourses A, B and C and Terminal 1's Concourse D beyond that. One lands and the other departs, round the clock. You work Dubai Arrivals, Tower and Ground combined, with a full day of Emirates and flydubai traffic.</p>
           <div class="kv"><span>Arrivals <b>124.9</b></span><span>Director <b>127.9</b></span><span>Tower <b>118.75 / 119.55</b></span><span>Ground <b>118.35 / 121.65</b></span><span>TA <b>13000 ft</b></span><span>Charts <b>UAE AIP</b></span></div>
@@ -2563,7 +2562,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Oceania</span><span>›</span><b>Sydney</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">YSSY</span><span class="iata">SYD</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">YSSY</span><span class="iata">SYD</span><span class="badge new">New</span></div>
           <h1>Sydney Kingsford Smith</h1>
           <p class="lede">Australia's busiest airport, on the north shore of Botany Bay. Two parallel runways run north-south beside the terminals and a third, 07/25, crosses both near the south end of the apron. The long runway takes the departures and the short one the landings, so the heavy jets have the room they need. You work Sydney Approach, Tower and Ground combined, from the five arrival gates to the bay and back out on the RNAV departures.</p>
           <div class="kv"><span>Approach <b>124.4</b></span><span>Tower <b>120.5 / 124.7</b></span><span>Ground <b>121.7</b></span><span>TA <b>10000 ft</b></span><span>Charts <b>Airservices AIP</b></span></div>
@@ -2651,7 +2650,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>London Gatwick</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGKK</span><span class="iata">LGW</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGKK</span><span class="iata">LGW</span><span class="badge new">New</span></div>
           <h1>London Gatwick</h1>
           <p class="lede">The busiest single-runway airport in the world, in the Sussex Weald south of London. Arrivals and departures share runway 08R/26L, so every take-off has to fit between two landings. You work Gatwick Director, Gatwick Tower and Gatwick Ground combined, from the TIMBA and WILLO holds to the North and South Terminals and back out on the RNAV departures.</p>
           <div class="kv"><span>Gatwick Director <b>126.825</b></span><span>Tower <b>124.230</b></span><span>Ground <b>121.805</b></span><span>TA <b>6000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -2737,7 +2736,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Manchester</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGCC</span><span class="iata">MAN</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGCC</span><span class="iata">MAN</span><span class="badge new">New</span></div>
           <h1>Manchester</h1>
           <p class="lede">The UK's busiest airport outside London, on the Cheshire Plain with the Pennines rising to the east. Two parallel runways work in segregated mode: arrivals land on runway 1 by the terminals, departures leave from runway 2 beyond it to the south-east, and every departure crosses the landing runway on its way out. You work Manchester Radar, Director, Tower and Ground combined, from the ROSUN, MIRSI and DAYNE holds to the stands at Terminals 2 and 3.</p>
           <div class="kv"><span>Radar <b>118.580</b></span><span>Director <b>121.355</b></span><span>Tower <b>118.630</b></span><span>Ground <b>121.855</b></span><span>TA <b>5,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -2824,7 +2823,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Geneva</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LSGG</span><span class="iata">GVA</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">LSGG</span><span class="iata">GVA</span><span class="badge new">New</span></div>
           <h1>Geneva</h1>
           <p class="lede">Switzerland's second airport, on the border with France between the Jura and the Alps, 1,411 ft up at the head of the lake. One long runway, 04/22, with the terminal and three round satellites on its south-east side. The satellites' stands are taxi-in, taxi-out: there is no push back, and apron buses carry the passengers between the aircraft and the terminal. You work Geneva Arrival, Approach, Tower, Ground and Departure combined, from the six STARs to the stands.</p>
           <div class="kv"><span>Arrival <b>136.255</b></span><span>Departure <b>119.530</b></span><span>Tower <b>118.705</b></span><span>Ground <b>121.680</b></span><span>Apron <b>121.855</b></span><span>TA <b>7,000 ft</b></span></div>
@@ -2896,7 +2895,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Edinburgh</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGPH</span><span class="iata">EDI</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGPH</span><span class="iata">EDI</span><span class="badge new">New</span></div>
           <h1>Edinburgh</h1>
           <p class="lede">Scotland's busiest airport, at Turnhouse on the western edge of the city, between the Firth of Forth and the Pentland Hills. One runway, 06/24, with taxiway Alfa the whole length of its south side and the terminal, the pier and six aprons beyond it. You work Edinburgh Approach, Tower and Ground combined, from the TARTN and STIRA holds to the stands.</p>
           <div class="kv"><span>Approach <b>121.205</b></span><span>Radar <b>128.980</b></span><span>Tower <b>118.705</b></span><span>Ground <b>121.755</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -2985,7 +2984,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Amsterdam Schiphol</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EHAM</span><span class="iata">AMS</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EHAM</span><span class="iata">AMS</span><span class="badge new">New</span></div>
           <h1>Amsterdam Schiphol</h1>
           <p class="lede">Six runways on reclaimed land three metres below sea level, south-west of Amsterdam: the Polderbaan, 18R/36L, far out to the north-west, and 18C/36C, 18L/36R, 06/24, 09/27 and 04/22 round the terminal and its piers. You work Schiphol Approach, Tower and Ground, each runway pair with its own Tower and Ground frequency.</p>
           <div class="kv"><span>Approach <b>121.205</b></span><span>Arrival <b>118.405</b></span><span>Tower <b>118.280 · 118.105 · 119.230 · 135.110</b></span><span>Ground <b>121.560 · 121.905 · 121.805 · 121.705</b></span><span>TA <b>3,000 ft</b></span><span>Charts <b>Dutch AIP</b></span></div>
@@ -3075,7 +3074,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Zurich</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LSZH</span><span class="iata">ZRH</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">LSZH</span><span class="iata">ZRH</span><span class="badge new">New</span></div>
           <h1>Zurich</h1>
           <p class="lede">Switzerland's largest airport, at Kloten in the Glatt valley, 15 km from the Rhine and the German border: three runways, 16/34 and 14/32 converging at their north ends and 10/28 crossing 16/34, the docks A, B and E and Swiss's hub waves. You work Zurich Arrival, Tower and Ground.</p>
           <div class="kv"><span>Arrival <b>130.560 · 135.230</b></span><span>Final <b>125.330</b></span><span>Tower <b>118.100 · 120.230</b></span><span>Ground <b>121.905</b></span><span>Apron <b>121.755 · 121.855</b></span><span>TA <b>7,000 ft</b></span><span>Charts <b>Jeppesen</b></span></div>
@@ -3164,7 +3163,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Copenhagen</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EKCH</span><span class="iata">CPH</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EKCH</span><span class="iata">CPH</span><span class="badge new">New</span></div>
           <h1>Copenhagen</h1>
           <p class="lede">Scandinavia's busiest airport, at Kastrup on Amager, with the Øresund bridge and Sweden across the water: the staggered parallels 04L/22R and 04R/22L, 12/30 crossing the eastern one, Piers A to F and SAS's banks of arrivals and departures. You work Copenhagen Approach, Kastrup Tower and Apron on one position, with the real Jeppesen procedures and a real day of traffic.</p>
           <div class="kv"><span>Approach <b>119.805</b></span><span>Arrival <b>118.455</b></span><span>Final <b>120.205</b></span><span>Tower <b>118.100 · 118.575 · 119.350</b></span><span>Apron <b>121.725 · 121.625 · 121.900</b></span><span>TA <b>5,000 ft</b></span><span>Charts <b>Jeppesen</b></span></div>
@@ -3252,7 +3251,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Keflavik</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">BIKF</span><span class="iata">KEF</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">BIKF</span><span class="iata">KEF</span><span class="badge new">New</span></div>
           <h1>Keflavik</h1>
           <p class="lede">Iceland's international gateway on the Reykjanes peninsula, the stepping stone of the North Atlantic: two 3,050 m runways crossing in the middle of the field, 01/19 and 10/28, one in use at a time, Icelandair's transatlantic banks, the low-cost airlines on the west and east aprons, and winter weather that means de-icing at the stand. You work Keflavik Approach, Tower and Ground on one position.</p>
           <div class="kv"><span>Approach <b>119.300</b></span><span>Tower <b>118.300</b></span><span>Ground <b>121.900</b></span><span>Delivery <b>121.000</b></span><span>ATIS <b>128.300</b></span><span>TA <b>7,000 ft</b></span><span>Charts <b>Isavia AIP</b></span></div>
@@ -3323,7 +3322,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Bristol</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGGD</span><span class="iata">BRS</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGGD</span><span class="iata">BRS</span><span class="badge new">New</span></div>
           <h1>Bristol</h1>
           <p class="lede">The South West's airport, on Broadfield Down 622 ft up in the hills south of Bristol, between Dundry Hill and the Mendips. One runway, 09/27, with taxiway Zulu along its north side and the Main, East and West Aprons by the terminal. You work Bristol Radar, Director, Tower and Ground combined, from the six STARs and the BRI hold to the stands.</p>
           <div class="kv"><span>Radar <b>125.655</b></span><span>Director <b>136.080</b></span><span>Tower <b>133.855</b></span><span>Ground <b>121.930</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -3411,7 +3410,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Newcastle</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGNT</span><span class="iata">NCL</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGNT</span><span class="iata">NCL</span><span class="badge new">New</span></div>
           <h1>Newcastle</h1>
           <p class="lede">The North East's airport, at Woolsington, six miles north-west of Newcastle upon Tyne. One runway, 07/25, with taxiway Delta along its whole north side, the terminal's pier and the Main Apron in the middle, and the GA and Golf aprons across the runway to the south. You work Newcastle Radar, Director, Tower and Ground combined, from the ETSES hold to the stands.</p>
           <div class="kv"><span>Radar <b>124.380</b></span><span>Director <b>125.830</b></span><span>Tower <b>119.705</b></span><span>Ground <b>121.730</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -3498,7 +3497,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Belfast</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGAA</span><span class="icao">EGAC</span><span class="iata">BFS · BHD</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGAA</span><span class="icao">EGAC</span><span class="iata">BFS · BHD</span><span class="badge new">New</span></div>
           <h1>Belfast International &amp; City</h1>
           <p class="lede">Two airfields, 14 miles apart, worked as one. Aldergrove (Belfast International) has runway 07/25 beside Lough Neagh; Belfast City (George Best) has 04/22 on the shore of Belfast Lough. Neither has SIDs or STARs, so you build the flow yourself: radar vectors, the BEL, HB and MAGEE holds, and sharp turns onto short finals over the Lough. You are Aldergrove Approach, Director, Tower and Ground, and you release Belfast City's departures.</p>
           <div class="kv"><span>Approach <b>133.130</b></span><span>Director <b>120.905</b></span><span>Tower <b>118.305</b></span><span>Ground <b>121.755</b></span><span>City Tower <b>122.830</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -3583,7 +3582,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>London Heathrow</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">EGLL</span><span class="iata">LHR</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">EGLL</span><span class="iata">LHR</span><span class="badge new">New</span></div>
           <h1>London Heathrow</h1>
           <p class="lede">The busiest airport in Europe, on two parallel runways at the western edge of London. Heathrow works in segregated mode: one runway for landings, the other for take-offs, swapped at 15:00 every day so the towns under the approaches get a break. You work Heathrow Director, Tower and Ground combined, from the Bovingdon, Lambourne, Biggin and Ockham stacks to 252 stands at Terminals 2 to 5.</p>
           <div class="kv"><span>Director <b>119.730</b></span><span>Tower <b>118.505</b></span><span>Ground <b>121.905</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
@@ -3669,7 +3668,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Madrid-Barajas</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LEMD</span><span class="iata">MAD</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">LEMD</span><span class="iata">MAD</span><span class="badge new">New</span></div>
           <h1>Madrid-Barajas</h1>
           <p class="lede">Spain's busiest airport, on the Meseta 2,000 ft above the sea, with four runways used at the same time. In the north flow arrivals land on 32L and 32R side by side while departures leave from 36L and 36R; in the south flow they land on 18R and 18L and depart from 14R and 14L. You work Madrid Approach, Barajas Tower and Barajas Ground combined, from the STAR holds to the stands at Terminals 1-2-3, 4 and 4S.</p>
           <div class="kv"><span>Approach <b>127.505</b></span><span>Tower <b>118.155 · 118.980</b></span><span>Ground <b>121.980</b></span><span>TA <b>13,000 ft</b></span><span>Charts <b>AIP España</b></span></div>
@@ -3755,7 +3754,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Europe</span><span>›</span><b>Innsbruck</b></nav>
       <div class="ap-grid">
         <div>
-          <div class="ap-id"><span class="icao">LOWI</span><span class="iata">INN</span><span class="badge live">Open now</span><span class="badge new">New</span></div>
+          <div class="ap-id"><span class="icao">LOWI</span><span class="iata">INN</span><span class="badge new">New</span></div>
           <h1>Innsbruck</h1>
           <p class="lede">A runway on the floor of the Inn valley, with the Nordkette rising 5,700 ft above it to the north and the Patscherkofel to the south. You work Innsbruck Radar and Tower combined, from the hold at Rattenberg down the valley to the stand, with arrivals and departures meeting head-on in the same corridor.</p>
           <div class="kv"><span>Innsbruck Radar <b>128.975</b></span><span>Innsbruck Tower <b>120.100</b></span><span>LOC/DME East <b>3.77°</b></span><span>TA <b>10000 ft</b></span><span>AIRAC <b>AIP Austria AD 2 LOWI</b></span></div>
@@ -21317,7 +21316,7 @@ const AIRPORTS_NET = [
   { icao:'LEMD', ll:[40.472, -3.561], iata:'MAD', name:'Madrid-Barajas', ctry:'Spain', region:'Europe', rwys:['14L/32R','14R/32L','18L/36R','18R/36L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Four runways at once: parallel ILS approaches to 32L and 32R, departures off 36L and 36R, a north and a south flow, and arrivals crossing 18R/36L between Terminals 4 and 4S.' },
   { icao:'EGCC', ll:[53.354, -2.275], iata:'MAN', name:'Manchester', ctry:'United Kingdom', region:'UK & Ireland', rwys:['05L/23R','05R/23L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'Two parallel runways in segregated mode: land on one, depart from the other across it. Arrivals from the ROSUN, MIRSI and DAYNE holds, SIDs that stop at 5,000 ft, the Pennines to the east.' },
 ];
-const STATUS_TXT = { live: 'Open now', dev: 'In development', plan: 'Planned' };
+const STATUS_TXT = { dev: 'In development', plan: 'Planned' };
 // runway diagram drawn from the designators: heading = number × 10, parallels offset left/right
 function rwyDiagram(ap){
   const W = 300, H = 150, cx0 = W/2, cy0 = H/2, L = 104, out = [];
@@ -21348,7 +21347,7 @@ function apCard(ap){
   const href = live ? '#' + rt : '';
   return `<${tag} class="ap${live ? '' : ' off'}"${live ? ` href="${href}"` : ''}>
     <div class="dia">${rwyDiagram(ap)}</div>
-    <div class="bd"><div class="id"><span class="icao">${ap.icao}</span><span class="icao" style="color:var(--faint)">${ap.iata}</span><span class="badge ${ap.status}">${STATUS_TXT[ap.status]}</span>${ap.isNew ? '<span class="badge new">New</span>' : ''}</div>
+    <div class="bd"><div class="id"><span class="icao">${ap.icao}</span><span class="icao" style="color:var(--faint)">${ap.iata}</span>${live ? '' : `<span class="badge ${ap.status}">${STATUS_TXT[ap.status]}</span>`}${ap.isNew ? '<span class="badge new">New</span>' : ''}</div>
     <h3>${esc(ap.name)}</h3><div class="ctry">${esc(ap.ctry)} · ${esc(ap.region)}</div><p>${esc(ap.blurb)}</p>
     <div class="ft">${ap.pos.map(p => `<span class="pos">${p}</span>`).join('')}<span>RWY ${ap.rwys.join(' · ')}</span><span class="diff" title="Difficulty ${ap.diff} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= ap.diff ? 'on' : ''}"></i>`).join('')}</span></div></div>
   </${tag}>`;
@@ -21459,7 +21458,7 @@ function wmPins(){
       return `<button type="button" class="wm-clu" data-g="${i}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;--c:${WM_COL[st]}" aria-label="${g.m.length} airports: ${esc(names)}. Zoom in" title="${esc(names)}">${g.m.length}</button>`;
     }
     const ap = g.m[0].ap, live = ap.status === 'live';
-    const lab = `${ap.name}, ${STATUS_TXT[ap.status]}`;
+    const lab = live ? ap.name : `${ap.name}, ${STATUS_TXT[ap.status]}`;
     return `<button type="button" class="wm-pin${WM.sel === ap.icao ? ' sel' : ''}" data-icao="${ap.icao}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;--c:${WM_COL[ap.status]}" aria-label="${esc(lab)}${live ? '. Open its page' : ''}" title="${esc(lab)}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C12 31 2 18.6 2 11.5A10 10 0 0 1 22 11.5C22 18.6 12 31 12 31Z"/><circle cx="12" cy="11.5" r="4"/></svg><span>${ap.icao}</span></button>`;
   }).join('');
   $('apMapPins').querySelectorAll('.wm-clu').forEach(b => b.onclick = () => { const g = vis[+b.dataset.g]; wmFitPts(g.m.map(p => p.ap), 2, 11); });

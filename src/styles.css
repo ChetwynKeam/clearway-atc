@@ -393,7 +393,6 @@ a.ap:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); transform
 .ap .dia svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--dim); background: var(--panel); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.badge.live { color: #0d7a52; background: #e3f6ee; border-color: #b8e6d2; }
 .badge.dev { color: var(--amber); background: var(--amber-soft); border-color: #f2d6a6; }
 .ap .bd { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .ap .id { display: flex; align-items: center; gap: 10px; }

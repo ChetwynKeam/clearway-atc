@@ -133,7 +133,7 @@ const AIRPORTS_NET = [
   { icao:'LEMD', ll:[40.472, -3.561], iata:'MAD', name:'Madrid-Barajas', ctry:'Spain', region:'Europe', rwys:['14L/32R','14R/32L','18L/36R','18R/36L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Four runways at once: parallel ILS approaches to 32L and 32R, departures off 36L and 36R, a north and a south flow, and arrivals crossing 18R/36L between Terminals 4 and 4S.' },
   { icao:'EGCC', ll:[53.354, -2.275], iata:'MAN', name:'Manchester', ctry:'United Kingdom', region:'UK & Ireland', rwys:['05L/23R','05R/23L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'Two parallel runways in segregated mode: land on one, depart from the other across it. Arrivals from the ROSUN, MIRSI and DAYNE holds, SIDs that stop at 5,000 ft, the Pennines to the east.' },
 ];
-const STATUS_TXT = { live: 'Open now', dev: 'In development', plan: 'Planned' };
+const STATUS_TXT = { dev: 'In development', plan: 'Planned' };
 // runway diagram drawn from the designators: heading = number × 10, parallels offset left/right
 function rwyDiagram(ap){
   const W = 300, H = 150, cx0 = W/2, cy0 = H/2, L = 104, out = [];
@@ -164,7 +164,7 @@ function apCard(ap){
   const href = live ? '#' + rt : '';
   return `<${tag} class="ap${live ? '' : ' off'}"${live ? ` href="${href}"` : ''}>
     <div class="dia">${rwyDiagram(ap)}</div>
-    <div class="bd"><div class="id"><span class="icao">${ap.icao}</span><span class="icao" style="color:var(--faint)">${ap.iata}</span><span class="badge ${ap.status}">${STATUS_TXT[ap.status]}</span>${ap.isNew ? '<span class="badge new">New</span>' : ''}</div>
+    <div class="bd"><div class="id"><span class="icao">${ap.icao}</span><span class="icao" style="color:var(--faint)">${ap.iata}</span>${live ? '' : `<span class="badge ${ap.status}">${STATUS_TXT[ap.status]}</span>`}${ap.isNew ? '<span class="badge new">New</span>' : ''}</div>
     <h3>${esc(ap.name)}</h3><div class="ctry">${esc(ap.ctry)} · ${esc(ap.region)}</div><p>${esc(ap.blurb)}</p>
     <div class="ft">${ap.pos.map(p => `<span class="pos">${p}</span>`).join('')}<span>RWY ${ap.rwys.join(' · ')}</span><span class="diff" title="Difficulty ${ap.diff} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= ap.diff ? 'on' : ''}"></i>`).join('')}</span></div></div>
   </${tag}>`;
@@ -275,7 +275,7 @@ function wmPins(){
       return `<button type="button" class="wm-clu" data-g="${i}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;--c:${WM_COL[st]}" aria-label="${g.m.length} airports: ${esc(names)}. Zoom in" title="${esc(names)}">${g.m.length}</button>`;
     }
     const ap = g.m[0].ap, live = ap.status === 'live';
-    const lab = `${ap.name}, ${STATUS_TXT[ap.status]}`;
+    const lab = live ? ap.name : `${ap.name}, ${STATUS_TXT[ap.status]}`;
     return `<button type="button" class="wm-pin${WM.sel === ap.icao ? ' sel' : ''}" data-icao="${ap.icao}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;--c:${WM_COL[ap.status]}" aria-label="${esc(lab)}${live ? '. Open its page' : ''}" title="${esc(lab)}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C12 31 2 18.6 2 11.5A10 10 0 0 1 22 11.5C22 18.6 12 31 12 31Z"/><circle cx="12" cy="11.5" r="4"/></svg><span>${ap.icao}</span></button>`;
   }).join('');
   $('apMapPins').querySelectorAll('.wm-clu').forEach(b => b.onclick = () => { const g = vis[+b.dataset.g]; wmFitPts(g.m.map(p => p.ap), 2, 11); });
