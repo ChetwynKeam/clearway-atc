@@ -570,6 +570,9 @@ function silhouette(ac, X, Y, mpx, col, shadow){
 // a landing or take-off clearance that still stands: cleared to land until it is off the runway (or goes around),
 // cleared for take-off until it is airborne
 const clrOf = ac => outOfCtl(ac) || ac.state === 'PRE' ? null : ac.ctl && (!ac.ground || ac.onRwy) ? 'CTL' : ac.cto && ac.ground && ac.kind === 'DEP' ? 'CTO' : null;
+// ground speed in whole knots; on a tag it reads 12KT on the ground, for anything off its stand (0KT: stopped), and tens of knots in the air
+const gsKt = ac => Math.round(ac.gs || 0);
+const gndGs = ac => ['PARKED', 'ONSTAND'].includes(ac.state) ? '' : ' ' + String(gsKt(ac)).padStart(2) + 'KT';
 function drawAc(ac){
   const sc = V.scale, M = acMid(ac), X = sx(M[0]), Y = sy(M[1]);
   if (X < -200 || Y < -200 || X > W+200 || Y > H+200) return;
@@ -603,7 +606,7 @@ function drawAc(ac){
   const ai = aiOwns(ac);   // worked by an AI controller (ai.js): an AI mark, a dashed teal tag, no ◆
   const l1 = ac.cs + (ac.emerg && !ac.emerg.done ? ' ' + ac.emerg.k : '') + (ac.need && !ai ? ' ◆' : '');
   let l2, l3 = '';
-  if (ac.ground) { l2 = `${ac.t}/${ac.perf.wake} ${stateLabel(ac)}`; if (ac.held) l3 = 'HOLD POSN';
+  if (ac.ground) { l2 = `${ac.t}/${ac.perf.wake} ${stateLabel(ac)}${gndGs(ac)}`; if (ac.held) l3 = 'HOLD POSN';
     else if (towOn(ac)) l3 = 'TOW › ' + (ac.path && ac.towTgt ? ac.towTgt + ' › ' : '') + ac.tow.to.id; else if (ac.waiting) l3 = `GIVING WAY ${ac.waiting}`; }
   else {
     const a = String(Math.max(0, Math.round(ac.alt/100))).padStart(3,'0'), tr = ac.vs > 300 ? '↑' : ac.vs < -300 ? '↓' : ' ';
@@ -920,7 +923,7 @@ function renderSel(){
     else html += b('HO', ac.freq === 'TWR' ? `To ${(APT.depRadar || APT.radar)[0].split(' ').pop()} ${(APT.depRadar || APT.radar)[1]}` : `To ${NEXT_UNIT[ac.gate][0].split(' ')[0]} ${NEXT_UNIT[ac.gate][1]}`, true, 'go') + b('DCT '+exitRouteOf(ac)[0], 'Direct '+exitRouteOf(ac)[0]) + b('A'+APT.climbFL, 'Climb FL'+APT.climbFL);
     html += `<select id="iD" aria-label="Direct to fix"><option value="">Direct to…</option>${Object.keys(WP).filter(k => !WP[k].hide).map(k => `<option>${k}</option>`).join('')}</select></div>`;
   } else {
-    html += `<div class="btns">`;
+    html += `<div class="readout"><span>GS <b>${gsKt(ac)}</b> kt</span></div><div class="btns">`;
     if (towAsk(ac)) html += b('TOW', `${ac.towHold ? 'Continue tow' : 'Approve tow'} to ${towDest(ac.tow.to)}`, true, 'go') + b('POP:tow', ac.towHold ? 'Tow route or hold…' : 'Tow by route or to hold…');
     if (ac.kind === 'ARR' && (ac.state === 'ONSTAND' || ac.state === 'TOW')) {}   // parked for the day: only a tug moves it
     else if (ac.kind === 'DEP') {
