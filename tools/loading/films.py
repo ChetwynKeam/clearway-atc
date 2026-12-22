@@ -1,6 +1,6 @@
 """Cut an airport's 30-second loading film from a folder of clips, and list its shots in src/loading.json.
 
-    python3 tools/loading/films.py CLIPS [icao ...] [--by Mixkit] [--licence "Mixkit Free License"]
+    python3 tools/loading/films.py CLIPS [icao ...] [--by Mixkit] [--licence "Free License"]
 
 CLIPS holds one folder per airport (CLIPS/egll/, CLIPS/kjfk/ ...). Each clip's file name is the caption shown on screen, with an
 optional number for the order and an optional @seconds for where in the clip to start: "1 Tower Bridge.mp4", "2 The Shard @12.mp4".
@@ -40,6 +40,6 @@ def film(folder, by, licence):
     js.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=1) + '\n')
     print(icao, len(clips), 'shots', f'{length(out):.2f} s', f'{out.stat().st_size/1e6:.1f} MB')
 
-a = argparse.ArgumentParser(); a.add_argument('clips', type=pathlib.Path); a.add_argument('icao', nargs='*'); a.add_argument('--by', default='Mixkit'); a.add_argument('--licence', default='Mixkit Free License')
+a = argparse.ArgumentParser(); a.add_argument('clips', type=pathlib.Path); a.add_argument('icao', nargs='*'); a.add_argument('--by', default='Mixkit'); a.add_argument('--licence', default='Free License')
 a = a.parse_args(); want = {x.lower() for x in a.icao}
 for d in sorted(p for p in a.clips.iterdir() if p.is_dir() and (not want or p.name.lower() in want)): film(d, a.by, a.licence)
