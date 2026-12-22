@@ -111,6 +111,21 @@ const PHON = {};
 for (const e of GE) if (e.tw && e.tw !== 'APRON' && !PHON[e.tw]) PHON[e.tw] = twyWords(e.tw);
 for (const k of Object.keys(HOLDS)) PHON[k] = twyWords(k);
 PHON.APRON = 'the ramp';
+// stop points along the taxiways, named as Heathrow's are: [name, taxiway, position] (ours, not charted): "TAXI PEACH"
+// stops an aircraft there until it is taxied on
+const IHP_ADDED = [
+  ['PEACH', 'W', [-1.07968, -0.19027]], ['PECAN', 'W', [-1.04552, -0.01824]], ['MAPLE', 'M', [-0.78121, -0.0513]], ['CEDAR', 'N', [-0.77052, -0.18355]],
+  ['BIRCH', 'SG', [-0.76755, -0.90592]], ['ASPEN', 'V', [-0.7196, 0.54497]], ['HOLLY', 'V', [-0.62408, 0.67088]], ['ROBIN', 'N', [-0.60297, -0.18354]],
+  ['FINCH', 'B', [-0.47154, 0.7066]], ['RAVEN', 'L', [-0.45, -0.00182]], ['HERON', 'R', [-0.39087, -0.35631]], ['EAGLE', 'SG', [-0.38645, -0.87296]],
+  ['BISON', 'M', [-0.35, -0.05126]], ['OTTER', 'E', [-0.3, 0.52532]], ['BEAVER', 'SC', [-0.29593, -0.76215]], ['COUGAR', 'SJ', [-0.25219, -0.43234]],
+  ['PANDA', 'SJ', [-0.25213, -0.59217]], ['TIGER', 'A3', [-0.2355, 0.9411]], ['ZEBRA', 'SG', [-0.2148, -0.87289]], ['RHINO', 'B', [-0.2, 0.67376]],
+  ['LEMUR', 'N6', [-0.10398, -0.21772]], ['KOALA', 'L', [-0.1, -0.00184]], ['MOOSE', 'E', [-0.05, 0.52538]], ['HIPPO', 'R6', [0.02673, -0.45659]],
+  ['SHARK', 'N', [0.05, -0.18326]], ['SQUID', 'SG', [0.12967, -0.89617]], ['CORAL', 'B', [0.14471, 0.67385]], ['PEARL', 'E', [0.17511, 0.52547]],
+  ['AMBER', 'A', [0.1757, 0.83877]], ['TOPAZ', '6E', [0.19433, 0.12549]], ['OPAL', 'L', [0.204, -0.0071]], ['RUBY', 'N10', [0.20925, -0.21251]],
+  ['ONYX', 'F', [0.24364, 0.48153]], ['JADE', 'R12', [0.27963, -0.43278]], ['COMET', 'D', [0.28254, 0.23272]], ['PLUMB', 'F', [0.30885, 0.50297]],
+  ['MANGO', 'A', [0.31822, 0.83882]], ['LEMON', 'L', [0.34525, -0.00702]], ['MELON', 'B7', [0.43698, 0.68167]], ['OLIVE', 'L', [0.67997, -0.00701]],
+  ['BASIL', 'E', [0.71571, 0.52568]], ['CLOVE', 'A', [0.79206, 0.87178]], ['THYME', 'L', [1.00081, -0.00691]], ['FLINT', 'B', [1.07835, 0.70702]]].map(([id, tw, at]) => ({ id, tw, at }));
+for (const h of IHP_ADDED) PHON[h.id] = h.id[0] + h.id.slice(1).toLowerCase();
 
 // departure entries: the holding points at the departure end of a runway, nearest first from where the aircraft is
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
@@ -150,8 +165,8 @@ function laneDir(st, face){
 const RWYS_BY_END = rw => RWY_LIST.find(R => R.lo === rw || R.hi === rw) || R0;
 // a name the controller says ("VAC H") to the exit of that taxiway on the aircraft's runway, ahead of it
 function exitFor(ac, name){
-  if (HOLDS[name] && HOLDS[name].on === (ac.rwyId || RWYS_BY_END(ac.app || S.rwy).id)) return name;
-  const rw = ac.app || S.rwy, R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
+  if (HOLDS[name] && HOLDS[name].on === (ac.rwyId || RWYS_BY_END(ac.app || landRw(ac)).id)) return name;
+  const rw = ac.app || landRw(ac), R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
   const ks = Object.keys(HOLDS).filter(k => HOLDS[k].ref === name && HOLDS[k].on === R.id && (HOLDS[k].m - m)*dir > 20);
   return ks.sort((a, b) => (Math.sign(HOLDS[b].off) === R.side) - (Math.sign(HOLDS[a].off) === R.side) || (HOLDS[a].m - HOLDS[b].m)*dir)[0] || null;
 }
@@ -350,6 +365,33 @@ function rwyFor(w){
   return { land: best.land, dep: best.dep };
 }
 const depFor = rw => (CONFIGS.find(([l]) => l === rw) || [])[1] || parallelOf(rw) || rw;
+// Atlanta's normal flows use all five runways: it lands on the two outer runways and the southern one, and departs on
+// the two inner ones. The landing runway chosen (S.rwy) sets the direction. Arrivals land on the side they come from,
+// departures leave on the side they are going to.
+const FLOWS = { west: { land: { N: '26R', SW: '27L', SE: '28' }, dep: { N: '26L', S: '27R' } }, east: { land: { N: '8L', SW: '9R', SE: '10' }, dep: { N: '8R', S: '9L' } } };
+const flowNow = () => FLOWS[/^(8|9|10)/.test(S.rwy) ? 'east' : 'west'];
+const landRwys = () => Object.values(flowNow().land);
+const depRwysOf = () => Object.values(flowNow().dep);
+const landRwyOf = ac => flowNow().land[ac.gate === 'SW' || ac.gate === 'SE' ? ac.gate : 'N'];
+function depRwyOf(ac){
+  const now = depRwysOf();
+  if (ac.cto && ac.depRwy) return ac.depRwy;
+  if (ac.hp && HOLDS[ac.hp]) { const r = now.find(r => RWYS_BY_END(r).id === HOLDS[ac.hp].on); if (r) return r; }
+  if (ac.depRwy && now.includes(ac.depRwy)) return ac.depRwy;
+  return flowNow().dep[ac.gate === 'SW' || ac.gate === 'SE' ? 'S' : 'N'];
+}
+const rwyOfFlight = x => x.kind === 'ARR' ? (x.app || x.gaRwy || landRw(x)) : (x.depRwy || depRwyOf(x));
+// Traffic for two different runways is not a loss of separation when: both are arrivals, each still on its own side of
+// the line midway between the two localizers (the no-transgression zone); or one or both are departures within 15 NM
+// of the airport, whose routes are laid out clear of the other runways' traffic
+function parallelOps(a, b){
+  const ra = rwyOfFlight(a), rb = rwyOfFlight(b); if (!ra || !rb || rwyOf(ra).id === rwyOf(rb).id) return false;
+  if (a.kind === 'DEP' || b.kind === 'DEP') return dist(a.x, a.y, ...ARP) < 15 && dist(b.x, b.y, ...ARP) < 15;
+  if (dist(a.x, a.y, ...ARP) > 30 || dist(b.x, b.y, ...ARP) > 30) return false;
+  // north of the other's centreline is positive (the runways run east and west)
+  const north = THR[ra][1] > THR[rb][1] ? 1 : -1, mid = (THR[ra][1] + THR[rb][1])/2;
+  return (a.y - mid)*north > 0 && (b.y - mid)*north < 0;
+}
 
 
 // ═════════════════════════ engine hooks ═════════════════════════
@@ -367,9 +409,11 @@ const APT = {
   get gnd(){ return [KATL.UNITS.gnd.name, KATL.UNITS.gnd.freq[RWYS_BY_END(S.rwy).id]]; },
   del: KATL.UNITS.del ? [KATL.UNITS.del.name, KATL.UNITS.del.freq] : null,
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
-  // Atlanta's runways are all parallel and it flies simultaneous approaches: two arrivals each established on the
-  // final approach to a different runway are not a loss of separation, however close they pass
-  sepOk: (a, b, d) => a.mode === 'FINAL' && b.mode === 'FINAL' && !!a.app && !!b.app && rwyOf(a.app).id !== rwyOf(b.app).id,
+  // Atlanta flies simultaneous approaches and departures off its five parallel runways, separated by procedure
+  sepOk: (a, b, d) => parallelOps(a, b),
+  ihps: IHP_ADDED,
+  depRwyOf, landRwyOf, arrRoute: o => landRwyOf(o), activeRwys: () => [...landRwys(), ...depRwysOf()], depRwys: () => depRwysOf(),
+  exitRouteOf: ac => exitRoute(ac.gate, ac.depRwy || depRw(ac)),
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 100, div: 45 }, roll: [70, RWY_M - 70], defRwy: '26R', defWx: 'sw',
   appName: 'ILS approach', appShort: 'ILS', minsText: 'weather below the ILS minimums', reqApp: rw => 'ILS approach',
@@ -380,7 +424,7 @@ const APT = {
   minsOk,
   toVis: 150,   // departures continue in low visibility procedures (RVR 150 m)
   splitRwy: true, rwyFor, depFor,
-  appRwys: () => FINAL[parallelOf(S.rwy)] ? [S.rwy, parallelOf(S.rwy)] : [S.rwy],
+  appRwys: () => landRwys(),
   // no departure needs an approval request
   needRel: ac => KATL.APREQ.includes(ac.d),
   // remote ramps for long turnarounds (towed to a concourse), shown as their own group in the stand picker
@@ -396,9 +440,9 @@ const APT = {
   divertTo: ac => ac.gate === 'SE' || ac.gate === 'NE' ? ['Charlotte', 'SPA'] : ['Birmingham', 'LGC'],
   firstAlt: g => ENTRY_ALT[g] - 2000,
   rolledCall: 'request taxi',
-  vacExits: ac => { const R = RWYS_BY_END(ac.app || S.rwy), m = R.mOf([ac.x, ac.y]), dir = (ac.app || S.rwy) === R.lo ? 1 : -1;
-    return exitsFor(ac.app || S.rwy).filter(k => (HOLDS[k].m - m)*dir > 30 && Math.sign(HOLDS[k].off) === R.side).slice(0, 4); },
-  vacPrefs: (st, ac) => exitsFor(ac && ac.app || S.rwy),
+  vacExits: ac => { const rw = ac.app || landRw(ac), R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
+    return exitsFor(rw).filter(k => (HOLDS[k].m - m)*dir > 30 && Math.sign(HOLDS[k].off) === R.side).slice(0, 4); },
+  vacPrefs: (st, ac) => exitsFor(ac ? ac.app || landRw(ac) : S.rwy),
   exitFor,
   lineUpWords: hp => 'line up and wait',
     restricted: null,
@@ -470,13 +514,13 @@ const APT = {
     vacated: ac => `${KATL.UNITS.gnd.name}, clear of ${rwyName(ac.rwyId)} at ${PHON[ac.exit] || ac.exit.replace(/~\d+$/, "")}${ac.stand ? ', for gate ' + ac.stand.id : ''}`,
     taxiHold: (ac, h, vw) => { const via = vw.length ? 'via ' + vw.map(t => PHON[t] || t).join(', ') + ', ' : '', r = h.rwy ? rwyName(HOLDS[h.id].on) : null, at = PHON[HOLDS[h.id] ? HOLDS[h.id].ref : h.id] || h.id;
       return r ? [`taxi ${via}hold short of runway ${r} at ${at}`, `${via}hold short runway ${r} at ${at}`] : [`taxi ${via}hold at ${at}`, `${via}hold at ${at}`]; },
-    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${h.id}`,
+    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${PHON[h.id] || h.id}`,
     taxiIn: (ac, st, vw) => { const k = xingAhead(ac), hs = k >= 0 ? `, hold short runway ${rwyName(ac.path.pts[k].hs)}` : '', via = vw.length ? ' via ' + vw.map(t => PHON[t] || t).join(', ') : '';
       return [`taxi to gate ${st.id}${via}${hs}`, `gate ${st.id}${via}${hs}`]; }
   },
   atisPanel(w){
     const c = windComp(w, crsOf(S.rwy)), bad = !minsOk(w, S.rwy), r = rwyFor(w);
-    return `<div class="warnline${bad ? ' bad' : ''}">Landing ${S.rwy} · departing ${depRw()}${r.land !== S.rwy || r.dep !== depRw() ? ` (wind favours ${r.land} / ${r.dep})` : ''} · ${bad ? 'below the ILS minimums' : 'ILS approaches'} · crosswind ${Math.round(Math.abs(c.crossG))} kt. Arrivals cross the inner runway to reach the concourses.</div>`;
+    return `<div class="warnline${bad ? ' bad' : ''}">Landing ${landRwys().join(', ')} · departing ${depRwysOf().join(', ')}${r.land !== S.rwy || r.dep !== depRw() ? ` (wind favours ${r.land} / ${r.dep})` : ''} · ${bad ? 'below the ILS minimums' : 'ILS approaches'} · crosswind ${Math.round(Math.abs(c.crossG))} kt. Arrivals cross the inner runway to reach the concourses.</div>`;
   },
   atisLines({ w, L, E }){
     const cl = w.clouds.length ? w.clouds.map(c => { const m = c.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3})/); return m ? `${{ FEW: 'few clouds', SCT: 'scattered', BKN: 'ceiling broken', OVC: 'ceiling overcast', VV: 'indefinite ceiling, vertical visibility' }[m[1]]} at ${(+m[2]*100).toLocaleString('en-US')}` : c; }).join(', ') : 'sky clear';
@@ -484,7 +528,7 @@ const APT = {
       `Atlanta airport information ${phonetic(L)}, ${zt(S.t).slice(0,5).replace(':', '')} Zulu.`,
       `Wind ${w.vrb ? 'variable' : hdg3(w.dir)} at ${w.spd}${w.gust ? ', gust ' + w.gust : ''}. Visibility ${visSM(w.vis)}${w.wx.length ? ', ' + w.wx.join(' ') : ''}. ${cl[0].toUpperCase() + cl.slice(1)}.`,
       `Temperature ${w.temp}, dew point ${w.dew}. Altimeter ${w.inhg.toFixed(2)}.`,
-      `ILS runway ${S.rwy} approach in use. Departing runway ${depRw()}.`
+      `ILS approaches runways ${landRwys().join(', ')} in use. Departing runways ${depRwysOf().join(' and ')}.`
     ];
     if (turbExcess(w) > 0) out.push('Low level windshear advisories in effect.');
     if (E && E.ws) out.push(`Windshear reported on final runway ${E.ws.rw} at ${zt(E.ws.t).slice(0,5).replace(':', '')}, ${E.ws.text}.`);
