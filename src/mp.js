@@ -199,7 +199,7 @@ const peerName = id => MP.names[id] || (id === 'host' ? 'Host' : 'Controller');
   }
   function guestStart(icao) {
     if (icao !== APT.icao) {   // the host is at another airport: carry on from that airport's page
-      try { const u = new URL(SITE[icao], location.href); u.searchParams.set('join', MP.code); u.hash = 'sim'; if (window.cwNav) cwNav(u.href, icao, icao, []); else location.href = u.href; } catch (_) { status(`This session is at ${icao}. Open that airport's simulator and enter the code.`, true); }
+      try { const u = new URL(SITE[icao], location.href); u.searchParams.set('join', MP.code); u.hash = 'sim'; goAirport(u.href, icao); } catch (_) { status(`This session is at ${icao}. Open that airport's simulator and enter the code.`, true); }
       return;
     }
     $$('setup') && ($$('setup').hidden = true);

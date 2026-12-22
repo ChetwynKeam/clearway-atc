@@ -128,6 +128,12 @@ def pwa(icao):
             '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clearway">\n'
             f"<script>if ('serviceWorker' in navigator && window.top === window && (location.protocol === 'https:' || location.hostname === 'localhost'))"
             f" addEventListener('load', () => navigator.serviceWorker.register('{up}sw.js', {{ scope: '{up or './'}' }}).catch(() => {{}}));</script>")
+# the loading screen, with the logo and the clip list of each airport's film (src/loading.json: icao: [{at, place, by, licence}])
+def loader():
+    films = json.loads(r('loading.json'))
+    clips = {k: [[c['at'], c['place'], c['by'], c['licence']] for c in v] for k, v in films.items()}
+    logo = re.search(r'<svg class="logo".*?</svg>', r('site.html')).group(0).replace('cwg', 'cwgl')
+    return r('loader.js').replace('@@CLIPS@@', json.dumps(clips, ensure_ascii=False).replace('</', '<\\/')).replace('@@LOGO@@', logo.replace("'", "\\'"))
 def page(icao, A):
     prof = '\n'.join(r(n) for n in A['profile'])
     others = [(k, B['data']) for k, B in AIRPORTS.items() if k != icao and B.get('data')] if icao == HOST else []
@@ -142,7 +148,7 @@ def page(icao, A):
 <link rel="icon" type="image/svg+xml" href="{fav}">
 @@PWA@@
 <script>
-{r('loader.js')}
+{loader()}
 </script>
 <meta name="description" content="{A['desc']}">
 {seo(icao, A)}

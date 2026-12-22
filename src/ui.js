@@ -1675,7 +1675,7 @@ let last = performance.now(), uiT = 0;
 function frame(now){
   const dtr = Math.min(0.25, (now - last)/1000); last = now;
   if (window.mpFrame) mpFrame(dtr);
-  if (S.running && !S.paused && !(window.MP && MP.role === 'guest')) { let t = dtr*S.speed; while (t > 0) { const h = Math.min(0.2, t); step(h); t -= h; } }
+  if (S.running && !S.paused && !(window.cwLoading && cwLoading.active()) && !(window.MP && MP.role === 'guest')) { let t = dtr*S.speed; while (t > 0) { const h = Math.min(0.2, t); step(h); t -= h; } }
   uiT += dtr; if (typeof careerTick === 'function') careerTick(dtr);
   if (document.body.dataset.route === 'sim') {
     if (uiT > 0.5) { uiT = 0; const held = performance.now() < uiHold; if (!held) renderStrips(); renderScore(); if (S.sel && !held) { const a = document.activeElement; if (!(a && a.closest && a.closest('#sel'))) renderSel(); } emit('tick'); }

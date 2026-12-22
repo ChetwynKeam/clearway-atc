@@ -1,10 +1,15 @@
 // ═════════════════════ the loading screen: shown the moment an airport is chosen, until its page is ready ═════════════════════
 // An airport is a page of about 3 MB, so picking one means a wait. This puts a full-screen loading screen up at once (on the page you
-// leave, and again on the page that opens, carried across in sessionStorage) with a progress bar and a night-time airfield with
-// aircraft moving on it, and takes it away when the page has loaded. cwNav(url, name) is how site.js changes airport.
+// leave, and again on the page that opens, carried across in sessionStorage). Going to an airport's simulator plays a 30-second film
+// of the real place (loading/<icao>.mp4, listed in src/loading.json) and always lasts those 30 seconds (film or not), however fast the page is;
+// a slower page keeps it up until it is ready. The simulator's clock waits behind it (cwLoading.active(), in ui.js frame()).
+// Without a film (none for the airport, data saver, or it will not play) the airport's screenshots show instead, and under those a drawn airfield.
+// cwNav(url, name, icao, imgs) is how site.js changes airport; cwFilm(name, icao, imgs) shows it with no page change (the host's own airport).
 (function(){
   if (window.cwLoading) return;
-  var KEY = 'cw-loading', el = null, raf = 0, prog = 0, shown = 0, doneAt = 0, tipN = 0;
+  var KEY = 'cw-loading', FILM = 30000, el = null, raf = 0, prog = 0, t0 = 0, film = false, ready = false, out = false, tipN = -1, clipN = -1;
+  var CLIPS = @@CLIPS@@;   // icao: [[start second, place, who filmed it, licence], ...], from src/loading.json
+  var LOGO = '@@LOGO@@';
   var TIPS = [
     'Hold short means stop at the line until you are told to cross.',
     'Give each arrival a speed and a heading, and keep three miles between them on final.',
@@ -17,23 +22,40 @@
   var CSS = '#cwldg{position:fixed;inset:0;z-index:2147483000;background:#06101c;color:#e8eef7;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .45s}' +
     '#cwldg.out{opacity:0;pointer-events:none}#cwldg canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '#cwldg .ss{position:absolute;inset:0;overflow:hidden;background:#06101c}#cwldg .ss div{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}#cwldg .ss div.on{opacity:1;animation:cwkb 9s ease-out forwards}#cwldg .ss:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,16,28,.15),rgba(6,16,28,.7)),linear-gradient(rgba(6,16,28,.25),rgba(6,16,28,.55))}@keyframes cwkb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}' +
-    '#cwldg .box{position:relative;text-align:center;padding:28px 34px;background:rgba(6,16,28,.82);border:1px solid rgba(120,160,220,.25);border-radius:14px;min-width:min(420px,86vw);backdrop-filter:blur(3px)}' +
-    '#cwldg .k{letter-spacing:.18em;font-size:11px;color:#7fa6e6;text-transform:uppercase}#cwldg h2{margin:6px 0 2px;font-size:26px;font-weight:650;color:#fff;letter-spacing:0}' +
-    '#cwldg .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px 0 10px}#cwldg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b78ff,#6fd0ff);border-radius:3px;transition:width .25s}' +
-    '#cwldg .st{font-size:13px;color:#9fb3cc}#cwldg .tip{margin-top:14px;font-size:13px;color:#c5d3e6;min-height:2.6em}';
-  function build(name, icao, imgs){
-    el = document.createElement('div'); el.id = 'cwldg';
-    el.innerHTML = '<style>' + CSS + '<\/style><canvas></canvas><div class="box"><div class="k">Clearway ATC</div><h2></h2><div class="bar"><i></i></div><div class="st">Loading the airfield</div><div class="tip"></div></div>';
-    el.querySelector('h2').textContent = name ? name + (icao ? ' · ' + icao : '') : 'Loading';
+    '#cwldg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}#cwldg video.on{opacity:1}' +
+    '#cwldg .sh{position:absolute;inset:0;background:linear-gradient(rgba(6,16,28,.5),rgba(6,16,28,0) 22%,rgba(6,16,28,0) 52%,rgba(6,16,28,.88))}' +
+    '#cwldg .lg{position:absolute;top:calc(22px + env(safe-area-inset-top));left:calc(26px + env(safe-area-inset-left));display:flex;align-items:center;gap:11px;font-size:21px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}#cwldg .lg svg{width:42px;height:42px;display:block}' +
+    '#cwldg .box{position:absolute;left:0;right:0;bottom:0;padding:0 calc(26px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(26px + env(safe-area-inset-left));text-shadow:0 1px 6px rgba(0,0,0,.6)}' +
+    '#cwldg .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}#cwldg h2{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:700;color:#fff;letter-spacing:-.01em}#cwldg h2 span{font-size:.45em;font-weight:600;color:#b9cdea;margin-left:.6em;letter-spacing:.06em}' +
+    '#cwldg .pl{margin-top:6px;font-size:15px;color:#e8eef7;min-height:1.4em}#cwldg .tip{font-size:13px;color:#d5e0ef;max-width:360px;text-align:right}' +
+    '#cwldg .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin:14px 0 8px}#cwldg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b78ff,#6fd0ff);border-radius:3px}' +
+    '#cwldg .ft{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#c5d3e6}#cwldg .cr{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#cwldg .st{white-space:nowrap}' +
+    '@media(max-width:640px){#cwldg .row{display:block}#cwldg .tip{text-align:left;max-width:none;margin-top:8px;min-height:2.8em}}';
+  function build(name, icao, imgs, vid){
+    el = document.createElement('div'); el.id = 'cwldg'; el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Loading ' + (name || ''));
+    el.innerHTML = '<style>' + CSS + '<\/style><canvas></canvas><div class="sh"></div><div class="lg">' + LOGO + '<b>Clearway</b></div><div class="box"><div class="row"><div><h2></h2><div class="pl"></div></div><div class="tip"></div></div><div class="bar"><i></i></div><div class="ft"><div class="st"></div><div class="cr"></div></div></div>';
+    var h = el.querySelector('h2'); h.textContent = name || 'Loading';
+    if (icao && icao !== name) { var sp = document.createElement('span'); sp.textContent = icao; h.appendChild(sp); }
     (document.body || document.documentElement).appendChild(el);
-    el.querySelector('.tip').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
-    el.cv = el.querySelector('canvas');
-    if (imgs && imgs.length) slides(imgs); el.bar = el.querySelector('.bar i'); el.st = el.querySelector('.st'); el.tip = el.querySelector('.tip');
+    el.cv = el.querySelector('canvas'); el.bar = el.querySelector('.bar i'); el.st = el.querySelector('.st'); el.tip = el.querySelector('.tip'); el.pl = el.querySelector('.pl'); el.cr = el.querySelector('.cr');
+    var stills = function(){ if (imgs && imgs.length && el && !el.querySelector('.ss')) slides(imgs); };
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (vid && !saver) movie(vid, icao, stills); else stills();
+  }
+  // the film: starts where the clock is, so it carries on across the page change; if it cannot play, the pictures take over
+  function movie(u, icao, stills){
+    var v = document.createElement('video'), mine = el; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.disablePictureInPicture = true;
+    var bad = function(){ if (el !== mine || v.failed) return; v.failed = true; v.classList.remove('on'); el.vd = null; stills(); };
+    v.addEventListener('loadedmetadata', function(){ var t = (Date.now() - t0)/1000; if (t > 0.6 && t < v.duration) v.currentTime = t; });
+    v.addEventListener('playing', function(){ if (el === mine && !v.failed) { v.classList.add('on'); el.vd = v; el.clips = CLIPS[icao]; } });
+    v.addEventListener('error', bad); setTimeout(function(){ if (!v.classList.contains('on')) bad(); }, 9000);
+    el.insertBefore(v, el.querySelector('.sh')); v.src = u;
+    var p = v.play(); if (p && p.catch) p.catch(function(e){ if (e && e.name !== 'AbortError') bad(); });
   }
 
   // the airport's own pictures, fading from one to the next with a slow push-in; the airfield animation underneath shows until the first one has loaded
   function slides(imgs){
-    var ss = document.createElement('div'); ss.className = 'ss'; el.insertBefore(ss, el.querySelector('.box')); ss.style.opacity = 0; ss.style.transition = 'opacity 1s';
+    var ss = document.createElement('div'); ss.className = 'ss'; el.insertBefore(ss, el.querySelector('.sh')); ss.style.opacity = 0; ss.style.transition = 'opacity 1s';
     var ok = [], n = 0, cur = -1;
     function next(){
       if (!el || !ok.length) return; var i = (cur + 1) % ok.length, d = ss.children[i];
@@ -91,33 +113,48 @@
       var a = AC[k]; a.t += a.v*dt; if (a.t > 1) { AC.splice(k, 1); continue; }
       var p = planePath(a); plane(cx, p[0], p[1], p[2], p[3]*dpr*1.1, time, a.ph);
     }
-    // progress: eases towards 90% while the page downloads, completes on load
-    if (doneAt) prog += (1 - prog)*Math.min(1, dt*6); else prog += (0.9 - prog)*Math.min(1, dt*0.35);
-    el.bar.style.width = (prog*100).toFixed(1) + '%';
-    var rs = document.readyState; el.st.textContent = doneAt ? 'Ready' : rs === 'loading' ? 'Downloading the airport' : rs === 'interactive' ? 'Building the airfield' : 'Starting up';
-    if (!doneAt && rs === 'interactive' && prog < 0.7) prog += dt*0.2;
-    if (Math.floor(time/6) !== tipN) { tipN = Math.floor(time/6); el.tip.textContent = TIPS[tipN % TIPS.length]; }
-    if (doneAt && now - doneAt > 450 && prog > 0.97) { el.classList.add('out'); setTimeout(remove, 500); cancelAnimationFrame(raf); raf = 0; doneAt = -1; }
+    // progress: going to a simulator the bar is the 30 seconds; for the site's other pages it eases towards 90% while the page downloads and completes on load
+    var ms = Date.now() - t0, over = ready && (!film || ms >= FILM);
+    if (over) prog += (1 - prog)*Math.min(1, dt*8); else if (film) prog = Math.min(0.985, ms/FILM); else prog += (0.9 - prog)*Math.min(1, dt*0.35);
+    el.bar.style.width = (prog*100).toFixed(2) + '%';
+    var rs = document.readyState; el.st.textContent = over ? 'Ready' : ready ? 'Preparing your position' : rs === 'loading' ? 'Downloading the airport' : rs === 'interactive' ? 'Building the airfield' : 'Starting up';
+    var tn = Math.floor(ms/7500); if (tn !== tipN) { tipN = tn; el.tip.textContent = TIPS[(tn + Math.floor(t0/1000)) % TIPS.length]; }
+    if (el.vd && el.clips) {   // the place on screen, and who filmed it
+      var c = -1; for (var q = 0; q < el.clips.length; q++) if (el.vd.currentTime >= el.clips[q][0] - 0.05) c = q;
+      if (c !== clipN && c >= 0) { clipN = c; el.pl.textContent = el.clips[c][1]; el.cr.textContent = 'Footage: ' + el.clips[c][2] + ', ' + el.clips[c][3]; }
+    } else if (clipN !== -1) { clipN = -1; el.pl.textContent = el.cr.textContent = ''; }
+    if (over && prog > 0.985) finish();
   }
-  function remove(){ if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
-  function show(name, icao, imgs){
-    if (el) return; shown = Date.now(); prog = 0.02; doneAt = 0; AC = [mkAc(), mkAc()]; AC[0].t = 0.2; AC[1].t = 0.55; AC[1].kind = 'taxi'; AC[1].v = 0.035;
-    build(name, icao, imgs); last = performance.now(); raf = requestAnimationFrame(frame);
+  function finish(){ if (!el || out) return; out = true; var e = el; cancelAnimationFrame(raf); raf = 0; e.classList.add('out'); setTimeout(function(){ if (el === e) remove(); }, 500); }
+  function remove(){ var v = el && el.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } if (el && el.parentNode) el.parentNode.removeChild(el); el = null; cancelAnimationFrame(raf); raf = 0; }
+  function show(name, icao, imgs, vid, since, hold){
+    if (el) return; t0 = since || Date.now(); film = !!hold; ready = out = false; prog = 0.02; tipN = clipN = -1; AC = [mkAc(), mkAc()]; AC[0].t = 0.2; AC[1].t = 0.55; AC[1].kind = 'taxi'; AC[1].v = 0.035;
+    build(name, icao, imgs, vid); last = performance.now(); raf = requestAnimationFrame(frame);
   }
-  function hide(){ if (el && !doneAt) doneAt = performance.now(); }
-  window.cwLoading = { show: show, hide: hide };
+  function hide(){ ready = true; }   // the page is ready: the screen goes once its film has had its 30 seconds
+  // a tab in the background draws no frames, so a timer closes the screen there
+  setInterval(function(){ if (el && !out && ready && document.hidden && (!film || Date.now() - t0 >= FILM)) finish(); }, 1000);
+  window.cwLoading = { show: show, hide: hide, active: function(){ return !!el && !out; } };
+  // only a page that opens a simulator (#sim, #ex/, #wx/, #live, #resume) holds for the 30 seconds; the site's other pages load as fast as they can
+  function toSim(url){ try { return /^#(sim|ex\/|wx\/|live$|resume$)/.test(new URL(url, location.href).hash); } catch (e) { return false; } }
+  function filmFor(icao){
+    try { return CLIPS[icao] ? new URL('loading/' + icao.toLowerCase() + '.mp4', new URL(SITE[SITE_HOST], location.href)).href : ''; } catch (e) { return ''; }
+  }
   // the page that opens: the loading screen carried over from the page that was left
   var carried = null; try { carried = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
-  if (carried && Date.now() - carried.t < 30000) {
-    show(carried.name, carried.icao, carried.imgs);
+  if (carried && Date.now() - carried.t < 60000) {
+    show(carried.name, carried.icao, carried.imgs, carried.vid, carried.t, carried.hold);
     var fin = function(){ setTimeout(hide, 350); };
     if (document.readyState === 'complete') fin(); else window.addEventListener('load', fin);
     setTimeout(hide, 25000);   // never stuck behind it
   }
   // leaving for another airport: the screen goes up at once and the next page picks it up
   window.cwNav = function(url, name, icao, imgs){
-    if (name) { try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', imgs: imgs || [], t: Date.now() })); } catch (e) {} show(name, icao, imgs); setTimeout(function(){ location.href = url; }, 60); }
-    else location.href = url;
+    if (!name) { location.href = url; return; }
+    var hold = toSim(url), vid = hold ? filmFor(icao) : ''; show(name, icao, imgs, vid, 0, hold);
+    try { sessionStorage.setItem(KEY, JSON.stringify({ name: name, icao: icao || '', imgs: imgs || [], vid: vid, hold: hold, t: t0 })); } catch (e) {}
+    setTimeout(function(){ location.href = url; }, 60);
   };
-  window.addEventListener('pageshow', function(e){ if (e.persisted) { hide(); } });   // back button
+  window.cwFilm = function(name, icao, imgs){ show(name, icao, imgs, filmFor(icao), 0, true); hide(); };
+  window.addEventListener('pageshow', function(e){ if (e.persisted && el) remove(); });   // back button
 })();

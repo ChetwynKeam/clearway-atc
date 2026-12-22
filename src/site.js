@@ -56,6 +56,8 @@ function go(r){
   { const o = otherPage(r); if (o) { const ap = AIRPORTS_NET.find(a => AP_ROUTE[a.icao] === r); if (ap && window.cwNav) cwNav(o, ap.name, ap.icao, apShots(ap.icao)); else location.href = o; return; } }
   if (r === curRoute) return;
   const prev = curRoute; curRoute = r;
+  // the host's own airport opens with no page change, so its loading film is shown here
+  if (r === 'sim' && prev && prev !== 'sim' && !S.running && IS_HOST && !EMBED && window.cwFilm) cwFilm(AIRPORTS_NET.find(a => a.icao === APT.icao).name, APT.icao, apShots(APT.icao));
   document.body.dataset.route = r;
   document.querySelectorAll('[data-page]').forEach(p => p.hidden = p.dataset.page !== r);
   document.querySelectorAll('.nav [data-route]').forEach(a => a.classList.toggle('on', a.dataset.route === r));
