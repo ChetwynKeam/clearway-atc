@@ -111,6 +111,10 @@ const PHON = {};
 for (const e of GE) if (e.tw && e.tw !== 'APRON' && !PHON[e.tw]) PHON[e.tw] = twyWords(e.tw);
 for (const k of Object.keys(HOLDS)) PHON[k] = twyWords(k);
 PHON.APRON = 'the ramp';
+// intermediate holding points along the taxiways: [name, taxiway, position], short of the busy junctions (ours, not
+// charted): "TAXI L-2" stops an aircraft there until it is taxied on
+const IHP_ADDED = [['A-1', 'A', [0.1757, 0.83877]], ['A-2', 'A', [0.31822, 0.83882]], ['B-1', 'B', [-0.47154, 0.7066]], ['B-2', 'B', [-0.2, 0.67376]], ['B-3', 'B', [0.14471, 0.67385]], ['E-1', 'E', [-0.3, 0.52532]], ['E-2', 'E', [-0.05, 0.52538]], ['E-3', 'E', [0.17511, 0.52547]], ['F-1', 'F', [0.24364, 0.48153]], ['F-2', 'F', [0.30885, 0.50297]], ['L-1', 'L', [-0.45, -0.00182]], ['L-2', 'L', [-0.1, -0.00184]], ['L-3', 'L', [0.204, -0.0071]], ['L-4', 'L', [0.34525, -0.00702]], ['M-1', 'M', [-0.78121, -0.0513]], ['M-2', 'M', [-0.35, -0.05126]], ['N-1', 'N', [-0.77052, -0.18355]], ['N-2', 'N', [-0.60297, -0.18354]], ['N-3', 'N', [0.05, -0.18326]], ['R-1', 'R', [-0.39087, -0.35631]], ['SG-1', 'SG', [-0.38645, -0.87296]], ['SG-2', 'SG', [-0.2148, -0.87289]]].map(([id, tw, at]) => ({ id, tw, at }));
+for (const h of IHP_ADDED) PHON[h.id] = twyWords(h.tw) + ' point ' + h.id.split('-')[1];
 
 // departure entries: the holding points at the departure end of a runway, nearest first from where the aircraft is
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
@@ -396,6 +400,7 @@ const APT = {
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
   // Atlanta flies simultaneous approaches and departures off its five parallel runways, separated by procedure
   sepOk: (a, b, d) => parallelOps(a, b),
+  ihps: IHP_ADDED,
   depRwyOf, landRwyOf, arrRoute: o => landRwyOf(o), activeRwys: () => [...landRwys(), ...depRwysOf()], depRwys: () => depRwysOf(),
   exitRouteOf: ac => exitRoute(ac.gate, ac.depRwy || depRw(ac)),
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
@@ -498,7 +503,7 @@ const APT = {
     vacated: ac => `${KATL.UNITS.gnd.name}, clear of ${rwyName(ac.rwyId)} at ${PHON[ac.exit] || ac.exit.replace(/~\d+$/, "")}${ac.stand ? ', for gate ' + ac.stand.id : ''}`,
     taxiHold: (ac, h, vw) => { const via = vw.length ? 'via ' + vw.map(t => PHON[t] || t).join(', ') + ', ' : '', r = h.rwy ? rwyName(HOLDS[h.id].on) : null, at = PHON[HOLDS[h.id] ? HOLDS[h.id].ref : h.id] || h.id;
       return r ? [`taxi ${via}hold short of runway ${r} at ${at}`, `${via}hold short runway ${r} at ${at}`] : [`taxi ${via}hold at ${at}`, `${via}hold at ${at}`]; },
-    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${h.id}`,
+    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${PHON[h.id] || h.id}`,
     taxiIn: (ac, st, vw) => { const k = xingAhead(ac), hs = k >= 0 ? `, hold short runway ${rwyName(ac.path.pts[k].hs)}` : '', via = vw.length ? ' via ' + vw.map(t => PHON[t] || t).join(', ') : '';
       return [`taxi to gate ${st.id}${via}${hs}`, `gate ${st.id}${via}${hs}`]; }
   },
