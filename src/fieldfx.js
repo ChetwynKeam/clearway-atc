@@ -13,12 +13,10 @@
 //      light aircraft caught in it is an incident.
 //   6. Typical weather: a real METAR for this month drawn from six years of reports (eggd-wx.js, lszh-wx.js, ekch-wx.js).
 //   7. Command suggestions: the instructions that make sense next for the flight in the box, one tap to add.
-//   8. Engine sound: every aircraft near the middle of the screen heard where it is, louder at take-off thrust, with
-//      a Doppler shift as it passes (Web Audio, no sound files).
-//   9. Rejected take-off (STOP or RTO on the take-off roll) and cancelling a landing clearance (CXL on approach).
+//   8. Rejected take-off (STOP or RTO on the take-off roll) and cancelling a landing clearance (CXL on approach).
 
-const FX = { map: 'street', snd: true, lab: new Map(), placed: [], icons: [], blast: [], rc: null, tod: new Map() };
-try { const m = localStorage.getItem('cw-fx-map2'); if (m === 'field') FX.map = 'field'; FX.snd = localStorage.getItem('cw-fx-snd') !== '0'; } catch (_) {}
+const FX = { map: 'street', lab: new Map(), placed: [], icons: [], blast: [], rc: null, tod: new Map() };
+try { const m = localStorage.getItem('cw-fx-map2'); if (m === 'field') FX.map = 'field'; } catch (_) {}
 // the features (labels, liveries, stand tags, walkways...) work on the console's scope over either map; the drawn
 // airfield chart itself (dark ground, grass, perimeter) only when it is chosen. The street map (OpenStreetMap) is the default.
 const fxField = () => !!(cv && cv.id === 'scope');
@@ -366,58 +364,6 @@ body:not(.theme-dark) .cmd-sug button{background:#fff;color:#0c1b2e;border-color
     $('cmd').addEventListener('input', render); setInterval(render, 700);
   } }
 
-// ── 8. engine sound ───────────────────────────────────────
-// a voice per aircraft (the nearest few): roar (filtered noise) and fan whine for jets, blade buzz for turboprops. The
-// listener is the middle of the screen at a height that grows as you zoom out; the pan is where it is on the screen and
-// the Doppler shift comes from how fast it closes or opens.
-const SND = { ctx: null, voices: [], master: null, noise: null, last: new Map() };
-function sndInit(){
-  if (SND.ctx || !FX.snd) return;
-  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const c = SND.ctx = new AC(), n = c.createBuffer(1, c.sampleRate*2, c.sampleRate), d = n.getChannelData(0);
-  let b = 0; for (let i = 0; i < d.length; i++) { b = 0.97*b + 0.03*(Math.random()*2 - 1); d[i] = b*4 + (Math.random()*2 - 1)*0.15; }   // brown-ish noise: a jet's roar
-  SND.noise = n; SND.master = c.createGain(); SND.master.gain.value = 0.55; SND.master.connect(c.destination);
-  for (let i = 0; i < 6; i++) {
-    const src = c.createBufferSource(); src.buffer = n; src.loop = true; src.loopStart = Math.random();
-    const bp = c.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 700; bp.Q.value = 0.6;
-    const wh = c.createOscillator(); wh.type = 'sine'; wh.frequency.value = 3000; const wg = c.createGain(); wg.gain.value = 0;
-    const pr = c.createOscillator(); pr.type = 'sawtooth'; pr.frequency.value = 85; const pf = c.createBiquadFilter(); pf.type = 'lowpass'; pf.frequency.value = 400; const pg = c.createGain(); pg.gain.value = 0;
-    const g = c.createGain(); g.gain.value = 0; const pan = c.createStereoPanner ? c.createStereoPanner() : null;
-    src.connect(bp); bp.connect(g); wh.connect(wg); wg.connect(g); pr.connect(pf); pf.connect(pg); pg.connect(g);
-    if (pan) { g.connect(pan); pan.connect(SND.master); } else g.connect(SND.master);
-    src.start(); wh.start(); pr.start();
-    SND.voices.push({ src, bp, wh, wg, pr, pg, g, pan, cs: null });
-  }
-}
-for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { sndInit(); if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume(); }, { passive: true });
-const fxThrust = ac => ac.state === 'TAKEOFF' ? (ac.rto ? 0.75 : 1) : ac.state === 'ROLLOUT' ? (ac.ias > 70 ? 0.8 : 0.45) : !ac.ground ? (ac.alt < 4000 ? 0.75 : 0)
-  : ac.state === 'TAXI' || ac.state === 'VACATING' || ac.state === 'LINEUP' ? (ac.fxBrk != null && S.t - ac.fxBrk < 14 ? 0.5 : 0.3)
-  : ac.state === 'HOLDPT' || ac.state === 'LINEDUP' || ac.state === 'READY' || ac.state === 'HELD' ? 0.27 : ac.state === 'PUSH' ? 0.18 : 0;
-function sndStep(){
-  if (!SND.ctx) return;
-  const c = SND.ctx, t = c.currentTime, on = FX.snd && S.running && !S.paused && document.visibilityState === 'visible' && document.body.dataset.route === 'sim' && V.scale > 120;
-  const hgt = Math.max(120, (W/V.scale)*1852*0.22), cxw = wx2(W/2), cyw = wy2(H/2), list = [];
-  if (on) for (const ac of S.acs) {
-    const th = fxThrust(ac); if (!th) continue;
-    const dx = (ac.x - cxw)/M2NM, dy = (ac.y - cyw)/M2NM, alt = ac.ground ? 0 : Math.max(0, ac.alt - (APT.elev || 0))*0.3048, D = Math.hypot(dx, dy, alt + hgt);
-    const prev = SND.last.get(ac.cs), vr = prev ? (D - prev)/(1/8) : 0; SND.last.set(ac.cs, D);
-    const lvl = Math.pow(th, 1.3)*Math.min(1, 380/D)*(ac.perf.wake === 'H' ? 1.3 : ac.perf.wake === 'L' ? 0.6 : 1);
-    if (lvl > 0.01) list.push({ ac, lvl, pan: clamp((sx(ac.x) - W/2)/(W/2), -1, 1), dop: clamp(343/(343 + clamp(vr, -120, 120)), 0.7, 1.4), th });
-  }
-  list.sort((a, b) => b.lvl - a.lvl);
-  const use = list.slice(0, SND.voices.length), free = SND.voices.filter(v => !use.some(u => u.ac.cs === v.cs));
-  for (const v of SND.voices) if (!use.some(u => u.ac.cs === v.cs)) { v.cs = null; v.g.gain.setTargetAtTime(0, t, 0.25); }
-  for (const u of use) {
-    const v = SND.voices.find(v => v.cs === u.ac.cs) || free.shift(); if (!v) continue; v.cs = u.ac.cs;
-    const prop = u.ac.perf.shape === 'prop', g = Math.min(0.6, u.lvl*1.2);
-    v.g.gain.setTargetAtTime(g, t, 0.2); if (v.pan) v.pan.pan.setTargetAtTime(u.pan, t, 0.1);
-    v.bp.frequency.setTargetAtTime((prop ? 300 : 380 + 900*u.th)*u.dop, t, 0.2);
-    v.wg.gain.setTargetAtTime(prop ? 0 : 0.02 + 0.05*u.th, t, 0.2); v.wh.frequency.setTargetAtTime((2200 + 2600*u.th)*u.dop, t, 0.2);
-    v.pg.gain.setTargetAtTime(prop ? 0.18 + 0.25*u.th : 0, t, 0.2); v.pr.frequency.setTargetAtTime((70 + 40*u.th)*u.dop, t, 0.2);
-  }
-}
-setInterval(sndStep, 125);
-
 // ── the step: runway condition, take-off distances, jet blast ──
 function fxStep(dt){
   if (!FX.rc || FX.rc.key !== ((S.wx && S.wx.raw || '').split(' RMK ')[0]) + FX.rc.code) fxRwyCond();
@@ -427,7 +373,7 @@ function fxStep(dt){
     const full = fxFull(ac); if (full && full !== ac.hp && typeof aiDo === 'function') aiDo(seatOf(ac), ac, `TAXI ${full}`); else ac.need = 'Ready for departure'; }
 }
 
-// ── controls: Airfield map toggle on the scope toolbar, engine sound in the menu ──
+// ── controls: Airfield map toggle on the scope toolbar ──
 { const tb = document.querySelector('.scopewrap .toolbar'), fids = $('tgFids');
   if (tb && !$('tgField')) {
     const b = document.createElement('button'); b.id = 'tgField'; b.type = 'button'; b.title = 'Airfield chart or street map under the ground and tower views';
@@ -442,12 +388,6 @@ function fxStep(dt){
     const b = document.createElement('button'); b.id = 'tgField2'; b.type = 'button';
     const lbl = () => { b.textContent = `Map under the airfield · ${FX.map === 'field' ? 'chart' : 'street'}`; };
     b.onclick = () => { const t = $('tgField'); if (t) t.click(); else FX.map = FX.map === 'field' ? 'street' : 'field'; lbl(); };
-    lbl(); vb && vb.nextSibling ? mp.insertBefore(b, vb.nextSibling) : mp.appendChild(b);
-  }
-  if (mp && !$('tgSnd')) {
-    const b = document.createElement('button'); b.id = 'tgSnd'; b.type = 'button'; b.title = 'Engine sounds round the middle of the screen';
-    const lbl = () => { b.textContent = `Engine sounds · ${FX.snd ? 'on' : 'off'}`; b.setAttribute('aria-pressed', String(FX.snd)); };
-    b.onclick = () => { FX.snd = !FX.snd; try { localStorage.setItem('cw-fx-snd', FX.snd ? '1' : '0'); } catch (_) {} if (FX.snd) sndInit(); lbl(); };
     lbl(); vb && vb.nextSibling ? mp.insertBefore(b, vb.nextSibling) : mp.appendChild(b);
   }
 }

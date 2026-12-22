@@ -75,7 +75,7 @@ say = function(text, who){
     if (spkQ && !speechSynthesis.speaking && !speechSynthesis.pending) spkQ = 0;   // a cancelled queue that never said so
     if (spkQ >= 3) return;
     spkQ++; const done = () => { spkQ = Math.max(0, spkQ - 1); };
-    if (!/^tel:/.test(who) && typeof radioFx === 'function') { u.onstart = () => radioFx('open'); u.onend = () => { done(); radioFx('close'); }; } else u.onend = done;   // landline calls have no squelch
+    u.onend = done;
     u.onerror = done;
     speechSynthesis.speak(u);
   } catch(e) {}
