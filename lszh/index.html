@@ -7998,9 +7998,9 @@ const taxiR = ac => ac.perf.wake === 'H' ? 45 : ac.perf.wake === 'L' ? 18 : 30; 
 // Real-world taxi speeds, varying from crew to crew (ac.txk, 0 to 1, set once). The larger the aircraft the slower: on the
 // taxiways a single-aisle jet (and a business jet) 16 to 23 kt, up to 30 on a long clear straight; a heavy 14 to 19, up
 // to 24; an A380 or 747-size 12 to 16, up to 20. On the apron by the stands 10 to 15 (heavy 9 to 12, the largest 8 to
-// 10). About 10 round a right-angle corner (7 to 8 heavy, 6 to 7 the largest). Light propeller aircraft about 10
+// 10). About 10 round a right-angle corner (6 to 7 heavy, 5 to 6 the largest). Light propeller aircraft about 10
 const taxiLight = ac => ac.perf.wake === 'L' && ac.perf.shape === 'prop';
-const taxiCorner = ac => ac.perf.wake === 'J' ? 6 + (ac.txk || 0) : ac.perf.wake === 'H' || taxiLight(ac) ? 7 + (ac.txk || 0) : 9.5 + (ac.txk || 0);
+const taxiCorner = ac => ac.perf.wake === 'J' ? 5 + (ac.txk || 0) : ac.perf.wake === 'H' ? 6 + (ac.txk || 0) : taxiLight(ac) ? 7 + (ac.txk || 0) : 9.5 + (ac.txk || 0);
 let APRON = null;   // the 75 m squares with a stand in or next to them
 function onApron(ac){
   const key = (x, y) => Math.round(x/0.04) + ',' + Math.round(y/0.04);
@@ -8038,7 +8038,8 @@ function taxiLimit(ac, cruise = ac.path.spd){
   const P = ac.path.pts; let D = 0, from = [ac.x, ac.y], lim = Infinity;
   // the corner point passed but the nose still coming round: no faster until it has
   { const q = P.find(p => dist(ac.x, ac.y, ...p) > 0.005), off = q && !ac.onRwy ? Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...q))) : 0, v = taxiCorner(ac);
-    if (off > 20) lim = v + Math.max(0, cruise - v)*Math.max(0, 60 - off)/40; }
+    const big = ac.perf.wake === 'H' || ac.perf.wake === 'J';   // a heavy holds it closer to the end of the turn
+    if (off > (big ? 12 : 20)) lim = v + Math.max(0, cruise - v)*Math.max(0, (big ? 35 : 60) - off)/(big ? 23 : 40); }
   for (let i = 0; i < P.length && D < 0.25; i++) {
     const sg = dist(...from, ...P[i]); D += sg;
     if (sg < 0.0005 && i < P.length - 1) continue;   // a repeated point (where two route pieces join) is no turn: skip it
@@ -8050,7 +8051,7 @@ function taxiLimit(ac, cruise = ac.path.spd){
     let j = i + 1; while (j < P.length - 1 && dist(...P[i], ...P[j]) < 0.022) j++;
     const th = Math.abs(angDiff(brg(...from, ...P[i]), brg(...P[i], ...P[j])));
     const onto = ac.path.inR && i === P.length - 2;   // the tight turn onto a stand's lead-in: at walking pace
-    if (th > 12) { const v90 = taxiCorner(ac), big = ac.perf.wake === 'H' || ac.perf.wake === 'J', t90 = big ? 30 : 45, vc = onto ? 4 : th <= t90 ? v90 + Math.max(0, cruise - v90)*(t90 - th)/(t90 - 12) : Math.max(v90 - 2, v90 - (th - t90)/45), lead = (onto ? Math.min(taxiR(ac), ac.path.inR) : taxiR(ac))/1852*Math.tan(Math.min(th, 150)*D2R/2);
+    if (th > 12) { const v90 = taxiCorner(ac), big = ac.perf.wake === 'H' || ac.perf.wake === 'J', t90 = big ? 18 : 45, vc = onto ? 4 : th <= t90 ? v90 + Math.max(0, cruise - v90)*(t90 - th)/(t90 - 12) : Math.max(v90 - 2, v90 - (th - t90)/45), lead = (onto ? Math.min(taxiR(ac), ac.path.inR) : taxiR(ac))/1852*Math.tan(Math.min(th, 150)*D2R/2);
       lim = Math.min(lim, Math.sqrt(vc*vc + 2*TAXI_DEC*Math.max(0, D - lead)*3600)); }
     from = P[i];
   }
