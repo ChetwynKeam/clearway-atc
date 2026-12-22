@@ -49,11 +49,9 @@ function heapPop(h){
 // shortest routes without a penalty, remembered until the graph changes (the push and taxi boxes ask for the same ones
 // every half second)
 const TAXI_MEMO = new Map();
-// the ground flow plan (gflow.js): the way traffic uses each taxiway for the runways in use. Going against a one-way flow
-// costs four times as much, so routes keep to the flow unless the other way is much shorter
-let GFLOW_DIR = null;
-// e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it
-const gfK = (e, u) => { if (e.ow) return (e.a === u) === (e.ow > 0) ? 1 : 1e4; if (!GFLOW_DIR) return 1; const d = GFLOW_DIR.get(e); return d && ((d > 0) !== (e.a === u)) ? 4 : 1; };
+// e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
+// e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
+const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
 // then starts within 100 degrees of that heading and never doubles back on itself at a node further on
@@ -68,7 +66,7 @@ function route(from, to, pen, face, outB){
   while (h.length) {
     const [d, u] = heapPop(h); if (done.has(u)) continue;
     if (u === to) { found = true; break; } done.add(u);
-    for (const [v, e] of GN[u].adj) { if (e.closed || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
+    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
   }
   let r = null;
   if (found) { const nodes = [to], tws = []; let c = to; while (c !== from) { const [u, e] = prev.get(c); nodes.unshift(u); tws.unshift(e.tw); c = u; } r = { nodes, tws }; }
@@ -94,7 +92,7 @@ function doublesBack(pts){ let hist = []; for (let i = 1; i < pts.length; i++) {
 // one step of a facing search from state k at node u: the legs on that keep within the turn limits
 function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
   for (const [v, e] of GN[u].adj) {
-    if (e.closed || !ok(v)) continue;
+    if (e.closed || e.shut || !ok(v)) continue;
     const b = legBrg(u, v, inB);
     if (Math.abs(angDiff(inB, b)) > (from_ ? TURN_MAX : TURN_START) || !hairOk(hist, b)) continue;
     // keyed by the node before u too, so a junction reached two ways keeps both pasts (they turn on differently), and by
@@ -132,7 +130,7 @@ function routeFacing(from, to, pen, face, outB){
 const HEADS_OUT = new Map();
 function headsOut(from, face){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = from + '>' + face.toFixed(0) + '>' + GE.filter(e => e.closed).length; if (HEADS_OUT.has(ck)) return HEADS_OUT.get(ck);
+  const ck = from + '>' + face.toFixed(0) + '>' + GE.filter(e => e.closed || e.shut).length + '>' + (typeof GFLOW !== 'undefined' ? GFLOW.rev : 0); if (HEADS_OUT.has(ck)) return HEADS_OUT.get(ck);
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), done = new Set(), h = [[0, k0]];
   const push = (nk, s, nd) => { const o = dd.get(nk); if (o === undefined || nd < o) { dd.set(nk, nd); st.set(nk, s); heapPush(h, [nd, nk]); } };
   let out = false;
@@ -168,7 +166,7 @@ function routesFrom(from, targets, face){
     }
     if (u !== from && u[0] === 'R') continue;          // a runway-edge node is only ever an end point
     if (facing) { facingSteps(k, u, from_, inB, hist, d, null, ok, push); continue; }
-    for (const [v, e] of GN[u].adj) if (!e.closed && ok(v)) push(v, [v, u, inB], d + e.len*(e.k || 1), k, e);
+    for (const [v, e] of GN[u].adj) if (!e.closed && !e.shut && ok(v)) push(v, [v, u, inB], d + e.len*(e.k || 1), k, e);
   }
   for (const t of want) if (!out.has(t)) { out.set(t, null); TAXI_MEMO.set(ck(t), null); }
   return out;
@@ -186,7 +184,9 @@ function splitAt(id, p, tw){
   GE.splice(GE.indexOf(e), 1);
   GN[e.a].adj = GN[e.a].adj.filter(([v, x]) => x !== e); GN[e.b].adj = GN[e.b].adj.filter(([v, x]) => x !== e);
   ge(e.a, id, tw); ge(id, e.b, tw);
-  if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;   // (the halves keep a fixed one-way direction)
+  if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;
+  if (e.uf) GE[GE.length - 1].uf = GE[GE.length - 2].uf = e.uf;
+  if (e.shut) GE[GE.length - 1].shut = GE[GE.length - 2].shut = true;   // (the halves keep a fixed one-way direction)
   return id;
 }
 function viaOf(tws, hp){ const ref = HOLDS[hp] && HOLDS[hp].ref, base = HOLDS[hp] && HOLDS[hp].base, v = []; for (const t of tws) if (t !== 'APRON' && t !== hp && t !== ref && v[v.length-1] !== t) v.push(t); if (base && v[v.length-1] === base) v.pop(); return v; }
