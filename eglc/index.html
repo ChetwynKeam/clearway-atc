@@ -3851,7 +3851,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
     <button id="tgTalk" class="talk" aria-label="Hold to talk" title="Hold to talk (or hold T) and give the instruction in standard phraseology"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="currentColor"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button type="button" class="sb-menu" id="tgMenu" aria-label="Menu" aria-expanded="false" title="Session, voice, display and feedback"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
     <div class="sb-menupop" id="menuPop" hidden role="menu">
-      <button id="tgSetup">Session</button><button id="tgFlyM" title="Fly one of the flights yourself, with the AI controllers working you">Fly a flight</button><button id="tgDebrief">Debrief</button><button id="tgTeam" hidden>Team chat</button><button id="tgCoord">Coordination</button><button id="tgAman">Arrival manager</button><button id="tgDman">Departure manager</button>
+      <button id="tgSetup">Session</button><button id="tgFlyM" title="Fly one of the flights yourself, with the AI controllers working you">Fly a flight</button><button id="tgDebrief">Debrief</button><button id="tgTeam" hidden>Team chat</button><button id="tgCoord">Coordination</button><button id="tgAman">Arrival manager</button><button id="tgDman">Departure manager</button><button id="tgFlow" title="Make taxiways one-way or close them">Taxiways</button>
       <button type="button" class="phone-only" data-click="tgSeats">Positions</button>
       <button type="button" class="phone-only" data-click="tgSpeed">Change speed</button>
       <button id="tgVoice" aria-pressed="false" title="Pilots and controller speak">Voice</button>
@@ -4273,11 +4273,9 @@ function heapPop(h){
 // shortest routes without a penalty, remembered until the graph changes (the push and taxi boxes ask for the same ones
 // every half second)
 const TAXI_MEMO = new Map();
-// the ground flow plan (gflow.js): the way traffic uses each taxiway for the runways in use. Going against a one-way flow
-// costs four times as much, so routes keep to the flow unless the other way is much shorter
-let GFLOW_DIR = null;
-// e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it
-const gfK = (e, u) => { if (e.ow) return (e.a === u) === (e.ow > 0) ? 1 : 1e4; if (!GFLOW_DIR) return 1; const d = GFLOW_DIR.get(e); return d && ((d > 0) !== (e.a === u)) ? 4 : 1; };
+// e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
+// e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
+const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
 // then starts within 100 degrees of that heading and never doubles back on itself at a node further on
@@ -4292,7 +4290,7 @@ function route(from, to, pen, face, outB){
   while (h.length) {
     const [d, u] = heapPop(h); if (done.has(u)) continue;
     if (u === to) { found = true; break; } done.add(u);
-    for (const [v, e] of GN[u].adj) { if (e.closed || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
+    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
   }
   let r = null;
   if (found) { const nodes = [to], tws = []; let c = to; while (c !== from) { const [u, e] = prev.get(c); nodes.unshift(u); tws.unshift(e.tw); c = u; } r = { nodes, tws }; }
@@ -4318,7 +4316,7 @@ function doublesBack(pts){ let hist = []; for (let i = 1; i < pts.length; i++) {
 // one step of a facing search from state k at node u: the legs on that keep within the turn limits
 function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
   for (const [v, e] of GN[u].adj) {
-    if (e.closed || !ok(v)) continue;
+    if (e.closed || e.shut || !ok(v)) continue;
     const b = legBrg(u, v, inB);
     if (Math.abs(angDiff(inB, b)) > (from_ ? TURN_MAX : TURN_START) || !hairOk(hist, b)) continue;
     // keyed by the node before u too, so a junction reached two ways keeps both pasts (they turn on differently), and by
@@ -4356,7 +4354,7 @@ function routeFacing(from, to, pen, face, outB){
 const HEADS_OUT = new Map();
 function headsOut(from, face){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = from + '>' + face.toFixed(0) + '>' + GE.filter(e => e.closed).length; if (HEADS_OUT.has(ck)) return HEADS_OUT.get(ck);
+  const ck = from + '>' + face.toFixed(0) + '>' + GE.filter(e => e.closed || e.shut).length + '>' + (typeof GFLOW !== 'undefined' ? GFLOW.rev : 0); if (HEADS_OUT.has(ck)) return HEADS_OUT.get(ck);
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), done = new Set(), h = [[0, k0]];
   const push = (nk, s, nd) => { const o = dd.get(nk); if (o === undefined || nd < o) { dd.set(nk, nd); st.set(nk, s); heapPush(h, [nd, nk]); } };
   let out = false;
@@ -4392,7 +4390,7 @@ function routesFrom(from, targets, face){
     }
     if (u !== from && u[0] === 'R') continue;          // a runway-edge node is only ever an end point
     if (facing) { facingSteps(k, u, from_, inB, hist, d, null, ok, push); continue; }
-    for (const [v, e] of GN[u].adj) if (!e.closed && ok(v)) push(v, [v, u, inB], d + e.len*(e.k || 1), k, e);
+    for (const [v, e] of GN[u].adj) if (!e.closed && !e.shut && ok(v)) push(v, [v, u, inB], d + e.len*(e.k || 1), k, e);
   }
   for (const t of want) if (!out.has(t)) { out.set(t, null); TAXI_MEMO.set(ck(t), null); }
   return out;
@@ -4410,7 +4408,9 @@ function splitAt(id, p, tw){
   GE.splice(GE.indexOf(e), 1);
   GN[e.a].adj = GN[e.a].adj.filter(([v, x]) => x !== e); GN[e.b].adj = GN[e.b].adj.filter(([v, x]) => x !== e);
   ge(e.a, id, tw); ge(id, e.b, tw);
-  if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;   // (the halves keep a fixed one-way direction)
+  if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;
+  if (e.uf) GE[GE.length - 1].uf = GE[GE.length - 2].uf = e.uf;
+  if (e.shut) GE[GE.length - 1].shut = GE[GE.length - 2].shut = true;   // (the halves keep a fixed one-way direction)
   return id;
 }
 function viaOf(tws, hp){ const ref = HOLDS[hp] && HOLDS[hp].ref, base = HOLDS[hp] && HOLDS[hp].base, v = []; for (const t of tws) if (t !== 'APRON' && t !== hp && t !== ref && v[v.length-1] !== t) v.push(t); if (base && v[v.length-1] === base) v.pop(); return v; }
@@ -17994,125 +17994,79 @@ S.listeners.push((ev, d) => {
   if (ev === 'cmd' && d) noiseCmd(d.ac, d.toks || []);
 });
 
-// ═════════════════════════ ground flow plan: one-way taxiways, precautionary holds, spread departure queues ═════════════════════════
-// For the runways in use the ground controller first works out which way the traffic uses each taxiway: routes from
-// every stand to the departure holding points, and from every runway exit to the stands, counted edge by edge. A taxiway
-// used (nearly) only one way becomes one-way that way; the route searches then make going against it cost four times as
-// much, so the default routes (the AI's and yours when you name no taxiways) flow round the airport instead of meeting
-// head on. The plan is worked out twice, the second time with the first one's flows, so the loops settle.
-// Taxiways that still carry traffic both ways are two-way stretches between junctions. At each end of one is a
-// precautionary holding point: an aircraft about to enter waits there while another is in the stretch coming the other
-// way, or nearer its own end of it, rather than meet it nose to nose in the middle.
+// ═════════════════════════ taxiway directions, precautionary holds, spread departure queues ═════════════════════════
+// Every taxiway is two-way unless you make it one-way (menu: Taxiways, a pop-out map of the taxiways). A
+// direction is set per taxiway name and remembered for the airport; the route searches then treat going against it as
+// twenty times as far, so routes (the AI's and yours when you name no taxiways) only do so where there is no other way.
+// A taxiway can also be closed: no route then uses it (one already on its way along it carries on).
+// Whatever the directions, an aircraft about to taxi along the same piece of taxiway as another coming the other way
+// waits short of it rather than meet it nose to nose in the middle.
 // Departures are spread across a runway's holding points by queue as well as distance, so two or three queues build
 // (and line up) instead of one long one at the nearest.
 
-const GFLOW = { key: '', ready: false, dir: new Map(), corr: [], corrOf: new Map(), at: new Map(), entries: [], stats: null };
-const gfOk = id => id && GN[id] && id[0] !== 'R';
-// the runways in use: departures, landings
-function gfConfig(){
-  const dep = (typeof depRwys === 'function' ? depRwys() : [depRw()]).filter(Boolean);
-  const land = (typeof landRwys === 'function' ? landRwys() : [S.rwy]).filter(Boolean);
-  return { dep, land, key: dep.join(',') + '|' + land.join(',') };
-}
-// the holding points a runway's departures use: those at its end, or (an airport without them) where depHold sends stands
-function gfDepHolds(rw){
-  let ks = Object.keys(HOLDS).filter(k => HOLDS[k].end === rw && gfOk(HOLDS[k].node));
-  if (!ks.length) { const set = new Set();
-    for (const s of STANDS.slice(0, 80)) { try { const k = depHold({ kind: 'DEP', stand: s, leftStand: false, x: s.p[0], y: s.p[1], hdg: 0, perf: {} }); if (HOLDS[k] && gfOk(HOLDS[k].node)) set.add(k); } catch (e) {} }
-    ks = [...set]; }
-  return ks;
-}
-// the exits arrivals vacate a landing runway by: its holding points other than the ones at its own threshold end
-function gfExits(rw){
-  const R = rwyOf(rw); if (!R) return [];
-  return Object.keys(HOLDS).filter(k => { const H = HOLDS[k]; if (!gfOk(H.node) || H.end === rw) return false;
-    const on = H.on != null ? H.on === R.id : (typeof holdRwy === 'function' ? holdRwy(k) === R : true); return on; });
-}
-// shortest routes from one node to every other (dir: 1 out from it, -1 in to it), costs from the current flow plan
-function gfTree(src, way){
-  const dd = new Map([[src, 0]]), nx = new Map(), done = new Set(), h = [[0, src]];
-  while (h.length) {
-    const [d, u] = heapPop(h); if (done.has(u)) continue; done.add(u);
-    for (const [v, e] of GN[u].adj) {
-      if (e.closed || !gfOk(v)) continue;
-      // way 1: travelling u → v; way -1 (paths into src): travelling v → u
-      const k = GFLOW_DIR ? (way > 0 ? gfK(e, u) : gfK(e, v)) : 1, nd = d + e.len*(e.k || 1)*k, o = dd.get(v);
-      if (o === undefined || nd < o) { dd.set(v, nd); nx.set(v, [u, e]); heapPush(h, [nd, v]); }
-    }
+const GFLOW = { at: new Map(), ready: false, set: {}, tws: null, rev: 0 };
+const gfKey = () => 'cwFlow-' + APT.icao;
+try { GFLOW.set = JSON.parse(localStorage.getItem(gfKey()) || '{}') || {}; } catch (e) {}
+// the taxiways that can be given a direction: name → { edges, axis: 'EW' | 'NS', chains: the stretches between junctions
+// ({ nodes, edges, len, d: [east, north] from its first node to its last }), parts: the edges of each unconnected piece }
+function gfTaxiways(){
+  if (GFLOW.tws) return GFLOW.tws;
+  const by = new Map();
+  for (const e of GE) { if (!e.tw || e.tw === 'APRON' || e.a[0] === 'R' || e.b[0] === 'R') continue; if (!by.has(e.tw)) by.set(e.tw, []); by.get(e.tw).push(e); }
+  const out = new Map();
+  for (const [tw, edges] of [...by].sort((x, y) => x[0].localeCompare(y[0], 'en', { numeric: true }))) {
+    if (edges.reduce((L, e) => L + e.len, 0) < 60/1852) continue;   // a stub too short to matter
+    const adj = new Map(), link = (u, v, e) => { if (!adj.has(u)) adj.set(u, []); adj.get(u).push([v, e]); };
+    for (const e of edges) { link(e.a, e.b, e); link(e.b, e.a, e); }
+    const seen = new Set(), chains = [];
+    const walk = (u, v, e) => { const C = { nodes: [u], edges: [], len: 0 };
+      for (;;) { seen.add(e); C.edges.push(e); C.len += e.len; C.nodes.push(v); if (adj.get(v).length !== 2) break;
+        const nx = adj.get(v).find(([, x]) => !seen.has(x)); if (!nx) break; [v, e] = nx; }
+      const A = GN[C.nodes[0]].p, B = GN[C.nodes[C.nodes.length - 1]].p; C.d = [B[0] - A[0], B[1] - A[1]]; chains.push(C); };
+    for (const [u, l] of adj) if (l.length !== 2) for (const [v, e] of l) if (!seen.has(e)) walk(u, v, e);
+    for (const e of edges) if (!seen.has(e)) walk(e.a, e.b, e);   // a ring with no junction
+    const parts = [], done = new Set();
+    for (const e0 of edges) { if (done.has(e0)) continue; const part = [], q = [e0]; done.add(e0);
+      while (q.length) { const e = q.pop(); part.push(e); for (const n of [e.a, e.b]) for (const [, x] of adj.get(n)) if (!done.has(x)) { done.add(x); q.push(x); } }
+      parts.push(part); }
+    const ew = chains.reduce((t, C) => t + Math.abs(C.d[0]), 0), ns = chains.reduce((t, C) => t + Math.abs(C.d[1]), 0);
+    out.set(tw, { edges, chains, parts, axis: ew >= ns ? 'EW' : 'NS' });
   }
-  return { dd, nx };
+  return GFLOW.tws = out;
 }
-function gfCount(T, from, cnt, w, way){
-  // walk the tree from `from` back to its root, counting each edge in the direction it is flown
-  let c = from, n = 0;
-  while (T.nx.has(c) && n++ < 4000) { const [u, e] = T.nx.get(c), a = way < 0 ? c : u, b = way < 0 ? u : c;   // flown a → b
-    const f = cnt.get(e) || [0, 0]; f[e.a === a ? 0 : 1] += w; cnt.set(e, f); c = u; }
+const GF_HDG = { N: 0, E: 90, S: 180, W: 270 }, GF_NAME = { N: 'Northbound', E: 'Eastbound', S: 'Southbound', W: 'Westbound' };
+// set e.uf (1: a → b, -1: b → a) on the edges of the taxiways with a direction. Each stretch between junctions goes the
+// way that runs that way on the compass; one lying across it (a corner, a link between two parallel lines) follows the
+// flow of the stretches it joins, and stays two-way where that could be either way
+function gfApply(){
+  GFLOW.tws = null; GFLOW.rev++;   // afresh: a taxiway edge may have been split since (core.js)
+  for (const e of GE) { delete e.uf; delete e.shut; }
+  for (const [tw, T] of gfTaxiways()) {
+    const d = GFLOW.set[tw]; if (d === 'X') { for (const e of T.edges) e.shut = true; continue; }
+    if (!d || !(d in GF_HDG)) continue;
+    const h = [Math.sin(GF_HDG[d]*D2R), Math.cos(GF_HDG[d]*D2R)], into = new Map(), outOf = new Map(), left = new Set(T.chains);
+    const put = (C, fwd) => { left.delete(C); const P = fwd ? C.nodes : [...C.nodes].reverse();
+      C.edges.forEach((e, i) => { const k = fwd ? i : C.edges.length - 1 - i; e.uf = e.a === P[k] ? 1 : -1; });
+      outOf.set(P[0], true); into.set(P[P.length - 1], true); };
+    for (const C of T.chains) { const run = C.d[0]*h[0] + C.d[1]*h[1]; if (Math.abs(run) > 0.45*Math.hypot(...C.d)) put(C, run > 0); }
+    for (let more = true; more;) { more = false;
+      for (const C of left) { const a = C.nodes[0], b = C.nodes[C.nodes.length - 1];
+        // fed at one end and not wanted back there: it flows away from that end; likewise towards an end that leads on
+        const f = (into.get(a) && !outOf.get(a) ? 1 : 0) + (outOf.get(b) && !into.get(b) ? 1 : 0), r = (into.get(b) && !outOf.get(b) ? 1 : 0) + (outOf.get(a) && !into.get(a) ? 1 : 0);
+        if (f !== r) { put(C, f > r); more = true; } } }
+  }
+  TAXI_MEMO.clear();
 }
-function gfPlan(force){
-  const C = gfConfig(); if (!force && C.key === GFLOW.key && GFLOW.ready) return;
-  const t0 = performance.now();
-  GFLOW.key = C.key; GFLOW.ready = false; GFLOW_DIR = null;
-  // a sample is enough to see the flows: up to 70 stands spread across the airport, and up to 10 exits
-  const all = STANDS.filter(s => gfOk(s.node)), stands = all.length > 70 ? all.filter((s, i) => i % Math.ceil(all.length/70) === 0) : all;
-  const holds = [...new Set(C.dep.flatMap(gfDepHolds))], ex0 = [...new Set(C.land.flatMap(gfExits))], exits = ex0.length > 10 ? ex0.filter((k, i) => i % Math.ceil(ex0.length/10) === 0) : ex0;
-  if (!stands.length || (!holds.length && !exits.length)) return;
-  const pass = () => {
-    const cnt = new Map();
-    // out: each stand to its nearest holding points for each departure runway (the nearest counts double)
-    for (const rw of C.dep) { const hs = gfDepHolds(rw); if (!hs.length) continue;
-      const trees = hs.map(k => gfTree(HOLDS[k].node, -1));
-      for (const s of stands) { const ds = trees.map(T => T.dd.get(s.node) ?? Infinity), best = Math.min(...ds); if (!isFinite(best)) continue;
-        trees.forEach((T, i) => { if (ds[i] <= best*1.35 + 0.15) gfCount(T, s.node, cnt, ds[i] === best ? 2 : 1, -1); }); } }
-    // in: each exit to every stand
-    for (const k of exits) { const T = gfTree(HOLDS[k].node, 1), w = 3/exits.length; for (const s of stands) gfCount(T, s.node, cnt, w, 1); }
-    return cnt;
-  };
-  const classify = cnt => { const dir = new Map(); for (const [e, [f, b]] of cnt) {
-      if (e.tw === 'APRON' || e.a[0] === 'R' || e.b[0] === 'R' || e.len < 15/1852) continue;
-      const t = f + b; if (t < 1.5) continue;
-      if (Math.min(f, b)/Math.max(f, b) < 0.18) dir.set(e, f > b ? 1 : -1); else dir.set(e, 0);
-    } return dir; };
-  let cnt = pass(); GFLOW_DIR = new Map([...classify(cnt)].filter(([, d]) => d)); TAXI_MEMO.clear();
-  cnt = pass(); const dir = classify(cnt);
-  GFLOW.dir = dir; GFLOW_DIR = new Map([...dir].filter(([, d]) => d)); TAXI_MEMO.clear();
-  gfCorridors(dir);
+function gfSet(tw, d){
+  if (d) GFLOW.set[tw] = d; else delete GFLOW.set[tw];
+  try { localStorage.setItem(gfKey(), JSON.stringify(GFLOW.set)); } catch (e) {}
+  gfApply();
+}
+function gfClear(){ GFLOW.set = {}; try { localStorage.removeItem(gfKey()); } catch (e) {} gfApply(); }
+function gfStart(){
+  gfApply();
   GFLOW.at = new Map(); for (const id in GN) GFLOW.at.set(GN[id].p[0] + ',' + GN[id].p[1], id);
   GFLOW.ready = true;
-  GFLOW.stats = { oneWay: GFLOW_DIR.size, twoWay: [...dir.values()].filter(d => !d).length, corridors: GFLOW.corr.length, ms: Math.round(performance.now() - t0) };
-}
-// two-way stretches: chains of two-way edges between junctions (a node with three or more ways, or a holding point)
-function gfCorridors(dir){
-  GFLOW.corr = []; GFLOW.corrOf = new Map(); GFLOW.entries = [];
-  const two = new Set([...dir].filter(([, d]) => d === 0).map(([e]) => e));
-  const deg = id => GN[id].adj.filter(([v]) => v[0] !== 'R').length;
-  const isHold = new Set(Object.values(HOLDS).map(H => H.node));
-  const seen = new Set();
-  for (const e0 of two) {
-    if (seen.has(e0)) continue;
-    // grow both ways through plain (two-way, junction-free) nodes
-    const nodes = [e0.a, e0.b], edges = [e0]; seen.add(e0);
-    for (const side of [0, 1]) {
-      for (let guard = 0; guard < 200; guard++) {
-        const tip = side ? nodes[nodes.length - 1] : nodes[0], prev = side ? nodes[nodes.length - 2] : nodes[1], inE = side ? edges[edges.length - 1] : edges[0];
-        if (isHold.has(tip)) break;
-        // on through a plain bend, or straight on along the same taxiway through a junction (a crossing taxiway doesn't
-        // end a two-way stretch of this one)
-        const inB = brg(...GN[prev].p, ...GN[tip].p);
-        const opts = GN[tip].adj.filter(([v, e]) => v !== prev && v[0] !== 'R' && two.has(e) && !seen.has(e) && (deg(tip) === 2 || (e.tw === inE.tw && Math.abs(angDiff(inB, brg(...GN[tip].p, ...GN[v].p))) < 35)));
-        const nxt = opts.length === 1 ? opts[0] : null; if (!nxt) break;
-        seen.add(nxt[1]); if (side) { nodes.push(nxt[0]); edges.push(nxt[1]); } else { nodes.unshift(nxt[0]); edges.unshift(nxt[1]); }
-      }
-    }
-    const len = edges.reduce((L, e) => L + e.len, 0);
-    if (len < 60/1852) continue;   // a short link across a junction: no room to meet in
-    const C = { id: GFLOW.corr.length, nodes, edges, len, idx: new Map(nodes.map((n, i) => [n, i])) };
-    GFLOW.corr.push(C); for (const e of edges) GFLOW.corrOf.set(e, C);
-    for (const [a, b] of [[nodes[0], nodes[1]], [nodes[nodes.length - 1], nodes[nodes.length - 2]]]) {
-      // the precautionary holding point: about 45 m into the stretch from the junction (less on a short one)
-      const A = GN[a].p, B = GN[b].p, L = dist(...A, ...B), f = Math.min(0.45, 45/1852/L);
-      GFLOW.entries.push({ C, node: a, p: [A[0] + (B[0] - A[0])*f, A[1] + (B[1] - A[1])*f], h: brg(...A, ...B) });
-    }
-  }
 }
 const gfEdge = (u, v) => { if (!u || !v || !GN[u]) return null; const a = GN[u].adj.find(([w]) => w === v); return a ? a[1] : null; };
 // the taxiway edges an aircraft is about to use, in order, with the distance (NM) to the start of each: { segs: [[u, v, D]],
@@ -18129,12 +18083,6 @@ function gfAhead(ac){
     D += dist(...last, ...P[i]); last = P[i]; prev = id;
   }
   return out;
-}
-// an aircraft's next stretch of two-way taxiway along its path (for the map and the strips): { C, inside, dir }
-function gfNext(ac){
-  const A = gfAhead(ac);
-  for (const [u, v, D] of A.segs) { const e = gfEdge(u, v), C = e && GFLOW.corrOf.get(e); if (C) return { C, inside: D === 0, dir: C.idx.get(v) > C.idx.get(u) ? 1 : -1, entry: u, D }; }
-  return null;
 }
 // moving along its path already: more than about 10 m past the last point it went through, or rolling
 const gfMoving = ac => (ac.gs || 0) > 2 || !ac.path || !ac.path.prev || dist(ac.x, ac.y, ...ac.path.prev) > 0.006;
@@ -18192,24 +18140,132 @@ if (typeof depHold === 'function') {
     } catch (e) { return base; }
   };
 }
-// ── the plan follows the runways: at the start and whenever they change
-S.listeners.push(ev => { if (ev === 'start' || ev === 'rwy' || ev === 'rwyblock' || ev === 'rwyopen') { try { gfPlan(ev !== 'rwy'); } catch (e) { console.error(e); } } });
-// ── drawn with the procedures on, close in: arrows along the one-way taxiways
+// ── applied when a session starts
+S.listeners.push(ev => { if (ev === 'start') { try { gfStart(); } catch (e) { console.error(e); } } });
+// ── drawn close in: closed taxiways crossed out in red, and with the procedures on, arrows along the one-way ones
 function drawGFlow(){
-  if (!GFLOW.ready || !S.showProc || V.scale < 260) return;
+  if (!GFLOW.ready || V.scale < 260) return;
   const mpx = V.scale/1852;
   cx.save(); cx.lineCap = 'round';
   cx.strokeStyle = C.name === 'dark' ? 'rgba(126,200,255,.55)' : 'rgba(20,82,217,.45)'; cx.lineWidth = Math.max(1.2, 1.4*mpx);
-  for (const [e, d] of GFLOW_DIR || []) {
-    const A = GN[d > 0 ? e.a : e.b].p, B = GN[d > 0 ? e.b : e.a].p, L = dist(...A, ...B); if (L < 70/1852) continue;
+  for (const e of GE) {
+    if (e.shut) { const a = GN[e.a].p, b = GN[e.b].p; cx.save(); cx.strokeStyle = 'rgba(214,45,45,.85)'; cx.lineWidth = Math.max(2, 3*mpx); cx.setLineDash([6, 6]); cx.beginPath(); cx.moveTo(sx(a[0]), sy(a[1])); cx.lineTo(sx(b[0]), sy(b[1])); cx.stroke(); cx.restore(); }
+    if (!e.uf || !S.showProc) continue;
+    const A = GN[e.uf > 0 ? e.a : e.b].p, B = GN[e.uf > 0 ? e.b : e.a].p, L = dist(...A, ...B); if (L < 70/1852) continue;
     const h = brg(...A, ...B)*D2R, n = Math.max(1, Math.floor(L/(160/1852)));
     for (let k = 1; k <= n; k++) { const f = k/(n + 1), X = sx(A[0] + (B[0] - A[0])*f), Y = sy(A[1] + (B[1] - A[1])*f), s = Math.max(4, 5*mpx);
       cx.beginPath(); cx.moveTo(X - Math.sin(h - 0.5)*s, Y + Math.cos(h - 0.5)*s); cx.lineTo(X, Y); cx.lineTo(X - Math.sin(h + 0.5)*s, Y + Math.cos(h + 0.5)*s); cx.stroke(); }
   }
-  // (the AI's precautionary hold points are not drawn: they have no published names, so they read as holding points a
-  // controller can't use)
   cx.restore();
 }
+
+// ═════════════════════════ taxiways: the pop-out taxiway map ═════════════════════════
+// A plain map of the taxiways beside a list of them. Click a taxiway (on the map or in the list) to make it one-way one
+// way, then the other, then closed, then two-way again (gflow.js). In its own window; over the page on a phone or if pop-ups are blocked.
+const FM = { win: null, box: null, hover: null, k: 0, x: 0, y: 0 };
+{ const st = document.createElement('style'); st.textContent = `
+.fm{display:flex;flex-direction:column;height:100%;background:#0f171c;color:#dfe8ec;font:13px/1.4 system-ui,sans-serif}
+.fm-top{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #26333b}
+.fm-top p{margin:0;flex:1;color:#93a6ae}
+.fm button,.fm select{font:inherit;color:inherit;background:#1b272e;border:1px solid #33454f;border-radius:6px;padding:4px 9px;cursor:pointer}
+.fm-warn{padding:6px 12px;background:#4a1d20;color:#ffd6d8}
+.fm-main{display:flex;flex:1;min-height:0}
+.fm-main canvas{flex:1;min-width:0;min-height:0;touch-action:none;cursor:grab}
+.fm-list{width:230px;overflow:auto;border-left:1px solid #26333b;padding:6px 10px}
+.fm-row{display:flex;align-items:center;gap:8px;padding:3px 0}
+.fm-row b{flex:1}
+.fm-row.on b,.fm-row.hv b{color:#6fc0ff}
+.fm-row.shut b{color:#ff7a7e}
+.fm-over{position:fixed;inset:0;z-index:60}
+@media (max-width:700px){.fm-main{flex-direction:column}.fm-list{width:auto;height:40%;border-left:0;border-top:1px solid #26333b}}`;
+  document.head.appendChild(st); }
+const fmDoc = () => FM.box && FM.box.ownerDocument;
+// what a click steps through: two-way → the first direction → the other → closed → two-way
+const FM_NAME = v => v === 'X' ? 'Closed' : v ? GF_NAME[v] : 'Two-way';
+const fmOpts = T => T.axis === 'EW' ? ['E', 'W'] : ['N', 'S'];
+function fmCycle(tw){ const T = gfTaxiways().get(tw); if (!T) return; const o = ['', ...fmOpts(T), 'X']; gfSet(tw, o[(o.indexOf(GFLOW.set[tw] || '') + 1) % o.length]); fmList(); fmDraw(); }
+function fmList(){
+  if (!FM.box) return;
+  const el = FM.box.querySelector('.fm-list'), top = el.scrollTop;
+  el.innerHTML = [...gfTaxiways()].map(([tw, T]) => { const d = GFLOW.set[tw] || '';
+    return `<div class="fm-row${d === 'X' ? ' shut' : d ? ' on' : ''}" data-tw="${esc(tw)}"><b>${esc(tw)}</b><select aria-label="Direction of ${esc(tw)}">${['', ...fmOpts(T), 'X'].map(v => `<option value="${v}"${v === d ? ' selected' : ''}>${FM_NAME(v)}</option>`).join('')}</select></div>`; }).join('');
+  el.scrollTop = top;
+  // what a closure cuts off: stands with no way left to the departure runway in use
+  const rw = depRw(), hs = Object.keys(HOLDS).filter(k => HOLDS[k].end === rw && HOLDS[k].node), W = FM.box.querySelector('.fm-warn');
+  const cut = Object.values(GFLOW.set).includes('X') && hs.length ? STANDS.filter(s => s.node && !hs.some(k => route(s.node, HOLDS[k].node))) : [];
+  W.hidden = !cut.length;
+  W.textContent = cut.length ? `${cut.length} stand${cut.length === 1 ? ' has' : 's have'} no way to runway ${rw} with these closures: ${cut.slice(0, 12).map(s => s.id).join(', ')}${cut.length > 12 ? '…' : ''}` : '';
+}
+// the whole field in the canvas (FM.k 0: not yet fitted)
+function fmFit(W, H){
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const e of GE) for (const id of [e.a, e.b]) { const [x, y] = GN[id].p; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  FM.k = 0.92*Math.min(W/((x1 - x0) || 1), H/((y1 - y0) || 1)); FM.x = (x0 + x1)/2; FM.y = (y0 + y1)/2;
+}
+function fmDraw(){
+  if (!FM.box) return;
+  const cv2 = FM.box.querySelector('canvas'), W = cv2.clientWidth, H = cv2.clientHeight, dpr = cv2.ownerDocument.defaultView.devicePixelRatio || 1; if (!W || !H) return;
+  cv2.width = W*dpr; cv2.height = H*dpr;
+  const g = cv2.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!FM.k) fmFit(W, H);
+  const P = p => [W/2 + (p[0] - FM.x)*FM.k, H/2 - (p[1] - FM.y)*FM.k], line = (a, b) => { g.beginPath(); g.moveTo(...P(a)); g.lineTo(...P(b)); g.stroke(); };
+  g.lineCap = 'round';
+  g.strokeStyle = '#46545c'; g.lineWidth = Math.max(5, FM.k*45/1852); for (const R of RWYS) line(R.rm(0, 0), R.rm(R.len, 0));
+  for (const e of GE) { if (e.a[0] === 'R' || e.b[0] === 'R') continue; const d = e.uf || e.ow, hv = FM.hover === e.tw;
+    g.strokeStyle = e.tw === 'APRON' ? '#38464e' : hv ? '#ffd75e' : e.shut ? '#e5484d' : d ? '#3f9fe8' : '#9fb0b8'; g.lineWidth = hv ? 4 : d || e.shut ? 3 : 1.6; g.setLineDash(e.shut ? [5, 5] : []); line(GN[e.a].p, GN[e.b].p); }
+  g.setLineDash([]);
+  // arrows, one every 70 px or so along each one-way taxiway
+  g.strokeStyle = '#fff'; g.lineWidth = 1.6;
+  const put = [];
+  for (const e of GE) { if (!e.uf && !e.ow) continue; const u = e.ow || e.uf, A = P(GN[u > 0 ? e.a : e.b].p), B = P(GN[u > 0 ? e.b : e.a].p), X = (A[0] + B[0])/2, Y = (A[1] + B[1])/2;
+    if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 3 || put.some(q => Math.hypot(q[0] - X, q[1] - Y) < 26)) continue; put.push([X, Y]);
+    const h = Math.atan2(B[1] - A[1], B[0] - A[0]); g.beginPath(); g.moveTo(X - 7*Math.cos(h - 0.6), Y - 7*Math.sin(h - 0.6)); g.lineTo(X, Y); g.lineTo(X - 7*Math.cos(h + 0.6), Y - 7*Math.sin(h + 0.6)); g.stroke(); }
+  // names, at the middle of each piece's longest stretch
+  g.font = '600 11px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const boxes = [];
+  for (const [tw, T] of gfTaxiways()) for (const part of T.parts) {
+    const e = part.reduce((x, y) => y.len > x.len ? y : x);
+    const A = GN[e.a].p, B = GN[e.b].p, [X, Y] = P([(A[0] + B[0])/2, (A[1] + B[1])/2]), w = g.measureText(tw).width + 8;
+    if (FM.hover !== tw && boxes.some(q => Math.abs(q[0] - X) < (q[2] + w)/2 && Math.abs(q[1] - Y) < 15)) continue; boxes.push([X, Y, w]);
+    g.fillStyle = FM.hover === tw ? '#ffd75e' : GFLOW.set[tw] === 'X' ? '#e5484d' : GFLOW.set[tw] ? '#3f9fe8' : '#f2c400'; g.fillRect(X - w/2, Y - 7, w, 14); g.fillStyle = '#111'; g.fillText(tw, X, Y + 0.5); }
+}
+// the taxiway under the pointer (within 8 px), or null
+function fmAt(cv2, mx, my){
+  const x = FM.x + (mx - cv2.clientWidth/2)/FM.k, y = FM.y - (my - cv2.clientHeight/2)/FM.k, T = gfTaxiways(); let best = null, bd = 8/FM.k;
+  for (const e of GE) { if (!T.has(e.tw)) continue; const a = GN[e.a].p, b = GN[e.b].p, dx = b[0] - a[0], dy = b[1] - a[1], f = Math.max(0, Math.min(1, ((x - a[0])*dx + (y - a[1])*dy)/(dx*dx + dy*dy || 1))), d = Math.hypot(a[0] + dx*f - x, a[1] + dy*f - y); if (d < bd) { bd = d; best = e.tw; } }
+  return best;
+}
+function fmBuild(doc){
+  const d = doc.createElement('div'); d.className = 'fm';
+  d.innerHTML = `<div class="fm-top"><b>${esc(APT.icao)} taxiways</b><p>Click a taxiway to change it: one way, the other way, closed, then two-way again. Scroll to zoom, drag to move.</p><button type="button" data-fm="clear">All open, two-way</button><button type="button" data-fm="fit">Fit</button><button type="button" data-fm="x">Close</button></div><div class="fm-warn" role="alert" hidden></div><div class="fm-main"><canvas aria-label="Taxiway map"></canvas><div class="fm-list"></div></div>`;
+  const cv2 = d.querySelector('canvas'), list = d.querySelector('.fm-list'), at = e => { const r = cv2.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const hover = tw => { if (FM.hover !== tw) { FM.hover = tw; list.querySelectorAll('.fm-row').forEach(r => r.classList.toggle('hv', r.dataset.tw === tw)); fmDraw(); } };
+  let drag = null;
+  cv2.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, cx: FM.x, cy: FM.y, moved: false }; try { cv2.setPointerCapture(e.pointerId); } catch (_) {} };
+  cv2.onpointermove = e => { if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 4) drag.moved = true; if (drag.moved) { FM.x = drag.cx - dx/FM.k; FM.y = drag.cy + dy/FM.k; fmDraw(); } } else hover(fmAt(cv2, ...at(e))); };
+  cv2.onpointerup = e => { const moved = drag && drag.moved; drag = null; if (!moved) { const tw = fmAt(cv2, ...at(e)); if (tw) fmCycle(tw); } };
+  cv2.onpointercancel = () => { drag = null; };
+  cv2.addEventListener('wheel', e => { e.preventDefault(); const [mx, my] = at(e), wx = mx - cv2.clientWidth/2, wy = my - cv2.clientHeight/2, k = FM.k*Math.exp(-e.deltaY*0.0015);
+    FM.x += wx/FM.k - wx/k; FM.y -= wy/FM.k - wy/k; FM.k = k; fmDraw(); }, { passive: false });
+  list.onchange = e => { const r = e.target.closest('.fm-row'); if (r) { gfSet(r.dataset.tw, e.target.value); fmList(); fmDraw(); } };
+  list.onmouseover = e => { const r = e.target.closest('.fm-row'); if (r) hover(r.dataset.tw); };
+  d.querySelector('[data-fm="clear"]').onclick = () => { gfClear(); fmList(); fmDraw(); };
+  d.querySelector('[data-fm="fit"]').onclick = () => { FM.k = 0; fmDraw(); };
+  d.querySelector('[data-fm="x"]').onclick = () => fmClose();
+  return d;
+}
+function fmClose(){ const w = FM.win; if (FM.box) FM.box.remove(); FM.box = null; FM.win = null; if (w && !w.closed) w.close(); }
+function fmOpen(){
+  if (FM.win && !FM.win.closed) { FM.win.focus(); return; }
+  fmClose(); FM.k = 0; FM.hover = null;
+  const w = phoneMQ.matches ? null : popWin('cwFlow', `${APT.icao} taxiways`, 1200, 800);
+  if (w) { FM.win = w; w.document.body.innerHTML = ''; w.document.body.style.cssText = 'margin:0;height:100vh;overflow:hidden'; FM.box = fmBuild(w.document); w.document.body.appendChild(FM.box);
+    w.addEventListener('resize', fmDraw); }
+  else { FM.box = fmBuild(document); FM.box.classList.add('fm-over'); document.body.appendChild(FM.box); }
+  fmList(); fmDraw(); requestAnimationFrame(fmDraw); setTimeout(fmDraw, 250);
+}
+addEventListener('resize', () => { if (FM.box && !FM.win) fmDraw(); });
+{ const b = document.getElementById('tgFlow'); if (b) b.onclick = () => fmOpen(); }
 
 // ═════════════════════════ voice: spoken commands and accented pilots ═════════════════════════
 // Speech in: the browser's speech recogniser hears standard phraseology ("Speedbird four niner two, turn left heading
@@ -19481,7 +19537,7 @@ function plJunction(ac, skip){
       const inB = dist(...prev, ...P[i]) > 1e-6 ? brg(...prev, ...P[i]) : ac.hdg, nxt = plNodeAt(P[i + 1]), clrB = brg(...P[i], ...P[i + 1]);
       const opts = [];
       for (const [v, e] of GN[id].adj) {
-        if (v === prevNode || e.closed || (v[0] === 'R' && v !== nxt)) continue;
+        if (v === prevNode || e.closed || e.shut || (v[0] === 'R' && v !== nxt)) continue;
         const b = brg(...P[i], ...GN[v].p), turn = angDiff(inB, b); if (Math.abs(turn) > 125) continue;
         opts.push({ v, tw: e.tw, turn, b, clr: nxt ? v === nxt : Math.abs(angDiff(b, clrB)) < 20 });
       }

@@ -398,7 +398,7 @@ function plJunction(ac, skip){
       const inB = dist(...prev, ...P[i]) > 1e-6 ? brg(...prev, ...P[i]) : ac.hdg, nxt = plNodeAt(P[i + 1]), clrB = brg(...P[i], ...P[i + 1]);
       const opts = [];
       for (const [v, e] of GN[id].adj) {
-        if (v === prevNode || e.closed || (v[0] === 'R' && v !== nxt)) continue;
+        if (v === prevNode || e.closed || e.shut || (v[0] === 'R' && v !== nxt)) continue;
         const b = brg(...P[i], ...GN[v].p), turn = angDiff(inB, b); if (Math.abs(turn) > 125) continue;
         opts.push({ v, tw: e.tw, turn, b, clr: nxt ? v === nxt : Math.abs(angDiff(b, clrB)) < 20 });
       }

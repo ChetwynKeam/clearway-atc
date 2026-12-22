@@ -193,6 +193,7 @@ const AP_DATA = {ap_data};
 {r('vfr.js')}
 {r('ojti.js')}
 {r('gflow.js')}
+{r('flowmap.js')}
 {r('voice.js')}
 {r('landline.js')}
 {r('liveshift.js')}
