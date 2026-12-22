@@ -1690,13 +1690,16 @@ window.__S = S; window.__cmd = command; window.__step = step; window.__start = s
 // the system bar: ATIS letter, wind, QNH, visibility and the runways in use, the UTC clock; click it for the full ATIS
 function renderSysbar(d){
   const c = $('sbClock'); if (!c) return;
-  const t = d.toISOString().substr(11, 8); c.innerHTML = `${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span><small>Z</small>`;
+  // the airport's local time beside Zulu
+  const t = d.toISOString().substr(11, 8), lt = new Date(d.getTime() + tzOffH(d.getTime())*3600e3).toISOString().substr(11, 5);
+  c.innerHTML = `<span class="ck"><i>LOCAL</i><b>${lt}</b></span><span class="ck z"><i>ZULU</i><b>${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span></b></span>`;
   const w = S.wx, dep = typeof depRw === 'function' ? depRw() : S.rwy, warn = !!(S.emg && (S.emg.rwyBlock || S.emg.ws));
-  const rvr = S.rvr ? S.rvr.tdz : null, sig = [S.atis, w.raw, S.rwy, dep, S.atisAlert, warn, rvr, S.lvpOn].join('|');
+  const rvr = S.rvr ? S.rvr.tdz : null, land = APT.appRwys ? APT.appRwys() : [S.rwy], deps = APT.depRwys ? APT.depRwys() : [dep];
+  const sig = [S.atis, w.raw, S.rwy, dep, land, deps, S.atisAlert, warn, rvr, S.lvpOn].join('|');
   const a = $('sbAtis');
   if (a.dataset.sig !== sig) { a.dataset.sig = sig;
     const cell = (l, v) => `<span class="sb-c"><i>${l}</i>${v}</span>`;
-    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
+    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${land.length > 2 ? cell('ARR', land.join(' ')) + cell('DEP', deps.join(' ')) : cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
     a.classList.toggle('alert', !!S.atisAlert); }
   if (APT.xing) { // Gibraltar: the road across the runway, open or shut from the bar
     let rb = $('sbRoad'); if (!rb) { rb = document.createElement('button'); rb.type = 'button'; rb.id = 'sbRoad'; rb.className = 'sb-road'; rb.title = 'Winston Churchill Avenue: open or close the road'; rb.onclick = () => { const x = $('xBtn'); if (x) x.click(); }; a.after(rb); $('sysbar').classList.add('has-road'); }

@@ -116,7 +116,8 @@ const KATL = (() => {
   const TA = 18000, TZ = 'America/New_York';
 
   // traffic: a representative week built from Delta's banks (Delta is about three quarters of the real traffic) with Delta Connection, Southwest, Spirit,
-  // Frontier and the international flights; thinned to about 30 movements an hour at the busiest (the real airport runs 150+). Operators and routes are
+  // Frontier and the international flights; about 110 movements an hour through the day, as the real airport runs on its five runways (three landing, two
+  // departing). Each domestic bank is repeated four or five times, each route a few minutes off the others. Operators and routes are
   // real; flight numbers and times are representative, not a published timetable.
   const L = (o, n, ap, t, times, turn, days = '1234567') => ({ o, n, ap, t, times, turn, days });
   const BANKS = ['06:50', '08:40', '10:30', '12:20', '14:10', '16:00', '17:50', '19:40', '21:20'];
@@ -153,10 +154,14 @@ const KATL = (() => {
   const utc = t => { const m = +t.slice(0, 2)*60 + +t.slice(3) + 4*60; return String(Math.floor(m/60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const plus = (t, min) => { const m = +t.slice(0, 2)*60 + +t.slice(3) + min; return String(Math.floor(m/60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const TIMETABLE = [];
-  for (const r of ROUTES) r.times.forEach((t, k) => {
-    const a = r.o + (r.n + 2*k), d = r.o + (r.n + 2*k + 1);
+  for (const [i, r] of ROUTES.entries()) {
+    // the long-haul flights fly once; a domestic route's banks are repeated through the hour, nothing leaving after 23:00
+    const times = r.turn > 100 ? r.times : r.times.flatMap(t => (i % 2 ? [0, 14, 28, 41, 55] : [0, 22, 46, 69]).map(o => plus(t, o + i*7 % 23))).filter(t => t >= '06:00' && t <= '22:00');
+    times.forEach((t, k) => {
+    const n = r.n + 2*k + (k < 20 && !(r.o === 'DAL' && r.n + 2*k >= 1090 && r.n + 2*k < 2300 && (r.n + 2*k) % 100 >= 90) ? 0 : 3000), a = r.o + n, d = r.o + (n + 1);
     TIMETABLE.push([a, r.ap, utc(t), r.turn ? d : null, r.turn ? r.ap : null, r.turn ? utc(plus(t, r.turn)) : null, r.t, r.days, null]);
-  });
+    });
+  }
   for (const [o, n, ap, t, at] of FIRST) TIMETABLE.push([null, null, null, o + n, ap, utc(at), t, '1234567', null]);
   for (const [o, n, ap, t, at] of LAST) TIMETABLE.push([o + n, ap, utc(at), null, null, null, t, '1234567', null]);
   const LONG_STAY = [];

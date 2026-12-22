@@ -1171,7 +1171,12 @@ body .app.tabbed button.danger { background: none; border-color: #5a2f2b; color:
 .sysbar .talk svg { width: 16px; height: 16px; pointer-events: none; }
 .app.tabbed .sysbar .talk.on { background: #d62d2d; border-color: #d62d2d; color: #fff; }
 .sb-clock { font-family: var(--font-data); font-size: 23px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sb-clock small { font-size: 14px; color: var(--dim); margin-left: 1px; }
+.sb-clock { display: inline-flex; align-items: stretch; height: 36px; border: 1px solid var(--line-2); border-radius: 6px; line-height: 1.1; }
+.sb-clock .ck { display: flex; flex-direction: column; justify-content: center; padding: 0 10px; }
+.sb-clock .ck + .ck { border-left: 1px solid var(--line-2); }
+.sb-clock i { font: normal 600 9.5px var(--font-body); letter-spacing: .08em; color: var(--dim); }
+.sb-clock b { font-weight: 600; font-size: 17px; }
+.sb-clock .z b { color: var(--amber); }
 .app.tabbed .sb-menu { width: 34px; height: 32px; padding: 0; display: grid; place-items: center; }
 .sb-menu svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .sb-menupop { position: absolute; top: 52px; right: 12px; z-index: 40; display: flex; flex-direction: column; gap: 6px; min-width: 210px; padding: 8px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.5); }
@@ -1265,7 +1270,8 @@ body .app.tabbed input, body .app.tabbed select { background: #0f1215; color: va
   .sysbar .exit svg { width: 16px; height: 16px; }
   .sb-atis .sb-c:nth-of-type(4), .sb-atis .sb-c:nth-of-type(5) { display: none; }
   .sb-atis .sb-c { padding: 0 9px; font-size: 12px; }
-  .sb-clock { font-size: 18px; } .sb-clock small { font-size: 11px; }
+  .sb-clock { flex-direction: column; justify-content: center; }
+  .sb-clock .ck { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 4px; padding: 0 5px; } .sb-clock .ck + .ck { border: 0; } .sb-clock b { font-size: 12px; } .sb-clock i { font-size: 7.5px; }
   .tabbed .toolbar { top: 8px; left: 8px; right: 54px; }
   .rwypills { top: 52px; left: 8px; font-size: 11px; }
   .maprail { top: 8px; right: 8px; }
@@ -1308,6 +1314,9 @@ body .app.tabbed button:disabled { opacity: .4; }
   .sysbar .sb-grow:first-of-type { display: none; }
 }
 @media (max-width: 430px) {
+  .app.tabbed .sysbar { gap: 5px; padding: 0 6px; }
+  .app.tabbed .sysbar #tgMp { font-size: 0; padding: 0 8px; } .app.tabbed .sysbar #tgMp::after { content: 'MP'; font-size: 12px; }
+  .sb-atis .sb-c { display: none; }
   .sysbar.has-road .sb-atis .sb-c { display: none; }
   body .app.tabbed .sb-road { padding: 0 8px; font-size: 11px; }
   .sb-atis .sb-c { padding: 0 7px; }
@@ -2313,7 +2322,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <div><b>5</b><span>Runways: 8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28</span></div>
       <div><b>12,390 ft</b><span>Runway 9L/27R, the longest, with a displaced threshold on 27R</span></div>
       <div><b>1,026 ft</b><span>Highest runway elevation, on 9R</span></div>
-      <div><b>26R / 26L</b><span>The usual west flow: land 26R, depart 26L</span></div>
+      <div><b>3 + 2</b><span>The usual west flow: land 26R, 27L and 28, depart 26L and 27R</span></div>
       <div><b>18,000 ft</b><span>Transition altitude: flight levels only above it, altimeter in inches</span></div>
       <div><b>Concourses</b><span>T, A, B, C, D, E and F, joined by the plane train and a taxiway over the field</span></div>
     </div></div>
@@ -2325,7 +2334,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <p>The runways, arrivals, departures and approaches come from the FAA’s terminal procedures for KATL: the airport diagram, the Atlanta Six and the RNAV departures, the WHINZ, SINCA, ROME and LAGRANGE arrivals and the ILS plates. The taxiway, gate and building layout follows OpenStreetMap, checked against the airport diagram.</p>
     </div>
     <div class="features">
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26L18 4M14 28L26 6"/><path d="M4 12h24"/></svg><h3>Five runways, one pair at a time</h3><p>8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28 run east–west. The wind picks the configuration: land 26R and depart 26L in the west flow, land 8L and depart 8R in the east, or the 27L/27R and 9R/9L pairs. The ATIS panel has separate landing and departure runway selectors.</p><div class="src">Airport diagram · ATIS</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26L18 4M14 28L26 6"/><path d="M4 12h24"/></svg><h3>All five runways at once</h3><p>8L/26R, 8R/26L, 9L/27R, 9R/27L and 10/28 run east–west. The wind picks the direction: land 26R, 27L and 28 and depart 26L and 27R in the west flow; land 8L, 9R and 10 and depart 8R and 9L in the east. Arrivals land on the side they come from, departures leave on the side they are going to, at about 110 movements an hour.</p><div class="src">Airport diagram · ATIS</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h26M3 22h26"/><path d="M16 4v24"/><path d="M12 8l4-4 4 4"/></svg><h3>Runway crossings</h3><p>The terminals lie between the arrival and the departure runways, so every arrival stops at the hold-short line of the departure runway and waits for you to say "cross runway two six left".</p><div class="src">Airport diagram · hot spots</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>Dawgs and Atlanta departures</h3><p>The conventional Atlanta Six flies an initial heading by flow, 091 east and 271 west. The RNAV DAWGS, MUNSON, JACKETS, COKEM and RAMBLIN departures take the traffic out to the north-east, south-east, south-west and north-west.</p><div class="src">ATL6 · DAWGS6 · MUNSN6 · JCKTS7 · COKEM7 · RMBLN7</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24h24"/><path d="M6 8l20 16"/><path d="M6 8l4 0M6 8l0 4"/></svg><h3>Four arrival gates</h3><p>Arrivals come in on the WHINZ Two from the north-east, the SINCA Six from the south-east, the ROME Five from the north-west and the LAGRANGE Four from the south-west. Approach vectors them onto the ILS.</p><div class="src">WHINZ2 · SINCA6 · ROME5 · LGC4 · ILS plates</div></div>
@@ -4821,7 +4830,8 @@ const KATL = (() => {
   const TA = 18000, TZ = 'America/New_York';
 
   // traffic: a representative week built from Delta's banks (Delta is about three quarters of the real traffic) with Delta Connection, Southwest, Spirit,
-  // Frontier and the international flights; thinned to about 30 movements an hour at the busiest (the real airport runs 150+). Operators and routes are
+  // Frontier and the international flights; about 110 movements an hour through the day, as the real airport runs on its five runways (three landing, two
+  // departing). Each domestic bank is repeated four or five times, each route a few minutes off the others. Operators and routes are
   // real; flight numbers and times are representative, not a published timetable.
   const L = (o, n, ap, t, times, turn, days = '1234567') => ({ o, n, ap, t, times, turn, days });
   const BANKS = ['06:50', '08:40', '10:30', '12:20', '14:10', '16:00', '17:50', '19:40', '21:20'];
@@ -4858,10 +4868,14 @@ const KATL = (() => {
   const utc = t => { const m = +t.slice(0, 2)*60 + +t.slice(3) + 4*60; return String(Math.floor(m/60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const plus = (t, min) => { const m = +t.slice(0, 2)*60 + +t.slice(3) + min; return String(Math.floor(m/60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const TIMETABLE = [];
-  for (const r of ROUTES) r.times.forEach((t, k) => {
-    const a = r.o + (r.n + 2*k), d = r.o + (r.n + 2*k + 1);
+  for (const [i, r] of ROUTES.entries()) {
+    // the long-haul flights fly once; a domestic route's banks are repeated through the hour, nothing leaving after 23:00
+    const times = r.turn > 100 ? r.times : r.times.flatMap(t => (i % 2 ? [0, 14, 28, 41, 55] : [0, 22, 46, 69]).map(o => plus(t, o + i*7 % 23))).filter(t => t >= '06:00' && t <= '22:00');
+    times.forEach((t, k) => {
+    const n = r.n + 2*k + (k < 20 && !(r.o === 'DAL' && r.n + 2*k >= 1090 && r.n + 2*k < 2300 && (r.n + 2*k) % 100 >= 90) ? 0 : 3000), a = r.o + n, d = r.o + (n + 1);
     TIMETABLE.push([a, r.ap, utc(t), r.turn ? d : null, r.turn ? r.ap : null, r.turn ? utc(plus(t, r.turn)) : null, r.t, r.days, null]);
-  });
+    });
+  }
   for (const [o, n, ap, t, at] of FIRST) TIMETABLE.push([null, null, null, o + n, ap, utc(at), t, '1234567', null]);
   for (const [o, n, ap, t, at] of LAST) TIMETABLE.push([o + n, ap, utc(at), null, null, null, t, '1234567', null]);
   const LONG_STAY = [];
@@ -5140,8 +5154,8 @@ function laneDir(st, face){
 const RWYS_BY_END = rw => RWY_LIST.find(R => R.lo === rw || R.hi === rw) || R0;
 // a name the controller says ("VAC H") to the exit of that taxiway on the aircraft's runway, ahead of it
 function exitFor(ac, name){
-  if (HOLDS[name] && HOLDS[name].on === (ac.rwyId || RWYS_BY_END(ac.app || S.rwy).id)) return name;
-  const rw = ac.app || S.rwy, R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
+  if (HOLDS[name] && HOLDS[name].on === (ac.rwyId || RWYS_BY_END(ac.app || landRw(ac)).id)) return name;
+  const rw = ac.app || landRw(ac), R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
   const ks = Object.keys(HOLDS).filter(k => HOLDS[k].ref === name && HOLDS[k].on === R.id && (HOLDS[k].m - m)*dir > 20);
   return ks.sort((a, b) => (Math.sign(HOLDS[b].off) === R.side) - (Math.sign(HOLDS[a].off) === R.side) || (HOLDS[a].m - HOLDS[b].m)*dir)[0] || null;
 }
@@ -5340,6 +5354,33 @@ function rwyFor(w){
   return { land: best.land, dep: best.dep };
 }
 const depFor = rw => (CONFIGS.find(([l]) => l === rw) || [])[1] || parallelOf(rw) || rw;
+// Atlanta's normal flows use all five runways: it lands on the two outer runways and the southern one, and departs on
+// the two inner ones. The landing runway chosen (S.rwy) sets the direction. Arrivals land on the side they come from,
+// departures leave on the side they are going to.
+const FLOWS = { west: { land: { N: '26R', SW: '27L', SE: '28' }, dep: { N: '26L', S: '27R' } }, east: { land: { N: '8L', SW: '9R', SE: '10' }, dep: { N: '8R', S: '9L' } } };
+const flowNow = () => FLOWS[/^(8|9|10)/.test(S.rwy) ? 'east' : 'west'];
+const landRwys = () => Object.values(flowNow().land);
+const depRwysOf = () => Object.values(flowNow().dep);
+const landRwyOf = ac => flowNow().land[ac.gate === 'SW' || ac.gate === 'SE' ? ac.gate : 'N'];
+function depRwyOf(ac){
+  const now = depRwysOf();
+  if (ac.cto && ac.depRwy) return ac.depRwy;
+  if (ac.hp && HOLDS[ac.hp]) { const r = now.find(r => RWYS_BY_END(r).id === HOLDS[ac.hp].on); if (r) return r; }
+  if (ac.depRwy && now.includes(ac.depRwy)) return ac.depRwy;
+  return flowNow().dep[ac.gate === 'SW' || ac.gate === 'SE' ? 'S' : 'N'];
+}
+const rwyOfFlight = x => x.kind === 'ARR' ? (x.app || x.gaRwy || landRw(x)) : (x.depRwy || depRwyOf(x));
+// Traffic for two different runways is not a loss of separation when: both are arrivals, each still on its own side of
+// the line midway between the two localizers (the no-transgression zone); or one or both are departures within 15 NM
+// of the airport, whose routes are laid out clear of the other runways' traffic
+function parallelOps(a, b){
+  const ra = rwyOfFlight(a), rb = rwyOfFlight(b); if (!ra || !rb || rwyOf(ra).id === rwyOf(rb).id) return false;
+  if (a.kind === 'DEP' || b.kind === 'DEP') return dist(a.x, a.y, ...ARP) < 15 && dist(b.x, b.y, ...ARP) < 15;
+  if (dist(a.x, a.y, ...ARP) > 30 || dist(b.x, b.y, ...ARP) > 30) return false;
+  // north of the other's centreline is positive (the runways run east and west)
+  const north = THR[ra][1] > THR[rb][1] ? 1 : -1, mid = (THR[ra][1] + THR[rb][1])/2;
+  return (a.y - mid)*north > 0 && (b.y - mid)*north < 0;
+}
 
 
 // ═════════════════════════ engine hooks ═════════════════════════
@@ -5357,9 +5398,10 @@ const APT = {
   get gnd(){ return [KATL.UNITS.gnd.name, KATL.UNITS.gnd.freq[RWYS_BY_END(S.rwy).id]]; },
   del: KATL.UNITS.del ? [KATL.UNITS.del.name, KATL.UNITS.del.freq] : null,
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
-  // Atlanta's runways are all parallel and it flies simultaneous approaches: two arrivals each established on the
-  // final approach to a different runway are not a loss of separation, however close they pass
-  sepOk: (a, b, d) => a.mode === 'FINAL' && b.mode === 'FINAL' && !!a.app && !!b.app && rwyOf(a.app).id !== rwyOf(b.app).id,
+  // Atlanta flies simultaneous approaches and departures off its five parallel runways, separated by procedure
+  sepOk: (a, b, d) => parallelOps(a, b),
+  depRwyOf, landRwyOf, arrRoute: o => landRwyOf(o), activeRwys: () => [...landRwys(), ...depRwysOf()], depRwys: () => depRwysOf(),
+  exitRouteOf: ac => exitRoute(ac.gate, ac.depRwy || depRw(ac)),
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 100, div: 45 }, roll: [70, RWY_M - 70], defRwy: '26R', defWx: 'sw',
   appName: 'ILS approach', appShort: 'ILS', minsText: 'weather below the ILS minimums', reqApp: rw => 'ILS approach',
@@ -5370,7 +5412,7 @@ const APT = {
   minsOk,
   toVis: 150,   // departures continue in low visibility procedures (RVR 150 m)
   splitRwy: true, rwyFor, depFor,
-  appRwys: () => FINAL[parallelOf(S.rwy)] ? [S.rwy, parallelOf(S.rwy)] : [S.rwy],
+  appRwys: () => landRwys(),
   // no departure needs an approval request
   needRel: ac => KATL.APREQ.includes(ac.d),
   // remote ramps for long turnarounds (towed to a concourse), shown as their own group in the stand picker
@@ -5386,9 +5428,9 @@ const APT = {
   divertTo: ac => ac.gate === 'SE' || ac.gate === 'NE' ? ['Charlotte', 'SPA'] : ['Birmingham', 'LGC'],
   firstAlt: g => ENTRY_ALT[g] - 2000,
   rolledCall: 'request taxi',
-  vacExits: ac => { const R = RWYS_BY_END(ac.app || S.rwy), m = R.mOf([ac.x, ac.y]), dir = (ac.app || S.rwy) === R.lo ? 1 : -1;
-    return exitsFor(ac.app || S.rwy).filter(k => (HOLDS[k].m - m)*dir > 30 && Math.sign(HOLDS[k].off) === R.side).slice(0, 4); },
-  vacPrefs: (st, ac) => exitsFor(ac && ac.app || S.rwy),
+  vacExits: ac => { const rw = ac.app || landRw(ac), R = RWYS_BY_END(rw), m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1;
+    return exitsFor(rw).filter(k => (HOLDS[k].m - m)*dir > 30 && Math.sign(HOLDS[k].off) === R.side).slice(0, 4); },
+  vacPrefs: (st, ac) => exitsFor(ac ? ac.app || landRw(ac) : S.rwy),
   exitFor,
   lineUpWords: hp => 'line up and wait',
     restricted: null,
@@ -5466,7 +5508,7 @@ const APT = {
   },
   atisPanel(w){
     const c = windComp(w, crsOf(S.rwy)), bad = !minsOk(w, S.rwy), r = rwyFor(w);
-    return `<div class="warnline${bad ? ' bad' : ''}">Landing ${S.rwy} · departing ${depRw()}${r.land !== S.rwy || r.dep !== depRw() ? ` (wind favours ${r.land} / ${r.dep})` : ''} · ${bad ? 'below the ILS minimums' : 'ILS approaches'} · crosswind ${Math.round(Math.abs(c.crossG))} kt. Arrivals cross the inner runway to reach the concourses.</div>`;
+    return `<div class="warnline${bad ? ' bad' : ''}">Landing ${landRwys().join(', ')} · departing ${depRwysOf().join(', ')}${r.land !== S.rwy || r.dep !== depRw() ? ` (wind favours ${r.land} / ${r.dep})` : ''} · ${bad ? 'below the ILS minimums' : 'ILS approaches'} · crosswind ${Math.round(Math.abs(c.crossG))} kt. Arrivals cross the inner runway to reach the concourses.</div>`;
   },
   atisLines({ w, L, E }){
     const cl = w.clouds.length ? w.clouds.map(c => { const m = c.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3})/); return m ? `${{ FEW: 'few clouds', SCT: 'scattered', BKN: 'ceiling broken', OVC: 'ceiling overcast', VV: 'indefinite ceiling, vertical visibility' }[m[1]]} at ${(+m[2]*100).toLocaleString('en-US')}` : c; }).join(', ') : 'sky clear';
@@ -5474,7 +5516,7 @@ const APT = {
       `Atlanta airport information ${phonetic(L)}, ${zt(S.t).slice(0,5).replace(':', '')} Zulu.`,
       `Wind ${w.vrb ? 'variable' : hdg3(w.dir)} at ${w.spd}${w.gust ? ', gust ' + w.gust : ''}. Visibility ${visSM(w.vis)}${w.wx.length ? ', ' + w.wx.join(' ') : ''}. ${cl[0].toUpperCase() + cl.slice(1)}.`,
       `Temperature ${w.temp}, dew point ${w.dew}. Altimeter ${w.inhg.toFixed(2)}.`,
-      `ILS runway ${S.rwy} approach in use. Departing runway ${depRw()}.`
+      `ILS approaches runways ${landRwys().join(', ')} in use. Departing runways ${depRwysOf().join(' and ')}.`
     ];
     if (turbExcess(w) > 0) out.push('Low level windshear advisories in effect.');
     if (E && E.ws) out.push(`Windshear reported on final runway ${E.ws.rw} at ${zt(E.ws.t).slice(0,5).replace(':', '')}, ${E.ws.text}.`);
@@ -10629,13 +10671,16 @@ window.__S = S; window.__cmd = command; window.__step = step; window.__start = s
 // the system bar: ATIS letter, wind, QNH, visibility and the runways in use, the UTC clock; click it for the full ATIS
 function renderSysbar(d){
   const c = $('sbClock'); if (!c) return;
-  const t = d.toISOString().substr(11, 8); c.innerHTML = `${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span><small>Z</small>`;
+  // the airport's local time beside Zulu
+  const t = d.toISOString().substr(11, 8), lt = new Date(d.getTime() + tzOffH(d.getTime())*3600e3).toISOString().substr(11, 5);
+  c.innerHTML = `<span class="ck"><i>LOCAL</i><b>${lt}</b></span><span class="ck z"><i>ZULU</i><b>${t.slice(0, 5)}<span class="sb-s">${t.slice(5)}</span></b></span>`;
   const w = S.wx, dep = typeof depRw === 'function' ? depRw() : S.rwy, warn = !!(S.emg && (S.emg.rwyBlock || S.emg.ws));
-  const rvr = S.rvr ? S.rvr.tdz : null, sig = [S.atis, w.raw, S.rwy, dep, S.atisAlert, warn, rvr, S.lvpOn].join('|');
+  const rvr = S.rvr ? S.rvr.tdz : null, land = APT.appRwys ? APT.appRwys() : [S.rwy], deps = APT.depRwys ? APT.depRwys() : [dep];
+  const sig = [S.atis, w.raw, S.rwy, dep, land, deps, S.atisAlert, warn, rvr, S.lvpOn].join('|');
   const a = $('sbAtis');
   if (a.dataset.sig !== sig) { a.dataset.sig = sig;
     const cell = (l, v) => `<span class="sb-c"><i>${l}</i>${v}</span>`;
-    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
+    a.innerHTML = `<span class="sb-l">${S.atis}</span>${cell('WIND', `${w.vrb ? 'VRB' : hdg3(w.dir)}/${w.spd}${w.gust ? 'G' + w.gust : ''}`)}${cell(APT.inHg ? 'ALT' : 'QNH', APT.inHg ? w.inhg.toFixed(2) : w.qnh)}${rvr ? cell('RVR', rvr) : cell('VIS', w.vis >= 9999 ? '10K+' : w.vis)}${S.lvpOn ? cell('LVP', 'ON') : ''}${land.length > 2 ? cell('ARR', land.join(' ')) + cell('DEP', deps.join(' ')) : cell(dep === S.rwy ? 'RWY' : 'ARR · DEP', dep === S.rwy ? S.rwy : S.rwy + ' · ' + dep)}${S.atisAlert || warn ? `<span class="sb-dot ${S.atisAlert ? 'flash' : ''}" title="${S.atisAlert ? 'The ATIS has changed' : 'Runway closure or windshear: see the ATIS panel'}"></span>` : ''}`;
     a.classList.toggle('alert', !!S.atisAlert); }
   if (APT.xing) { // Gibraltar: the road across the runway, open or shut from the bar
     let rb = $('sbRoad'); if (!rb) { rb = document.createElement('button'); rb.type = 'button'; rb.id = 'sbRoad'; rb.className = 'sb-road'; rb.title = 'Winston Churchill Avenue: open or close the road'; rb.onclick = () => { const x = $('xBtn'); if (x) x.click(); }; a.after(rb); $('sysbar').classList.add('has-road'); }
