@@ -327,7 +327,7 @@ PHON.APRON = 'the apron';
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
 const intxRun = (k, rw) => { const tr = (G.tora || {})[rw + '|' + HOLDS[k].ref]; if (tr) return tr;
   const H = HOLDS[k], R = rwyById(H.on), m = R.mOf(GN[H.rwy].p); return rw === R.lo ? R.len - m : m; };
-const intxWay = (k, rw) => HOLDS[k].dirs.includes(rw);
+const intxWay = (k, rw) => HOLDS[k].dirs.includes(rw) || turnOnto(k, rw);   // dirs are the ways off; a listed intersection needs only the turn
 const intxHolds = rw => Object.keys(HOLDS).filter(k => { const H = HOLDS[k], R = RWYS_BY_END(rw);
     return H.on === R.id && !H.end && ((G.intx || {})[rw] || []).includes(H.ref) && intxWay(k, rw); })
   .sort((a, b) => intxRun(b, rw) - intxRun(a, rw));

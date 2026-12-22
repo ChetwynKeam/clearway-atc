@@ -898,6 +898,8 @@ function setRwy(r){
 // departures caught by the change: lined up on the old runway, or waiting at (or taxiing to) its holding points.
 // The AI works them off (ai.js aiRwyChange); for yours, a reminder of what each needs
 function depsCaught(){
+  // a runway picked for one flight that is no longer in use for departures is forgotten (not once it is lined up)
+  for (const a of S.acs) if (a.kind === 'DEP' && a.ground && a.depPick && !['LINEUP', 'LINEDUP', 'TAKEOFF'].includes(a.state) && !depRwys().includes(a.depPick)) a.depPick = null;
   const old = S.acs.filter(a => a.kind === 'DEP' && a.ground && !a.airborne && a.state !== 'TAKEOFF' && seatOf(a) && !aiOwns(a));
   const lined = old.filter(a => ['LINEUP', 'LINEDUP'].includes(a.state) && a.depRwyLock && a.depRwy && a.depRwy !== depRw(a));
   const far = old.filter(a => !lined.includes(a) && ['HOLDPT', 'TAXI'].includes(a.state) && a.hp && !a.depVac && !holdServes(a.hp, depRw(a)));
