@@ -81,206 +81,127 @@ say = function(text, who){
   } catch(e) {}
 };
 
-// ── phraseology → command ──
-const NUMW = { zero:0, one:1, two:2, three:3, tree:3, four:4, fower:4, five:5, fife:5, six:6, seven:7, eight:8, nine:9, niner:9 };
-const PHONW = { alpha:'A', alfa:'A', bravo:'B', charlie:'C', delta:'D', echo:'E', foxtrot:'F', golf:'G', hotel:'H', india:'I', juliet:'J', juliett:'J', kilo:'K', lima:'L', mike:'M', november:'N', oscar:'O', papa:'P', quebec:'Q', romeo:'R', sierra:'S', tango:'T', uniform:'U', victor:'V', whiskey:'W', whisky:'W', xray:'X', 'x-ray':'X', yankee:'Y', zulu:'Z' };
-function normSpeech(raw){
-  let s = ' ' + raw.toLowerCase().replace(/[,.;:!?]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ') + ' ';
-  // "23L" or "23 l" as the recogniser writes it -> "23 left"
-  s = s.replace(/ (\d{1,2}) ?([lrc]) /g, (m, n, d) => ` ${n} ${{ l: 'left', r: 'right', c: 'center' }[d]} `).replace(/ centre /g, ' center ').replace(/ i l s /g, ' ils ');
-  s = s.replace(/ x ray /g, ' xray ').replace(/ take off /g, ' takeoff ').replace(/ line up /g, ' lineup ').replace(/ push back /g, ' pushback ')
-       .replace(/ start up /g, ' startup ').replace(/ go around /g, ' goaround ').replace(/ flight level /g, ' fl ').replace(/ royal air maroc /g, ' royalairmaroc ')
-       .replace(/ swiss ambulance /g, ' swissambulance ').replace(/ feet | ft /g, ' ').replace(/ degrees /g, ' ').replace(/ knots /g, ' ');
-  // "4,000" / "4000" stay digits; "four thousand", "one zero thousand", "three hundred"
-  const w = s.trim().split(' '), out = [];
-  for (let i = 0; i < w.length; i++) {
-    const t = w[i];
-    if (NUMW[t] !== undefined) { let d = ''; while (i < w.length && NUMW[w[i]] !== undefined) d += NUMW[w[i++]]; i--; out.push(d); continue; }
-    if (t === 'thousand' && out.length && /^\d+$/.test(out[out.length-1])) { out[out.length-1] = String(+out[out.length-1]*1000); continue; }
-    if (t === 'hundred' && out.length && /^\d+$/.test(out[out.length-1])) { const v = +out[out.length-1]; if (v >= 1000) { out[out.length-1] = String(v); } else out[out.length-1] = String(v*100); continue; }
-    out.push(t);
-  }
-  // merge "4000" + "500" (four thousand five hundred)
-  for (let i = 1; i < out.length; i++) if (/^\d+000$/.test(out[i-1]) && /^\d00$/.test(out[i])) { out[i-1] = String(+out[i-1] + +out[i]); out.splice(i--, 1); }
-  return out;
-}
-function editDist(a, b){
-  const m = a.length, n = b.length, d = Array.from({ length: m+1 }, (_, i) => [i, ...Array(n).fill(0)]);
-  for (let j = 1; j <= n; j++) d[0][j] = j;
-  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
-  return d[m][n];
-}
-const TELW = Object.fromEntries(Object.entries(TEL).map(([k, v]) => [v.toLowerCase().replace(/\s+/g, ''), k]));
-// find the callsign at the start of the words; returns [aircraft, words used]
-function heardCallsign(w){
-  let best = null;
-  for (let n = 1; n <= Math.min(7, w.length); n++) {
-    let key = '', i = 0;
-    const head = w[0], tel = TELW[head] || Object.entries(TELW).find(([k]) => editDist(k, head) <= Math.max(1, Math.floor(k.length/4)))?.[1];
-    if (tel) { key = tel; i = 1; }
-    for (; i < n; i++) { const t = w[i]; if (/^\d+$/.test(t)) key += t; else if (PHONW[t]) key += PHONW[t]; else if (t.length === 1) key += t.toUpperCase(); else { key = null; break; } }
-    if (!key) continue;
-    key = key.toUpperCase();
-    const ac = S.acs.find(a => a.cs === key) || (key.length >= 3 && /\d/.test(key) && !tel ? S.acs.find(a => a.cs.endsWith(key)) : null)
-      || (tel ? S.acs.find(a => a.cs.startsWith(tel) && a.cs.endsWith(key.slice(tel.length)) && key.length > tel.length) : null);
-    if (ac) best = [ac, n];
-  }
-  return best;
-}
-function fixFrom(word){
-  if (!word) return null; const u = word.toUpperCase();
-  if (WP[u]) return u;
-  let best = null, bd = 9;
-  for (const id of Object.keys(WP)) { if (WP[id].hide) continue; const d = editDist(id, u); if (d < bd) { bd = d; best = id; } }
-  return bd <= 2 ? best : null;
-}
-const sideOf = w => w.includes('east') ? 'E' : w.includes('west') ? 'W' : '';
-// "runway two two left" -> 22L, "runway zero niner" -> 09, matched against the airport's runway ends
-function heardRwy(s, re = / runway (\d{1,2})( left| right| center)? /){
-  const m = s.match(re); if (!m) return null;
-  const r = String(+m[1]) + (m[2] ? m[2].trim()[0].toUpperCase() : '');
-  return RW_ENDS.find(e => e === r || e === r.padStart(2, '0') || e === m[1] + (m[2] ? m[2].trim()[0].toUpperCase() : '')) || null;
-}
-// a spoken stand or gate ("five", "bravo two three", "five dash one four"): its id, if the airport has it
-function heardStand(t){
-  const parts = t.split(/ (?:via|hold) /)[0].trim().split(' ').filter(x => !/^(dash|hyphen)$/.test(x)).slice(0, 3).map(x => /^\d+$/.test(x) ? x : PHONW[x] || (x.length === 1 ? x.toUpperCase() : ''));
-  return [parts.join(''), parts.join('-')].find(c => STANDS.some(x => x.id.toUpperCase() === c)) || null;
-}
-function phraseToCmd(raw){
-  let w = normSpeech(raw);
-  const hit = heardCallsign(w);
-  let ac = null; if (hit) { ac = hit[0]; w = w.slice(hit[1]); }
-  const s = ' ' + w.join(' ') + ' ', out = [];
-  const num = (re) => { const m = s.match(re); return m ? m[1] : null; };
-  let m;
-  if ((m = s.match(/ (turn )?(left|right) (heading )?(\d{1,3}) /))) out.push((m[2] === 'left' ? 'L' : 'R') + m[4]);
-  else if ((m = s.match(/ (fly |continue )?heading (\d{1,3}) /))) out.push('H' + m[2]);
-  if ((m = s.match(/ (climb|descend)( and maintain| to)?( altitude)? (fl ?)?(\d{2,5}) /))) out.push('A' + (m[4] ? m[5] : m[5]));
-  else if ((m = s.match(/ (maintain|altitude) (fl ?)?(\d{2,5}) /))) out.push('A' + m[3]);
-  if (/ (no speed restriction|resume normal speed) /.test(s)) out.push('SN');
-  else if ((m = s.match(/ speed (\d{2,3}) /))) out.push('S' + m[1]);
-  if ((m = s.match(/ direct( to)? (\S+) /))) { const f = fixFrom(m[2]); if (f) out.push('DCT ' + f); }
-  // "cleared ILS approach runway two three left", "cleared ILS two three left", "cleared approach runway 23L"
-  if (/ (approach|ils) /.test(s) && !/ (contact|monitor) /.test(s)) { const r = heardRwy(s, / (?:runway|ils) (\d{1,2})( left| right| center)? /); out.push('APP' + (r ? ' ' + r : '')); }
-  if (APT.rnp && out.length && out[out.length-1].startsWith('APP') && / (rnp|r n p|rmp) /.test(s)) out[out.length-1] += / (yankee|yankees|y) /.test(s) ? ' RNPY' : / (zulu|z) /.test(s) ? ' RNPZ' : ' RNP';
-  if (/ cleared to land /.test(s)) out.push('CTL');
-  if (/ goaround /.test(s)) out.push('GA');
-  // "hold position, cancel takeoff clearance": the cancellation, not a stop while taxiing
-  const cxl = / cancel (takeoff|lineup|line up)/.test(s);
-  if (cxl) out.push('CXL');
-  else if (/ hold position /.test(s) || / stop immediately /.test(s)) out.push('HP');
-  else if ((m = s.match(/ hold( at| over)? (\S+) /)) && !/ holding point /.test(s)) { const f = fixFrom(m[2]); out.push(f ? 'HOLD ' + f : 'HOLD'); }
-  if (/ (continue taxi|resume taxi|continue taxiing) /.test(s)) out.push('RES');
-  if (/ (pull (forward|back)|tow (it )?back) /.test(s)) out.push('PULL');
-  else if (/ (pushback|startup)/.test(s)) { const f = sideOf(s); out.push('PUSH' + (f ? ' ' + f : '')); }
-  // "taxi to holding point tango 3": an intermediate holding point (or, for an arrival, any holding point)
-  const hpm = s.match(/ taxi .*?holding point (\S+)(?: (\d{1,2}))? /), hpId = hpm && ((PHONW[hpm[1]] || (hpm[1].length === 1 ? hpm[1].toUpperCase() : '')) + (hpm[2] || ''));
-  const toHold = hpId && (IHPS[hpId] && !HOLDS[hpId] || (ac && ac.kind === 'ARR' && holdPt(hpId))) ? hpId : null;
-  // an arrival given its stand without a taxi clearance: "stand 5", "gate bravo two three"
-  if (ac && ac.kind === 'ARR' && !/ taxi /.test(s) && (m = s.match(/ (?:stand|gate) (.*)/))) { const id = heardStand(m[1]); if (id) out.push('STAND ' + id); else if (/^(auto|any)\b/.test(m[1])) out.push('STAND AUTO'); }
-  if (toHold) out.push('TAXI ' + toHold);
-  // an arrival clear of the runway: "taxi to stand 5", "taxi to gate bravo two three via kilo"
-  else if (ac && ac.kind === 'ARR' && / taxi /.test(s)) {
-    let cmd = 'TAXI'; const g = s.match(/ (?:stand|gate) (.*)/);
-    if (g) { const id = heardStand(g[1]); if (id) cmd += ' ' + id; }
-    const v = s.match(/ via (.+?)( hold| $)/);
-    if (v) { const vl = []; let solo = false; let lk = false; for (const x of v[1].split(' ')) { if (LINE_WORDS[x.toUpperCase()]) { vl.push(x.toUpperCase()); solo = false; continue; } if (x === 'link') { lk = true; continue; } if (x.length > 2 && !PHONW[x] && PHON[x.toUpperCase()]) { vl.push(x.toUpperCase()); solo = false; continue; } if (lk) { lk = false; const n = /^\d+$/.test(x) ? x : PHONW[x]; if (n && PHON['LINK' + n]) { vl.push('LINK' + n); solo = false; continue; } } const l = PHONW[x]; if (!l) continue; if (solo && PHON[vl[vl.length-1] + l]) { vl[vl.length-1] += l; solo = false; } else { vl.push(l); solo = true; } }
-      const vv = vl.filter(x => PHON[x] || LINE_WORDS[x]); if (vv.length) cmd += ' VIA ' + vv.join(' '); }
-    out.push(cmd);
-  } else if ((m = s.match(/ taxi .*?holding point (\S+)/)) || (m = s.match(/ taxi (to )?(\S+)/))) {
-    const hp = PHONW[m[m.length-1]] || (m[m.length-1].length === 1 ? m[m.length-1].toUpperCase() : null);
-    if ((hp && HOLDS[hp]) || (!hp && / runway /.test(s) && RW_ENDS.length > 2)) {
-      let cmd = 'TAXI' + (hp && HOLDS[hp] ? ' ' + hp : ''); const v = s.match(/ via (.+?)( hold| holding| cross| $)/);
-      // two spoken letters make one taxiway where the airport has it (New York: "kilo delta" is KD); "link four" is LINK4
-      // (Geneva, Dublin); "centre", "blue" or
-  // "orange" after a taxiway picks its line (Manchester: "via zulu centre line")
-      if (v) { const vl = []; let solo = false; let lk = false; for (const x of v[1].split(' ')) { if (LINE_WORDS[x.toUpperCase()]) { vl.push(x.toUpperCase()); solo = false; continue; } if (x === 'link') { lk = true; continue; } if (x.length > 2 && !PHONW[x] && PHON[x.toUpperCase()]) { vl.push(x.toUpperCase()); solo = false; continue; } if (lk) { lk = false; const n = /^\d+$/.test(x) ? x : PHONW[x]; if (n && PHON['LINK' + n]) { vl.push('LINK' + n); solo = false; continue; } } const l = PHONW[x]; if (!l) continue; if (solo && PHON[vl[vl.length-1] + l]) { vl[vl.length-1] += l; solo = false; } else { vl.push(l); solo = true; } }
-        const vv = vl.filter(x => PHON[x] || LINE_WORDS[x]); if (vv.length) cmd += ' VIA ' + vv.join(' '); }
-      out.push(cmd);
-    }
-  }
-  if (/ follow (the )?(car|follow me|followme|vehicle) /.test(s)) out.push('FOLLOW');
-  if (/ tow approved /.test(s) || / approved tow /.test(s)) out.push('TOW');
-  if (/ lineup /.test(s)) out.push('LU');
-  if (/ cross runway /.test(s)) { const r = heardRwy(s, / cross runway (\d{1,2})( left| right| center)? /); out.push('CROSS' + (r ? ' ' + r : '')); }
-  if (/ cleared( for)? takeoff /.test(s)) out.push('CTO');
-  // "vacate via bravo 2" / "foxtrot romeo": the exit named after it
-  if ((m = s.match(/ vacate (?:(?:via|at|using|the|by|runway) )*(.*)$/))) { const w = m[1].trim().split(' '); let ex = '', k = 0;
-    while (k < 2 && k < w.length && PHONW[w[k]]) ex += PHONW[w[k++]];
-    if (ex && /^\d{1,2}$/.test(w[k] || '')) ex += w[k];
-    out.push('VAC' + (ex ? ' ' + ex : '')); }
-  if ((m = s.match(/ (contact|monitor) .*?(1\d\d)( decimal | point | )(\d{1,3}) /))) out.push(`HO ${m[2]}.${m[4]}`);
-  else if (/ (contact|monitor) /.test(s)) out.push('HO');
-  if (/ (request|requesting) release /.test(s) || / release /.test(s) && !/ released /.test(s)) out.push('REL');
-  if (/ (squawk )?ident /.test(s)) out.push('IDENT');
-  // passing the delay in a departure stop: "departures are stopped ... expect departure not before ..."
-  if (ac && ac.kind === 'DEP' && / (departures (are )?(stopped|suspended)|expect departure|ground stop|delay) /.test(s) && !/ cleared( for)? takeoff /.test(s)) out.push('DLY');
-  if (/ roger (mayday|pan)/.test(s)) out.push('ROG');
-  if (/ windshear /.test(s)) out.push('WS');
-  return { ac, cmd: out.join(' ') };
-}
-
-// ── push-to-talk ──
+// ── the recogniser ──
+// lang: the accent it listens for. local: on-device recognition (where the browser has it), told the callsigns, fixes and
+// terms in use so that it expects them. Both are chosen in the voice trainer (voicelab.js).
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const VSET = { lang: 'en-GB', local: false };
+try { const v = JSON.parse(localStorage.getItem('cw-voice-set') || '{}'); if (/^en-[A-Z]{2}$/.test(v.lang)) VSET.lang = v.lang; VSET.local = v.local === true; } catch (_) {}
+function vsetSave(){ try { localStorage.setItem('cw-voice-set', JSON.stringify(VSET)); } catch (_) {} }
+const srCanBias = () => !!(SR && window.SpeechRecognitionPhrase && typeof SR.available === 'function' && 'phrases' in SR.prototype && 'processLocally' in SR.prototype);
+// what is likely to be said now, strongest first: the flights here, their fixes, the airport's frequencies and the standard terms
+const SR_TERMS = ['turn left heading', 'turn right heading', 'fly heading', 'climb flight level', 'descend altitude', 'proceed direct', 'cleared ILS approach', 'cleared to land', 'cleared for takeoff', 'line up and wait',
+  'hold position', 'holding point', 'taxi to', 'taxi via', 'cross runway', 'pushback approved', 'startup approved', 'continue approach', 'go around', 'contact tower', 'contact radar', 'decimal', 'niner', 'knots', 'vacate', 'flight level', 'QNH', 'squawk'];
+function srPhrases(){
+  const L = [], add = (p, b) => { p = String(p || '').trim(); if (p && !L.some(x => x[0] === p)) L.push([p, b]); };
+  for (const ac of S.acs.filter(vcWork).slice(0, 40)) add(vcSpoken(ac.cs), 5);
+  for (const ac of S.acs.filter(vcWork).slice(0, 40)) for (const f of (ac.route || []).slice(0, 6)) if (/^[A-Z]{5}$/.test(f)) add(f[0] + f.slice(1).toLowerCase(), 3);
+  for (const c of Object.keys(TEL)) add(TEL[c], 2);
+  for (const t of SR_TERMS) add(t, 2);
+  return L.slice(0, 180);
+}
+function srMake(){
+  const r = new SR(); r.lang = VSET.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 8;
+  if (VSET.local && srCanBias()) { try { r.processLocally = true; r.phrases = srPhrases().map(([p, b]) => new window.SpeechRecognitionPhrase(p, b)); } catch (_) { try { r.processLocally = false; r.phrases = []; } catch (_) {} } }
+  return r;
+}
+// Everything the recogniser offers for the whole transmission, likeliest first: each piece comes with several guesses, and
+// the right one is often not the first. Android sends each longer version as a new piece, which replaces the one before.
+function srGuesses(results){
+  const flat = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(), segs = [];
+  for (const x of Array.from(results)) {
+    const alts = [...new Set(Array.from(x).map(a => String(a.transcript || '').trim()).filter(Boolean))]; if (!alts.length) continue;
+    const p = segs[segs.length - 1]; if (p && (flat(alts[0]) + ' ').startsWith(flat(p[0]) + ' ') && flat(alts[0]) !== flat(p[0])) segs[segs.length - 1] = alts; else segs.push(alts);
+  }
+  let out = [['', 0]];
+  for (const alts of segs) { const next = []; for (const [t, r] of out) alts.forEach((a, i) => next.push([(t + ' ' + a).trim(), r + i])); next.sort((a, b) => a[1] - b[1]); out = next.slice(0, 24); }
+  return segs.length ? out.map(x => x[0]) : [];
+}
+// ── push-to-talk ──
 const ptt = $('tgTalk'), heard = $('heard');
-let rec = null, talking = false, held = false, finalText = '', lastText = '', endTimer = 0;
+let rec = null, talking = false, held = false, guesses = [], endTimer = 0, stopTimer = 0, heardTimer = 0;
+let talkSink = null;   // the voice trainer, while it is open: { live(text), done(guesses) } takes what is said in place of the radio
 // what you are saying appears in the command box as it is recognised
 const cmdBox = $('cmd');
 function liveCmd(t){ if (!cmdBox) return; cmdBox.classList.toggle('listening', !!t); cmdBox.value = t || ''; }
-function setHeard(t, cls){ if (!heard) return; heard.textContent = t; heard.className = 'heard' + (cls ? ' ' + cls : ''); heard.hidden = !t; }
+function setHeard(t, cls){ clearTimeout(heardTimer); if (!heard) return; heard.textContent = t; heard.className = 'heard' + (cls ? ' ' + cls : ''); heard.hidden = !t; }
+function showTalk(t){ if (talkSink) { talkSink.live(t); return; } setHeard(t); liveCmd(t); }
 function micBlocked(msg){
+  if (talkSink) talkSink.live(msg);
   sys(msg); ptt.disabled = true; ptt.title = msg; ptt.classList.remove('on');
 }
-// push-to-talk: listening lasts exactly as long as the button (or T) is held. Letting go always ends it and sends what
-// was heard, even if the recogniser is slow to stop (phones), was still starting, or the mic prompt swallowed the release
+// push-to-talk: listening lasts as long as the button (or T) is held, and a quarter of a second more so the last word isn't
+// cut. Letting go always ends it and sends what was heard, even if the recogniser is slow to stop (phones), was still
+// starting, or the mic prompt swallowed the release
 function finishTalk(r){
   if (r !== rec || !talking) return;
-  talking = false; clearTimeout(endTimer); ptt.classList.remove('on');
+  talking = false; clearTimeout(endTimer); clearTimeout(stopTimer); stopTimer = 0; ptt.classList.remove('on');
   rec = null; try { r.abort(); } catch(_) {}
-  handleHeard((finalText || lastText).trim());
+  if (talkSink) { liveCmd(''); talkSink.done(guesses); } else handleHeard(guesses);
 }
 function startTalk(){
   held = true;
+  if (talking && stopTimer) { clearTimeout(stopTimer); stopTimer = 0; ptt.classList.add('on'); return; }   // pressed again at once: the same transmission
   if (!SR || talking || ptt.disabled) return;
   try { speechSynthesis.cancel(); } catch(_) {}
-  const r = rec = new SR(); r.lang = 'en-GB'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
-  finalText = ''; lastText = ''; talking = true; ptt.classList.add('on'); setHeard('Listening…'); liveCmd('Listening…'); S.voiceAt = Date.now();
-  r.onstart = () => { if (!held) stopTalk(); };   // let go before the microphone opened
-  r.onresult = e => {
-    if (r !== rec) return;
-    let interim = ''; finalText = '';
-    for (const x of e.results) { if (x.isFinal) finalText += x[0].transcript + ' '; else interim += x[0].transcript; }
-    lastText = (finalText + interim).trim();
-    if (held) { setHeard(lastText || 'Listening…'); liveCmd(lastText || 'Listening…'); }
-  };
+  const r = rec = srMake();
+  guesses = []; talking = true; ptt.classList.add('on'); showTalk('Opening the microphone…'); S.voiceAt = Date.now();
+  // words said before the microphone is open are lost, so "Listening" waits for it
+  const open = () => { if (r === rec && held && !guesses.length) showTalk('Listening…'); };
+  r.onstart = () => { if (!held) { stopTalk(); return; } setTimeout(open, 250); };   // (some browsers never say the audio has started)
+  r.onaudiostart = open;
+  r.onresult = e => { if (r !== rec) return; guesses = srGuesses(e.results); if (held) showTalk(guesses[0] || 'Listening…'); };
   r.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { talking = false; rec = null; clearTimeout(endTimer); liveCmd(''); setHeard(''); micBlocked('The microphone is blocked here. Spoken commands work when the simulator is opened in its own browser tab with microphone access; typed commands and pilot voices still work.'); }
+    if (r !== rec) return;
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { talking = false; rec = null; clearTimeout(endTimer); clearTimeout(stopTimer); stopTimer = 0; liveCmd(''); setHeard(''); micBlocked('The microphone is blocked here. Spoken commands work when the simulator is opened in its own browser tab with microphone access; typed commands and pilot voices still work.'); }
+    else if (VSET.local && (e.error === 'phrases-not-supported' || e.error === 'language-not-supported')) { VSET.local = false; vsetSave(); sys('On-device speech recognition isn’t available for this accent here, so it is off again. Say that once more.', true); }
     else if (e.error !== 'no-speech' && e.error !== 'aborted') sys(`Speech recognition: ${e.error}.`);
   };
   r.onend = () => finishTalk(r);
-  try { r.start(); } catch(e) { talking = false; rec = null; ptt.classList.remove('on'); liveCmd(''); setHeard(''); }
+  try { r.start(); } catch(e) { talking = false; rec = null; ptt.classList.remove('on'); liveCmd(''); setHeard(''); if (talkSink) talkSink.done([]); }
 }
 function stopTalk(){
   held = false;
-  if (!rec || !talking) return;
+  if (!rec || !talking || stopTimer) return;
   const r = rec; ptt.classList.remove('on'); liveCmd('');   // letting go empties the command box, whatever was heard
-  try { r.stop(); } catch(_) {}
+  stopTimer = setTimeout(() => { try { r.stop(); } catch(_) {} }, 250);
   // the last words arrive just after stop(); if the recogniser hasn't ended by then, end it ourselves
-  clearTimeout(endTimer); endTimer = setTimeout(() => finishTalk(r), 1200);
+  clearTimeout(endTimer); endTimer = setTimeout(() => finishTalk(r), 1700);
 }
-function handleHeard(text){
-  liveCmd('');
-  if (!text) { setHeard(''); return; }
+// Speedbird 492 for BAW492: how a callsign is written when it is to be read aloud
+function vcSpoken(cs){ const p = vcSplitCs(cs), n = p.tel && (TEL[p.tel] || VC_TELX[p.tel]); return n ? n + ' ' + p.suf : cs; }
+// what is wrong with a transmission that can't be sent, in words for the player, or '' if it can
+function vcWhy(r){
+  const ids = L => L.map(vcSpoken).join(' or ');
+  if (r.why === 'callsign') return 'no flight here with that callsign: say it again';
+  if (r.why === 'clash') return `which one, ${ids(r.near || [])}? Say the full callsign`;
+  if (r.why === 'runway') return r.clash ? `runway “${r.clash[0]}” isn’t the one it can have${r.clash[1] ? ` (${r.clash[1]})` : ''}: say it again` : 'the runway wasn’t clear: say it again';
+  return '';
+}
+// what was heard, as one or more transmissions ("… break break …" between them)
+function handleHeard(list){
+  liveCmd(''); list = [].concat(list || []).map(x => String(x).trim()).filter(Boolean);
+  if (!list.length) { setHeard(''); return; }
   S.voiceAt = Date.now();
-  const { ac, cmd } = phraseToCmd(text);
-  const target = ac || S.sel;
+  const cut = t => t.split(/\bbreak[, ]+break\b[, .]*/i).map(x => x.trim()).filter(Boolean), n = cut(list[0]).length;
+  if (n < 2) { heardOne(list); return; }
+  const parts = list.map(cut).filter(p => p.length === n); for (let i = 0; i < n; i++) heardOne([...new Set(parts.map(p => p[i]))]);
+}
+function heardOne(list){
+  const r = phraseToCmd(list), text = r.text || list[0], cmd = r.cmd;
+  const bad = (msg, long) => { setHeard(`“${text}” · ${msg}`, 'bad'); log('sys', long || `Heard “${text}”: ${msg}.`); heardTimer = setTimeout(() => setHeard(''), 9000); };
+  if (r.why === 'disregarded') { setHeard(`“${text}” · disregarded`); heardTimer = setTimeout(() => setHeard(''), 4000); return; }
   // no instruction for a flight in it: a landline phrase ("approve", "declare LVP", "split ground"), said on the radio button
-  if (!cmd && typeof llMatch === 'function') { const r = llMatch(text); if (r && r.did) { llFeedback(`☎ “${text}” → ${r.did}`, 'ok'); log('sys', `Landline: “${text}” → ${r.did}.`); return; } if (r && r.why) { llFeedback(`☎ “${text}” · ${r.why}`, 'bad'); return; } }
-  if (!cmd) { setHeard(`“${text}” · not understood`, 'bad'); log('sys', `Heard “${text}” but found no instruction in it. Say again using standard phraseology.`); return; }
-  if (!target) { setHeard(`“${text}” · no callsign`, 'bad'); sys('Start with the callsign, or select a flight first.'); return; }
-  setHeard(`“${text}” → ${target.cs} ${cmd}`, 'ok');
-  S.fromVoice = true; try { command(`${target.cs} ${cmd}`); } finally { S.fromVoice = false; }
-  setTimeout(() => setHeard(''), 6000);
+  if (!cmd && typeof llMatch === 'function') for (const t of new Set([list[0], text])) { const l = llMatch(t); if (l && l.did) { llFeedback(`☎ “${t}” → ${l.did}`, 'ok'); log('sys', `Landline: “${t}” → ${l.did}.`); return; } if (l && l.why) { llFeedback(`☎ “${t}” · ${l.why}`, 'bad'); return; } }
+  // never sent to another flight: only words with no callsign at all go to the selected one
+  const why = vcWhy(r); if (why) { bad(why); return; }
+  const target = r.ac ? r.ac.cs : r.id || (S.sel && S.sel.cs), missed = (r.miss || []).length ? `say again ${r.miss.join(' and ')}` : '';
+  if (!cmd) { bad(missed || 'not understood', missed ? '' : `Heard “${text}” but found no instruction in it. Say again using standard phraseology.`); return; }
+  if (!target) { bad('no callsign', 'Start with the callsign, or select a flight first.'); return; }
+  setHeard(`“${text}” → ${target} ${cmd}${missed ? ` · ${missed}` : ''}`, missed ? 'bad' : 'ok');
+  S.fromVoice = true; try { command(`${target} ${cmd}`); } finally { S.fromVoice = false; }
+  if (missed) log('sys', `Part of that wasn’t understood: ${missed}.`); else vcLearn(r.cs);
+  heardTimer = setTimeout(() => setHeard(''), missed ? 9000 : 6000);
 }
 if (!SR) { ptt.disabled = true; ptt.title = 'This browser has no speech recognition. Chrome, Edge and Safari support spoken commands.'; }
 // a long press on a phone must not select text, open the callout menu or scroll: the finger stays on the button until lifted
@@ -294,7 +215,6 @@ ptt.addEventListener('selectstart', e => e.preventDefault());
 // hold T to talk (when not typing)
 document.addEventListener('keydown', e => { if (document.body.dataset.route !== 'sim' || e.repeat) return; if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 't' || e.key === 'T') { e.preventDefault(); startTalk(); } });
 document.addEventListener('keyup', e => { if (e.key === 't' || e.key === 'T') stopTalk(); });
-window.__phrase = phraseToCmd;
 
 // ═════════════════════════ live METAR ═════════════════════════
 // Pulls the current LXGB report from the NOAA Aviation Weather Center when the page is allowed to reach it, then refreshes
