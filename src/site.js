@@ -115,8 +115,6 @@ const AIRPORTS_NET = [
   { icao:'EGLC', ll:[51.505, 0.055], iata:'LCY', name:'London City', ctry:'United Kingdom', region:'UK & Ireland', rwys:['09/27'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'A 5.5° glidepath past the Canary Wharf towers, RNAV-only SIDs under the London TMA, and a short runway between two docks.' },
   { icao:'LOWI', ll:[47.26, 11.344], iata:'INN', name:'Innsbruck', ctry:'Austria', region:'Europe', rwys:['08/26'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'An Alpine valley: the offset LOC/DME East, circling to 08, RNP AR approaches, arrivals and departures head-on, and föhn off the Brenner.' },
   { icao:'KJFK', ll:[40.640, -73.779], iata:'JFK', name:'New York JFK', ctry:'United States', region:'North America', rwys:['04L/22R','04R/22L','13L/31R','13R/31L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Four runways in two parallel pairs on Jamaica Bay, arrivals crossing the departure runway, the Kennedy Five and FAA phraseology.' },
-  { icao:'LFMN', ll:[43.658, 7.216], iata:'NCE', name:'Nice Côte d’Azur', ctry:'France', region:'Europe', rwys:['04L/22R','04R/22L'], status:'dev', pos:['APP','TWR','GND'], diff:3, blurb:'Parallel runways on reclaimed land, approaches along the coast, and the Alps close to the north.' },
-  { icao:'LEMG', ll:[36.675, -4.499], iata:'AGP', name:'Málaga', ctry:'Spain', region:'Europe', rwys:['13/31','12/30'], status:'plan', pos:['APP','TWR','GND'], diff:3, blurb:'Gibraltar’s busy neighbour: summer peaks, two runways and the Costa del Sol sea breeze.' },
   { icao:'EGLL', ll:[51.47, -0.454], iata:'LHR', name:'London Heathrow', ctry:'United Kingdom', region:'UK & Ireland', rwys:['09L/27R','09R/27L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'The busiest two-runway airport in Europe. Four holding stacks, segregated mode with the 15:00 runway alternation, five terminals and a heavy wake mix, with Terminal 4 arrivals crossing the departure runway.' },
   { icao:'EGAA', ll:[54.658, -6.216], iata:'BFS', name:'Belfast', ctry:'United Kingdom', region:'UK & Ireland', rwys:['07/25','17/35','04/22'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'Belfast International and Belfast City together: two airfields 14 miles apart under one approach, three runways, no SIDs or STARs but radar vectors over Belfast Lough, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
   { icao:'EIDW', ll:[53.421, -6.270], iata:'DUB', name:'Dublin', ctry:'Ireland', region:'UK & Ireland', rwys:['10R/28L','10L/28R','16/34'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Three runways: the south runway and the new North Runway 1.6 km apart, the crossing 16/34, point merge arcs over the Irish Sea, separate RNAV SIDs for jets and turboprops, four piers and a full day of real Ryanair and Aer Lingus traffic.' },
@@ -134,10 +132,6 @@ const AIRPORTS_NET = [
   { icao:'EGKK', ll:[51.148, -0.19], iata:'LGW', name:'London Gatwick', ctry:'United Kingdom', region:'UK & Ireland', rwys:['08R/26L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'The world’s busiest single runway, in mixed mode: fit every departure into the gaps between arrivals from the TIMBA and WILLO holds. The old 08L/26R is now a taxiway.' },
   { icao:'LEMD', ll:[40.472, -3.561], iata:'MAD', name:'Madrid-Barajas', ctry:'Spain', region:'Europe', rwys:['14L/32R','14R/32L','18L/36R','18R/36L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Four runways at once: parallel ILS approaches to 32L and 32R, departures off 36L and 36R, a north and a south flow, and arrivals crossing 18R/36L between Terminals 4 and 4S.' },
   { icao:'EGCC', ll:[53.354, -2.275], iata:'MAN', name:'Manchester', ctry:'United Kingdom', region:'UK & Ireland', rwys:['05L/23R','05R/23L'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'Two parallel runways in segregated mode: land on one, depart from the other across it. Arrivals from the ROSUN, MIRSI and DAYNE holds, SIDs that stop at 5,000 ft, the Pennines to the east.' },
-  { icao:'TNCM', ll:[18.041, -63.109], iata:'SXM', name:'Princess Juliana', ctry:'Sint Maarten', region:'Caribbean', rwys:['10/28'], status:'plan', pos:['APP','TWR'], diff:3, blurb:'Low arrivals over Maho Beach, Caribbean squalls and a single runway between the sea and the lagoon.' },
-  { icao:'VQPR', ll:[27.403, 89.425], iata:'PBH', name:'Paro', ctry:'Bhutan', region:'Asia', rwys:['15/33'], status:'plan', pos:['TWR'], diff:5, blurb:'A visual approach through a Himalayan valley, with daylight-only operations.' },
-  { icao:'KSAN', ll:[32.734, -117.19], iata:'SAN', name:'San Diego', ctry:'United States', region:'North America', rwys:['09/27'], status:'plan', pos:['APP','TWR','GND'], diff:3, blurb:'A busy single runway, with downtown buildings under the approach to 27.' },
-  { icao:'LGSK', ll:[39.177, 23.504], iata:'JSI', name:'Skiathos', ctry:'Greece', region:'Europe', rwys:['02/20'], status:'plan', pos:['TWR'], diff:3, blurb:'A short island runway that ends at the sea, with summer charter waves.' }
 ];
 const STATUS_TXT = { live: 'Open now', dev: 'In development', plan: 'Planned' };
 // runway diagram drawn from the designators: heading = number × 10, parallels offset left/right
@@ -175,20 +169,19 @@ function apCard(ap){
     <div class="ft">${ap.pos.map(p => `<span class="pos">${p}</span>`).join('')}<span>RWY ${ap.rwys.join(' · ')}</span><span class="diff" title="Difficulty ${ap.diff} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= ap.diff ? 'on' : ''}"></i>`).join('')}</span></div></div>
   </${tag}>`;
 }
-const apf = { region: 'All', q: '', live: false, view: 'list' };
+const apf = { region: 'All', q: '', view: 'list' };
 function renderAirports(){
   $('apFeatured').innerHTML = AIRPORTS_NET.slice(0, 8).map(apCard).join('');
   const regions = ['All', ...new Set(AIRPORTS_NET.map(a => a.region))];
   $('apRegions').innerHTML = regions.map(r => `<button type="button" class="${r === apf.region ? 'on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
   $('apRegions').querySelectorAll('button').forEach(b => b.onclick = () => { apf.region = b.dataset.r; renderAirports(); if (apf.view === 'map') wmFit(); });
   const q = apf.q.trim().toLowerCase();
-  const list = AIRPORTS_NET.filter(a => (apf.region === 'All' || a.region === apf.region) && (!apf.live || a.status === 'live') && (!q || [a.icao, a.iata, a.name, a.ctry].join(' ').toLowerCase().includes(q)));
+  const list = AIRPORTS_NET.filter(a => (apf.region === 'All' || a.region === apf.region) && (!q || [a.icao, a.iata, a.name, a.ctry].join(' ').toLowerCase().includes(q)));
   $('apGrid').innerHTML = list.map(apCard).join(''); $('apEmpty').hidden = list.length > 0;
   WM.list = list; if (apf.view === 'map') wmRender();
   if ($('statAirports')) { $('statAirports').textContent = AIRPORTS_NET.length; $('statLive').textContent = AIRPORTS_NET.filter(a => a.status === 'live').length; }
 }
 $('apSearch').addEventListener('input', e => { apf.q = e.target.value; renderAirports(); });
-$('apLiveOnly').addEventListener('change', e => { apf.live = e.target.checked; renderAirports(); });
 
 // ── airports: world map view ──
 // A flat Web Mercator world (OpenStreetMap tiles) with a pin per airport, coloured by status. Pins close together
@@ -379,7 +372,6 @@ $('apMap').addEventListener('wheel', e => {
   box.addEventListener('dblclick', e => { if (e.target.closest('button, .wm-pop')) return; const r = box.getBoundingClientRect(); wmZoomAt(1, e.clientX - r.left, e.clientY - r.top); });
 }
 window.addEventListener('resize', () => { if (apf.view === 'map' && curRoute === 'airports') wmRender(); });
-$('apMapKey').innerHTML = ['live', 'dev', 'plan'].map(s => `<span><i style="background:${WM_COL[s]}"></i>${STATUS_TXT[s]}</span>`).join('');
 
 // ── overview: animated hero scope ──
 const hero = { cv: $('heroScope'), base: null, map: null, ang: 0, blips: [], trail: [] };

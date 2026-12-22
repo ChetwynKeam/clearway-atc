@@ -495,8 +495,6 @@ a.ap:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); transform
 .chips button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
 .chips button:hover { border-color: var(--faint); }
 .chips button.on { color: #fff; background: var(--brand); border-color: var(--brand); }
-.tog { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 14.5px; }
-.tog input { accent-color: var(--accent); width: 16px; height: 16px; }
 .viewsw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-left: auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel-2); }
 .viewsw button { position: relative; z-index: 1; min-width: 68px; padding: 6px 14px; border: 0; background: none; border-radius: 999px; font: 600 14px var(--font-body); color: var(--dim); cursor: pointer; transition: color .2s; }
 .viewsw button[aria-checked="true"] { color: #fff; }
@@ -531,12 +529,9 @@ a.ap:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); transform
 .wm-zoom button:first-child { border-top: 0; }
 .wm-zoom button:hover { background: var(--panel-2); }
 .wm-zoom svg { width: 16px; height: 16px; }
-.wm-key { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 14px; flex-wrap: wrap; padding: 7px 12px; border-radius: 8px; background: rgba(255,255,255,.94); box-shadow: var(--shadow-1); font-size: 13px; font-weight: 500; color: var(--ink-2); }
-.wm-key span { display: inline-flex; align-items: center; gap: 6px; }
-.wm-key i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(12,27,46,.2); }
 .wm-credit { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: rgba(255,255,255,.8); font-size: 11px; color: var(--ink-2); border-top-left-radius: 6px; }
 .wm-credit a { color: inherit; }
-@media (max-width: 680px) { .viewsw { margin-left: 0; } .wm-key { right: 12px; bottom: 26px; gap: 10px; font-size: 12px; } .wmap { height: 62vh; } }
+@media (max-width: 680px) { .viewsw { margin-left: 0; } .wmap { height: 62vh; } }
 .empty { color: var(--dim); }
 
 /* airport page */
