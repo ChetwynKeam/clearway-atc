@@ -75,9 +75,27 @@ const HARDSTANDS = [];
 const CARGO_STANDS = [];
 for (const [term, list] of [['R', HARDSTANDS], ['C', CARGO_STANDS]]) for (const [id, e, n, node] of list) if (GN[node]) { const p = EN(e, n); STANDS.push({ id, term, p, m: mOf(p), off: offOf(p), node, area: 'remote', occ: null, noLead: term === 'C' }); }
 STANDS.forEach(s => { s.lp = GN[s.node].p; s.hdg = brg(...s.lp, ...s.p); });
+// stands whose mapped line curves off the lane (the south ramp, D41, 6): the aircraft follows it in, at its own heading;
+// the south ramp's run straight on to the lane ahead (out), so they taxi out forwards with no push back
+const CURVED = [];
+for (const [id, , , , hd, paint] of G.gates) {
+  const s = STANDS.find(x => x.id === id);
+  if (!s || !paint || paint.length < 3 || Math.abs(angDiff(s.hdg, hd)) <= 15) continue;
+  s.hdg = hd; CURVED.push([s, paint.map(([e, n]) => EN(e, n))]);
+  if (G.out[id]) { const [node, [e, n]] = G.out[id]; s.out = { node, pts: [s.p, EN(e, n)] }; }
+}
 // the OpenStreetMap parking positions mark where the nose stops; a stand's point is the aircraft's middle (core), and none
 // may leave an aircraft across a taxilane
 standsNoseToMiddle(); standsClearLanes();
+// (the curved lines end wherever the stand now is: points of the line past its stop point are dropped)
+for (const [s, L] of CURVED) {
+  let cut = dist(...s.p, ...L[L.length - 1]), i = L.length - 1;
+  while (i > 1 && dist(...L[i], ...L[i - 1]) <= cut) { cut -= dist(...L[i], ...L[i - 1]); i--; }
+  s.line = [...L.slice(0, i), s.p]; s.line[0] = s.lp; s.inPts = s.line.slice(1, -1); s.dash = null;
+  if (s.out) s.out.pts[0] = s.p;
+}
+// pushing back off a curved line without a way out ahead: back along the line, then along the lane
+function pushPath(ac, face){ const st = ac.stand, back = (st.inPts || []).slice().reverse(); return [...back, st.lp, add(st.lp, laneDir(st, face), 40*M2NM)]; }
 // shared graph repairs (core): lanes that stop just short of each other joined, junction fillets the paint has but the
 // centreline lacks, corner links past kinks, and slightly-too-sharp corners chamfered
 joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
@@ -206,7 +224,7 @@ function drawKatl(){
       cx.setLineDash([]);
     }
     // gate lead-in lines and numbers
-    groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP([s.lp, s.p], false); cx.stroke(); } });
+    groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); } });
     cx.save(); if (IMG) clipOut(G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n))))); drawStandDetail(null, null, mpx, false); cx.restore();   // stand paint stops at the terminal walls
     drawGroundSigns();
     if (HS1) { const [X, Y] = P2(HS1); cx.strokeStyle = rgba('hot', .85); cx.lineWidth = 1.2; cx.beginPath(); cx.arc(X, Y, 60*mpx + 6, 0, 7); cx.stroke(); cx.fillStyle = rgba('hot', .95); cx.font = `600 11px ${FONT_L}`; cx.fillText('HS 1', X + 60*mpx + 8, Y + 4); }

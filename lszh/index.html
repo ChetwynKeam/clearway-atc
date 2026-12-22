@@ -4648,7 +4648,7 @@ function standsClearLanes(){
     const clr = c => { const [nz, tl, wl, wr] = body(c, u); let m = Infinity; for (const e of lanes) { const a = GN[e.a].p, b = GN[e.b].p; m = Math.min(m, segSegM(nz, tl, a, b), segSegM(wl, wr, a, b)); } return m; };
     if (clr(t.p) >= 12) continue;
     const r0 = dist(...t.lp, ...t.p)*1852; let best = null;
-    for (let r = 22; r <= 95; r++) { const c = add(t.lp, u, r/1852), k = clr(c), sc = k >= 14 ? 1000 - Math.abs(r - r0) : k; if (!best || sc > best.sc) best = { sc, c }; }
+    for (let r = 22; r <= 95; r++) { const c = add(t.p, u, (r - r0)/1852), k = clr(c), sc = k >= 14 ? 1000 - Math.abs(r - r0) : k; if (!best || sc > best.sc) best = { sc, c }; }
     t.p = best.c; if (typeof mOf === 'function') { t.m = mOf(t.p); t.off = offOf(t.p); } n++;
   }
   return n;
