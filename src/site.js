@@ -38,6 +38,11 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
 // the airport's own screenshots (the site's shots folder, beside the main page) for the loading screen's background
 function apShots(ic){ try { const base = new URL(SITE[SITE_HOST], location.href), k = ic.toLowerCase(); return ['vibe-1', 'vibe-2', 'vibe-3'].map(x => new URL('shots/' + k + '-' + x + '.jpg', base).href); } catch (_) { return []; } }
 function goAirport(url, ic){ const ap = AIRPORTS_NET.find(a => a.icao === ic); if (window.cwNav && ap) cwNav(url, ap.name, ap.icao, apShots(ic)); else location.href = url; }
+// a link to another airport is under the pointer or finger: fetch its opening picture, so the loading screen has it at once
+['pointerover', 'pointerdown'].forEach(t => document.addEventListener(t, e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.cwPeek) return;
+  try { const u = new URL(a.href, location.href), ic = u.origin === location.origin && u.pathname !== location.pathname && Object.keys(SITE).find(k => new URL(SITE[k], location.href).pathname === u.pathname); if (ic) cwPeek(ic, apShots(ic)); } catch (_) {}
+}, { passive: true }));
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   let u; try { u = new URL(a.href, location.href); } catch (_) { return; }

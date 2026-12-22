@@ -153,7 +153,7 @@ def page(icao, A):
 <meta name="description" content="{A['desc']}">
 {seo(icao, A)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <style>
 {r('styles.css')}
 </style>

@@ -5,7 +5,7 @@
 CLIPS holds one folder per airport (CLIPS/egll/, CLIPS/kjfk/ ...). Each clip's file name is the caption shown on screen, with an
 optional number for the order and an optional @seconds for where in the clip to start: "1 Tower Bridge.mp4", "2 The Shard @12.mp4".
 Three to eight clips make a good film. They share the 30 seconds equally, cut to fill 1280x720, with no sound. Writes
-loading/<icao>.mp4 (H.264, plays on every phone and browser). Then run build.py. Needs ffmpeg."""
+loading/<icao>.mp4 (H.264, plays on every phone and browser) and its first frame, loading/<icao>.jpg. Then run build.py. Needs ffmpeg."""
 import argparse, json, pathlib, re, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SECS, FPS = 30, 30
@@ -34,8 +34,9 @@ def film(folder, by, licence):
             shots.append(dict(at=round(edges[i]/FPS, 2), place=m[1].strip(), by=by, licence=licence))
         lst = pathlib.Path(tmp)/'list.txt'; lst.write_text(''.join(f"file '{p}'\n" for p in parts))
         out = ROOT/'loading'/f'{icao.lower()}.mp4'; out.parent.mkdir(exist_ok=True)
-        run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-an', '-map_metadata', -1, '-vf', f'fade=in:0:12,fade=out:{total-12}:12',
+        run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-an', '-map_metadata', -1,
             '-c:v', 'libx264', '-profile:v', 'high', '-crf', 26, '-maxrate', '2000k', '-bufsize', '4000k', '-preset', 'slow', '-g', 60, '-movflags', '+faststart', out)
+    run('ffmpeg', '-v', 'error', '-y', '-i', out, '-frames:v', 1, '-q:v', 4, out.with_suffix('.jpg'))   # the first frame: the loading screen's opening picture
     js = ROOT/'src'/'loading.json'; d = json.loads(js.read_text()); d[icao] = shots
     js.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=1) + '\n')
     print(icao, len(clips), 'shots', f'{length(out):.2f} s', f'{out.stat().st_size/1e6:.1f} MB')
