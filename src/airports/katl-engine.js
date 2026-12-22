@@ -111,6 +111,21 @@ const PHON = {};
 for (const e of GE) if (e.tw && e.tw !== 'APRON' && !PHON[e.tw]) PHON[e.tw] = twyWords(e.tw);
 for (const k of Object.keys(HOLDS)) PHON[k] = twyWords(k);
 PHON.APRON = 'the ramp';
+// stop points along the taxiways, named as Heathrow's are: [name, taxiway, position] (ours, not charted): "TAXI PEACH"
+// stops an aircraft there until it is taxied on
+const IHP_ADDED = [
+  ['PEACH', 'W', [-1.07968, -0.19027]], ['PECAN', 'W', [-1.04552, -0.01824]], ['MAPLE', 'M', [-0.78121, -0.0513]], ['CEDAR', 'N', [-0.77052, -0.18355]],
+  ['BIRCH', 'SG', [-0.76755, -0.90592]], ['ASPEN', 'V', [-0.7196, 0.54497]], ['HOLLY', 'V', [-0.62408, 0.67088]], ['ROBIN', 'N', [-0.60297, -0.18354]],
+  ['FINCH', 'B', [-0.47154, 0.7066]], ['RAVEN', 'L', [-0.45, -0.00182]], ['HERON', 'R', [-0.39087, -0.35631]], ['EAGLE', 'SG', [-0.38645, -0.87296]],
+  ['BISON', 'M', [-0.35, -0.05126]], ['OTTER', 'E', [-0.3, 0.52532]], ['BEAVER', 'SC', [-0.29593, -0.76215]], ['COUGAR', 'SJ', [-0.25219, -0.43234]],
+  ['PANDA', 'SJ', [-0.25213, -0.59217]], ['TIGER', 'A3', [-0.2355, 0.9411]], ['ZEBRA', 'SG', [-0.2148, -0.87289]], ['RHINO', 'B', [-0.2, 0.67376]],
+  ['LEMUR', 'N6', [-0.10398, -0.21772]], ['KOALA', 'L', [-0.1, -0.00184]], ['MOOSE', 'E', [-0.05, 0.52538]], ['HIPPO', 'R6', [0.02673, -0.45659]],
+  ['SHARK', 'N', [0.05, -0.18326]], ['SQUID', 'SG', [0.12967, -0.89617]], ['CORAL', 'B', [0.14471, 0.67385]], ['PEARL', 'E', [0.17511, 0.52547]],
+  ['AMBER', 'A', [0.1757, 0.83877]], ['TOPAZ', '6E', [0.19433, 0.12549]], ['OPAL', 'L', [0.204, -0.0071]], ['RUBY', 'N10', [0.20925, -0.21251]],
+  ['ONYX', 'F', [0.24364, 0.48153]], ['JADE', 'R12', [0.27963, -0.43278]], ['COMET', 'D', [0.28254, 0.23272]], ['PLUMB', 'F', [0.30885, 0.50297]],
+  ['MANGO', 'A', [0.31822, 0.83882]], ['LEMON', 'L', [0.34525, -0.00702]], ['MELON', 'B7', [0.43698, 0.68167]], ['OLIVE', 'L', [0.67997, -0.00701]],
+  ['BASIL', 'E', [0.71571, 0.52568]], ['CLOVE', 'A', [0.79206, 0.87178]], ['THYME', 'L', [1.00081, -0.00691]], ['FLINT', 'B', [1.07835, 0.70702]]].map(([id, tw, at]) => ({ id, tw, at }));
+for (const h of IHP_ADDED) PHON[h.id] = h.id[0] + h.id.slice(1).toLowerCase();
 
 // departure entries: the holding points at the departure end of a runway, nearest first from where the aircraft is
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
@@ -396,6 +411,7 @@ const APT = {
   runways: RWY_LIST, inHg: true, rwyHalfWidth: 23,
   // Atlanta flies simultaneous approaches and departures off its five parallel runways, separated by procedure
   sepOk: (a, b, d) => parallelOps(a, b),
+  ihps: IHP_ADDED,
   depRwyOf, landRwyOf, arrRoute: o => landRwyOf(o), activeRwys: () => [...landRwys(), ...depRwysOf()], depRwys: () => depRwysOf(),
   exitRouteOf: ac => exitRoute(ac.gate, ac.depRwy || depRw(ac)),
   xing: false, drawnTown: false, ta: KATL.TA, initClimb: 5000, gaAlt: 3000, appAlt: 3000, handoffNM: 18, climbFL: 190, divertAlt: 9000,
@@ -498,7 +514,7 @@ const APT = {
     vacated: ac => `${KATL.UNITS.gnd.name}, clear of ${rwyName(ac.rwyId)} at ${PHON[ac.exit] || ac.exit.replace(/~\d+$/, "")}${ac.stand ? ', for gate ' + ac.stand.id : ''}`,
     taxiHold: (ac, h, vw) => { const via = vw.length ? 'via ' + vw.map(t => PHON[t] || t).join(', ') + ', ' : '', r = h.rwy ? rwyName(HOLDS[h.id].on) : null, at = PHON[HOLDS[h.id] ? HOLDS[h.id].ref : h.id] || h.id;
       return r ? [`taxi ${via}hold short of runway ${r} at ${at}`, `${via}hold short runway ${r} at ${at}`] : [`taxi ${via}hold at ${at}`, `${via}hold at ${at}`]; },
-    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${h.id}`,
+    atHoldPt: (ac, h) => h.rwy ? `holding short of runway ${rwyName(HOLDS[h.id].on)} at ${PHON[HOLDS[h.id].ref] || HOLDS[h.id].ref}` : `holding at ${PHON[h.id] || h.id}`,
     taxiIn: (ac, st, vw) => { const k = xingAhead(ac), hs = k >= 0 ? `, hold short runway ${rwyName(ac.path.pts[k].hs)}` : '', via = vw.length ? ' via ' + vw.map(t => PHON[t] || t).join(', ') : '';
       return [`taxi to gate ${st.id}${via}${hs}`, `gate ${st.id}${via}${hs}`]; }
   },
