@@ -291,10 +291,16 @@ const PHON = {};
 for (const e of GE) if (e.tw && e.tw !== 'APRON' && !PHON[e.tw]) PHON[e.tw] = twyWords(e.tw);
 for (const k of Object.keys(HOLDS)) PHON[k] = twyWords(k);
 const IHP_LIST = (G.ihps || []).filter(([id, node]) => GN[node]).map(([id, node]) => ({ id, node, ph: twyWords(id), alias: [] }));
-// intermediate holding points along the taxiways: [name, taxiway, position], short of the busy junctions (ours, not charted):
-// "TAXI K2-1" stops an aircraft there until it is taxied on
-for (const [id, tw, at] of [['E1-1', 'E1', [-0.10275, -0.68483]], ['E4-1', 'E4', [-0.10321, 0.14239]], ['K2-1', 'K2', [-0.52798, 0.21256]], ['K2-2', 'K2', [-0.16508, 0.21296]], ['K3-1', 'K3', [-0.72, 0.21245]], ['N11-1', 'N11', [-0.64136, 0.40342]], ['N3-1', 'N3', [0.12, 0.40346]], ['S2-1', 'S2', [-0.17582, -0.60549]], ['S3-1', 'S3', [-0.55, -0.50457]]])
-  IHP_LIST.push({ id, tw, at, ph: twyWords(id.split('-')[0]) + ' point ' + id.split('-')[1], alias: [] });
+// stop points along the taxiways, named as Heathrow's are: [name, taxiway, position] (ours, not charted): "TAXI PUFFIN"
+// stops an aircraft there until it is taxied on
+for (const [id, tw, at] of [
+  ['PUFFIN', 'H1', [-1.33631, -0.31846]], ['SKUA', 'S4', [-1.29454, -0.10853]], ['FULMAR', 'K4', [-1.2942, 0.11096]], ['PLOVER', 'G2', [-1.14524, -0.49571]],
+  ['RAVEN', 'B1', [-0.94815, 0.10822]], ['GEYSIR', 'D1', [-0.88483, -0.46351]], ['LAVA', 'K3', [-0.72, 0.21245]], ['BASALT', 'N11', [-0.64136, 0.40342]],
+  ['GLACIR', 'S3', [-0.55, -0.50457]], ['FJORD', 'K2', [-0.52798, 0.21256]], ['SAGA', 'N4', [-0.32214, 0.40353]], ['TROLL', 'S2', [-0.17582, -0.60549]],
+  ['AURORA', 'K2', [-0.16508, 0.21296]], ['VIKING', 'M', [-0.15111, -0.09768]], ['ORCA', 'E1', [-0.10407, -1.00988]], ['COD', 'E2', [-0.1036, -0.27403]],
+  ['HERRING', 'E4', [-0.10321, 0.14239]], ['MOSS', 'E1', [-0.10275, -0.68483]], ['LUPIN', 'N3', [0.12, 0.40346]], ['BIRKI', 'S1', [0.12812, -0.70476]],
+  ['HRAUN', 'N2', [0.32909, 0.13234]], ['FOSS', 'N1', [0.39262, -0.16094]]])
+  IHP_LIST.push({ id, tw, at, ph: id[0] + id.slice(1).toLowerCase(), alias: [] });
 for (const h of IHP_LIST) PHON[h.id] = h.ph;
 for (const [k, [ref, w]] of Object.entries(G.hside || {})) { PHON[k] = twyWords(ref) + (w ? ', ' + w : ''); for (const v of Object.keys(HOLDS)) if (HOLDS[v].ref === k) PHON[v] = PHON[k]; }
 PHON.APRON = 'the apron';
