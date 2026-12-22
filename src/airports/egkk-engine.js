@@ -78,20 +78,6 @@ PHON.APRON = 'the apron';
 // departure entries: the holding points at the departure end of the runway, nearest first from where the aircraft is
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
 const routeLen = (from, to) => { const r = route(from, to); return r ? pathLen(r.nodes) : Infinity; };
-// nose-in stands: the tug pushes the tail back onto the taxilane, then 40 m along it the way the tail points
-function laneDir(st, face){
-  const tail = face === 'east' ? 270 : 90, lp = st.lp;
-  // a lead-in at the dead end of its lane: the tail goes back past the end, so the nose faces the only way on
-  const ways = waysOn(st.node); if (ways.length === 1) return norm(brg(...lp, ...GN[ways[0][0]].p) + 180);
-  let best = null, bd = 999;
-  for (const [v] of waysOn(st.node)) { const d = Math.abs(angDiff(brg(...lp, ...GN[v].p), tail)); if (d < bd) { bd = d; best = v; } }
-  if (best && bd <= 60) return brg(...lp, ...GN[best].p);
-  // no way on behind it (a lead-in at the end of its lane, or one way along): the tail goes back past the end, so the
-  // nose faces along the way on nearest the side it is to face
-  let fwd = null, fd = 999;
-  for (const [v] of waysOn(st.node)) { const d = Math.abs(angDiff(brg(...lp, ...GN[v].p), tail + 180)); if (d < fd) { fd = d; fwd = v; } }
-  return fwd && fd <= 60 ? norm(brg(...lp, ...GN[fwd].p) + 180) : best ? brg(...lp, ...GN[best].p) : tail;
-}
 // exits for the landing runway: those the roll-out direction can turn into, on the terminal side, in the order met
 // (26L: Echo Romeo then Foxtrot Romeo, the rapid exits; 08R: Delta, then Charlie)
 const RWYS_BY_END = rw => R0;

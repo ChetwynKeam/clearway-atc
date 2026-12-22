@@ -86,6 +86,7 @@ function draw(){
   if (S.sel && S.sel.ground && S.sel.path && !towOn(S.sel)) drawTaxiRoute(S.sel);
   else if (S.sel) drawVacRoute(S.sel);
   if (typeof drawVehicles === 'function') drawVehicles();   // under the aircraft: a fuel bowser parks under the wing
+  tagsReset();
   for (const ac of S.acs) if (ac.ground && (!inHangar(ac) || towPending(ac))) drawAc(ac);   // stored in a hangar: out of sight until a tug calls for it
   if (img) drawImageryCredit();
   else if (MAP_LAYER !== 'drawn' && TILE.failed && cv.id === 'scope') { cx.font = `11px ${FONT_L}`; cx.fillStyle = rgba('lab', .7); cx.textAlign = 'right'; cx.fillText('Map imagery could not load here, so the drawn chart is shown', W - 12, H - 8); cx.textAlign = 'left'; }
@@ -573,6 +574,29 @@ const clrOf = ac => outOfCtl(ac) || ac.state === 'PRE' ? null : ac.ctl && (!ac.g
 // ground speed in whole knots; on a tag it reads 12KT on the ground, for anything off its stand (0KT: stopped), and tens of knots in the air
 const gsKt = ac => Math.round(ac.gs || 0);
 const gndGs = ac => ['PARKED', 'ONSTAND'].includes(ac.state) ? '' : ' ' + String(gsKt(ac)).padStart(2) + 'KT';
+// a ground tag's place round its aircraft, clear of the other tags and aircraft, at the airports without the airfield view
+// (fieldfx.js has its own): it stays where it was unless something has come in the way
+const TAGS = { placed: [], icons: [], at: new Map() }, TAG_SLOTS = [[1, -1], [1, 1], [-1, -1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]];
+function tagsReset(){
+  TAGS.placed.length = TAGS.icons.length = 0; if (V.scale < 150) return;
+  for (const a of S.acs) if (a.ground) { const M = acMid(a), X = sx(M[0]), Y = sy(M[1]); if (X < -100 || Y < -100 || X > W + 100 || Y > H + 100) continue; const r = Math.max(6, (a.perf.span || 30)/2*V.scale/1852); TAGS.icons.push([X - r, Y - r, 2*r, 2*r, a]); }
+}
+const boxOver = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]))*Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+function tagSpot(ac, X, Y, w, h){
+  if (!ac.ground || V.scale < 150) return null;
+  const sz = Math.max(10, (ac.perf.span || 30)*V.scale/1852), r = Math.min(sz/2, 40)*0.75 + 6, prev = TAGS.at.get(ac.cs); let best = null;
+  TAG_SLOTS.forEach(([dx, dy], i) => {
+    const bx = dx > 0 ? X + r : dx < 0 ? X - r - w : X - w/2, by = dy > 0 ? Y + r : dy < 0 ? Y - r - h : Y - h/2, box = [bx, by, w, h];
+    let cost = i*6 + (i === prev ? -60 : 0);
+    for (const p of TAGS.placed) cost += boxOver(box, p);
+    for (const q of TAGS.icons) if (q[4] !== ac) cost += boxOver(box, q)*0.4;
+    if (bx < 0 || by < 40 || bx + w > W || by + h > H - 30) cost += 4000;
+    if (!best || cost < best.cost) best = { cost, i, box };
+  });
+  TAGS.at.set(ac.cs, best.i); TAGS.placed.push(best.box);
+  const [bx, by] = best.box, tx = clamp(X, bx, bx + w), ty = clamp(Y, by, by + h), d = Math.hypot(tx - X, ty - Y) || 1;
+  return { x: bx + 3, y: by + 11, lead: [X + (tx - X)/d*Math.min(d, 8), Y + (ty - Y)/d*Math.min(d, 8), tx, ty] };
+}
 function drawAc(ac){
   const sc = V.scale, M = acMid(ac), X = sx(M[0]), Y = sy(M[1]);
   if (X < -200 || Y < -200 || X > W+200 || Y > H+200) return;
@@ -617,7 +641,7 @@ function drawAc(ac){
   const w = Math.max(cx.measureText(l1).width, cx.measureText(l2).width, l3 ? cx.measureText(l3).width : 0);
   const clr = clrOf(ac), ck = clr ? ` ✓ ${clr}` : '', ckW = clr ? cx.measureText(ck).width : 0, W1 = Math.max(w, cx.measureText(l1).width + ckW + 3);
   // where the tag goes: up and to the right, or (the airfield view, fieldfx.js) wherever round the aircraft it overlaps least
-  const LP = typeof fxLabelPos === 'function' ? fxLabelPos(ac, X, Y, W1 + 6 + (ai && ac.ground ? 46 : 0), (l3 ? 3 : 2)*13 + 3) : null, lx = LP ? LP.x : X + 16, ly = LP ? LP.y : Y - 26;
+  const TW = W1 + 6 + (ai && ac.ground ? 46 : 0), TH = (l3 ? 3 : 2)*13 + 3, LP = (typeof fxLabelPos === 'function' && fxLabelPos(ac, X, Y, TW, TH)) || (!tagUp && tagSpot(ac, X, Y, TW, TH)) || null, lx = LP ? LP.x : X + 16, ly = LP ? LP.y : Y - 26;
   cx.strokeStyle = col; cx.globalAlpha = 0.6; cx.lineWidth = 1; cx.beginPath();
   if (LP) { cx.moveTo(LP.lead[0], LP.lead[1]); cx.lineTo(LP.lead[2], LP.lead[3]); } else { cx.moveTo(X+8, Y-8); cx.lineTo(lx-2, ly+6); }
   cx.stroke(); cx.globalAlpha = 1;
@@ -1177,14 +1201,12 @@ function showPop(ac, anchor, html, bind){
 }
 const COMPASS = d => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".3"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="currentColor" stroke-opacity=".4"/><g transform="rotate(${d} 20 20)"><path d="M20 9l6 14h-12z" fill="currentColor"/><rect x="18.5" y="22" width="3" height="9" rx="1" fill="currentColor" opacity=".5"/></g></svg>`;
 function openPushPop(ac, anchor){
-  const st = ac.stand, rec = pushFace(ac), lh = mOf(st.lp);
-  const opts = ['east', 'west'].map(f => {
-    const pts = pushPath(ac, f), hp = APT.faceHold(st, f);
-    return { f, pts: [st.p, ...pts], hp, rec: f === rec };
-  });
+  const st = ac.stand, opts = pushOpts(ac).map((o, j) => ({ ...o, pts: [st.p, ...pushPath(ac, o.f)], hp: APT.faceHold(st, o.f), rec: !j })), rec = opts[0].f, one = opts.length === 1;
+  const hold = PHON[depHold(ac)], twn = t => PHON[t] || t[0] + t.slice(1).toLowerCase();
+  const note = o => !APT.faceHdg ? `towards ${PHON[o.hp]}` : [o.way && o.tw ? `${o.way > 0 ? 'with' : 'against'} the direction of ${twn(o.tw)}` : o.tw ? 'on ' + twn(o.tw) : '', o.len ? `${(Math.round(o.len/10)*10).toLocaleString('en-GB')} m to ${hold}` : ''].filter(Boolean).join(' · ');
   showPop(ac, anchor, `<div class="lbl">Start-up and push back</div><h4>${ac.cs} <span>stand ${st.id} · ${ac.t}</span></h4>
-    <p class="hint">Choose which way the nose faces after the push. Face the way it will taxi: runway ${depRw(ac)} departures leave from ${PHON[depHold(ac)]}.</p>
-    <div class="opts two">${opts.map((o, j) => `<button class="opt${o.rec ? ' rec' : ''}" data-j="${j}">${COMPASS(APT.faceHdg ? APT.faceHdg(st, o.f) : o.f === 'east' ? CRS_LO : CRS_HI)}<b>Face ${faceSay(ac, o.f)}</b><span>Tail ${APT.faceHdg ? compassWord(APT.faceHdg(st, o.f) + 180) : APT.faceWord(o.f === 'east' ? 'west' : 'east')} · towards ${PHON[o.hp]}</span>${o.rec ? '<i>Recommended</i>' : ''}</button>`).join('')}</div>
+    <p class="hint">${one ? 'There is only one way to push from this stand.' : 'Choose which way the nose faces after the push. Face the way it will taxi:'} ${one ? 'Runway' : 'runway'} ${depRw(ac)} departures leave from ${hold}.</p>
+    <div class="opts${one ? '' : ' two'}">${opts.map((o, j) => `<button class="opt${o.rec ? ' rec' : ''}" data-j="${j}">${COMPASS(APT.faceHdg ? o.h : o.f === 'east' ? CRS_LO : CRS_HI)}<b>Face ${faceSay(ac, o.f)}</b><span>Tail ${APT.faceHdg ? compassWord(o.h + 180) : APT.faceWord(o.f === 'east' ? 'west' : 'east')}${note(o) ? ' · ' + note(o) : ''}</span>${o.rec && !one ? '<i>Recommended</i>' : ''}</button>`).join('')}</div>
     <div class="phr">“${spoken(ac.cs)}, start-up and push back approved, facing <em>${faceSay(ac, rec)}</em>, ${PH.altim()}”</div>`, () => {
     pop.querySelectorAll('.opt').forEach(bt => {
       const o = opts[+bt.dataset.j];

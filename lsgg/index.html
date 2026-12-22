@@ -475,7 +475,8 @@ textarea { background: #fff; border: 1px solid var(--line-2); border-radius: 4px
 .pop .opt b { font-family: var(--font-label); font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
 .pop .opt span { color: var(--dim); font-size: 12.5px; }
 .pop .opt i { font-style: normal; font-family: var(--font-label); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--phos-ink); background: var(--phos); border-radius: 3px; padding: 1px 6px; }
-.pop .opts.two .opt i { position: absolute; top: 8px; right: 8px; }
+.pop .opts.two .opt i { margin-top: 6px; }
+.pop .opts:not(.two) > .opt { width: 100%; }
 .pop .grp { margin-bottom: 10px; }
 .pop .gh { display: flex; align-items: baseline; gap: 8px; margin: 0 0 5px; }
 .pop .gh b { font-family: var(--font-label); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
@@ -1381,7 +1382,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 .rops-btn.on { border-color: var(--accent, #3b82f6); color: var(--accent, #3b82f6); }
 .rops { margin: 8px 0 4px; padding: 8px; border: 1px solid var(--line, #8883); border-radius: 8px; }
 .rops-head { display: flex; align-items: center; margin-bottom: 6px; }
-.rops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; max-height: 190px; overflow-y: auto; }
+.rops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 4px 12px; }
 .rops-row { display: flex; align-items: center; gap: 8px; }
 .rops-row.closed .rops-end { opacity: .5; }
 .rops-end { min-width: 34px; font-variant-numeric: tabular-nums; }
@@ -4477,7 +4478,7 @@ function pushRec(ac){
   return off('east') <= off('west') ? 'east' : 'west';
 }
 
-// laneDir: shared by EGAA, EGCC, EGGD, EGLL, EIDW, LEMD, LSGG, OMDB, YSSY (Madrid and Sydney only ever push east or west)
+// laneDir: shared by all the airports whose taxilanes run every way (face: east, west, north or south)
 // nose-in stands: the tug pushes the tail back onto the taxilane, then 40 m along it the way the tail points
 function laneDir(st, face){
   const tail = face === 'east' ? 270 : face === 'west' ? 90 : face === 'north' ? 180 : face === 'south' ? 0 : 90, lp = st.lp;
@@ -6381,7 +6382,7 @@ function pushDir(ac, tok){
   if (!APT.faceHdg || !ac.stand) return named;
   const H = { N: 0, NORTH: 0, NE: 45, E: 90, EAST: 90, SE: 135, S: 180, SOUTH: 180, SW: 225, W: 270, WEST: 270, NW: 315 }[tok];
   if (H == null) return undefined;
-  return (APT.pushFaces || ['east', 'west']).slice().sort((a, b) => Math.abs(angDiff(APT.faceHdg(ac.stand, a), H)) - Math.abs(angDiff(APT.faceHdg(ac.stand, b), H)))[0];
+  return pushOpts(ac).map(o => o.f).sort((a, b) => Math.abs(angDiff(APT.faceHdg(ac.stand, a), H)) - Math.abs(angDiff(APT.faceHdg(ac.stand, b), H)))[0];
 }
 const PH = Object.assign({
   altim: () => `QNH ${S.wx.qnh}`,
@@ -7152,9 +7153,35 @@ function taxiFrom(ac){ return taxiStart(ac)[0]; }
 // where a taxi route starts, and the way the aircraft is facing there (null: on its stand, not pushed, free to leave
 // either way). Out on the taxiways it is the node it is at, or the one ahead of it on the taxiway it is on, never the
 // one behind: an aircraft can't turn round on a taxiway (see route)
-// the way to push: the profile's choice, unless the nose would then point away from every route to the runway (it
-// can't turn round on the taxiway), when it is the other way
-function pushFace(ac){
+// the ways an aircraft can be pushed from its stand, best first: one for each way along the taxilane behind it, never the
+// same push twice, and not one that leaves it facing a dead end. Each is { f: the face, h: the nose heading, tw: the taxiway
+// it is pushed onto, way: 1 with that taxiway's direction, -1 against it, 0 two-way, len: metres to its holding point }.
+// Best is with the taxiway's direction, then the shortest taxi out (going against a direction counts as in route())
+function pushOpts(ac){
+  const st = ac.stand; if (!st) return [];
+  if (!APT.faceHdg) { const rec = pushFaceEW(ac); return [rec, rec === 'east' ? 'west' : 'east'].map(f => ({ f, way: 0 })); }
+  const H = HOLDS[depHold(ac)], n = GN[st.node].p, out = [];
+  for (const f of ['east', 'west', 'north', 'south']) {
+    const h = APT.faceHdg(st, f), word = compassWord(h); if (out.some(o => compassWord(o.h) === word || Math.abs(angDiff(o.h, h)) < 30)) continue;
+    const pts = pushPath(ac, f), end = pts[pts.length-1], nose = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : st.p)), b = brg(...end, ...n);
+    const go = dist(...end, ...n) > 10/1852 && Math.abs(angDiff(nose, b)) < 90 ? b : nose, r = H && route(st.node, H.node, undefined, go);
+    // the taxiway it stands on after the push: the legs ahead of its nose and behind its tail
+    let way = 0, tw = null;
+    for (const [v, e] of waysOn(st.node)) { const to = brg(...n, ...GN[v].p), ahead = Math.abs(angDiff(to, h)) < 60, behind = Math.abs(angDiff(to, h)) > 120; if (!ahead && !behind) continue;
+      const d = e.ow || e.uf; if (e.tw && e.tw !== 'APRON' && (!tw || ahead)) tw = e.tw;
+      if (d && (ahead || !way)) { const away = e.a === v ? d < 0 : e.b === v ? d > 0 : null; if (away != null) way = away === ahead ? 1 : -1; } }
+    let cost = Infinity, len = null;
+    if (r) { cost = 0; for (let i = 1; i < r.nodes.length; i++) { const u = r.nodes[i-1], x = GN[u].adj.find(([v]) => v === r.nodes[i]); if (x) cost += x[1].len*(x[1].k || 1)*gfK(x[1], u); } len = pathLen(r.nodes)/M2NM; }
+    out.push({ f, h, tw, way, cost, len, ok: !!r || headsOut(st.node, go) });
+  }
+  const good = out.some(o => o.ok) ? out.filter(o => o.ok) : out;
+  return good.sort((a, b) => (b.cost < Infinity) - (a.cost < Infinity) || (a.way < 0) - (b.way < 0) || (a.cost === b.cost ? 0 : a.cost - b.cost));
+}
+// the way to push when nobody says
+function pushFace(ac){ const o = APT.faceHdg && pushOpts(ac)[0]; return o ? o.f : pushFaceEW(ac); }
+// at an airport that only faces east or west: the profile's choice, unless the nose would then point away from every route
+// to the runway (it can't turn round on the taxiway), when it is the other way
+function pushFaceEW(ac){
   const rec = pushRec(ac), H = HOLDS[depHold(ac)]; if (!ac.stand || !H) return rec;
   const ok = f => { const pts = pushPath(ac, f), end = pts[pts.length-1], h = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : ac.stand.p)), n = GN[ac.stand.node].p, b = brg(...end, ...n);
     return !!route(ac.stand.node, H.node, undefined, dist(...end, ...n) > 10/1852 && Math.abs(angDiff(h, b)) < 90 ? b : h); };
@@ -7349,7 +7376,9 @@ function vacChoices(ac){
   // the side its stand is on (the airport's first choice of exit): Heathrow's Terminal 4 is south of the southern runway
   const first = (APT.vacPrefs(ac.stand || null, ac) || []).find(e => HOLDS[e] && HOLDS[e].on === P.R.id), sd = first ? Math.sign(HOLDS[first].off) : P.R.side;
   const side = all.filter(([e]) => sd == null || Math.sign(HOLDS[e].off) === sd);
-  return (side.length ? side : all).sort((a, b) => a[1].ahead - b[1].ahead).slice(0, 4).map(([e]) => e);
+  // (each taxiway once: some have several curves off the runway)
+  const seen = new Set();
+  return (side.length ? side : all).sort((a, b) => a[1].ahead - b[1].ahead).filter(([e]) => !seen.has(exitWord(e)) && seen.add(exitWord(e))).slice(0, 4).map(([e]) => e);
 }
 // the way it would go: from where it is (or will touch down) along the runway, off at the exit, to the holding point
 function vacPreview(ac, ex){
@@ -9237,6 +9266,7 @@ function draw(){
   if (S.sel && S.sel.ground && S.sel.path && !towOn(S.sel)) drawTaxiRoute(S.sel);
   else if (S.sel) drawVacRoute(S.sel);
   if (typeof drawVehicles === 'function') drawVehicles();   // under the aircraft: a fuel bowser parks under the wing
+  tagsReset();
   for (const ac of S.acs) if (ac.ground && (!inHangar(ac) || towPending(ac))) drawAc(ac);   // stored in a hangar: out of sight until a tug calls for it
   if (img) drawImageryCredit();
   else if (MAP_LAYER !== 'drawn' && TILE.failed && cv.id === 'scope') { cx.font = `11px ${FONT_L}`; cx.fillStyle = rgba('lab', .7); cx.textAlign = 'right'; cx.fillText('Map imagery could not load here, so the drawn chart is shown', W - 12, H - 8); cx.textAlign = 'left'; }
@@ -9724,6 +9754,29 @@ const clrOf = ac => outOfCtl(ac) || ac.state === 'PRE' ? null : ac.ctl && (!ac.g
 // ground speed in whole knots; on a tag it reads 12KT on the ground, for anything off its stand (0KT: stopped), and tens of knots in the air
 const gsKt = ac => Math.round(ac.gs || 0);
 const gndGs = ac => ['PARKED', 'ONSTAND'].includes(ac.state) ? '' : ' ' + String(gsKt(ac)).padStart(2) + 'KT';
+// a ground tag's place round its aircraft, clear of the other tags and aircraft, at the airports without the airfield view
+// (fieldfx.js has its own): it stays where it was unless something has come in the way
+const TAGS = { placed: [], icons: [], at: new Map() }, TAG_SLOTS = [[1, -1], [1, 1], [-1, -1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]];
+function tagsReset(){
+  TAGS.placed.length = TAGS.icons.length = 0; if (V.scale < 150) return;
+  for (const a of S.acs) if (a.ground) { const M = acMid(a), X = sx(M[0]), Y = sy(M[1]); if (X < -100 || Y < -100 || X > W + 100 || Y > H + 100) continue; const r = Math.max(6, (a.perf.span || 30)/2*V.scale/1852); TAGS.icons.push([X - r, Y - r, 2*r, 2*r, a]); }
+}
+const boxOver = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]))*Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+function tagSpot(ac, X, Y, w, h){
+  if (!ac.ground || V.scale < 150) return null;
+  const sz = Math.max(10, (ac.perf.span || 30)*V.scale/1852), r = Math.min(sz/2, 40)*0.75 + 6, prev = TAGS.at.get(ac.cs); let best = null;
+  TAG_SLOTS.forEach(([dx, dy], i) => {
+    const bx = dx > 0 ? X + r : dx < 0 ? X - r - w : X - w/2, by = dy > 0 ? Y + r : dy < 0 ? Y - r - h : Y - h/2, box = [bx, by, w, h];
+    let cost = i*6 + (i === prev ? -60 : 0);
+    for (const p of TAGS.placed) cost += boxOver(box, p);
+    for (const q of TAGS.icons) if (q[4] !== ac) cost += boxOver(box, q)*0.4;
+    if (bx < 0 || by < 40 || bx + w > W || by + h > H - 30) cost += 4000;
+    if (!best || cost < best.cost) best = { cost, i, box };
+  });
+  TAGS.at.set(ac.cs, best.i); TAGS.placed.push(best.box);
+  const [bx, by] = best.box, tx = clamp(X, bx, bx + w), ty = clamp(Y, by, by + h), d = Math.hypot(tx - X, ty - Y) || 1;
+  return { x: bx + 3, y: by + 11, lead: [X + (tx - X)/d*Math.min(d, 8), Y + (ty - Y)/d*Math.min(d, 8), tx, ty] };
+}
 function drawAc(ac){
   const sc = V.scale, M = acMid(ac), X = sx(M[0]), Y = sy(M[1]);
   if (X < -200 || Y < -200 || X > W+200 || Y > H+200) return;
@@ -9768,7 +9821,7 @@ function drawAc(ac){
   const w = Math.max(cx.measureText(l1).width, cx.measureText(l2).width, l3 ? cx.measureText(l3).width : 0);
   const clr = clrOf(ac), ck = clr ? ` ✓ ${clr}` : '', ckW = clr ? cx.measureText(ck).width : 0, W1 = Math.max(w, cx.measureText(l1).width + ckW + 3);
   // where the tag goes: up and to the right, or (the airfield view, fieldfx.js) wherever round the aircraft it overlaps least
-  const LP = typeof fxLabelPos === 'function' ? fxLabelPos(ac, X, Y, W1 + 6 + (ai && ac.ground ? 46 : 0), (l3 ? 3 : 2)*13 + 3) : null, lx = LP ? LP.x : X + 16, ly = LP ? LP.y : Y - 26;
+  const TW = W1 + 6 + (ai && ac.ground ? 46 : 0), TH = (l3 ? 3 : 2)*13 + 3, LP = (typeof fxLabelPos === 'function' && fxLabelPos(ac, X, Y, TW, TH)) || (!tagUp && tagSpot(ac, X, Y, TW, TH)) || null, lx = LP ? LP.x : X + 16, ly = LP ? LP.y : Y - 26;
   cx.strokeStyle = col; cx.globalAlpha = 0.6; cx.lineWidth = 1; cx.beginPath();
   if (LP) { cx.moveTo(LP.lead[0], LP.lead[1]); cx.lineTo(LP.lead[2], LP.lead[3]); } else { cx.moveTo(X+8, Y-8); cx.lineTo(lx-2, ly+6); }
   cx.stroke(); cx.globalAlpha = 1;
@@ -10328,14 +10381,12 @@ function showPop(ac, anchor, html, bind){
 }
 const COMPASS = d => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".3"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="currentColor" stroke-opacity=".4"/><g transform="rotate(${d} 20 20)"><path d="M20 9l6 14h-12z" fill="currentColor"/><rect x="18.5" y="22" width="3" height="9" rx="1" fill="currentColor" opacity=".5"/></g></svg>`;
 function openPushPop(ac, anchor){
-  const st = ac.stand, rec = pushFace(ac), lh = mOf(st.lp);
-  const opts = ['east', 'west'].map(f => {
-    const pts = pushPath(ac, f), hp = APT.faceHold(st, f);
-    return { f, pts: [st.p, ...pts], hp, rec: f === rec };
-  });
+  const st = ac.stand, opts = pushOpts(ac).map((o, j) => ({ ...o, pts: [st.p, ...pushPath(ac, o.f)], hp: APT.faceHold(st, o.f), rec: !j })), rec = opts[0].f, one = opts.length === 1;
+  const hold = PHON[depHold(ac)], twn = t => PHON[t] || t[0] + t.slice(1).toLowerCase();
+  const note = o => !APT.faceHdg ? `towards ${PHON[o.hp]}` : [o.way && o.tw ? `${o.way > 0 ? 'with' : 'against'} the direction of ${twn(o.tw)}` : o.tw ? 'on ' + twn(o.tw) : '', o.len ? `${(Math.round(o.len/10)*10).toLocaleString('en-GB')} m to ${hold}` : ''].filter(Boolean).join(' · ');
   showPop(ac, anchor, `<div class="lbl">Start-up and push back</div><h4>${ac.cs} <span>stand ${st.id} · ${ac.t}</span></h4>
-    <p class="hint">Choose which way the nose faces after the push. Face the way it will taxi: runway ${depRw(ac)} departures leave from ${PHON[depHold(ac)]}.</p>
-    <div class="opts two">${opts.map((o, j) => `<button class="opt${o.rec ? ' rec' : ''}" data-j="${j}">${COMPASS(APT.faceHdg ? APT.faceHdg(st, o.f) : o.f === 'east' ? CRS_LO : CRS_HI)}<b>Face ${faceSay(ac, o.f)}</b><span>Tail ${APT.faceHdg ? compassWord(APT.faceHdg(st, o.f) + 180) : APT.faceWord(o.f === 'east' ? 'west' : 'east')} · towards ${PHON[o.hp]}</span>${o.rec ? '<i>Recommended</i>' : ''}</button>`).join('')}</div>
+    <p class="hint">${one ? 'There is only one way to push from this stand.' : 'Choose which way the nose faces after the push. Face the way it will taxi:'} ${one ? 'Runway' : 'runway'} ${depRw(ac)} departures leave from ${hold}.</p>
+    <div class="opts${one ? '' : ' two'}">${opts.map((o, j) => `<button class="opt${o.rec ? ' rec' : ''}" data-j="${j}">${COMPASS(APT.faceHdg ? o.h : o.f === 'east' ? CRS_LO : CRS_HI)}<b>Face ${faceSay(ac, o.f)}</b><span>Tail ${APT.faceHdg ? compassWord(o.h + 180) : APT.faceWord(o.f === 'east' ? 'west' : 'east')}${note(o) ? ' · ' + note(o) : ''}</span>${o.rec && !one ? '<i>Recommended</i>' : ''}</button>`).join('')}</div>
     <div class="phr">“${spoken(ac.cs)}, start-up and push back approved, facing <em>${faceSay(ac, rec)}</em>, ${PH.altim()}”</div>`, () => {
     pop.querySelectorAll('.opt').forEach(bt => {
       const o = opts[+bt.dataset.j];

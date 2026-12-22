@@ -155,11 +155,20 @@ for n in HP:
     if n not in use: continue
     rid = nearest_rwy(NODE[n])
     if rid: byrwy[rid].append(n)
-for rid, R in FR.items():
+# exits with no holding position mapped at all: N2 (R3 joins it) and N6 (the north side of R7 joins it), held at the junction 85-90 m out
+NOBAR = {3158763284: '9R27L', 3158763285: '9R27L'}
+for n, rid in NOBAR.items(): HP[n] = None; byrwy[rid].append(n)
+named = {rid: [(x[0][-1][0], R['mo'](NODE[h])[1] > 0) for h in byrwy[rid] if HP[h] for x in inward(h, R)] for rid, R in FR.items()}
+for first, rid, R in [(f, rid, R) for f in (1, 0) for rid, R in FR.items()]:      # the named ones first, so their keys stay put
     mo = R['mo']; thr = R['thr']; lo, hi = R['lo'], R['hi']; a, U, N = R['a'], R['U'], R['N']
-    for h in sorted(byrwy[rid], key=lambda n: mo(NODE[n])[0]):
+    for h in sorted((n for n in byrwy[rid] if bool(HP[n]) == bool(first)), key=lambda n: mo(NODE[n])[0]):
         ps = inward(h, R)
-        if not ps or not HP[h]: continue
+        if not ps: continue
+        if not HP[h] or h in NOBAR:
+            # an exit no named holding position leads to (N2, R3, M6, N5 ...): it takes the name of the taxiway it comes off the runway by
+            sd = mo(NODE[h])[1] > 0
+            ps = [x for x in ps if not any(s2 == sd and abs(m2 - x[0][-1][0]) < 15 for m2, s2 in named[rid])]
+            if not ps: continue
         ref = HP[h]
         hs[NID(h)] = rid
         for Pp, used in ps:
@@ -179,6 +188,8 @@ for rid, R in FR.items():
             m0 = f[0][0]; endr = lo if m0 < 250 and hp_m < 120 else hi if m0 > R['L'] - 250 and hp_m > R['L'] - 120 else ''
             if endr: dirs = [lo, hi]
             elif hairpin(Pp): dirs = []                  # it doubles back between the runway and the hold: no way off (or on) there
+            if not HP[h]: ref = next((t[2] for t in used[::-1] if t[2] and t[2] != 'APRON'), None)
+            if not ref: continue
             cnt[ref] += 1; key = ref if cnt[ref] == 1 else '%s~%d' % (ref, cnt[ref])
             rn = 'R%d' % len(rnodes); fe, fn = (a[0] + U[0]*f[-1][0] + N[0]*f[-1][1], a[1] + U[1]*f[-1][0] + N[1]*f[-1][1])
             rnodes.append([rn, r1(fe), r1(fn)])

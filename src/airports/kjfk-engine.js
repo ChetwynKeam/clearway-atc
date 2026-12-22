@@ -118,20 +118,6 @@ const depHolds = rw => [...endHolds(rw), ...intxHolds(rw)];
 const depHoldAs = (ac, hp) => { const rw = depRw(ac), ok = depHolds(rw); if (!HOLDS[hp] || ok.includes(hp)) return hp;
   return ok.find(k => HOLDS[k].ref === HOLDS[hp].ref) || hp; };
 const routeLen = (from, to) => { const r = route(from, to); return r ? pathLen(r.nodes) : Infinity; };
-// nose-in gates: the tug pushes the tail back onto the taxilane, then 40 m along it the way the tail points
-function laneDir(st, face){
-  const tail = face === 'east' ? 270 : 90, lp = st.lp;
-  // a lead-in at the dead end of its lane: the tail goes back past the end, so the nose faces the only way on
-  const ways = waysOn(st.node); if (ways.length === 1) return norm(brg(...lp, ...GN[ways[0][0]].p) + 180);
-  let best = null, bd = 999;
-  for (const [v] of waysOn(st.node)) { const d = Math.abs(angDiff(brg(...lp, ...GN[v].p), tail)); if (d < bd) { bd = d; best = v; } }
-  if (best && bd <= 60) return brg(...lp, ...GN[best].p);
-  // no way on behind it (a lead-in at the end of its lane, or one way along): the tail goes back past the end, so the
-  // nose faces along the way on nearest the side it is to face
-  let fwd = null, fd = 999;
-  for (const [v] of waysOn(st.node)) { const d = Math.abs(angDiff(brg(...lp, ...GN[v].p), tail + 180)); if (d < fd) { fd = d; fwd = v; } }
-  return fwd && fd <= 60 ? norm(brg(...lp, ...GN[fwd].p) + 180) : best ? brg(...lp, ...GN[best].p) : tail;
-}
 const RWYS_BY_END = rw => RWY_LIST.find(R => R.lo === rw || R.hi === rw) || R0;
 // a name the controller says ("VAC H") to the exit of that taxiway on the aircraft's runway, ahead of it
 function exitFor(ac, name){

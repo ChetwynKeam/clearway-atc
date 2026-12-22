@@ -342,7 +342,7 @@ function pushDir(ac, tok){
   if (!APT.faceHdg || !ac.stand) return named;
   const H = { N: 0, NORTH: 0, NE: 45, E: 90, EAST: 90, SE: 135, S: 180, SOUTH: 180, SW: 225, W: 270, WEST: 270, NW: 315 }[tok];
   if (H == null) return undefined;
-  return (APT.pushFaces || ['east', 'west']).slice().sort((a, b) => Math.abs(angDiff(APT.faceHdg(ac.stand, a), H)) - Math.abs(angDiff(APT.faceHdg(ac.stand, b), H)))[0];
+  return pushOpts(ac).map(o => o.f).sort((a, b) => Math.abs(angDiff(APT.faceHdg(ac.stand, a), H)) - Math.abs(angDiff(APT.faceHdg(ac.stand, b), H)))[0];
 }
 const PH = Object.assign({
   altim: () => `QNH ${S.wx.qnh}`,
@@ -1113,9 +1113,35 @@ function taxiFrom(ac){ return taxiStart(ac)[0]; }
 // where a taxi route starts, and the way the aircraft is facing there (null: on its stand, not pushed, free to leave
 // either way). Out on the taxiways it is the node it is at, or the one ahead of it on the taxiway it is on, never the
 // one behind: an aircraft can't turn round on a taxiway (see route)
-// the way to push: the profile's choice, unless the nose would then point away from every route to the runway (it
-// can't turn round on the taxiway), when it is the other way
-function pushFace(ac){
+// the ways an aircraft can be pushed from its stand, best first: one for each way along the taxilane behind it, never the
+// same push twice, and not one that leaves it facing a dead end. Each is { f: the face, h: the nose heading, tw: the taxiway
+// it is pushed onto, way: 1 with that taxiway's direction, -1 against it, 0 two-way, len: metres to its holding point }.
+// Best is with the taxiway's direction, then the shortest taxi out (going against a direction counts as in route())
+function pushOpts(ac){
+  const st = ac.stand; if (!st) return [];
+  if (!APT.faceHdg) { const rec = pushFaceEW(ac); return [rec, rec === 'east' ? 'west' : 'east'].map(f => ({ f, way: 0 })); }
+  const H = HOLDS[depHold(ac)], n = GN[st.node].p, out = [];
+  for (const f of ['east', 'west', 'north', 'south']) {
+    const h = APT.faceHdg(st, f), word = compassWord(h); if (out.some(o => compassWord(o.h) === word || Math.abs(angDiff(o.h, h)) < 30)) continue;
+    const pts = pushPath(ac, f), end = pts[pts.length-1], nose = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : st.p)), b = brg(...end, ...n);
+    const go = dist(...end, ...n) > 10/1852 && Math.abs(angDiff(nose, b)) < 90 ? b : nose, r = H && route(st.node, H.node, undefined, go);
+    // the taxiway it stands on after the push: the legs ahead of its nose and behind its tail
+    let way = 0, tw = null;
+    for (const [v, e] of waysOn(st.node)) { const to = brg(...n, ...GN[v].p), ahead = Math.abs(angDiff(to, h)) < 60, behind = Math.abs(angDiff(to, h)) > 120; if (!ahead && !behind) continue;
+      const d = e.ow || e.uf; if (e.tw && e.tw !== 'APRON' && (!tw || ahead)) tw = e.tw;
+      if (d && (ahead || !way)) { const away = e.a === v ? d < 0 : e.b === v ? d > 0 : null; if (away != null) way = away === ahead ? 1 : -1; } }
+    let cost = Infinity, len = null;
+    if (r) { cost = 0; for (let i = 1; i < r.nodes.length; i++) { const u = r.nodes[i-1], x = GN[u].adj.find(([v]) => v === r.nodes[i]); if (x) cost += x[1].len*(x[1].k || 1)*gfK(x[1], u); } len = pathLen(r.nodes)/M2NM; }
+    out.push({ f, h, tw, way, cost, len, ok: !!r || headsOut(st.node, go) });
+  }
+  const good = out.some(o => o.ok) ? out.filter(o => o.ok) : out;
+  return good.sort((a, b) => (b.cost < Infinity) - (a.cost < Infinity) || (a.way < 0) - (b.way < 0) || (a.cost === b.cost ? 0 : a.cost - b.cost));
+}
+// the way to push when nobody says
+function pushFace(ac){ const o = APT.faceHdg && pushOpts(ac)[0]; return o ? o.f : pushFaceEW(ac); }
+// at an airport that only faces east or west: the profile's choice, unless the nose would then point away from every route
+// to the runway (it can't turn round on the taxiway), when it is the other way
+function pushFaceEW(ac){
   const rec = pushRec(ac), H = HOLDS[depHold(ac)]; if (!ac.stand || !H) return rec;
   const ok = f => { const pts = pushPath(ac, f), end = pts[pts.length-1], h = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : ac.stand.p)), n = GN[ac.stand.node].p, b = brg(...end, ...n);
     return !!route(ac.stand.node, H.node, undefined, dist(...end, ...n) > 10/1852 && Math.abs(angDiff(h, b)) < 90 ? b : h); };
@@ -1310,7 +1336,9 @@ function vacChoices(ac){
   // the side its stand is on (the airport's first choice of exit): Heathrow's Terminal 4 is south of the southern runway
   const first = (APT.vacPrefs(ac.stand || null, ac) || []).find(e => HOLDS[e] && HOLDS[e].on === P.R.id), sd = first ? Math.sign(HOLDS[first].off) : P.R.side;
   const side = all.filter(([e]) => sd == null || Math.sign(HOLDS[e].off) === sd);
-  return (side.length ? side : all).sort((a, b) => a[1].ahead - b[1].ahead).slice(0, 4).map(([e]) => e);
+  // (each taxiway once: some have several curves off the runway)
+  const seen = new Set();
+  return (side.length ? side : all).sort((a, b) => a[1].ahead - b[1].ahead).filter(([e]) => !seen.has(exitWord(e)) && seen.add(exitWord(e))).slice(0, 4).map(([e]) => e);
 }
 // the way it would go: from where it is (or will touch down) along the runway, off at the exit, to the holding point
 function vacPreview(ac, ex){

@@ -21,7 +21,7 @@ function pushRec(ac){
   return off('east') <= off('west') ? 'east' : 'west';
 }
 
-// laneDir: shared by EGAA, EGCC, EGGD, EGLL, EIDW, LEMD, LSGG, OMDB, YSSY (Madrid and Sydney only ever push east or west)
+// laneDir: shared by all the airports whose taxilanes run every way (face: east, west, north or south)
 // nose-in stands: the tug pushes the tail back onto the taxilane, then 40 m along it the way the tail points
 function laneDir(st, face){
   const tail = face === 'east' ? 270 : face === 'west' ? 90 : face === 'north' ? 180 : face === 'south' ? 0 : 90, lp = st.lp;
