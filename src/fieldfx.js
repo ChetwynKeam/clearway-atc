@@ -1,7 +1,7 @@
 // ═════════════════════════ field effects: the airfield view and ground realism (Bristol, then Zurich and Copenhagen) ═════════════════════════
 // Built into an airport's page only when its build entry lists it (build.py: fx). Everything here hooks the engine through
 // the typeof-guarded calls in sim.js and ui.js (fxStep, fxTaxiSpd, fxBrake, fxToShort, fxReject, fxFrame, fxDrawField,
-// fxLabelPos, fxAcCol, fxSelLine, fxStrip), so an airport without it is untouched.
+// fxAcCol, fxSelLine, fxStrip), so an airport without it is untouched.
 //   1. Map: the street map (OpenStreetMap) as everywhere else, with stand size tags; our own airside-only chart (grass
 //      inside the field, pavement, buildings) is one tap away (the Map button).
 //   2. Labels: ground tags without boxes, placed round each aircraft where they overlap least, with a leader line.
@@ -15,7 +15,7 @@
 //   7. Command suggestions: the instructions that make sense next for the flight in the box, one tap to add.
 //   8. Rejected take-off (STOP or RTO on the take-off roll) and cancelling a landing clearance (CXL on approach).
 
-const FX = { map: 'street', lab: new Map(), placed: [], icons: [], blast: [], rc: null, tod: new Map() };
+const FX = { map: 'street', placed: [], blast: [], rc: null, tod: new Map() };
 try { const m = localStorage.getItem('cw-fx-map2'); if (m === 'field') FX.map = 'field'; } catch (_) {}
 // the features (labels, liveries, stand tags, walkways...) work on the console's scope over either map; the drawn
 // airfield chart itself (dark ground, grass, perimeter) only when it is chosen. The street map (OpenStreetMap) is the default.
@@ -65,11 +65,9 @@ function fxHull(){
 const FX_DARK = { ground: '#0a100f', concrete: '#2d3639', asphalt: '#262d30', rwy: '#1c2225', gShoulder: '#1f2628', bld: '#1b252a', gRoof: '#26333a', gRoof2: '#1f2a30', gRoofEdge: '#5a6d76',
   acDep: '#f5b83d', acArr: '#62c7ff' };
 function fxFrame(){
-  FX.placed.length = 0; FX.icons.length = 0;
+  FX.placed.length = 0;
   const dark = C.name === 'dark', on = fxChart() && dark, base = PAL[dark ? 'dark' : 'light'];
   for (const k in FX_DARK) C[k] = (on || (dark && fxField() && (k === 'acDep' || k === 'acArr'))) ? FX_DARK[k] : base[k];   // the chart's ground colours only on the chart; amber and blue traffic on either map
-  // every ground aircraft's footprint on the screen, so tags are kept off the aircraft themselves
-  if (V.scale > 150) for (const ac of S.acs) { if (!ac.ground) continue; const M = acMid(ac), r = Math.max(6, (ac.perf.span || 30)/2*V.scale/1852); FX.icons.push([sx(M[0]) - r, sy(M[1]) - r, 2*r, 2*r]); }
 }
 // a departure's colour: dim once it is parked with nothing due, so the moving traffic stands out
 function fxAcCol(ac){ if (!fxField() || C.name !== 'dark') return null;
@@ -98,25 +96,7 @@ function fxDrawField(){
   fxDrawBlast(mpx);
 }
 
-// ── 2. labels: least overlap, stable, with a leader line ──
-const FX_SLOTS = [[1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1]];   // NE first (the usual place), then round
 const fxOver = (a, b) => { const x = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])), y = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1])); return x*y; };
-function fxLabelPos(ac, X, Y, w, h){
-  if (!fxField() || V.scale < 150) return null;
-  const sz = Math.max(10, (ac.perf.span || 30)*V.scale/1852), r = sz/2 + 8, prev = FX.lab.get(ac.cs);
-  let best = null;
-  FX_SLOTS.forEach(([dx, dy], i) => {
-    const bx = dx > 0 ? X + r : dx < 0 ? X - r - w : X - w/2, by = dy > 0 ? Y + r : dy < 0 ? Y - r - h : Y - h/2, box = [bx, by, w, h];
-    let cost = i*6 + (i === prev ? -60 : 0);   // keep where it was unless something has come in the way
-    for (const p of FX.placed) cost += fxOver(box, p)*(p[4] || 1);
-    for (const q of FX.icons) if (Math.abs(q[0] + q[2]/2 - X) > 1 || Math.abs(q[1] + q[3]/2 - Y) > 1) cost += fxOver(box, q)*0.8;
-    if (bx < 0 || by < 40 || bx + w > W || by + h > H - 30) cost += 4000;
-    if (!best || cost < best.cost) best = { cost, i, box };
-  });
-  FX.lab.set(ac.cs, best.i); FX.placed.push([...best.box, 1]);
-  const [bx, by] = best.box, tx = clamp(X, bx, bx + w), ty = clamp(Y, by, by + h), d = Math.hypot(tx - X, ty - Y) || 1;
-  return { x: bx + 3, y: by + 11, bare: !!ac.ground, lead: [X + (tx - X)/d*(sz/2 + 2), Y + (ty - Y)/d*(sz/2 + 2), tx, ty] };
-}
 
 // ── 3. runway surface condition ───────────────────────────
 // from the present weather: rain or drizzle wets it (RWYCC 5), heavy rain leaves standing water (2), snow or freezing
