@@ -9398,14 +9398,15 @@ function draw(){
   if (typeof drawRwyBlock === 'function') drawRwyBlock();
   if (S.sel || S.trk) drawTrack(S.trk || S.sel);
   if (S.sel && S.sel.airborne) drawAirRoute(S.sel);   // under the traffic, so it never hides a label
+  tagsReset();
   for (const ac of S.acs) if (!ac.ground) { if (typeof drawFarAc === 'function' && outsideRadar(ac)) drawFarAc(ac); else drawAc(ac); }
   // a route (taxi, or a tow asked for or under way) only while you have that aircraft selected
   if (S.sel && (towPending(S.sel) || towOn(S.sel))) drawTowRoute(S.sel);
   if (S.sel && S.sel.ground && S.sel.path && !towOn(S.sel)) drawTaxiRoute(S.sel);
   else if (S.sel) drawVacRoute(S.sel);
   if (typeof drawVehicles === 'function') drawVehicles();   // under the aircraft: a fuel bowser parks under the wing
-  tagsReset();
   for (const ac of S.acs) if (ac.ground && (!inHangar(ac) || towPending(ac))) drawAc(ac);   // stored in a hangar: out of sight until a tug calls for it
+  tagsDraw();
   if (img) drawImageryCredit();
   else if (MAP_LAYER !== 'drawn' && TILE.failed && cv.id === 'scope') { cx.font = `11px ${FONT_L}`; cx.fillStyle = rgba('lab', .7); cx.textAlign = 'right'; cx.fillText('Map imagery could not load here, so the drawn chart is shown', W - 12, H - 8); cx.textAlign = 'left'; }
   // scale bar
@@ -9892,29 +9893,97 @@ const clrOf = ac => outOfCtl(ac) || ac.state === 'PRE' ? null : ac.ctl && (!ac.g
 // ground speed in whole knots; on a tag it reads 12KT on the ground, for anything off its stand (0KT: stopped), and tens of knots in the air
 const gsKt = ac => Math.round(ac.gs || 0);
 const gndGs = ac => ['PARKED', 'ONSTAND'].includes(ac.state) ? '' : ' ' + String(gsKt(ac)).padStart(2) + 'KT';
-// a ground tag's place round its aircraft, clear of the other tags and aircraft, at the airports without the airfield view
-// (fieldfx.js has its own): it stays where it was unless something has come in the way
-const TAGS = { placed: [], icons: [], at: new Map() }, TAG_SLOTS = [[1, -1], [1, 1], [-1, -1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]];
-function tagsReset(){
-  TAGS.placed.length = TAGS.icons.length = 0; if (V.scale < 150) return;
-  for (const a of S.acs) if (a.ground) { const M = acMid(a), X = sx(M[0]), Y = sy(M[1]); if (X < -100 || Y < -100 || X > W + 100 || Y > H + 100) continue; const r = Math.max(6, (a.perf.span || 30)/2*V.scale/1852); TAGS.icons.push([X - r, Y - r, 2*r, 2*r, a]); }
-}
+// ── data tags ──
+// drawAc hands each tag to TAGS.jobs; tagsDraw() places and draws them all once every aircraft is on the map, so a tag
+// keeps clear of the other tags, the aircraft, their trails and where they are heading (the track or taxi route). A tag
+// stays where it was unless something comes in the way. It can be dragged anywhere (TAGS.pin, from its aircraft) and
+// stays there, stepping aside only while an aircraft is under it; double-click puts it back.
+const TAGS = { jobs: [], boxes: [], at: new Map(), pin: new Map(), drag: null };
+const TAG_SLOTS = [[1, -1], [1, 1], [-1, -1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]];
+const TAG_LH = 11.5, tagFont = (w, px = 10) => `${w} ${px}px ${FONT_D}`;
+function tagsReset(){ TAGS.jobs.length = 0; TAGS.boxes.length = 0; }
+S.listeners.push(ev => { if (ev === 'start') { TAGS.pin.clear(); TAGS.at.clear(); } });
 const boxOver = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]))*Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
-function tagSpot(ac, X, Y, w, h){
-  if (!ac.ground || V.scale < 150) return null;
-  const sz = Math.max(10, (ac.perf.span || 30)*V.scale/1852), r = Math.min(sz/2, 40)*0.75 + 6, prev = TAGS.at.get(ac.cs); let best = null;
-  TAG_SLOTS.forEach(([dx, dy], i) => {
-    const bx = dx > 0 ? X + r : dx < 0 ? X - r - w : X - w/2, by = dy > 0 ? Y + r : dy < 0 ? Y - r - h : Y - h/2, box = [bx, by, w, h];
-    let cost = i*6 + (i === prev ? -60 : 0);
-    for (const p of TAGS.placed) cost += boxOver(box, p);
-    for (const q of TAGS.icons) if (q[4] !== ac) cost += boxOver(box, q)*0.4;
-    if (bx < 0 || by < 40 || bx + w > W || by + h > H - 30) cost += 4000;
-    if (!best || cost < best.cost) best = { cost, i, box };
-  });
-  TAGS.at.set(ac.cs, best.i); TAGS.placed.push(best.box);
-  const [bx, by] = best.box, tx = clamp(X, bx, bx + w), ty = clamp(Y, by, by + h), d = Math.hypot(tx - X, ty - Y) || 1;
-  return { x: bx + 3, y: by + 11, lead: [X + (tx - X)/d*Math.min(d, 8), Y + (ty - Y)/d*Math.min(d, 8), tx, ty] };
+// the card's size: the callsign line (with the clearance and the AI mark beside it) and up to two more
+function tagSize(j){
+  cx.font = tagFont(700, 10.5); j.w1 = cx.measureText(j.l1).width; j.ckW = 0; j.aiW = 0;
+  if (j.ck) { cx.font = tagFont(700); j.ckW = cx.measureText(j.ck).width + 5; }
+  if (j.ai) { cx.font = tagFont(700, 8); j.aiW = cx.measureText(j.ai).width + 5; }
+  cx.font = tagFont(500);
+  const w = Math.max(j.w1 + j.ckW + j.aiW, cx.measureText(j.l2).width, j.l3 ? cx.measureText(j.l3).width : 0);
+  j.w = Math.ceil(w) + 12; j.h = (j.l3 ? 3 : 2)*TAG_LH + 5;
 }
+// the card at (x, y), top left
+function tagCard(j, x, y){
+  const dark = C.name === 'dark', ink = dark ? '#b4c8ce' : '#42526a';
+  cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, j.w, j.h, 4); else cx.rect(x, y, j.w, j.h);
+  cx.fillStyle = dark ? 'rgba(9,22,28,.9)' : C.tagBg; cx.fill();
+  cx.save(); cx.clip(); cx.fillStyle = j.col; cx.fillRect(x, y, 2.5, j.h); cx.restore();
+  const edge = j.alert ? C.conf : j.sel ? C.sel : j.ck ? C.clr : null;
+  cx.strokeStyle = edge || (dark ? 'rgba(160,200,205,.16)' : C.tagEdge); cx.lineWidth = edge ? 1.5 : 1; cx.stroke();
+  const tx = x + 7, ty = y + 11;
+  cx.fillStyle = dark ? j.col : j.own || j.col; cx.font = tagFont(700, 10.5); cx.fillText(j.l1, tx, ty);
+  if (j.ck) { cx.fillStyle = C.clr; cx.font = tagFont(700); cx.fillText(j.ck, tx + j.w1 + 5, ty); }
+  if (j.ai) { cx.fillStyle = C.ai; cx.font = tagFont(700, 8); cx.fillText(j.ai, tx + j.w1 + j.ckW + 5, ty); }
+  cx.font = tagFont(500); cx.fillStyle = ink; cx.fillText(j.l2, tx, ty + TAG_LH);
+  if (j.l3) { if (j.warn) cx.fillStyle = dark ? '#ffc164' : '#9a5b00'; cx.fillText(j.l3, tx, ty + 2*TAG_LH); }
+}
+// what a tag keeps off, as [x, y, w, h, weight, aircraft]: symbols, trails, and the track or route ahead
+function tagObstacles(){
+  const out = [], sc = V.scale, pad = (X, Y, r, k, ac) => { if (X > -60 && Y > -60 && X < W + 60 && Y < H + 60) out.push([X - r, Y - r, 2*r, 2*r, k, ac]); };
+  // points along a line of screen positions, every 12 px, up to `max` px
+  const along = (pts, max, k, ac) => { let left = max; for (let i = 1; i < pts.length && left > 0; i++) { const [ax, ay] = pts[i-1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay); if (!L) continue;
+    for (let d = 12; d <= Math.min(L, left); d += 12) pad(ax + (bx - ax)*d/L, ay + (by - ay)*d/L, 3, k, ac); left -= L; } };
+  for (const a of S.acs) {
+    if (a.ground && inHangar(a) && !towPending(a)) continue;
+    const M = acMid(a), X = sx(M[0]), Y = sy(M[1]); if (X < -150 || Y < -150 || X > W + 150 || Y > H + 150) continue;
+    pad(X, Y, a.ground ? Math.max(5, Math.min((a.perf.span || 30)*sc/1852/2, 30)) : 9, a.ground && dormant(a) ? 0.15 : 1.5, a);
+    if (!a.ground) {
+      if (sc < 400) for (const [hx, hy] of a.hist) pad(sx(hx), sy(hy), 2, 0.6, a);
+      const d = (a.gs || 0)/60, h = dirv(a.hdg); along([[X, Y], [sx(M[0] + h[0]*d), sy(M[1] + h[1]*d)]], 140, 0.8, a);   // the next minute
+    } else if (a.path && a.path.pts && (a.gs > 0.5 || a === S.sel)) along([[X, Y], ...a.path.pts.slice(0, 12).map(p => [sx(p[0]), sy(p[1])])], 120, 0.5, a);
+  }
+  if (typeof FX !== 'undefined') for (const p of FX.placed) out.push([p[0], p[1], p[2], p[3], p[4] || 0.4, null]);   // stand and runway names
+  return out;
+}
+function tagsDraw(){
+  const jobs = TAGS.jobs; if (!jobs.length) return;
+  const obs = tagObstacles(), placed = [];
+  for (const j of jobs) { tagSize(j); j.pri = TAGS.drag === j.ac.cs ? 5 : j.sel ? 4 : j.alert ? 3 : TAGS.pin.has(j.ac.cs) ? 2 : j.need ? 1 : 0; }
+  jobs.sort((a, b) => b.pri - a.pri);
+  for (const j of jobs) {
+    const { ac, X, Y, w, h } = j, pin = TAGS.pin.get(ac.cs), r = ac.ground ? Math.min(Math.max(10, (ac.perf.span || 30)*V.scale/1852)/2, 40)*0.75 + 5 : 11;
+    let box = pin ? [X + pin[0], Y + pin[1], w, h] : null;
+    // an aircraft under a dragged tag: it steps aside to the nearest clear place round where it was put
+    const under = b => obs.some(q => q[5] && q[4] >= 1 && boxOver(b, q) > 0.4*q[2]*q[3]);
+    if (box && TAGS.drag !== ac.cs && under(box)) { const at = box; box = null;
+      for (let g = 14; g <= 70 && !box; g += 14) box = TAG_SLOTS.map(([dx, dy]) => [at[0] + dx*g, at[1] + dy*g, w, h]).find(b => !under(b) && !placed.some(p => boxOver(b, p))) || null;
+      box ||= at; }
+    if (!box) {
+      const prev = TAGS.at.get(ac.cs); let best = null;
+      for (let g = 0; g < 4; g++) TAG_SLOTS.forEach(([dx, dy], i) => {
+        const R = r + g*24, key = g*8 + i, bx = dx > 0 ? X + R : dx < 0 ? X - R - w : X - w/2, by = dy > 0 ? Y + R : dy < 0 ? Y - R - h : Y - h/2, b = [bx, by, w, h];
+        let cost = i*5 + g*90 + (key === prev ? -120 : 0);
+        for (const p of placed) cost += boxOver(b, p)*2.5;
+        for (const q of obs) cost += boxOver(b, q)*q[4];
+        if (bx < 0 || by < 40 || bx + w > W || by + h > H - 30) cost += 4000;
+        if (!best || cost < best.cost) best = { cost, key, b };
+      });
+      TAGS.at.set(ac.cs, best.key); box = best.b;
+    }
+    placed.push(box); j.box = box;
+  }
+  for (let i = jobs.length - 1; i >= 0; i--) {   // the most important last, on top
+    const j = jobs[i], { X, Y } = j, [bx, by, w, h] = j.box;
+    const up = typeof plTagUp === 'function' && plTagUp(X, Y);   // a heading-up map (pilot.js): the tag upright beside the turned aircraft
+    const tx = clamp(X, bx, bx + w), ty = clamp(Y, by, by + h), d = Math.hypot(tx - X, ty - Y), r = j.ac.ground ? Math.min((j.ac.perf.span || 30)*V.scale/1852/2, 24) + 2 : 9;
+    if (d > r + 2) { cx.strokeStyle = j.col; cx.fillStyle = j.col; cx.globalAlpha = 0.6; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(X + (tx - X)/d*r, Y + (ty - Y)/d*r); cx.lineTo(tx, ty); cx.stroke(); cx.beginPath(); cx.arc(tx, ty, 1.6, 0, 7); cx.fill(); cx.globalAlpha = 1; }
+    tagCard(j, bx, by);
+    const m = cx.getTransform(); TAGS.boxes.push({ ac: j.ac, x: bx + m.e/DPR, y: by + m.f/DPR, w, h, dx: bx - X, dy: by - Y });
+    if (up) plTagDone();
+  }
+}
+const tagAt = (px, py) => { for (let i = TAGS.boxes.length - 1; i >= 0; i--) { const b = TAGS.boxes[i]; if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h && S.acs.includes(b.ac)) return b; } return null; };
 function drawAc(ac){
   const sc = V.scale, M = acMid(ac), X = sx(M[0]), Y = sy(M[1]);
   if (X < -200 || Y < -200 || X > W+200 || Y > H+200) return;
@@ -9943,9 +10012,7 @@ function drawAc(ac){
   }
   if (ac.ground && sc < 70) return;
   if (dormant(ac) && !sel) return;   // parked with nothing due: no data block
-  const tagUp = typeof plTagUp === 'function' && plTagUp(X, Y);   // a heading-up map (pilot.js): the tag upright beside the turned aircraft
-  cx.font = `500 11.5px ${FONT_D}`;
-  const ai = aiOwns(ac);   // worked by an AI controller (ai.js): an AI mark, a dashed teal tag, no ◆
+  const ai = aiOwns(ac);   // worked by an AI controller (ai.js): an AI mark, no ◆
   const l1 = ac.cs + (ac.emerg && !ac.emerg.done ? ' ' + ac.emerg.k : '') + (ac.need && !ai ? ' ◆' : '');
   let l2, l3 = '';
   if (ac.ground) { l2 = `${ac.t}/${ac.perf.wake} ${stateLabel(ac)}${gndGs(ac)}`; if (ac.held) l3 = 'HOLD POSN';
@@ -9956,28 +10023,8 @@ function drawAc(ac){
     l2 = `${a}${tr}${cl} ${String(Math.round(ac.gs/10)).padStart(2,'0')}`;
     l3 = ac.state === 'PRE' ? `${ac.t} ${ac.o} PENDING` : `${ac.t} ${ac.kind === 'ARR' ? (ac.state === 'DIVERTING' ? 'DIV ' + ((divDest(ac) || {}).icao || ac.diverting || '') : ac.app ? 'R'+ac.app : ac.o) : ac.d}${outOfCtl(ac) ? ' XFR' : ac.freq === 'TWR' ? ' T' : ''}`;
   }
-  const w = Math.max(cx.measureText(l1).width, cx.measureText(l2).width, l3 ? cx.measureText(l3).width : 0);
-  const clr = clrOf(ac), ck = clr ? ` ✓ ${clr}` : '', ckW = clr ? cx.measureText(ck).width : 0, W1 = Math.max(w, cx.measureText(l1).width + ckW + 3);
-  // where the tag goes: up and to the right, or (the airfield view, fieldfx.js) wherever round the aircraft it overlaps least
-  const TW = W1 + 6 + (ai && ac.ground ? 46 : 0), TH = (l3 ? 3 : 2)*13 + 3, LP = (typeof fxLabelPos === 'function' && fxLabelPos(ac, X, Y, TW, TH)) || (!tagUp && tagSpot(ac, X, Y, TW, TH)) || null, lx = LP ? LP.x : X + 16, ly = LP ? LP.y : Y - 26;
-  cx.strokeStyle = col; cx.globalAlpha = 0.6; cx.lineWidth = 1; cx.beginPath();
-  if (LP) { cx.moveTo(LP.lead[0], LP.lead[1]); cx.lineTo(LP.lead[2], LP.lead[3]); } else { cx.moveTo(X+8, Y-8); cx.lineTo(lx-2, ly+6); }
-  cx.stroke(); cx.globalAlpha = 1;
-  const bare = LP && LP.bare;   // a ground tag on the airfield view: no box, the text on a dark halo
-  if (!bare) { cx.fillStyle = C.tagBg; cx.fillRect(lx-3, ly-11, W1+6, (l3 ? 3 : 2)*13 + 3);
-    if (ai) cx.setLineDash([4, 3]);
-    cx.strokeStyle = clr ? C.clr : ai ? C.ai : C.tagEdge; cx.lineWidth = clr || ai ? 2 : 1; cx.strokeRect(lx-3.5, ly-11.5, W1+7, (l3 ? 3 : 2)*13 + 4); cx.setLineDash([]); }
-  if (bare) {
-    const dark = C.name === 'dark', c1 = sel ? C.sel : conf || (ac.emerg && !ac.emerg.done) ? C.conf : !dark || theirs ? col : ac.kind === 'ARR' ? C.acArr : C.acDep, c2 = dark ? '#9fb8b0' : '#4a5a6a';
-    cx.lineJoin = 'round'; cx.lineWidth = 3.2; cx.strokeStyle = dark ? 'rgba(6,10,10,.88)' : 'rgba(255,255,255,.9)';
-    for (const [t, y] of [[l1, ly], [l2, ly+13], [l3, ly+26]]) if (t) cx.strokeText(t, lx, y);
-    cx.fillStyle = c1; cx.font = `700 11.5px ${FONT_D}`; cx.fillText(l1, lx, ly); cx.font = `500 11.5px ${FONT_D}`;
-    cx.fillStyle = c2; cx.fillText(l2, lx, ly+13); if (l3) { cx.fillStyle = ac.held || ac.waiting ? C.xMid : c2; cx.fillText(l3, lx, ly+26); }
-  } else { cx.fillStyle = col; cx.fillText(l1, lx, ly); cx.fillText(l2, lx, ly+13); if (l3) cx.fillText(l3, lx, ly+26); }
-  if (clr) { cx.fillStyle = C.clr; cx.font = `700 11.5px ${FONT_D}`; if (bare) cx.strokeText(ck, lx + cx.measureText(l1).width - 1, ly); cx.fillText(ck, lx + cx.measureText(l1).width - 1, ly); }
-  if (ai && bare) { cx.font = `700 9.5px ${FONT_D}`; const t = 'AI ' + seatOf(ac), x = lx + W1 + 6; cx.strokeText(t, x, ly); cx.fillStyle = C.ai; cx.fillText(t, x, ly); }   // the AI mark beside the callsign
-  else if (ai) { cx.font = `700 9.5px ${FONT_D}`; const t = 'AI ' + seatOf(ac), tw = cx.measureText(t).width; cx.fillStyle = C.ai; cx.fillRect(lx + W1 - tw - 1, ly - 25, tw + 6, 12); cx.fillStyle = '#fff'; cx.fillText(t, lx + W1 - tw + 2, ly - 16); }
-  if (tagUp) plTagDone();
+  const clr = clrOf(ac);
+  TAGS.jobs.push({ ac, X, Y, col, own, sel, l1, l2, l3, ck: clr ? `✓ ${clr}` : '', ai: ai ? 'AI ' + seatOf(ac) : '', need: !!ac.need && !ai, alert: conf || !!(ac.emerg && !ac.emerg.done), warn: !!(ac.held || ac.waiting) });
 }
 
 function stateLabel(ac){
@@ -10915,8 +10962,10 @@ cv.addEventListener('pointerdown', e => {
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
   pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
   if (pointers.size === 2) pinchStart();
-  else if (pointers.size === 1) dragFrom(e.offsetX, e.offsetY, false);
+  else if (pointers.size === 1) { dragFrom(e.offsetX, e.offsetY, false); drag.tag = tagAt(e.offsetX, e.offsetY); }
 });
+cv.addEventListener('dblclick', e => { const t = tagAt(e.offsetX, e.offsetY); if (t) { TAGS.pin.delete(t.ac.cs); TAGS.at.delete(t.ac.cs); } });
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !drag) cv.style.cursor = tagAt(e.offsetX, e.offsetY) ? 'move' : ''; });
 cv.addEventListener('pointermove', e => {
   if (!drag || !pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
   if (pointers.size >= 2) {
@@ -10929,9 +10978,11 @@ cv.addEventListener('pointermove', e => {
   }
   if (drag.pinch) { dragFrom(e.offsetX, e.offsetY, true); return; }
   const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y; if (Math.hypot(dx,dy) > 4) drag.moved = true;
+  if (drag.moved && drag.tag) { const t = drag.tag; TAGS.drag = t.ac.cs; TAGS.pin.set(t.ac.cs, [t.dx + dx, t.dy + dy]); return; }
   if (drag.moved) { V.cx = drag.cx - dx/V.scale; V.cy = IMY(MY(drag.cy) + dy/V.scale); viewOff(); }
 });
 function pointerGone(e){
+  TAGS.drag = null;
   pointers.delete(e.pointerId);
   if (!pointers.size) { drag = null; return; }
   // a finger lifted out of a pinch: the other carries on dragging from where it is, with no jump
@@ -10942,8 +10993,8 @@ cv.addEventListener('lostpointercapture', e => { if (pointers.has(e.pointerId)) 
 cv.addEventListener('pointerup', e => {
   if (!pointers.has(e.pointerId)) return;
   if (pointers.size > 1 || (drag && drag.pinch)) { pointerGone(e); return; }
-  pointers.delete(e.pointerId);
-  if (drag && !drag.moved) { let best = null, bd = 26; for (const ac of S.acs) { if (outOfCtl(ac) || (inHangar(ac) && !towPending(ac))) continue; const M = acMid(ac), d = Math.hypot(sx(M[0])-e.offsetX, sy(M[1])-e.offsetY); if (d < bd) { bd = d; best = ac; } } S.trk = null;
+  pointers.delete(e.pointerId); TAGS.drag = null;
+  if (drag && !drag.moved) { let best = drag.tag && !outOfCtl(drag.tag.ac) ? drag.tag.ac : null, bd = best ? 0 : 26; for (const ac of S.acs) { if (outOfCtl(ac) || (inHangar(ac) && !towPending(ac))) continue; const M = acMid(ac), d = Math.hypot(sx(M[0])-e.offsetX, sy(M[1])-e.offsetY); if (d < bd) { bd = d; best = ac; } } S.trk = null;
     if (!best) { let hb = null, hd = 26; for (const ac of S.acs) if (outOfCtl(ac) && !ac.ground) { const M = acMid(ac), d = Math.hypot(sx(M[0])-e.offsetX, sy(M[1])-e.offsetY); if (d < hd) { hd = d; hb = ac; } }
       const fa = hb || (typeof farAt === 'function' ? farAt(e.offsetX, e.offsetY) : null);   // handed on, or beyond radar cover: view its route only
       if (fa) { S.trk = fa; S.sel = null; renderSel(); renderStrips(true); } }
@@ -14002,10 +14053,7 @@ function planeIcon(X, Y, hdg, col, sel, type){
   drawShape(sh, X, Y, hdg, 18*(AC_ICON_K[fam] || 1)/sh.size, col, { line: sel ? '#0c1b2e' : 'rgba(20,24,30,.55)', lw: sel ? 1.8 : 0.8 });
 }
 function farTag(X, Y, l1, l2, l3, col){
-  const lx = X + 14, ly = Y - 18, n = l3 ? 3 : 2; cx.font = `500 11px ${FONT_D}`;
-  const w = Math.max(cx.measureText(l1).width, cx.measureText(l2).width, l3 ? cx.measureText(l3).width : 0);
-  cx.fillStyle = C.tagBg; cx.fillRect(lx - 3, ly - 11, w + 6, n*13 + 3); cx.strokeStyle = C.tagEdge; cx.lineWidth = 1; cx.strokeRect(lx - 3.5, ly - 11.5, w + 7, n*13 + 4);
-  cx.fillStyle = col; cx.fillText(l1, lx, ly); cx.fillText(l2, lx, ly + 13); if (l3) cx.fillText(l3, lx, ly + 26);
+  const j = { l1, l2, l3, col, ck: '', ai: '' }; tagSize(j); tagCard(j, X + 11, Y - j.h);
 }
 const FL = a => String(Math.max(0, Math.round(a/100))).padStart(3, '0');
 // the airway chart under the far traffic when zoomed out to the wider picture (the same chart as Area Control: awy.js)
