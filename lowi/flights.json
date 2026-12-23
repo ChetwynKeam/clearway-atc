@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:34:01Z",
+ "updated": "2026-12-23T20:11:38Z",
  "source": "avionio.com",
  "days": {
   "2026-12-23": {
@@ -15,6 +15,13 @@
     {
      "place": "Rotterdam",
      "flight": "DWW755",
+     "sched": "16:13",
+     "status": "Estimated",
+     "expected": "16:17"
+    },
+    {
+     "place": "Rotterdam",
+     "flight": "DWW755",
      "sched": "16:43",
      "status": "Estimated",
      "expected": ""
@@ -23,59 +30,52 @@
      "place": "Amsterdam",
      "flight": "HV6609",
      "sched": "18:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:59"
     },
     {
      "place": "Vienna",
      "flight": "OS107",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "18:09"
     }
    ],
    "dep": [
     {
      "place": "London",
-     "flight": "U28698",
-     "sched": "15:00",
-     "status": "Estimated",
-     "expected": "15:00"
-    },
-    {
-     "place": "Vienna",
-     "flight": "OS106",
-     "sched": "15:15",
-     "status": "Estimated",
-     "expected": "15:25"
-    },
-    {
-     "place": "London",
      "flight": "U28696",
      "sched": "16:00",
-     "status": "Estimated",
-     "expected": "16:00"
+     "status": "Departed",
+     "expected": "16:07"
+    },
+    {
+     "place": "Memmingen",
+     "flight": "DWW755",
+     "sched": "17:00",
+     "status": "Departed",
+     "expected": "17:08"
     },
     {
      "place": "Memmingen",
      "flight": "DWW755",
      "sched": "17:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:05"
     },
     {
      "place": "Amsterdam",
      "flight": "HV6610",
      "sched": "18:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "19:48"
     },
     {
      "place": "Vienna",
      "flight": "OS108",
      "sched": "18:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "18:48"
     }
    ]
   }
