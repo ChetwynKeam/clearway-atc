@@ -119,7 +119,7 @@ def manifest():
     name = lambda k, A: A['title'].split(' · ')[0] if ' · ' in A['title'] else 'Gibraltar'
     short = [dict(name=f'{name(k, A)} ({k})', short_name=name(k, A), description=f'Open the {name(k, A)} simulator',
                   url=('./' if A['page'] == 'index.html' else A['page'].rsplit('/', 1)[0] + '/') + '#sim', icons=[icons[0]]) for k, A in AIRPORTS.items()]
-    return json.dumps(dict(id='./', name='Clearway ATC Simulator', short_name='Clearway', description=AIRPORTS[HOST]['desc'],
+    return json.dumps(dict(id='./', name='Clearway ATC Simulator', short_name='Clearway', description='Clearway: browser-based air traffic control simulation at real airports around the world, from Gibraltar to Sydney.',
                            start_url='./', scope='./', display='standalone', orientation='any', background_color='#0b2a4a', theme_color='#0b2a4a',
                            lang='en-GB', categories=['games', 'education', 'simulation'], icons=icons, shortcuts=short), indent=1, ensure_ascii=False) + '\n'
 def pwa(icao):
