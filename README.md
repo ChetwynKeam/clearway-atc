@@ -13,6 +13,9 @@ Copy `dist/index.html` to `index.html` at the repository root to publish.
 ## Notes
 
 - Spoken commands use the browser's speech recognition (Chrome, Edge or Safari) and need microphone permission.
+  `src/phraseology.js` reads what the recogniser offers (all its guesses, not only the first) against the flights on frequency
+  and the airport's own runways, taxiways, stands and fixes. An unclear callsign, runway or route is asked again, never sent to
+  another flight. Menu → Voice training (`src/voicelab.js`) is for practising and for teaching it names it mishears.
 - Live METAR comes from the NOAA Aviation Weather Center (aviationweather.gov) and refreshes every 10 minutes.
 - Aerodrome data from UK Mil AIP AD 2 LXGB. Airline schedule and town buildings are representative. Not for real-world navigation.
 
@@ -26,3 +29,12 @@ runway exit. It writes `tools/audit/REPORT.md` (worst airport first) and, with `
 
 `node tools/ground-smoke.cjs [icao] [minutes]` runs an airport with event traffic and every seat on AI and reports any
 aircraft that turns about on a taxiway or sits stuck for four minutes, with counts of pushbacks, departures and arrivals on stand.
+
+## Voice tests
+
+With `python3 build.py` done and the same server running:
+
+- `node tools/voice-test.cjs [--set dev|held] [--ap egll] [--show 20]` reads 660 transmissions at 22 airports, as spoken and as two
+  recognisers wrote them from synthetic British voices with radio noise, and counts right, wrong and asked again. It also runs
+  the phrases in `tools/voice/phrases.json`, which must all pass: add a line there for any phrase that is misread.
+- `node tools/voice-ptt-test.cjs` works the talk button, the landline and the trainer with a stand-in recogniser.

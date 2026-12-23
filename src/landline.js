@@ -137,10 +137,10 @@ function llStart(btn){
   if (!SRc) { llFeedback('This browser has no speech recognition. Chrome, Edge and Safari support it.', 'bad'); return; }
   if (LLN.talking) return;
   try { speechSynthesis.cancel(); } catch (_) {}
-  const r = LLN.rec = new SRc(); r.lang = 'en-GB'; r.interimResults = true; r.continuous = true;
+  const r = LLN.rec = srMake();
   LLN.text = ''; LLN.talking = true; LLN.btn = btn; document.querySelectorAll('.ll-talk').forEach(b => b.classList.add('on')); llFeedback('☎ Listening on the landline…');
   r.onstart = () => { if (!LLN.held) llStop(); };
-  r.onresult = e => { if (r !== LLN.rec) return; let t = ''; for (const x of e.results) t += x[0].transcript + ' '; LLN.text = t.trim(); if (LLN.held) llFeedback('☎ ' + (LLN.text || 'Listening…')); };
+  r.onresult = e => { if (r !== LLN.rec) return; LLN.text = srGuesses(e.results)[0] || ''; if (LLN.held) llFeedback('☎ ' + (LLN.text || 'Listening…')); };
   r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { LLN.talking = false; LLN.rec = null; llFeedback('The microphone is blocked here: allow it for this site to talk on the landlines.', 'bad'); } };
   r.onend = () => llFinish(r);
   try { r.start(); } catch (e) { LLN.talking = false; LLN.rec = null; }

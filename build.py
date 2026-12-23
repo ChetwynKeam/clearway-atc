@@ -200,8 +200,10 @@ const AP_DATA = {ap_data};
 {r('ojti.js')}
 {r('gflow.js')}
 {r('flowmap.js')}
+{r('phraseology.js')}
 {r('voice.js')}
 {r('landline.js')}
+{r('voicelab.js')}
 {r('liveshift.js')}
 {r('standblock.js')}
 {r('radio.js')}
