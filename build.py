@@ -8,7 +8,8 @@ EGGD: dist/eggd/index.html and dist/bristol-atc.html; LSGG: dist/lsgg/index.html
 EIDW: dist/eidw/index.html and dist/dublin-atc.html; OMDB: dist/omdb/index.html and dist/dubai-atc.html;
 EGPH: dist/egph/index.html and dist/edinburgh-atc.html; EHAM: dist/eham/index.html and dist/amsterdam-atc.html;
 EGNT: dist/egnt/index.html and dist/newcastle-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
-EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html."""
+EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html;
+RJTT: dist/rjtt/index.html and dist/haneda-atc.html."""
 import pathlib
 root = pathlib.Path(__file__).parent
 src = root/'src'
@@ -82,6 +83,9 @@ AIRPORTS = {
     'KATL': dict(title='Atlanta · Clearway ATC Simulator', desc='Clearway: air traffic control at Atlanta Hartsfield-Jackson (KATL): five runways in two close parallel pairs, the WHINZ, SINCA, ROME and LAGRANGE arrivals, parallel ILS approaches, runway crossings, FAA phraseology and Delta banks.',
                  geo='airports/katl.geo.json', profile=['airports/katl.js', 'airports/katl-ground.js', 'airports/katl-engine.js'], site=['airports/katl-site.js'], artifact='atlanta-atc.html', page='katl/index.html',
                  data=('KATL', 'airports/katl.js')),
+    'RJTT': dict(title='Tokyo Haneda · Clearway ATC Simulator', desc='Clearway: air traffic control at Tokyo Haneda (RJTT): four runways, the north wind, south wind and afternoon city approach flows, RNAV STARs and SIDs from the AIP Japan charts, ILS, LDA and RNP approaches, three terminals with their real spots and a real day of Haneda traffic.',
+                 geo='airports/rjtt.geo.json', profile=['airports/rjtt.js', 'airports/rjtt-ground.js', 'airports/rjtt-engine.js'], site=['airports/rjtt-site.js'], artifact='haneda-atc.html', page='rjtt/index.html',
+                 data=('RJTT', 'airports/rjtt.js')),
     'BIKF': dict(title='Keflavik · Clearway ATC Simulator', desc='Clearway: air traffic control at Keflavik (BIKF), Iceland: two crossing runways, 01/19 and 10/28, one in use at a time, the RNAV STARs from DEVUD, NASBU, ASRUN, BASLU, BIRNA, ELDIS, GIRUG and INGAN to the ILS, the LUTER, OSKUM, PIXUM, RIMUM, DELES, RALOV and SORIR SIDs, the terminal, west and east aprons with their real stands, winter weather with de-icing at the stand and a real day of Icelandair, Wizz and transatlantic traffic.',
                  geo='airports/bikf.geo.json', profile=['airports/bikf.js', 'airports/bikf-ground.js', 'airports/bikf-wx.js', 'airports/bikf-engine.js'], site=['airports/bikf-site.js'], artifact='keflavik-atc.html', page='bikf/index.html',
                  data=('BIKF', 'airports/bikf.js')),
