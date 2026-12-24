@@ -207,7 +207,7 @@ const luOthers = ac => S.acs.filter(o => o !== ac && o.kind === 'DEP' && o.groun
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five'];
 // how many may be lined up on one runway at once, each from its own holding point: three at the big airports with long
 // runways and several intersections (Heathrow, Gatwick, Manchester, JFK, Madrid, Sydney), two elsewhere
-const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG'].includes(APT.icao) ? 3 : 2);
+const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM'].includes(APT.icao) ? 3 : 2);
 const luMaxWord = () => NUM_WORD[LU_MAX] || String(LU_MAX);
 // why this one can't join those already lined up (or null)
 const luFull = ac => { const o = luOthers(ac), same = o.find(x => x.hp && x.hp === ac.hp);
@@ -1418,7 +1418,8 @@ function vacatePath(ac){
   const sharp = p => pts.length > 1 && Math.abs(angDiff(brg(...pts[pts.length-2], ...pts[pts.length-1]), brg(...pts[pts.length-1], ...p))) > 100;
   // the planned route on: leaving the runway along the link, so it can't turn back on itself (see route)
   const vf = vacFace(ex);
-  if (st) { const r = route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
+  // a turn-off that ends at another runway's holding position (Istanbul's 16R/34L, short of 16L/34R) stops right there
+  if (st && !(GN[H.node].p.hs && GN[H.node].p.hs !== R.id)) { const r = route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
     for (let i = 1; i < r.nodes.length - 1 && D < VAC_CLEAR; i++) { const n = GN[r.nodes[i]];
       if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p) || (D += dist(...GN[r.nodes[i-1]].p, ...n.p)) > VAC_CLEAR*3) break;
       pts.push(n.p); stop = n.id; }
