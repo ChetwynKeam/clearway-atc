@@ -455,7 +455,7 @@ function planeIcon(X, Y, hdg, col, sel, type){
   drawShape(sh, X, Y, hdg, 18*(AC_ICON_K[fam] || 1)/sh.size, col, { line: sel ? '#0c1b2e' : 'rgba(20,24,30,.55)', lw: sel ? 1.8 : 0.8 });
 }
 function farTag(X, Y, l1, l2, l3, col){
-  const j = { l1, l2, l3, col, ck: '', ai: '' }; tagSize(j); tagCard(j, X + 11, Y - j.h);
+  const j = { l1, l2, l3, col, ck: '', ai: '', air: true, mini: TAG_PHONE.matches }; tagSize(j); tagCard(j, X + 11, Y - j.h);
 }
 const FL = a => String(Math.max(0, Math.round(a/100))).padStart(3, '0');
 // the airway chart under the far traffic when zoomed out to the wider picture (the same chart as Area Control: awy.js)
