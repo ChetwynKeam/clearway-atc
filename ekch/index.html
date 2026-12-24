@@ -8133,7 +8133,8 @@ function taxiOptions(ac, hp){
   return res;
 }
 // a holding position the path goes through onto its runway (the next point is nearer the centreline), not one it only passes
-const hsEnters = (pts, k) => { const p = pts[k], q = pts[k+1]; if (!p.hs || !q) return false; const R = rwyById(p.hs); return Math.abs(R.offOf(q)) < Math.abs(R.offOf(p)) - 3; };
+const hsEnters = (pts, k) => { const p = pts[k], q = pts[k+1]; if (!p.hs || !q) return false; const R = rwyById(p.hs); // (or the next point is over the other side of it: a straight crossing to a holding position set further out than this one)
+  const a = R.offOf(p), b = R.offOf(q); return Math.abs(b) < Math.abs(a) - 3 || a*b < 0; };
 // the next runway on the path that the aircraft needs a crossing clearance for (index into its path, or -1)
 const xingAhead = ac => ac.path ? ac.path.pts.findIndex((p, i) => p.hs && i < ac.path.pts.length - 1 && p.hs !== ac.xing && hsEnters(ac.path.pts, i) && activeRwy(p.hs) && !(ac.xok || []).includes(p.hs)) : -1;
 const pathLen = nodes => nodes.slice(1).reduce((L, id, i) => L + dist(...GN[nodes[i]].p, ...GN[id].p), 0);
@@ -8475,7 +8476,9 @@ function taxiIn(ac, st, via, hold){
     pts = [...pts.slice(0, i), ...arc, ...pts.slice(i + 1)]; break;
   }
   if (rolling) pts.splice(0, 1, ...ac.path.pts.filter(p => !p.ext));
-  else if (pts.length > 1 && (dist(ac.x, ac.y, ...pts[0]) < 0.01 || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[0]))) > 90 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[1]))) < 90))) pts.shift();   // already there, or passed it
+  // (unless it is standing on the holding position of another runway, where its turn-off ends: that stays, or the crossing
+  // ahead would never be asked for)
+  else if (pts.length > 1 && !(pts[0].hs && pts[0].hs !== ac.rwyId) && (dist(ac.x, ac.y, ...pts[0]) < 0.01 || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[0]))) > 90 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...pts[1]))) < 90))) pts.shift();   // already there, or passed it
   ac.taxiIn = true; ac.need = null; ac.held = false; ac.holdAt = null; ac.taxiVia = viaOf(r.tws, ac.exit);
   // to a holding point: it stops there and waits for the next taxi instruction
   if (hold) { if (pts.length > 1 || dist(ac.x, ac.y, ...pts[0]) > 0.003) setPath(ac, pts, 15, ['holdIn', { hold }]); else atHoldIn(ac, hold, true); return ac.taxiVia; }

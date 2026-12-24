@@ -166,6 +166,40 @@ for name, x in (('G2G', 2390.0), ('G2M', 3791.0)):
 for p, name in (((950.0, -2370.0), 'G2'), ((1042.0, -2443.0), 'G2B'), ((1517.0, -2440.0), 'G2C'), ((2405.0, -2400.0), 'G2G'), ((3790.0, -2390.0), 'G2M')):
     _, w, i = min(((seg_d(p, NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]), w, i) for w in taxi for i in range(len(w['nodes']) - 1)), key=lambda x: x[0])
     n = insert_at(w, i, p); CHART_HOLDS.append((n, name, False))
+# ── exits with no holding position in OpenStreetMap (most of the rapid exits): without one the whole turn-off would be thrown
+# away with the runway, so each way off a runway that reaches no holding position gets one 90 m from the centreline
+def _synth():
+    g = collections.defaultdict(list)
+    for w in taxi:
+        ref = tname(w['tags'].get('ref') or '')
+        for a, b in zip(w['nodes'], w['nodes'][1:]): g[a].append((b, ref)); g[b].append((a, ref))
+    have = {n for n, _, ihp in CHART_HOLDS}
+    add = {}
+    for rid, R in FR.items():
+        mo = R['mo']
+        starts = [n for n in list(g) if abs(mo(NODE[n])[1]) < 6 and -60 < mo(NODE[n])[0] < R['L'] + 60]
+        for s0 in starts:
+            stack = [(s0, m, ref, {s0}, None) for m, ref in g[s0]]
+            while stack:
+                a, b, ref, seen, name = stack.pop()
+                oa, ob = abs(mo(NODE[a])[1]), abs(mo(NODE[b])[1]); name = name or ref
+                if b in have or ob < oa - 1.5 or len(seen) > 60: continue
+                if ob >= 90:
+                    k = (90 - oa)/(ob - oa or 1); q = (NODE[a][0] + (NODE[b][0] - NODE[a][0])*k, NODE[a][1] + (NODE[b][1] - NODE[a][1])*k)
+                    if ob > 7: add.setdefault((round(q[0]/12), round(q[1]/12)), (a, b, q, name))
+                    continue
+                stack += [(b, c, r2, seen | {b}, name) for c, r2 in g[b] if c not in seen]
+    n_ = 0
+    for a, b, q, name in add.values():
+        if not name or any(math.dist(NODE[m], q) < 80 for m, _, _ in CHART_HOLDS): continue      # (that exit has one already)
+        for w in taxi:
+            ns = w['nodes']; i = next((i for i in range(len(ns) - 1) if {ns[i], ns[i+1]} == {a, b}), None)
+            if i is not None: n = insert_at(w, i, q); CHART_HOLDS.append((n, name, False)); n_ += 1; break
+    print('holding positions added on exits OpenStreetMap has none on', n_)
+_synth()
+CHART_HOLDS = [(n, (re.match(r'[AB]\d{1,2}[AB](?=[A-Z]\d)', nm or '') or [nm])[0], ihp) for n, nm, ihp in CHART_HOLDS]
+# the rapid exit C8's holding position is named C7 in OpenStreetMap (its taxiway and the chart say C8)
+CHART_HOLDS = [(n, 'C8' if nm == 'C7' and math.dist(NODE[n], (-1967, 636)) < 40 else nm, ihp) for n, nm, ihp in CHART_HOLDS]
 def _rwy_off(p): return min(abs(R['mo'](p)[1]) for R in FR.values())
 # two runway holds with one name on one taxiway within 150 m: the one nearer the runway
 _keep = []
@@ -287,13 +321,13 @@ for rid, R in FR.items():
     mo = R['mo']; thr = R['thr']; lo, hi = R['lo'], R['hi']; a, U, N = R['a'], R['U'], R['N']
     for h in sorted(byrwy[rid], key=lambda n: mo(NODE[n])[0]):
         # a holding position near two runways serves the nearer one it has a way onto
-        # 16R/34L's turn-offs end at the holding positions short of 16L/34R, 230 m away: those serve both runways (an arrival
+        # 16R/34L's and 17L/35R's turn-offs end at the holding positions short of their parallel runway, about 220 m away: those serve both runways (an arrival
         # vacates to them and crosses 16L/34R from there when cleared)
-        if rid != '16R34L' and any(inward(h, FR[r2]) for r2 in near_rwys(NODE[h])[:near_rwys(NODE[h]).index(rid)]): continue
+        if rid not in ('16R34L', '17L35R') and any(inward(h, FR[r2]) for r2 in near_rwys(NODE[h])[:near_rwys(NODE[h]).index(rid)]): continue
         ps = inward(h, R)
         if not ps or not HP[h]: continue
         ref = HP[h]
-        if rid != '16R34L' or len(near_rwys(NODE[h])) == 1: hs[NID(h)] = rid
+        if near_rwys(NODE[h])[0] == rid: hs[NID(h)] = rid      # (between a close pair it is the nearer runway's holding position)
         for Pp, used in ps:
             for t in used: drop.add(id(t))
             hold_used.append((h, used))
@@ -376,17 +410,29 @@ for h, used in hold_used:
 drop -= keep
 print('kept as taxiway', len(keep))
 # crossings: holding positions either side of one runway that reach the same centreline point
+# (and the rapid exits that run straight on across the parallel runway on the skew: A6A on as A6B, B8A as B8B)
+def skew(h1, h2):
+    a, b = str(HP.get(h1)), str(HP.get(h2))
+    return a != b and re.sub(r'[AB]$', '', a) == re.sub(r'[AB]$', '', b) and bool(re.fullmatch(r'[AB]\d+[AB]', a))
 xedges, XN, pairs = [], {}, set()
 for h1, c1, k1, r1d in paths_all:
     for h2, c2, k2, r2d in paths_all:
         if r1d != r2d or (h1, h2) in pairs or h1 >= h2: continue
         R = FR[r1d]; mo = R['mo']
-        if mo(NODE[h1])[1]*mo(NODE[h2])[1] < 0 and ((abs(c1[0] - c2[0]) < 15 and abs(mo(NODE[h1])[0] - mo(NODE[h2])[0]) < 260) or HP.get(h1) == HP.get(h2) == 'F2') and 120 < c1[0] < R['L'] - 120:   # not over a runway end's threshold   # facing each other across the runway, not diagonally
+        if mo(NODE[h1])[1]*mo(NODE[h2])[1] < 0 and ((abs(c1[0] - c2[0]) < 15 and abs(mo(NODE[h1])[0] - mo(NODE[h2])[0]) < 260) or skew(h1, h2) and abs(mo(NODE[h1])[0] - mo(NODE[h2])[0]) < 420) and (120 < c1[0] < R['L'] - 120 or skew(h1, h2)):   # not over a runway end's threshold   # facing each other across the runway, not diagonally
             pairs.add((h1, h2)); x = 'x%d' % len(XN); a, U, N = R['a'], R['U'], R['N']
             XN[x] = (a[0] + U[0]*c1[0], a[1] + U[1]*c1[0])
             for h, k in ((h1, k1), (h2, k2)):
                 Rr = [fil_all[k][-1]] + holds_all[k][7]   # straight over the runway from the centreline to where its taxiway meets the edge, then on to the hold
                 xedges.append([x, NID(h), holds_all[k][8], [[r1(a[0] + U[0]*m + N[0]*o), r1(a[1] + U[1]*m + N[1]*o)] for m, o in Rr]])
+# a holding position between a close pair guards the inner runway: an aircraft leaving the outer one stops there and asks to
+# cross, whichever of the two it is nearer
+for outer, inner in (('16R34L', '16L34R'), ('17L35R', '17R35L')):
+    Ro, Ri = FR[outer], FR[inner]
+    sep = abs(Ro['mo'](Ri['a'])[1])
+    for h in {v[0] for v in usedBy.values()}:
+        mi, oi = Ri['mo'](NODE[h]); mo_, oo = Ro['mo'](NODE[h])
+        if -100 < mi < Ri['L'] + 100 and abs(oi) + abs(oo) < sep + 10: hs[NID(h)] = inner
 print('holds', len(holds), 'crossings', len(XN))
 def runway_seg(s): return id(s) in drop or any(onAny(NODE[n]) for n in [s[0], s[1]] + s[3])
 edges = []
@@ -908,6 +954,63 @@ for x, es in xs.items():
         pl = [_np[x]] + [tuple(q) for q in e[3]] + [_np[e[1]]]
         if len(pl) > 2: e[3] = [[r1(q[0]), r1(q[1])] for q in chaikin(pl)[1:-1]]
 print('crossings redrawn', len(xs))
+# ── the angled ones (a rapid exit running on across the parallel runway: A7A on as A7B): drawn along the exit's own line,
+# not squared off. Each side carries straight on the way it arrives at its holding position until the two lines meet.
+_nb = collections.defaultdict(list)
+for w in taxi:
+    for a, b in zip(w['nodes'], w['nodes'][1:]): _nb[a].append(b); _nb[b].append(a)
+def approach(h, R):
+    """the unit vector the taxiway arrives at holding position h with, heading for runway R"""
+    cur, seen, run = h, {h}, 0.0
+    while run < 45:
+        nxt = [n for n in _nb[cur] if n not in seen and abs(R['mo'](NODE[n])[1]) > abs(R['mo'](NODE[cur])[1]) + 0.3]
+        if not nxt: break
+        n = max(nxt, key=lambda n: abs(R['mo'](NODE[n])[1]) - abs(R['mo'](NODE[cur])[1]) - 0.001*math.dist(NODE[n], NODE[cur]))
+        run += math.dist(NODE[cur], NODE[n]); cur = n; seen.add(n)
+    d = math.dist(NODE[cur], NODE[h])
+    return ((NODE[h][0]-NODE[cur][0])/d, (NODE[h][1]-NODE[cur][1])/d) if d > 5 else None
+def diagonal(d, R): return d is not None and abs(d[0]*R['U'][0] + d[1]*R['U'][1]) > math.cos(math.radians(65))
+def cut_at(pl, f):
+    """pl split where f changes sign: (the part before with the crossing point, the part from it on, the point)"""
+    for i in range(len(pl) - 1):
+        u, v = f(pl[i]), f(pl[i+1])
+        if u*v <= 0 and u != v:
+            k = u/(u - v); q = (pl[i][0] + (pl[i+1][0]-pl[i][0])*k, pl[i][1] + (pl[i+1][1]-pl[i][1])*k)
+            return pl[:i+1] + [q], [q] + pl[i+1:], q
+    return None
+_hn = {NID(h): h for h in {v[0] for v in usedBy.values()}}
+_on = {h[0]: h[2] for h in holds.values()}
+ANGLED = set()     # holding positions whose crossing is angled
+_np = {n[0]: n for n in nodes}
+for x, es in xs.items():
+    if len(es) != 2 or x not in _np or not all(e[1] in _hn for e in es): continue
+    h1, h2 = _hn[es[0][1]], _hn[es[1][1]]
+    if not skew(h1, h2): continue
+    mid_ = ((NODE[h1][0]+NODE[h2][0])/2, (NODE[h1][1]+NODE[h2][1])/2)
+    R = min(FR.values(), key=lambda R: abs(R['mo'](mid_)[1]) if -100 < R['mo'](mid_)[0] < R['L'] + 100 else 1e9)
+    d1, d2 = approach(h1, R), approach(h2, R)
+    if not (diagonal(d1, R) or diagonal(d2, R)): continue
+    a, b = NODE[h1], NODE[h2]; line = [a, b]
+    if d1 and d2:
+        det = d1[0]*(-d2[1]) - d1[1]*(-d2[0])
+        if abs(det) > 0.2:
+            t = ((b[0]-a[0])*(-d2[1]) - (b[1]-a[1])*(-d2[0]))/det
+            u = (d1[0]*(b[1]-a[1]) - d1[1]*(b[0]-a[0]))/det
+            if 0 < t < 400 and 0 < u < 400:
+                q = (a[0] + d1[0]*t, a[1] + d1[1]*t)
+                k = min(70, 0.8*math.dist(a, q), 0.8*math.dist(q, b))
+                p0 = (q[0] + (a[0]-q[0])*k/math.dist(a, q), q[1] + (a[1]-q[1])*k/math.dist(a, q))
+                p2 = (q[0] + (b[0]-q[0])*k/math.dist(b, q), q[1] + (b[1]-q[1])*k/math.dist(b, q))
+                line = [a] + [tuple((1-v)**2*p0[i] + 2*v*(1-v)*q[i] + v*v*p2[i] for i in (0, 1)) for v in [j/10 for j in range(11)]] + [b]
+    cut = cut_at(line, lambda p: R['mo'](p)[1])
+    if not cut: continue
+    part1, part2, xp = cut
+    _np[x][1], _np[x][2] = r1(xp[0]), r1(xp[1])
+    es[0][3] = [[r1(c) for c in p] for p in part1[::-1][1:-1]]
+    es[1][3] = [[r1(c) for c in p] for p in part2[1:-1]]
+    for h, d in ((h1, d1), (h2, d2)):
+        if diagonal(d, R): ANGLED.add(NID(h))
+print('angled crossings at', len(ANGLED), 'holding positions')
 
 
 # ── the runway-end entries and the intersection take-off positions with their take-off run available (Jeppesen 10-9A):
@@ -927,7 +1030,7 @@ for e in edges:
         if a_[0] == 'x': _xs[a_].append(b_)
 _href = {h[0]: k.split('~')[0] for k, h in holds.items()}
 _bad = {x for x, hs_ in _xs.items() if len(hs_) == 2 and abs(_hm.get(hs_[0], 0) - _hm.get(hs_[1], 0)) > 130
-        and {_href.get(hs_[0]), _href.get(hs_[1])} != {'A9A', 'A9B'}}   # the rapid exit A9 runs on across 16L/34R on the skew
+        and not (lambda a, b: a != b and re.sub(r'[AB]$', '', a) == re.sub(r'[AB]$', '', b))(str(_href.get(hs_[0])), str(_href.get(hs_[1])))}
 print('crossings', {x: [_href.get(h) for h in hs_] for x, hs_ in _xs.items()})
 edges = [e for e in edges if e[0] not in _bad and e[1] not in _bad]; nodes = [n for n in nodes if n[0] not in _bad]
 print('diagonal crossings dropped', sorted(_bad))
@@ -945,7 +1048,17 @@ print('IHPs', ihps)
 bridges = [[tname(w['tags'].get('ref')) or '', [[r1(NODE[n][0]), r1(NODE[n][1])] for n in w['nodes']]] for w in ways
            if w.get('tags', {}).get('aeroway') == 'taxiway' and w.get('tags', {}).get('bridge') not in (None, 'no')]
 print('taxiway bridges', [(b[0], len(b[1])) for b in bridges])
-out = {'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
+# a holding position between a close pair on an angled exit has no square turn-on to the inner runway: the only way on
+# from it is the crossing above, so the stubs drawn there are left out
+_inner = {'16L34R', '17R35L'}
+_gone = [k for k, h in holds.items() if h[2] in _inner and h[0] in ANGLED and hs.get(h[0]) == h[2]
+         and any(o[0] == h[0] and o[2] not in _inner for o in holds.values())]
+for k in _gone: del holds[k]; fil.pop(k, None); leads.pop(k, None)
+print('square stubs off angled exits left out', len(_gone))
+# A1C and A13 end at pads west of 16R/34L, reached only over the runway: on the chart, so they are paved, though nothing
+# is routed onto them
+paint = [[[r1(c) for c in NODE[n]] for n in w['nodes']] for w in taxi if tname(w['tags'].get('ref') or '') in ('A1C', 'A13')]
+out = {'paint': paint, 'angled': sorted(ANGLED), 'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
        'holds': {k: h[:7] + [h[8]] for k, h in holds.items()}, 'hlink': {k: h[7] for k, h in holds.items() if h[7]}, 'fil': fil, 'hs': hs,
        'gates': gates, 'ihps': ihps, 'aprons': aprons_out, 'buildings': blds, 'hside': hside, 'leads': leads, 'vac': vac,
        'bridges': bridges, 'intx': INTX, 'tora': {f'{a}|{b}': v for (a, b), v in TORA.items()}}

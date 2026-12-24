@@ -156,4 +156,8 @@ const configOf = rw => /^3/.test(rw === '09' ? S.rwy : rw) ? 'north' : 'south';"
 # the paving from the end of G2 to runway 09's threshold, continuous on the AIP chart and not in OpenStreetMap
 sub("    drawPavement(lines, G.buildings", "    lines.push({ pts: [P2(EN(1125, -2368.9)), P2(EN(1197, -2368))], w: paveWidth() });   // G2 into runway 09\n    drawPavement(lines, G.buildings")
 sub("pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }", "pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }\n    pathP([EN(1125, -2368.9), EN(1197, -2368)], false); cx.stroke();")
+sub("    drawPavement(lines, G.buildings", "    for (const l of G.paint || []) lines.push({ pts: l.map(([e, n]) => P2(EN(e, n))), w: paveWidth() });\n    drawPavement(lines, G.buildings")
+sub("pathP([EN(1125, -2368.9), EN(1197, -2368)], false); cx.stroke();", "pathP([EN(1125, -2368.9), EN(1197, -2368)], false); cx.stroke();\n    for (const l of G.paint || []) { pathP(l.map(([e, n]) => EN(e, n)), false); cx.stroke(); }")
+# (the crossing of an angled exit keeps its yellow line: it is the only one there)
+sub("if (a[0] === 'x' || b[0] === 'x') for", "if ((a[0] === 'x' || b[0] === 'x') && !(G.angled || []).includes(a) && !(G.angled || []).includes(b)) for")
 open('src/airports/ltfm-engine.js', 'w').write(s)
