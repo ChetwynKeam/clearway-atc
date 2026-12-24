@@ -1058,6 +1058,65 @@ print('square stubs off angled exits left out', len(_gone))
 # A1C and A13 end at pads west of 16R/34L, reached only over the runway: on the chart, so they are paved, though nothing
 # is routed onto them
 paint = [[[r1(c) for c in NODE[n]] for n in w['nodes']] for w in taxi if tname(w['tags'].get('ref') or '') in ('A1C', 'A13')]
+# ── intermediate holding positions on the taxiways. The AIP charts name none and OpenStreetMap has none, so, as at the
+# other airports, one stands short of each main junction, named after its taxiway and numbered past every name in use
+_P = {n[0]: (n[1], n[2]) for n in nodes}
+_line = lambda e: [_P[e[0]]] + [tuple(q) for q in e[3]] + [_P[e[1]]]
+_at = collections.defaultdict(list)
+for e in edges: _at[e[0]].append(e); _at[e[1]].append(e)
+_MAIN = re.compile(r'[A-H]|N[1-6]|NE|NW|T\d{1,2}|G1|E1')
+_junc = [k for k, es in _at.items() if len(es) >= 3]
+def _along(j, e, want):
+    """the point want metres from junction j, setting off along edge e of its taxiway (None: another junction first)"""
+    tw, n, run = e[2], j, 0.0
+    while True:
+        pl = _line(e) if e[0] == n else _line(e)[::-1]
+        for a, b in zip(pl, pl[1:]):
+            d = math.dist(a, b)
+            if run + d >= want and d > 0:
+                f = (want - run)/d
+                return (a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f), e
+            run += d
+        n = e[1] if e[0] == n else e[0]
+        nxt = [x for x in _at[n] if x is not e and x[2] == tw]
+        if len(_at[n]) >= 3 or len(nxt) != 1: return None
+        e = nxt[0]
+def _clear_of_rwy(q): return all(abs(R['mo'](q)[1]) > 170 or not -300 < R['mo'](q)[0] < R['L'] + 300 for R in FR.values())
+picked = []
+# the busiest junctions first, so that where two are close the line goes by the one that needs it
+for j in sorted(_junc, key=lambda k: (-len(_at[k]), -_P[k][1], _P[k][0])):
+    names = {x[2] for x in _at[j]}
+    if len(names - {'APRON'}) < 2: continue
+    for e in sorted(_at[j], key=lambda e: (e[2], e[0], e[1])):
+        if not _MAIN.fullmatch(e[2] or ''): continue
+        for want in (90, 110, 130):
+            r = _along(j, e, want)
+            if not r: break
+            q, on = r
+            if not _clear_of_rwy(q) or any(math.dist(q, _P[k]) < 65 for k in _junc) or any(math.dist(q, x[0]) < 280 for x in picked): continue
+            if math.dist(q, _P[on[0]]) < 8 or math.dist(q, _P[on[1]]) < 8: continue
+            picked.append((q, on[2])); break
+_numbers = collections.Counter()
+ihps, _k = [], 0
+for q, tw in sorted(picked, key=lambda x: (re.match(r'[A-Z]+', x[1])[0], -round(x[0][1]/60), x[0][0])):
+    ref = re.match(r'[A-Z]+', tw)[0]
+    _numbers[ref] += 1
+    while ref + str(_numbers[ref]) in TAKEN: _numbers[ref] += 1
+    name = ref + str(_numbers[ref]); TAKEN.add(name)
+    # split the edge the point falls on
+    best = None
+    for i, e in enumerate(edges):
+        if e[2] != tw: continue
+        pl = _line(e)
+        for s_, (a, b) in enumerate(zip(pl, pl[1:])):
+            d = seg_d(q, a, b)
+            if best is None or d < best[0]: best = (d, i, s_)
+    _, i, s_ = best; e = edges[i]; _k += 1; nn = 'i%d' % _k
+    pl = _line(e); _P[nn] = (r1(q[0]), r1(q[1])); nodes.append([nn, *_P[nn]])
+    edges[i] = [e[0], nn, tw, [[r1(c) for c in p_] for p_ in pl[1:s_+1]]] + e[4:]
+    edges.append([nn, e[1], tw, [[r1(c) for c in p_] for p_ in pl[s_+1:-1]]] + e[4:])
+    ihps.append([name, nn])
+print('intermediate holding positions', len(ihps), ' '.join(x[0] for x in ihps))
 out = {'paint': paint, 'angled': sorted(ANGLED), 'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
        'holds': {k: h[:7] + [h[8]] for k, h in holds.items()}, 'hlink': {k: h[7] for k, h in holds.items() if h[7]}, 'fil': fil, 'hs': hs,
        'gates': gates, 'ihps': ihps, 'aprons': aprons_out, 'buildings': blds, 'hside': hside, 'leads': leads, 'vac': vac,
