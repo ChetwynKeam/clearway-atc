@@ -1,72 +1,44 @@
 {
- "updated": "2026-12-24T17:58:50Z",
+ "updated": "2026-12-24T19:21:30Z",
  "source": "avionio.com",
  "days": {
   "2026-12-24": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Helsinki",
-     "flight": "AY993",
-     "sched": "17:15",
-     "status": "Landed",
-     "expected": "17:00"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "FI993",
-     "sched": "18:15",
-     "status": "Estimated",
-     "expected": "17:48"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U23379",
-     "sched": "18:40",
-     "status": "Estimated",
-     "expected": "18:23"
-    },
-    {
-     "place": "Budapest",
-     "flight": "W62573",
-     "sched": "18:40",
-     "status": "Estimated",
-     "expected": "18:26"
-    },
-    {
      "place": "London",
      "flight": "BA9258",
      "sched": "19:27",
      "status": "Estimated",
-     "expected": ""
+     "expected": "20:28"
     },
     {
      "place": "London",
      "flight": "U22645",
      "sched": "19:30",
      "status": "Estimated",
-     "expected": "19:35"
+     "expected": "19:36"
     },
     {
      "place": "Seattle",
      "flight": "IX9001",
      "sched": "19:51",
      "status": "Estimated",
-     "expected": "19:54"
+     "expected": "19:55"
     },
     {
      "place": "Gdansk",
      "flight": "W61773",
      "sched": "20:05",
      "status": "Estimated",
-     "expected": "19:44"
+     "expected": "19:51"
     },
     {
      "place": "Manchester",
      "flight": "U22261",
      "sched": "21:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "20:48"
     },
     {
      "place": "London",
@@ -78,88 +50,25 @@
    ],
    "dep": [
     {
-     "place": "Baltimore/Washington",
-     "flight": "FI43E",
-     "sched": "17:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "FI603",
-     "sched": "17:00",
-     "status": "Estimated",
-     "expected": "17:10"
-    },
-    {
-     "place": "New York",
-     "flight": "FI623",
-     "sched": "17:00",
-     "status": "Estimated",
-     "expected": "17:10"
-    },
-    {
-     "place": "Boston",
-     "flight": "FI631",
-     "sched": "17:00",
-     "status": "Departed",
-     "expected": "17:08"
-    },
-    {
-     "place": "Seattle",
-     "flight": "FI681",
-     "sched": "17:00",
-     "status": "Estimated",
-     "expected": "17:10"
-    },
-    {
-     "place": "Goose Bay",
-     "flight": "IFA1517",
-     "sched": "17:06",
-     "status": "Departed",
-     "expected": "16:31"
-    },
-    {
-     "place": "Nashville",
-     "flight": "FI825",
-     "sched": "17:10",
-     "status": "Departed",
-     "expected": "17:10"
-    },
-    {
-     "place": "Miami",
-     "flight": "FI691",
-     "sched": "17:15",
-     "status": "Estimated",
-     "expected": "17:25"
-    },
-    {
-     "place": "Helsinki",
-     "flight": "AY994",
-     "sched": "18:00",
-     "status": "Estimated",
-     "expected": "18:00"
-    },
-    {
      "place": "Liverpool",
      "flight": "U23380",
      "sched": "19:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:20"
     },
     {
      "place": "Budapest",
      "flight": "W62574",
      "sched": "19:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:40"
     },
     {
      "place": "London",
      "flight": "U22646",
      "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "20:46"
     },
     {
      "place": "Gdansk",
@@ -184,6 +93,13 @@
      "place": "Warsaw",
      "flight": "W61539",
      "sched": "00:15",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "FI630",
+     "sched": "06:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -202,6 +118,20 @@
      "expected": ""
     },
     {
+     "place": "New York",
+     "flight": "FI614",
+     "sched": "06:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "FI622",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Portland",
      "flight": "FI664",
      "sched": "06:15",
@@ -214,9 +144,44 @@
      "sched": "06:15",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Toronto",
+     "flight": "FI602",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "FI642",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "FI656",
+     "sched": "06:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "FI852",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
    "dep": [
+    {
+     "place": "Warsaw",
+     "flight": "W61540",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "Milan",
      "flight": "EC3970",
