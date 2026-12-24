@@ -207,7 +207,7 @@ const luOthers = ac => S.acs.filter(o => o !== ac && o.kind === 'DEP' && o.groun
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five'];
 // how many may be lined up on one runway at once, each from its own holding point: three at the big airports with long
 // runways and several intersections (Heathrow, Gatwick, Manchester, JFK, Madrid, Sydney), two elsewhere
-const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY'].includes(APT.icao) ? 3 : 2);
+const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG'].includes(APT.icao) ? 3 : 2);
 const luMaxWord = () => NUM_WORD[LU_MAX] || String(LU_MAX);
 // why this one can't join those already lined up (or null)
 const luFull = ac => { const o = luOthers(ac), same = o.find(x => x.hp && x.hp === ac.hp);
