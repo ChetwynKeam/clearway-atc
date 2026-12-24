@@ -26,6 +26,7 @@ const BOARDS = {
   EGNT: { codes: ['ncl'], tz: 'Europe/London', pages: [-1, 0, 1, 2] },
   EHAM: { codes: ['ams'], tz: 'Europe/Amsterdam', pages: [-1, 0, 1, 2, 3, 4] },
   LSZH: { codes: ['zrh'], tz: 'Europe/Zurich', pages: [-1, 0, 1, 2, 3] },
+  LFPG: { codes: ['cdg'], tz: 'Europe/Paris', pages: [-1, 0, 1, 2, 3] },
   EKCH: { codes: ['cph'], tz: 'Europe/Copenhagen', pages: [-1, 0, 1, 2, 3] },
   RJTT: { codes: ['hnd'], tz: 'Asia/Tokyo', pages: [-1, 0, 1, 2, 3, 4, 5] },
   KATL: { codes: ['atl'], tz: 'America/New_York', pages: [-1, 0, 1, 2, 3] },
