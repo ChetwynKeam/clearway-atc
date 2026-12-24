@@ -10809,7 +10809,17 @@ cv.addEventListener('pointerdown', e => {
   if (pointers.size === 2) pinchStart();
   else if (pointers.size === 1) { dragFrom(e.offsetX, e.offsetY, false); drag.tag = tagAt(e.offsetX, e.offsetY); }
 });
-cv.addEventListener('dblclick', e => { const t = tagAt(e.offsetX, e.offsetY); if (t) { TAGS.pin.delete(t.ac.cs); TAGS.at.delete(t.ac.cs); } });
+// A double click or double tap on a dragged tag puts it back. Its first click waits to see whether a second follows:
+// selecting at once opens the flight card and can move the map or the tag from under the pointer.
+let tagTap = null;
+function tagTapped(t, x, y){
+  const last = tagTap; tagTap = null;
+  if (last && performance.now() - last.t < 400 && Math.hypot(x - last.x, y - last.y) < 24) {   // the second one, wherever the tag has got to
+    clearTimeout(last.timer); TAGS.pin.delete(last.cs); TAGS.at.delete(last.cs); return true; }
+  if (!t || !TAGS.pin.has(t.ac.cs)) return false;   // nothing to put back: an ordinary click
+  tagTap = { cs: t.ac.cs, x, y, t: performance.now(), timer: setTimeout(() => { tagTap = null; if (S.acs.includes(t.ac) && !outOfCtl(t.ac)) tapSelect(t.ac); }, 400) };
+  return true;
+}
 cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !drag) cv.style.cursor = tagAt(e.offsetX, e.offsetY) ? 'move' : ''; });
 cv.addEventListener('pointermove', e => {
   if (!drag || !pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
@@ -10839,6 +10849,7 @@ cv.addEventListener('pointerup', e => {
   if (!pointers.has(e.pointerId)) return;
   if (pointers.size > 1 || (drag && drag.pinch)) { pointerGone(e); return; }
   pointers.delete(e.pointerId); TAGS.drag = null;
+  if (drag && !drag.moved && tagTapped(drag.tag, e.offsetX, e.offsetY)) { drag = null; return; }
   if (drag && !drag.moved) { let best = drag.tag && !outOfCtl(drag.tag.ac) ? drag.tag.ac : null, bd = best ? 0 : 26; for (const ac of S.acs) { if (outOfCtl(ac) || (inHangar(ac) && !towPending(ac))) continue; const M = acMid(ac), d = Math.hypot(sx(M[0])-e.offsetX, sy(M[1])-e.offsetY); if (d < bd) { bd = d; best = ac; } } S.trk = null;
     if (!best) { let hb = null, hd = 26; for (const ac of S.acs) if (outOfCtl(ac) && !ac.ground) { const M = acMid(ac), d = Math.hypot(sx(M[0])-e.offsetX, sy(M[1])-e.offsetY); if (d < hd) { hd = d; hb = ac; } }
       const fa = hb || (typeof farAt === 'function' ? farAt(e.offsetX, e.offsetY) : null);   // handed on, or beyond radar cover: view its route only
