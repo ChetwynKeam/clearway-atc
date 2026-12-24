@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:20:24Z",
+ "updated": "2026-12-24T19:42:32Z",
  "source": "avionio.com",
  "days": {
   "2026-12-24": {
@@ -17,35 +17,35 @@
      "flight": "EC5181",
      "sched": "20:05",
      "status": "Estimated",
-     "expected": "20:01"
+     "expected": "19:58"
     },
     {
      "place": "London",
      "flight": "LX349",
      "sched": "20:05",
-     "status": "Estimated",
-     "expected": "19:42"
+     "status": "Landed",
+     "expected": "19:41"
     },
     {
      "place": "Bristol",
      "flight": "U22891",
      "sched": "20:10",
-     "status": "Estimated",
-     "expected": "19:51"
+     "status": "Landed",
+     "expected": "19:49"
     },
     {
      "place": "Liverpool",
      "flight": "U23465",
      "sched": "20:10",
-     "status": "Estimated",
-     "expected": "19:49"
+     "status": "Landed",
+     "expected": "19:47"
     },
     {
      "place": "London",
      "flight": "U22553",
      "sched": "20:15",
-     "status": "Estimated",
-     "expected": "19:53"
+     "status": "Landed",
+     "expected": "19:51"
     },
     {
      "place": "London",
@@ -58,8 +58,8 @@
      "place": "Lyon",
      "flight": "ET739",
      "sched": "20:20",
-     "status": "Estimated",
-     "expected": "20:08"
+     "status": "Landed",
+     "expected": "20:07"
     },
     {
      "place": "London",
@@ -136,7 +136,7 @@
      "flight": "DS1454",
      "sched": "22:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "21:57"
     },
     {
      "place": "Lisbon",
@@ -205,14 +205,14 @@
      "place": "Amsterdam",
      "flight": "KL1939",
      "sched": "22:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Barcelona",
      "flight": "EC1298",
      "sched": "22:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -226,7 +226,7 @@
      "place": "London",
      "flight": "BA752",
      "sched": "23:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -257,7 +257,7 @@
      "flight": "LX2819",
      "sched": "20:15",
      "status": "Estimated",
-     "expected": "20:27"
+     "expected": "20:22"
     },
     {
      "place": "London",
@@ -278,14 +278,14 @@
      "flight": "U28498",
      "sched": "20:35",
      "status": "Estimated",
-     "expected": "20:41"
+     "expected": "20:45"
     },
     {
      "place": "Dubai",
      "flight": "EK84",
      "sched": "20:40",
      "status": "Estimated",
-     "expected": "20:51"
+     "expected": "20:52"
     },
     {
      "place": "Madrid",
@@ -313,7 +313,7 @@
      "flight": "LX358",
      "sched": "20:50",
      "status": "Estimated",
-     "expected": "21:01"
+     "expected": "21:02"
     },
     {
      "place": "Bristol",
@@ -347,22 +347,22 @@
      "place": "Porto",
      "flight": "EC6826",
      "sched": "21:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "21:30"
     },
     {
      "place": "Addis Ababa",
      "flight": "ET739",
      "sched": "21:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "21:32"
     },
     {
      "place": "London",
      "flight": "BA749",
      "sched": "21:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "21:36"
     }
    ]
   },
@@ -455,6 +455,13 @@
     }
    ],
    "dep": [
+    {
+     "place": "Zagreb",
+     "flight": "EJM885",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "New York",
      "flight": "UA957",
