@@ -153,4 +153,7 @@ sub("const CFG = LTFM.CONFIGS;\nconst configOf = rw => /^3/.test(rw) ? 'north' :
 const tail09 = () => { let w; try { w = S.wx; } catch (e) { return false; }    // (S is not made yet while the file loads)\n   return !!w && !w.vrb && w.spd > 5 && -windComp(w, CRS['09']).headG > 5; };
 for (const c of ['north', 'south']) { const own = CFG[c].dep.east; Object.defineProperty(CFG[c].dep, 'east', { enumerable: true, get: () => tail09() ? own : '09' }); }
 const configOf = rw => /^3/.test(rw === '09' ? S.rwy : rw) ? 'north' : 'south';""")
+# the paving from the end of G2 to runway 09's threshold, continuous on the AIP chart and not in OpenStreetMap
+sub("    drawPavement(lines, G.buildings", "    lines.push({ pts: [P2(EN(1125, -2368.9)), P2(EN(1197, -2368))], w: paveWidth() });   // G2 into runway 09\n    drawPavement(lines, G.buildings")
+sub("pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }", "pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }\n    pathP([EN(1125, -2368.9), EN(1197, -2368)], false); cx.stroke();")
 open('src/airports/ltfm-engine.js', 'w').write(s)

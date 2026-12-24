@@ -70,7 +70,9 @@ def tname(r):
     return r if re.fullmatch(r'[A-Z]{1,2}\d{0,2}[A-Z]?', r) and r not in ('SSH',) else None
 taxi = [w for w in ways if tagged(w, 'taxiway', 'taxilane') and 'geometry' in w and w.get('tags', {}).get('access') != 'no'
         and w.get('tags', {}).get('service') != 'drive-through' and not re.search(r'(?i)vehicle|road', w.get('tags', {}).get('name', ''))]
-taxi = [w for w in taxi if any(-6000 < NODE[n][0] < 3000 and -4200 < NODE[n][1] < 4200 for n in w['nodes'])]
+taxi = [w for w in taxi if any(-6000 < NODE[n][0] < 4300 and -4200 < NODE[n][1] < 4200 for n in w['nodes'])]
+# (runway 09: OpenStreetMap draws stubs on across it, though the chart has no pavement north of it; they are left out)
+taxi = [w for w in taxi if not any(1800 < NODE[n][0] < 4300 and -2420 < NODE[n][1] < -2100 and NODE[n][1] > -2368 + (NODE[n][0] - 1194)*0.0148 - 8 for n in w['nodes'])]
 # some ways carry their name in name= instead of ref= (W2)
 for w in taxi:
     if not w['tags'].get('ref') and re.fullmatch(r'[A-Z]{1,2}\d{1,2}', w['tags'].get('name') or ''): w['tags'] = {**w['tags'], 'ref': w['tags']['name']}
@@ -135,7 +137,7 @@ for e in list(E):
     t = e['tags']; typ = t.get('holding_position:type', 'runway' if t.get('ref') else 'intermediate'); n = e['id']; p = NODE[n]
     e['tags'] = {k: v for k, v in t.items() if k != 'aeroway'}
     if typ == 'ILS': continue
-    if not (-6000 < p[0] < 3000 and -4200 < p[1] < 4200): continue
+    if not (-6000 < p[0] < 4300 and -4200 < p[1] < 4200): continue
     if n not in _waysof:   # not on a mapped taxiway: onto the nearest one within 12 m
         best = min(((seg_d(p, NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]), w, i) for w in taxi for i in range(len(w['nodes']) - 1)), key=lambda x: x[0])
         if best[0] > 12: print('holding position off the taxiways at', [round(c) for c in p]); continue
@@ -154,9 +156,14 @@ for e in list(E):
         CHART_HOLDS.append((n, name, False))
     else:
         CHART_HOLDS.append((n, ref if ref in IHP_NAMES else (tw[0] if tw else None), ref in IHP_NAMES))
-# runway 09's two entries, which OpenStreetMap has no holding positions on: at the threshold (from G1, the link drawn as
-# G2 on the AIP chart) and the G2C intersection
-for p, name in (((1042.0, -2443.0), 'G2'), ((1517.0, -2440.0), 'G2C')):
+# runway 09's entries, which OpenStreetMap has no holding positions on, as named on the AIP chart: G2 straight into the
+# threshold, the G2B link from G1, and the G2C, G2G and G2M ones further down
+# G2G and G2M: drawn here from G1 to the runway centreline (OpenStreetMap's own stubs stop just off it)
+for name, x in (('G2G', 2390.0), ('G2M', 3791.0)):
+    m = x - FR['0927']['a'][0]; end = on_centre('0927', m)
+    g1 = nearest_taxi_node((x, end[1] - 80), lambda w: tname(w['tags'].get('ref')) == 'G1')
+    add_way(name, [(x, end[1] - 40), end], start=g1)
+for p, name in (((950.0, -2370.0), 'G2'), ((1042.0, -2443.0), 'G2B'), ((1517.0, -2440.0), 'G2C'), ((2405.0, -2400.0), 'G2G'), ((3790.0, -2390.0), 'G2M')):
     _, w, i = min(((seg_d(p, NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]), w, i) for w in taxi for i in range(len(w['nodes']) - 1)), key=lambda x: x[0])
     n = insert_at(w, i, p); CHART_HOLDS.append((n, name, False))
 def _rwy_off(p): return min(abs(R['mo'](p)[1]) for R in FR.values())
@@ -455,7 +462,7 @@ for w in ways:
 AIP = {}
 for sid, ls in osm_lines.items():
     q = max(ls, key=lambda q: math.dist(q[0], q[-1]))
-    if not (-6000 < q[0][0] < 3000 and -4200 < q[0][1] < 4200): continue
+    if not (-6000 < q[0][0] < 4300 and -4200 < q[0][1] < 4200): continue
     AIP[sid] = q[-1] if _netd(q[-1]) > _netd(q[0]) else q[0]
 # GA stands in dead-end nooks that can only be reached by turning round on the lane (the ground audit): left out
 for sid in []: AIP.pop(sid, None)
