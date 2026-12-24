@@ -1058,7 +1058,10 @@ body.embed > *:not(.embed-cv) { display: none !important; }
 .seatgrid .seg button.on { background: var(--accent-soft); color: var(--accent-2); }
 .seatgrid .seg button[data-who="AI"].on { background: #0f8a7a; color: #fff; }
 .seatpop { position: absolute; top: 56px; left: 12px; width: min(460px, calc(100% - 24px)); z-index: 31; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px; box-shadow: 0 14px 40px rgba(5,15,30,.25); padding: 12px 14px; }
-.seatpop .seatgrid { grid-template-columns: 1fr 1fr; }
+.seatpop .seatgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* (a long unit name never pushes a column off the side) */
+/* a phone: one position to a row, and the picker scrolls if the screen is too short for it */
+.seatpop { max-height: calc(100% - 68px); overflow-y: auto; }
+@media (max-width: 520px) { .seatpop .seatgrid { grid-template-columns: minmax(0, 1fr); } }
 .seatpop .aihear { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
 .seatpop .fine { margin: 8px 0 0; font-size: 12px; color: var(--dim); }
 #tgSeats.on { background: #e6f5f2; border-color: #0f8a7a; color: #0b6b5f; }
