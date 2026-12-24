@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:40:38Z",
+ "updated": "2026-12-24T23:46:33Z",
  "source": "avionio.com",
  "days": {
   "2026-12-24": {
@@ -7,33 +7,54 @@
    "arr": [
     {
      "place": "Amsterdam",
-     "flight": "KL995",
+     "flight": "WA993",
+     "sched": "18:25",
+     "status": "Landed",
+     "expected": "18:07"
+    },
+    {
+     "place": "Milan",
+     "flight": "AZ220",
+     "sched": "18:35",
+     "status": "Landed",
+     "expected": "18:32"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "WA995",
      "sched": "19:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "19:19"
     },
     {
      "place": "Dublin",
      "flight": "CJ4471",
      "sched": "20:35",
-     "status": "Estimated",
-     "expected": "19:49"
+     "status": "Landed",
+     "expected": "20:01"
     }
    ],
    "dep": [
     {
+     "place": "Amsterdam",
+     "flight": "WA994",
+     "sched": "18:55",
+     "status": "Departed",
+     "expected": "18:48"
+    },
+    {
      "place": "Milan",
      "flight": "AZ219",
      "sched": "19:25",
-     "status": "Estimated",
-     "expected": "19:35"
+     "status": "Departed",
+     "expected": "19:14"
     },
     {
      "place": "Amsterdam",
-     "flight": "KL996",
+     "flight": "WA996",
      "sched": "20:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "20:03"
     }
    ]
   }
