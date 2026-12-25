@@ -1,28 +1,7 @@
 {
- "updated": "2026-12-25T17:29:37Z",
+ "updated": "2026-12-25T22:02:44Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-25": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Shannon",
-     "flight": "5O4394",
-     "sched": "21:15",
-     "status": "Scheduled",
-     "expected": ""
-    }
-   ],
-   "dep": [
-    {
-     "place": "Paris",
-     "flight": "5O4394",
-     "sched": "22:00",
-     "status": "Scheduled",
-     "expected": ""
-    }
-   ]
-  },
   "2026-12-26": {
    "utcOffsetMin": 0,
    "arr": [
@@ -30,41 +9,48 @@
      "place": "Boston",
      "flight": "EI132",
      "sched": "04:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "New York",
      "flight": "EI104",
      "sched": "04:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:01"
     },
     {
      "place": "Chicago",
      "flight": "EI122",
      "sched": "05:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:17"
     },
     {
      "place": "Doha",
      "flight": "QR19",
      "sched": "06:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Dubai",
      "flight": "EK165",
      "sched": "06:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Abu Dhabi",
      "flight": "EY45",
      "sched": "06:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Toronto",
+     "flight": "AC800",
+     "sched": "07:10",
      "status": "Scheduled",
      "expected": ""
     },
@@ -111,6 +97,13 @@
      "expected": ""
     },
     {
+     "place": "Raleigh/Durham",
+     "flight": "EI84",
+     "sched": "08:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Philadelphia",
      "flight": "AA722",
      "sched": "09:00",
@@ -128,6 +121,13 @@
      "place": "Washington",
      "flight": "UA228",
      "sched": "10:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cancun",
+     "flight": "EI142",
+     "sched": "11:00",
      "status": "Scheduled",
      "expected": ""
     },
@@ -412,6 +412,19 @@
      "sched": "18:35",
      "status": "Scheduled",
      "expected": ""
+    }
+   ]
+  },
+  "2026-12-25": {
+   "utcOffsetMin": 0,
+   "arr": [],
+   "dep": [
+    {
+     "place": "Paris",
+     "flight": "5O4394",
+     "sched": "22:00",
+     "status": "Estimated",
+     "expected": "22:10"
     }
    ]
   }
