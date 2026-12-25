@@ -1,55 +1,7 @@
 {
- "updated": "2026-12-24T23:48:47Z",
+ "updated": "2026-12-25T03:26:10Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-24": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Amsterdam",
-     "flight": "KL933",
-     "sched": "23:05",
-     "status": "Landed",
-     "expected": "22:36"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "U23232",
-     "sched": "23:10",
-     "status": "Landed",
-     "expected": "22:39"
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "FR2675",
-     "sched": "23:15",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "U23226",
-     "sched": "23:50",
-     "status": "Estimated",
-     "expected": "23:43"
-    },
-    {
-     "place": "Tromso",
-     "flight": "U23216",
-     "sched": "23:55",
-     "status": "Estimated",
-     "expected": "00:03"
-    },
-    {
-     "place": "Enfidha",
-     "flight": "U23330",
-     "sched": "23:55",
-     "status": "Estimated",
-     "expected": "23:56"
-    }
-   ],
-   "dep": []
-  },
   "2026-12-25": {
    "utcOffsetMin": 0,
    "arr": [
@@ -58,7 +10,7 @@
      "flight": "QR31",
      "sched": "06:00",
      "status": "Estimated",
-     "expected": "05:41"
+     "expected": "05:50"
     },
     {
      "place": "Teesside",
@@ -72,12 +24,33 @@
      "flight": "HU407",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": "06:39"
+     "expected": "06:18"
     },
     {
      "place": "New York",
      "flight": "UA36",
      "sched": "07:55",
+     "status": "Estimated",
+     "expected": "07:09"
+    },
+    {
+     "place": "Paris",
+     "flight": "EC4693",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "EW8324",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL923",
+     "sched": "08:40",
      "status": "Scheduled",
      "expected": ""
     },
@@ -85,6 +58,20 @@
      "place": "Philadelphia",
      "flight": "AA278",
      "sched": "09:05",
+     "status": "Estimated",
+     "expected": "07:06"
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY1371",
+     "sched": "09:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "VY7752",
+     "sched": "09:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -92,13 +79,41 @@
      "place": "New York",
      "flight": "DL208",
      "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "03:29"
     },
     {
      "place": "Istanbul",
      "flight": "TK1343",
      "sched": "09:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "FI434",
+     "sched": "10:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1686",
+     "sched": "10:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamburg",
+     "flight": "EW7434",
+     "sched": "10:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "PC1187",
+     "sched": "10:55",
      "status": "Scheduled",
      "expected": ""
     },
@@ -147,6 +162,34 @@
      "expected": ""
     },
     {
+     "place": "London",
+     "flight": "BA1461",
+     "sched": "06:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Marrakech",
+     "flight": "U23223",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1465",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR32",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Philadelphia",
      "flight": "AA9602",
      "sched": "09:00",
@@ -157,6 +200,27 @@
      "place": "New York",
      "flight": "UA37",
      "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL924",
+     "sched": "09:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY1372",
+     "sched": "09:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "U23293",
+     "sched": "09:55",
      "status": "Scheduled",
      "expected": ""
     },
@@ -178,6 +242,55 @@
      "place": "Milan",
      "flight": "EC3934",
      "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2026-12-26": {
+   "utcOffsetMin": 0,
+   "arr": [
+    {
+     "place": "New York",
+     "flight": "UA36",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "AA278",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH960",
+     "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH964",
+     "sched": "23:20",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Frankfurt",
+     "flight": "LH965",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH961",
+     "sched": "12:40",
      "status": "Scheduled",
      "expected": ""
     }

@@ -1,43 +1,23 @@
 {
- "updated": "2026-12-24T23:50:17Z",
+ "updated": "2026-12-25T03:27:12Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-24": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "London",
-     "flight": "FI455",
-     "sched": "23:50",
-     "status": "Estimated",
-     "expected": "23:28"
-    }
-   ],
-   "dep": []
-  },
   "2026-12-25": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Warsaw",
-     "flight": "W61539",
-     "sched": "00:15",
-     "status": "Estimated",
-     "expected": "00:15"
-    },
-    {
      "place": "Boston",
      "flight": "FI630",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:23"
     },
     {
      "place": "Denver",
      "flight": "FI670",
      "sched": "06:05",
      "status": "Estimated",
-     "expected": "22:46"
+     "expected": "05:23"
     },
     {
      "place": "Vancouver",
@@ -51,7 +31,7 @@
      "flight": "FI614",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "00:57"
+     "expected": "05:40"
     },
     {
      "place": "New York",
@@ -65,20 +45,20 @@
      "flight": "FI664",
      "sched": "06:15",
      "status": "Estimated",
-     "expected": "03:58"
+     "expected": "05:49"
     },
     {
      "place": "Seattle",
      "flight": "FI680",
      "sched": "06:15",
      "status": "Estimated",
-     "expected": "03:54"
+     "expected": "05:37"
     },
     {
      "place": "Toronto",
      "flight": "FI602",
      "sched": "06:25",
-     "status": "Scheduled",
+     "status": "Cancelled",
      "expected": ""
     },
     {
@@ -86,28 +66,28 @@
      "flight": "FI642",
      "sched": "06:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:08"
     },
     {
      "place": "Washington",
      "flight": "FI644",
      "sched": "06:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:37"
     },
     {
      "place": "Minneapolis/Saint Paul",
      "flight": "FI656",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": "00:51"
+     "expected": "06:08"
     },
     {
      "place": "Chicago",
      "flight": "FI852",
      "sched": "06:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:44"
     },
     {
      "place": "Billund",
@@ -129,13 +109,139 @@
      "sched": "09:50",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA800",
+     "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "EC3969",
+     "sched": "10:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "SK595",
+     "sched": "10:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "SK4785",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
    "dep": [
     {
-     "place": "Warsaw",
-     "flight": "W61540",
-     "sched": "00:55",
+     "place": "Munich",
+     "flight": "FI532",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gdansk",
+     "flight": "FI552",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tromso",
+     "flight": "FI332",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "FI520",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "FI528",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "FI204",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "FI342",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "FI542",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "FI306",
+     "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "FI450",
+     "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "FI500",
+     "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "FI318",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "FI440",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "FI434",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY992",
+     "sched": "10:00",
      "status": "Scheduled",
      "expected": ""
     },

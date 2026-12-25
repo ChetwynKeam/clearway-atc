@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T23:47:37Z",
+ "updated": "2026-12-25T03:25:22Z",
  "source": "avionio.com",
  "days": {
   "2026-12-24": {
@@ -44,6 +44,30 @@
      "status": "Landed",
      "expected": "19:48",
      "air": "C"
+    },
+    {
+     "place": "London",
+     "flight": "U246",
+     "sched": "21:45",
+     "status": "Landed",
+     "expected": "21:21",
+     "air": "A"
+    },
+    {
+     "place": "Bristol",
+     "flight": "U2106",
+     "sched": "21:50",
+     "status": "Landed",
+     "expected": "21:24",
+     "air": "A"
+    },
+    {
+     "place": "London",
+     "flight": "U2837",
+     "sched": "22:00",
+     "status": "Landed",
+     "expected": "21:36",
+     "air": "A"
     },
     {
      "place": "Fuerteventura",
@@ -128,6 +152,20 @@
      "air": "A"
     }
    ]
+  },
+  "2026-12-25": {
+   "utcOffsetMin": 0,
+   "arr": [
+    {
+     "place": "London",
+     "flight": "EMC6",
+     "sched": "00:36",
+     "status": "Unknown",
+     "expected": "",
+     "air": "A"
+    }
+   ],
+   "dep": []
   }
  }
 }
