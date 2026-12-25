@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:55:19Z",
+ "updated": "2026-12-25T22:02:10Z",
  "source": "avionio.com",
  "days": {
   "2026-12-25": {
@@ -7,38 +7,17 @@
    "arr": [
     {
      "place": "Amsterdam",
-     "flight": "KL1077",
-     "sched": "10:15",
-     "status": "Landed",
-     "expected": "10:09"
-    },
-    {
-     "place": "Münster/Osnabrück",
-     "flight": "VJT486",
-     "sched": "11:22",
+     "flight": "KL1083",
+     "sched": "22:10",
      "status": "Estimated",
-     "expected": "11:25"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1081",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "BY6509",
-     "sched": "20:00",
-     "status": "Estimated",
-     "expected": ""
+     "expected": "21:51"
     },
     {
      "place": "Sharm el-Sheikh",
      "flight": "BY649",
      "sched": "23:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:28"
     }
    ],
    "dep": [
@@ -46,31 +25,51 @@
      "place": "Sharm el-Sheikh",
      "flight": "BY648",
      "sched": "10:40",
-     "status": "Estimated",
-     "expected": "10:50"
+     "status": "Departed",
+     "expected": "10:49"
     },
     {
      "place": "Tenerife",
      "flight": "BY6508",
      "sched": "10:45",
-     "status": "Estimated",
-     "expected": "11:21"
+     "status": "Departed",
+     "expected": "11:54"
     },
     {
      "place": "Amsterdam",
      "flight": "KL1078",
      "sched": "10:55",
-     "status": "Estimated",
-     "expected": "11:05"
+     "status": "Departed",
+     "expected": "10:54"
     },
     {
      "place": "Geneva",
      "flight": "VJT486",
      "sched": "12:30",
+     "status": "Departed",
+     "expected": "12:22"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL1082",
+     "sched": "17:35",
+     "status": "Departed",
+     "expected": "17:25"
+    }
+   ]
+  },
+  "2026-12-26": {
+   "utcOffsetMin": 0,
+   "arr": [
+    {
+     "place": "Sofia",
+     "flight": "FR4130",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     }
-   ]
+   ],
+   "dep": []
   }
  }
 }

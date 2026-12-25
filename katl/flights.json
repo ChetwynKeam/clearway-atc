@@ -1,2492 +1,4550 @@
 {
- "updated": "2026-12-25T10:57:24Z",
+ "updated": "2026-12-25T22:04:48Z",
  "source": "avionio.com",
  "days": {
   "2026-12-25": {
    "utcOffsetMin": -300,
    "arr": [
     {
+     "place": "Charleston",
+     "flight": "DL1381",
+     "sched": "17:00",
+     "status": "Landed",
+     "expected": "15:59"
+    },
+    {
+     "place": "George Town",
+     "flight": "9E5327",
+     "sched": "17:01",
+     "status": "Estimated",
+     "expected": "16:53"
+    },
+    {
+     "place": "Aruba",
+     "flight": "DL1752",
+     "sched": "17:01",
+     "status": "Estimated",
+     "expected": "12:34"
+    },
+    {
+     "place": "Marrakech",
+     "flight": "DL187",
+     "sched": "17:01",
+     "status": "Estimated",
+     "expected": "09:05"
+    },
+    {
+     "place": "North Eleuthera",
+     "flight": "DL3723",
+     "sched": "17:02",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL885",
+     "sched": "17:03",
+     "status": "Landed",
+     "expected": "13:48"
+    },
+    {
+     "place": "Bristol/Johnson/Kingsport",
+     "flight": "9E5283",
+     "sched": "17:04",
+     "status": "Landed",
+     "expected": "16:34"
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "DL1363",
+     "sched": "17:05",
+     "status": "Estimated",
+     "expected": "16:47"
+    },
+    {
+     "place": "London",
+     "flight": "DL31",
+     "sched": "17:05",
+     "status": "Estimated",
+     "expected": "07:58"
+    },
+    {
+     "place": "Phoenix",
+     "flight": "DL348",
+     "sched": "17:05",
+     "status": "Landed",
+     "expected": "13:54"
+    },
+    {
+     "place": "Greenville-Spartanburg",
+     "flight": "DL2645",
+     "sched": "17:06",
+     "status": "Landed",
+     "expected": "16:13"
+    },
+    {
+     "place": "Charlotte",
+     "flight": "DL8921",
+     "sched": "17:06",
+     "status": "Estimated",
+     "expected": "17:00"
+    },
+    {
+     "place": "San Juan",
+     "flight": "DL1757",
+     "sched": "17:07",
+     "status": "Landed",
+     "expected": "13:44"
+    },
+    {
+     "place": "Nassau",
+     "flight": "DL1976",
+     "sched": "17:07",
+     "status": "Landed",
+     "expected": "15:02"
+    },
+    {
+     "place": "Seoul",
+     "flight": "DL188",
+     "sched": "17:10",
+     "status": "Landed",
+     "expected": "03:48"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "DL75",
+     "sched": "17:10",
+     "status": "Estimated",
+     "expected": "08:56"
+    },
+    {
+     "place": "Roanoke",
+     "flight": "9E5436",
+     "sched": "17:12",
+     "status": "Estimated",
+     "expected": "16:38"
+    },
+    {
+     "place": "Sarasota/Bradenton",
+     "flight": "DL1061",
+     "sched": "17:14",
+     "status": "Estimated",
+     "expected": "15:48"
+    },
+    {
+     "place": "Grand Cayman Island",
+     "flight": "DL1870",
+     "sched": "17:14",
+     "status": "Landed",
+     "expected": "14:18"
+    },
+    {
+     "place": "Montego Bay",
+     "flight": "DL1928",
+     "sched": "17:14",
+     "status": "Landed",
+     "expected": "14:15"
+    },
+    {
+     "place": "Monterrey",
+     "flight": "DL1866",
+     "sched": "17:15",
+     "status": "Landed",
+     "expected": "14:29"
+    },
+    {
+     "place": "Destin/Fort Walton Beach",
+     "flight": "9E5430",
+     "sched": "17:17",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "San Salvador",
+     "flight": "F9218",
+     "sched": "17:17",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Wilmington",
+     "flight": "9E5479",
+     "sched": "17:18",
+     "status": "Estimated",
+     "expected": "16:41"
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "DL1102",
+     "sched": "17:18",
+     "status": "Landed",
+     "expected": "15:37"
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1162",
+     "sched": "17:20",
+     "status": "Estimated",
+     "expected": "16:48"
+    },
+    {
+     "place": "Columbus",
+     "flight": "9E4953",
+     "sched": "17:21",
+     "status": "Estimated",
+     "expected": "16:49"
+    },
+    {
+     "place": "Providenciales",
+     "flight": "DL2495",
+     "sched": "17:21",
+     "status": "Landed",
+     "expected": "14:21"
+    },
+    {
+     "place": "Kansas City",
+     "flight": "WN212",
+     "sched": "17:25",
+     "status": "Landed",
+     "expected": "15:36"
+    },
+    {
+     "place": "Belize City",
+     "flight": "DL1802",
+     "sched": "17:28",
+     "status": "Landed",
+     "expected": "14:36"
+    },
+    {
+     "place": "San Pedro Sula",
+     "flight": "DL1805",
+     "sched": "17:28",
+     "status": "Estimated",
+     "expected": "14:29"
+    },
+    {
+     "place": "Houston",
+     "flight": "WN1691",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "15:58"
+    },
+    {
+     "place": "Chicago",
+     "flight": "YX4603",
+     "sched": "17:31",
+     "status": "Landed",
+     "expected": "15:20"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL1259",
+     "sched": "17:33",
+     "status": "Estimated",
+     "expected": "15:40"
+    },
+    {
+     "place": "Melbourne",
+     "flight": "DL3127",
+     "sched": "17:33",
+     "status": "Estimated",
+     "expected": "15:59"
+    },
+    {
+     "place": "Cancun",
+     "flight": "DL597",
+     "sched": "17:34",
+     "status": "Landed",
+     "expected": "15:05"
+    },
+    {
+     "place": "Miami",
+     "flight": "DL1579",
+     "sched": "17:35",
+     "status": "Estimated",
+     "expected": "16:33"
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "WN3534",
+     "sched": "17:35",
+     "status": "Estimated",
+     "expected": "16:58"
+    },
+    {
+     "place": "Guatemala City",
+     "flight": "F940",
+     "sched": "17:36",
+     "status": "Landed",
+     "expected": "14:01"
+    },
+    {
+     "place": "Providence",
+     "flight": "DL2147",
+     "sched": "17:37",
+     "status": "Estimated",
+     "expected": "16:21"
+    },
+    {
+     "place": "Houston",
+     "flight": "DL2709",
+     "sched": "17:37",
+     "status": "Estimated",
+     "expected": "17:02"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "F94873",
+     "sched": "17:37",
+     "status": "Estimated",
+     "expected": "16:29"
+    },
+    {
+     "place": "Chicago",
+     "flight": "UA356",
+     "sched": "17:37",
+     "status": "Estimated",
+     "expected": "16:10"
+    },
+    {
+     "place": "Paris",
+     "flight": "AF32",
+     "sched": "17:40",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Rochester",
+     "flight": "DL2511",
+     "sched": "17:40",
+     "status": "Estimated",
+     "expected": "16:04"
+    },
+    {
+     "place": "Melbourne",
+     "flight": "CI3127",
+     "sched": "17:41",
+     "status": "Estimated",
+     "expected": "17:13"
+    },
+    {
+     "place": "Raleigh/Durham",
+     "flight": "DL1550",
+     "sched": "17:42",
+     "status": "Estimated",
+     "expected": "16:49"
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL2757",
+     "sched": "17:42",
+     "status": "Estimated",
+     "expected": "15:57"
+    },
+    {
+     "place": "Lagos",
+     "flight": "DL55",
+     "sched": "17:42",
+     "status": "Estimated",
+     "expected": "06:02"
+    },
+    {
+     "place": "Denver",
+     "flight": "DL995",
+     "sched": "17:42",
+     "status": "Estimated",
+     "expected": "15:13"
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "SK929",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "17:23"
+    },
+    {
+     "place": "Montgomery",
+     "flight": "9E4955",
+     "sched": "17:47",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Charlotte",
+     "flight": "OH5293",
+     "sched": "17:47",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "F92723",
+     "sched": "17:48",
+     "status": "Estimated",
+     "expected": "16:45"
+    },
+    {
+     "place": "Lexington",
+     "flight": "9E5079",
+     "sched": "17:49",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "New Orleans",
+     "flight": "DL3157",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "16:59"
+    },
+    {
+     "place": "Columbus",
+     "flight": "WN3542",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "16:52"
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL1467",
+     "sched": "17:53",
+     "status": "Estimated",
+     "expected": "16:17"
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL1720",
+     "sched": "17:53",
+     "status": "Estimated",
+     "expected": "16:27"
+    },
+    {
+     "place": "Roatan",
+     "flight": "DL1807",
+     "sched": "17:54",
+     "status": "Estimated",
+     "expected": "15:00"
+    },
+    {
+     "place": "Hayden",
+     "flight": "DL1391",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "15:11"
+    },
+    {
+     "place": "Cozumel",
+     "flight": "DL1766",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "16:48"
+    },
+    {
+     "place": "New York",
+     "flight": "DL1029",
+     "sched": "18:01",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Huntsville",
+     "flight": "9E5492",
+     "sched": "18:02",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Vail/Eagle",
+     "flight": "DL1559",
+     "sched": "18:03",
+     "status": "Estimated",
+     "expected": "15:02"
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL777",
+     "sched": "18:03",
+     "status": "Estimated",
+     "expected": "14:31"
+    },
+    {
+     "place": "Louisville",
+     "flight": "DL1126",
+     "sched": "18:04",
+     "status": "Estimated",
+     "expected": "16:53"
+    },
+    {
+     "place": "Knoxville",
+     "flight": "9E4931",
+     "sched": "18:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Dayton",
+     "flight": "DL1033",
+     "sched": "18:05",
+     "status": "Estimated",
+     "expected": "17:05"
+    },
+    {
+     "place": "Tulum",
+     "flight": "DL1772",
+     "sched": "18:05",
+     "status": "Estimated",
+     "expected": "15:20"
+    },
+    {
+     "place": "San Antonio",
+     "flight": "WN2410",
+     "sched": "18:05",
+     "status": "Estimated",
+     "expected": "15:55"
+    },
+    {
+     "place": "Montego Bay",
+     "flight": "F9124",
+     "sched": "18:06",
+     "status": "Estimated",
+     "expected": "15:53"
+    },
+    {
+     "place": "Richmond",
+     "flight": "DL3152",
+     "sched": "18:07",
+     "status": "Estimated",
+     "expected": "17:18"
+    },
+    {
+     "place": "Baton Rouge",
+     "flight": "DL2730",
+     "sched": "18:08",
+     "status": "Estimated",
+     "expected": "17:44"
+    },
+    {
+     "place": "Boston",
+     "flight": "DL2725",
+     "sched": "18:09",
+     "status": "Estimated",
+     "expected": "15:43"
+    },
+    {
+     "place": "Houston",
+     "flight": "F94076",
+     "sched": "18:11",
+     "status": "Estimated",
+     "expected": "17:08"
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "OH5191",
+     "sched": "18:11",
+     "status": "Estimated",
+     "expected": "17:37"
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL665",
+     "sched": "18:12",
+     "status": "Estimated",
+     "expected": "14:12"
+    },
+    {
+     "place": "New York",
+     "flight": "DL2293",
+     "sched": "18:13",
+     "status": "Estimated",
+     "expected": "17:23"
+    },
+    {
+     "place": "Charlotte",
+     "flight": "DL2682",
+     "sched": "18:13",
+     "status": "Estimated",
+     "expected": "17:16"
+    },
+    {
+     "place": "Chicago",
+     "flight": "DL1728",
+     "sched": "18:14",
+     "status": "Estimated",
+     "expected": "17:15"
+    },
+    {
+     "place": "Greensboro/High Point",
+     "flight": "DL3060",
+     "sched": "18:16",
+     "status": "Estimated",
+     "expected": "17:10"
+    },
+    {
+     "place": "Tucson",
+     "flight": "DL937",
+     "sched": "18:16",
+     "status": "Estimated",
+     "expected": "14:59"
+    },
+    {
+     "place": "Lafayette",
+     "flight": "9E5526",
+     "sched": "18:18",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Saint Thomas Island",
+     "flight": "DL1950",
+     "sched": "18:20",
+     "status": "Estimated",
+     "expected": "14:13"
+    },
+    {
+     "place": "Columbia",
+     "flight": "9E5093",
+     "sched": "18:21",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Jackson",
+     "flight": "DL719",
+     "sched": "18:21",
+     "status": "Estimated",
+     "expected": "17:20"
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1372",
+     "sched": "18:22",
+     "status": "Estimated",
+     "expected": "16:42"
+    },
+    {
+     "place": "Mexico City",
+     "flight": "DL587",
+     "sched": "18:22",
+     "status": "Estimated",
+     "expected": "16:53"
+    },
+    {
+     "place": "San Diego",
+     "flight": "DL725",
+     "sched": "18:22",
+     "status": "Estimated",
+     "expected": "14:28"
+    },
+    {
+     "place": "Panama City",
+     "flight": "9E4930",
+     "sched": "18:23",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Guadalajara",
+     "flight": "DL1804",
+     "sched": "18:24",
+     "status": "Estimated",
+     "expected": "17:29"
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "DL2720",
+     "sched": "18:24",
+     "status": "Estimated",
+     "expected": "17:27"
+    },
+    {
+     "place": "Colorado Springs",
+     "flight": "DL1173",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "15:46"
+    },
+    {
+     "place": "Cincinnati",
+     "flight": "DL3169",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "17:12"
+    },
+    {
+     "place": "Puerto Vallarta",
+     "flight": "DL1816",
+     "sched": "18:27",
+     "status": "Estimated",
+     "expected": "14:50"
+    },
+    {
+     "place": "Punta Cana",
+     "flight": "DL1919",
+     "sched": "18:27",
+     "status": "Estimated",
+     "expected": "15:01"
+    },
+    {
+     "place": "Orlando",
+     "flight": "F93507",
+     "sched": "18:28",
+     "status": "Estimated",
+     "expected": "16:34"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL1413",
+     "sched": "18:31",
+     "status": "Estimated",
+     "expected": "16:45"
+    },
+    {
+     "place": "Montego Bay",
+     "flight": "DL1800",
+     "sched": "18:32",
+     "status": "Estimated",
+     "expected": "16:08"
+    },
+    {
+     "place": "Santo Domingo",
+     "flight": "DL1803",
+     "sched": "18:32",
+     "status": "Estimated",
+     "expected": "15:05"
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1555",
+     "sched": "18:33",
+     "status": "Estimated",
+     "expected": "16:44"
+    },
+    {
+     "place": "Guatemala City",
+     "flight": "DL1831",
+     "sched": "18:33",
+     "status": "Estimated",
+     "expected": "15:55"
+    },
+    {
+     "place": "Columbus",
+     "flight": "DL1105",
+     "sched": "18:34",
+     "status": "Estimated",
+     "expected": "17:11"
+    },
+    {
+     "place": "Kearney",
+     "flight": "1I351",
+     "sched": "18:36",
+     "status": "Estimated",
+     "expected": "18:25"
+    },
+    {
+     "place": "Accra",
+     "flight": "DL179",
+     "sched": "18:36",
+     "status": "Estimated",
+     "expected": "06:43"
+    },
+    {
+     "place": "Fayetteville/Springdale",
+     "flight": "9E5503",
+     "sched": "18:38",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Grand Cayman Island",
+     "flight": "DL2512",
+     "sched": "18:38",
+     "status": "Estimated",
+     "expected": "15:41"
+    },
+    {
+     "place": "Tampa",
+     "flight": "WN2967",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "17:07"
+    },
+    {
+     "place": "Gainesville",
+     "flight": "DL1446",
+     "sched": "18:42",
+     "status": "Estimated",
+     "expected": "17:40"
+    },
+    {
+     "place": "Rome",
+     "flight": "DL67",
+     "sched": "18:43",
+     "status": "Estimated",
+     "expected": "07:50"
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "DL1353",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "17:36"
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "F92496",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "17:28"
+    },
+    {
+     "place": "New York",
+     "flight": "YX3617",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "17:48"
+    },
+    {
+     "place": "Washington",
+     "flight": "DL2135",
+     "sched": "18:46",
+     "status": "Estimated",
+     "expected": "16:55"
+    },
+    {
+     "place": "Myrtle Beach",
+     "flight": "9E5197",
+     "sched": "18:48",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "AS1409",
+     "sched": "18:49",
+     "status": "Estimated",
+     "expected": "16:30"
+    },
+    {
+     "place": "Chattanooga",
+     "flight": "9E5281",
+     "sched": "18:51",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Cancun",
+     "flight": "DL1962",
+     "sched": "18:52",
+     "status": "Estimated",
+     "expected": "17:29"
+    },
+    {
+     "place": "Savannah",
+     "flight": "DL3014",
+     "sched": "18:52",
+     "status": "Estimated",
+     "expected": "17:55"
+    },
+    {
+     "place": "Albuquerque",
+     "flight": "DL1004",
+     "sched": "18:53",
+     "status": "Estimated",
+     "expected": "16:03"
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL1167",
+     "sched": "18:53",
+     "status": "Estimated",
+     "expected": "18:21"
+    },
+    {
+     "place": "Indianapolis",
+     "flight": "DL1245",
+     "sched": "18:53",
+     "status": "Estimated",
+     "expected": "17:34"
+    },
+    {
+     "place": "Milwaukee",
+     "flight": "DL1246",
+     "sched": "18:53",
+     "status": "Estimated",
+     "expected": "16:59"
+    },
+    {
+     "place": "Aspen",
+     "flight": "OO3924",
+     "sched": "18:54",
+     "status": "Estimated",
+     "expected": "15:41"
+    },
+    {
+     "place": "Pensacola",
+     "flight": "DL1013",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "18:00"
+    },
+    {
+     "place": "Phoenix",
+     "flight": "DL1053",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "15:36"
+    },
+    {
+     "place": "Saint Croix Island",
+     "flight": "DL2119",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "14:35"
+    },
+    {
+     "place": "Mobile",
+     "flight": "9E5359",
+     "sched": "18:56",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "DL1020",
+     "sched": "18:56",
+     "status": "Estimated",
+     "expected": "16:59"
+    },
+    {
+     "place": "San Salvador",
+     "flight": "DL1978",
+     "sched": "18:58",
+     "status": "Estimated",
+     "expected": "15:34"
+    },
+    {
+     "place": "Dallas",
+     "flight": "DL512",
+     "sched": "18:58",
+     "status": "Estimated",
+     "expected": "17:13"
+    },
+    {
+     "place": "Guanacaste",
+     "flight": "DL1820",
+     "sched": "18:59",
+     "status": "Estimated",
+     "expected": "15:19"
+    },
+    {
+     "place": "Gulfport/Biloxi",
+     "flight": "DL3063",
+     "sched": "18:59",
+     "status": "Estimated",
+     "expected": "17:56"
+    },
+    {
+     "place": "Birmingham",
+     "flight": "DL1226",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seoul",
+     "flight": "DL26",
+     "sched": "19:00",
+     "status": "Estimated",
+     "expected": "05:37"
+    },
+    {
+     "place": "Dallas",
+     "flight": "WN2521",
+     "sched": "19:00",
+     "status": "Estimated",
+     "expected": "17:17"
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "DL1692",
+     "sched": "19:01",
+     "status": "Estimated",
+     "expected": "17:10"
+    },
+    {
+     "place": "Kansas City",
+     "flight": "DL1443",
+     "sched": "19:02",
+     "status": "Estimated",
+     "expected": "17:22"
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL446",
+     "sched": "19:03",
+     "status": "Estimated",
+     "expected": "15:22"
+    },
+    {
+     "place": "El Paso",
+     "flight": "DL1002",
+     "sched": "19:04",
+     "status": "Estimated",
+     "expected": "18:04"
+    },
+    {
+     "place": "Santa Ana",
+     "flight": "DL826",
+     "sched": "19:04",
+     "status": "Estimated",
+     "expected": "15:01"
+    },
+    {
+     "place": "Miami",
+     "flight": "DL1323",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": "17:29"
+    },
+    {
+     "place": "Omaha",
+     "flight": "DL1125",
+     "sched": "19:06",
+     "status": "Estimated",
+     "expected": "16:56"
+    },
+    {
+     "place": "Punta Cana",
+     "flight": "EJM239",
+     "sched": "19:06",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Puerto Plata",
+     "flight": "DL1778",
+     "sched": "19:07",
+     "status": "Estimated",
+     "expected": "15:40"
+    },
+    {
+     "place": "Providenciales",
+     "flight": "DL1959",
+     "sched": "19:07",
+     "status": "Estimated",
+     "expected": "15:28"
+    },
+    {
+     "place": "Charleston",
+     "flight": "DL2174",
+     "sched": "19:07",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Raleigh/Durham",
+     "flight": "DL1530",
+     "sched": "19:09",
+     "status": "Estimated",
+     "expected": "17:56"
+    },
+    {
+     "place": "Spokane",
+     "flight": "DL566",
+     "sched": "19:09",
+     "status": "Estimated",
+     "expected": "15:16"
+    },
+    {
+     "place": "Detroit",
+     "flight": "F93409",
+     "sched": "19:11",
+     "status": "Estimated",
+     "expected": "17:14"
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "AA1516",
+     "sched": "19:12",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "DL2799",
+     "sched": "19:12",
+     "status": "Estimated",
+     "expected": "17:28"
+    },
+    {
+     "place": "New York",
+     "flight": "DL968",
+     "sched": "19:12",
+     "status": "Estimated",
+     "expected": "16:55"
+    },
+    {
+     "place": "Huntsville",
+     "flight": "9E5174",
+     "sched": "19:13",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Little Rock",
+     "flight": "DL3027",
+     "sched": "19:13",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Hartford",
+     "flight": "DL2739",
+     "sched": "19:14",
+     "status": "Estimated",
+     "expected": "16:52"
+    },
+    {
+     "place": "Monroe",
+     "flight": "9E5185",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "AA1368",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "17:27"
+    },
+    {
+     "place": "Memphis",
+     "flight": "DL1681",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Grand Rapids",
+     "flight": "DL2058",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "17:36"
+    },
+    {
+     "place": "Denver",
+     "flight": "DL706",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Tulsa",
+     "flight": "DL2620",
+     "sched": "19:16",
+     "status": "Estimated",
+     "expected": "17:40"
+    },
+    {
+     "place": "Des Moines",
+     "flight": "9E4911",
+     "sched": "19:17",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bloomington/Normal",
+     "flight": "9E5389",
+     "sched": "19:17",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL748",
+     "sched": "19:17",
+     "status": "Estimated",
+     "expected": "15:47"
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1150",
+     "sched": "19:18",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "Austin",
+     "flight": "DL2104",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "17:29"
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL906",
+     "sched": "19:21",
+     "status": "Estimated",
+     "expected": "16:21"
+    },
+    {
+     "place": "San Juan",
+     "flight": "DL1882",
+     "sched": "19:22",
+     "status": "Estimated",
+     "expected": "16:33"
+    },
+    {
+     "place": "Saint Thomas Island",
+     "flight": "DL2121",
+     "sched": "19:23",
+     "status": "Estimated",
+     "expected": "15:20"
+    },
+    {
+     "place": "Cancun",
+     "flight": "F9152",
+     "sched": "19:23",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Cartagena",
+     "flight": "DL985",
+     "sched": "19:25",
+     "status": "Estimated",
+     "expected": "16:32"
+    },
+    {
+     "place": "San Juan",
+     "flight": "F92871",
+     "sched": "19:25",
+     "status": "Estimated",
+     "expected": "18:58"
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "DL1257",
+     "sched": "19:26",
+     "status": "Estimated",
+     "expected": "18:00"
+    },
+    {
+     "place": "Seattle",
+     "flight": "DL554",
+     "sched": "19:29",
+     "status": "Estimated",
+     "expected": "15:23"
+    },
+    {
+     "place": "Destin/Fort Walton Beach",
+     "flight": "9E5307",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "VS109",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "18:58"
+    },
+    {
+     "place": "Austin",
+     "flight": "WN2357",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "17:33"
+    },
+    {
+     "place": "Sarasota/Bradenton",
+     "flight": "DL1619",
+     "sched": "19:31",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "DL85",
+     "sched": "19:33",
+     "status": "Estimated",
+     "expected": "09:59"
+    },
+    {
+     "place": "San Francisco",
+     "flight": "DL693",
+     "sched": "19:34",
+     "status": "Estimated",
+     "expected": "15:05"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL770",
+     "sched": "19:34",
+     "status": "Estimated",
+     "expected": "17:56"
+    },
+    {
+     "place": "San Jose",
+     "flight": "DL1756",
+     "sched": "19:35",
+     "status": "Estimated",
+     "expected": "18:11"
+    },
+    {
+     "place": "Punta Cana",
+     "flight": "DL1836",
+     "sched": "19:35",
+     "status": "Estimated",
+     "expected": "18:44"
+    },
+    {
+     "place": "Lima",
+     "flight": "LA2482",
+     "sched": "19:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Curacao",
+     "flight": "DL2337",
+     "sched": "19:36",
+     "status": "Estimated",
+     "expected": "17:13"
+    },
+    {
+     "place": "Nashville",
+     "flight": "DL2696",
+     "sched": "19:37",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cleveland",
+     "flight": "DL880",
+     "sched": "19:39",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Jose del Cabo",
+     "flight": "DL1848",
+     "sched": "19:41",
+     "status": "Estimated",
+     "expected": "17:58"
+    },
+    {
+     "place": "Washington",
+     "flight": "DL850",
+     "sched": "19:41",
+     "status": "Estimated",
+     "expected": "18:07"
+    },
+    {
+     "place": "Guatemala City",
+     "flight": "DL1940",
+     "sched": "19:42",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Nassau",
+     "flight": "DL1956",
+     "sched": "19:42",
+     "status": "Estimated",
+     "expected": "17:39"
+    },
+    {
+     "place": "Belize City",
+     "flight": "DL1980",
+     "sched": "19:44",
+     "status": "Estimated",
+     "expected": "17:02"
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK31",
+     "sched": "19:45",
+     "status": "Estimated",
+     "expected": "19:30"
+    },
+    {
+     "place": "Alexandria",
+     "flight": "9E5314",
+     "sched": "19:46",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boise",
+     "flight": "DL874",
+     "sched": "19:47",
+     "status": "Estimated",
+     "expected": "16:11"
+    },
+    {
+     "place": "Aruba",
+     "flight": "DL581",
+     "sched": "19:48",
+     "status": "Estimated",
+     "expected": "15:51"
+    },
+    {
+     "place": "Richmond",
+     "flight": "DL1010",
+     "sched": "19:49",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Panama City",
+     "flight": "DL1758",
+     "sched": "19:49",
+     "status": "Estimated",
+     "expected": "18:41"
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL2021",
+     "sched": "19:49",
+     "status": "Estimated",
+     "expected": "17:42"
+    },
+    {
+     "place": "Antigua",
+     "flight": "DL1867",
+     "sched": "19:50",
+     "status": "Estimated",
+     "expected": "15:24"
+    },
+    {
+     "place": "Oklahoma City",
+     "flight": "DL2020",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL2053",
+     "sched": "19:50",
+     "status": "Estimated",
+     "expected": "18:12"
+    },
+    {
+     "place": "Jackson",
+     "flight": "DL1354",
+     "sched": "19:53",
+     "status": "Estimated",
+     "expected": "16:55"
+    },
+    {
+     "place": "Chicago",
+     "flight": "DL1477",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "DL1195",
+     "sched": "19:58",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL2329",
+     "sched": "19:58",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "F93053",
+     "sched": "20:01",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "F94548",
+     "sched": "20:04",
+     "status": "Estimated",
+     "expected": "16:21"
+    },
+    {
+     "place": "San Antonio",
+     "flight": "DL2009",
+     "sched": "20:08",
+     "status": "Estimated",
+     "expected": "18:07"
+    },
+    {
+     "place": "Boston",
+     "flight": "DL2330",
+     "sched": "20:08",
+     "status": "Estimated",
+     "expected": "17:38"
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL466",
+     "sched": "20:08",
+     "status": "Estimated",
+     "expected": "18:07"
+    },
+    {
+     "place": "Cancun",
+     "flight": "DL595",
+     "sched": "20:08",
+     "status": "Estimated",
+     "expected": "17:54"
+    },
+    {
+     "place": "New York",
+     "flight": "DL964",
+     "sched": "20:11",
+     "status": "Estimated",
+     "expected": "18:09"
+    },
+    {
+     "place": "Moline",
+     "flight": "9E4958",
+     "sched": "20:13",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New Orleans",
+     "flight": "DL3146",
+     "sched": "20:14",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sacramento",
+     "flight": "DL904",
+     "sched": "20:15",
+     "status": "Estimated",
+     "expected": "17:58"
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "F91147",
+     "sched": "20:15",
+     "status": "Estimated",
+     "expected": "17:52"
+    },
+    {
+     "place": "San Jose",
+     "flight": "DL809",
+     "sched": "20:16",
+     "status": "Estimated",
+     "expected": "18:02"
+    },
+    {
+     "place": "Montrose",
+     "flight": "DL1248",
+     "sched": "20:17",
+     "status": "Estimated",
+     "expected": "17:34"
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1742",
+     "sched": "20:19",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cleveland",
+     "flight": "F92409",
+     "sched": "20:19",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Key West",
+     "flight": "DL2168",
+     "sched": "20:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "DL374",
+     "sched": "20:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Aspen",
+     "flight": "OO3679",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": "17:12"
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1568",
+     "sched": "20:21",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2312",
+     "sched": "20:24",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guatemala City",
+     "flight": "DL9963",
+     "sched": "20:25",
+     "status": "Estimated",
+     "expected": "17:15"
+    },
+    {
+     "place": "Mexico City",
+     "flight": "DL599",
+     "sched": "20:26",
+     "status": "Estimated",
+     "expected": "17:30"
+    },
+    {
+     "place": "Houston",
+     "flight": "DL1223",
+     "sched": "20:27",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guanacaste",
+     "flight": "DL1784",
+     "sched": "20:27",
+     "status": "Estimated",
+     "expected": "18:11"
+    },
+    {
+     "place": "Palm Springs",
+     "flight": "DL940",
+     "sched": "20:27",
+     "status": "Estimated",
+     "expected": "16:28"
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL395",
+     "sched": "20:28",
+     "status": "Estimated",
+     "expected": "18:18"
+    },
+    {
+     "place": "Portland",
+     "flight": "DL539",
+     "sched": "20:29",
+     "status": "Estimated",
+     "expected": "19:18"
+    },
+    {
+     "place": "Grenada",
+     "flight": "DL2878",
+     "sched": "20:30",
+     "status": "Estimated",
+     "expected": "15:31"
+    },
+    {
+     "place": "San Diego",
+     "flight": "DL932",
+     "sched": "20:30",
+     "status": "Estimated",
+     "expected": "18:03"
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "WN2147",
+     "sched": "20:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bozeman",
+     "flight": "DL406",
+     "sched": "20:32",
+     "status": "Estimated",
+     "expected": "17:04"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL2345",
+     "sched": "20:33",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "B61798",
+     "sched": "20:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "DL37",
+     "sched": "20:36",
+     "status": "Estimated",
+     "expected": "11:22"
+    },
+    {
+     "place": "New York",
+     "flight": "B61319",
+     "sched": "20:39",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL621",
+     "sched": "20:40",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Phoenix",
+     "flight": "WN1653",
+     "sched": "20:40",
+     "status": "Estimated",
+     "expected": "17:22"
+    },
+    {
+     "place": "Washington",
+     "flight": "WN4901",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Jose",
+     "flight": "F9214",
+     "sched": "20:44",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bridgetown",
+     "flight": "DL1984",
+     "sched": "20:48",
+     "status": "Estimated",
+     "expected": "16:10"
+    },
+    {
+     "place": "Bogota",
+     "flight": "DL983",
+     "sched": "20:55",
+     "status": "Estimated",
+     "expected": "19:28"
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "WN4114",
+     "sched": "20:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL2188",
+     "sched": "20:56",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Lucia",
+     "flight": "DL1785",
+     "sched": "21:04",
+     "status": "Estimated",
+     "expected": "16:09"
+    },
+    {
+     "place": "Punta Cana",
+     "flight": "DL1991",
+     "sched": "21:04",
+     "status": "Estimated",
+     "expected": "17:02"
+    },
+    {
+     "place": "Miami",
+     "flight": "DL2774",
+     "sched": "21:04",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL133",
+     "sched": "21:04",
+     "status": "Estimated",
+     "expected": "20:22"
+    },
+    {
+     "place": "Washington",
+     "flight": "YX4403",
+     "sched": "21:06",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nashville",
+     "flight": "WN2359",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL970",
+     "sched": "21:11",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Jose del Cabo",
+     "flight": "DL1828",
+     "sched": "21:12",
+     "status": "Estimated",
+     "expected": "17:27"
+    },
+    {
+     "place": "Chicago",
+     "flight": "WN2669",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montreal",
+     "flight": "AC8569",
+     "sched": "21:17",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "UA1283",
+     "sched": "21:17",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "UA1398",
+     "sched": "21:17",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Buffalo",
+     "flight": "F91407",
+     "sched": "21:19",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "F94474",
+     "sched": "21:19",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dallas",
+     "flight": "WN283",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Toronto",
+     "flight": "AC8509",
+     "sched": "21:21",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "WN2171",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL1026",
+     "sched": "21:26",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Burbank",
+     "flight": "DL483",
+     "sched": "21:27",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL875",
+     "sched": "21:31",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Francisco",
+     "flight": "DL531",
+     "sched": "21:32",
+     "status": "Estimated",
+     "expected": "17:23"
+    },
+    {
+     "place": "Denver",
+     "flight": "DL530",
+     "sched": "21:33",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL715",
+     "sched": "21:35",
+     "status": "Estimated",
+     "expected": "17:47"
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL1026",
+     "sched": "21:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dallas",
+     "flight": "DL8842",
+     "sched": "21:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk",
+     "flight": "F93071",
+     "sched": "21:37",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Phoenix",
+     "flight": "DL433",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "DL542",
+     "sched": "21:40",
+     "status": "Estimated",
+     "expected": "17:35"
+    },
+    {
+     "place": "Houston",
+     "flight": "WN251",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Juan",
+     "flight": "DL1946",
+     "sched": "21:51",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "F92509",
+     "sched": "21:54",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL591",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "F91549",
+     "sched": "22:04",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "F94025",
+     "sched": "22:04",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL975",
+     "sched": "22:13",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "B6697",
+     "sched": "22:22",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL1480",
+     "sched": "22:23",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Phoenix",
+     "flight": "AA2391",
+     "sched": "22:27",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "UA1287",
+     "sched": "22:32",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL905",
+     "sched": "22:49",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denver",
+     "flight": "WN1334",
+     "sched": "22:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denver",
+     "flight": "UA1305",
+     "sched": "22:54",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "B61598",
+     "sched": "22:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "AA3217",
+     "sched": "23:02",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "F93046",
+     "sched": "23:06",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "F94106",
+     "sched": "23:12",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "F92717",
+     "sched": "23:48",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "AA2749",
+     "sched": "23:51",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Milwaukee",
+     "flight": "DL2388",
+     "sched": "17:00",
+     "status": "Estimated",
+     "expected": "17:13"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "DL72",
+     "sched": "17:00",
+     "status": "Estimated",
+     "expected": "17:34"
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL1346",
+     "sched": "17:02",
+     "status": "Estimated",
+     "expected": "17:14"
+    },
+    {
+     "place": "New York",
+     "flight": "B6520",
+     "sched": "17:05",
+     "status": "Estimated",
+     "expected": "17:17"
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1497",
+     "sched": "17:05",
+     "status": "Estimated",
+     "expected": "17:16"
+    },
+    {
+     "place": "Kingston",
+     "flight": "DL1906",
+     "sched": "17:05",
+     "status": "Estimated",
+     "expected": "17:17"
+    },
+    {
+     "place": "Indianapolis",
+     "flight": "DL941",
+     "sched": "17:06",
+     "status": "Estimated",
+     "expected": "17:19"
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "DL14",
+     "sched": "17:10",
+     "status": "Estimated",
+     "expected": "17:15"
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "WN3553",
+     "sched": "17:10",
+     "status": "Estimated",
+     "expected": "17:25"
+    },
+    {
+     "place": "Madison",
+     "flight": "DL2945",
+     "sched": "17:15",
+     "status": "Estimated",
+     "expected": "17:27"
+    },
+    {
+     "place": "Columbus",
+     "flight": "WN4640",
+     "sched": "17:15",
+     "status": "Estimated",
+     "expected": "17:30"
+    },
+    {
+     "place": "Augusta",
+     "flight": "9E5282",
+     "sched": "17:18",
+     "status": "Estimated",
+     "expected": "17:31"
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "AA1051",
+     "sched": "17:18",
+     "status": "Estimated",
+     "expected": "17:37"
+    },
+    {
+     "place": "Savannah",
+     "flight": "DL1630",
+     "sched": "17:26",
+     "status": "Estimated",
+     "expected": "17:39"
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL2654",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "17:44"
+    },
+    {
+     "place": "Shreveport",
+     "flight": "OO4111",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "17:43"
+    },
+    {
+     "place": "London",
+     "flight": "VS104",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "17:57"
+    },
+    {
+     "place": "Chicago",
+     "flight": "WN247",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "17:45"
+    },
+    {
+     "place": "Tampa",
+     "flight": "WN314",
+     "sched": "17:30",
+     "status": "Estimated",
+     "expected": "17:45"
+    },
+    {
+     "place": "Orlando",
+     "flight": "F92050",
+     "sched": "17:33",
+     "status": "Estimated",
+     "expected": "18:46"
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL1286",
+     "sched": "17:35",
+     "status": "Estimated",
+     "expected": "17:50"
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "WN203",
+     "sched": "17:35",
+     "status": "Estimated",
+     "expected": "17:50"
+    },
+    {
+     "place": "Richmond",
+     "flight": "DL1348",
+     "sched": "17:36",
+     "status": "Estimated",
+     "expected": "17:50"
+    },
+    {
+     "place": "Chicago",
+     "flight": "UA324",
+     "sched": "17:37",
+     "status": "Estimated",
+     "expected": "17:56"
+    },
+    {
+     "place": "Paris",
+     "flight": "AF31",
+     "sched": "17:40",
+     "status": "Estimated",
+     "expected": "17:56"
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "DL1329",
+     "sched": "17:40",
+     "status": "Estimated",
+     "expected": "17:54"
+    },
+    {
+     "place": "Greensboro/High Point",
+     "flight": "DL2141",
+     "sched": "17:40",
+     "status": "Estimated",
+     "expected": "17:53"
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "DL1393",
+     "sched": "17:43",
+     "status": "Estimated",
+     "expected": "17:57"
+    },
+    {
+     "place": "Panama City",
+     "flight": "DL1905",
+     "sched": "17:43",
+     "status": "Estimated",
+     "expected": "17:57"
+    },
+    {
+     "place": "San Francisco",
+     "flight": "DL517",
+     "sched": "17:44",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "F93097",
+     "sched": "17:44",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL1594",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:00"
+    },
+    {
+     "place": "Birmingham",
+     "flight": "DL2034",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:01"
+    },
+    {
+     "place": "Sioux Falls",
+     "flight": "DL2615",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:01"
+    },
+    {
+     "place": "Cedar Rapids",
+     "flight": "DL2626",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:00"
+    },
+    {
+     "place": "Sacramento",
+     "flight": "DL743",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:00"
+    },
+    {
+     "place": "Fargo",
+     "flight": "OO4114",
+     "sched": "17:45",
+     "status": "Estimated",
+     "expected": "18:02"
+    },
+    {
+     "place": "Hartford",
+     "flight": "DL2765",
+     "sched": "17:46",
+     "status": "Estimated",
+     "expected": "18:01"
+    },
+    {
+     "place": "Lexington",
+     "flight": "DL2232",
+     "sched": "17:47",
+     "status": "Estimated",
+     "expected": "18:24"
+    },
+    {
+     "place": "San Antonio",
+     "flight": "DL1222",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:08"
+    },
+    {
+     "place": "Louisville",
+     "flight": "DL2831",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:23"
+    },
+    {
+     "place": "Little Rock",
+     "flight": "DL3025",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL500",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "New Orleans",
+     "flight": "DL678",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "Appleton",
+     "flight": "OO4018",
+     "sched": "17:50",
+     "status": "Estimated",
+     "expected": "18:06"
+    },
+    {
+     "place": "Charleston",
+     "flight": "DL3179",
+     "sched": "17:52",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "F92552",
+     "sched": "17:53",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1124",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "DL1328",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Portland",
+     "flight": "DL503",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL653",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "DL821",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mexico City",
+     "flight": "DL585",
+     "sched": "17:56",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Greenville-Spartanburg",
+     "flight": "DL1021",
+     "sched": "17:58",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Columbus",
+     "flight": "DL1501",
+     "sched": "17:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guadalajara",
+     "flight": "DL2171",
+     "sched": "17:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Phoenix",
+     "flight": "DL836",
+     "sched": "17:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Accra",
+     "flight": "DL178",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "DL194",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2378",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cincinnati",
+     "flight": "DL3119",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sao Paulo",
+     "flight": "DL105",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "DL130",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Huntsville",
+     "flight": "DL2127",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lafayette",
+     "flight": "9E5535",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cleveland",
+     "flight": "DL1339",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denver",
+     "flight": "DL746",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2498",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New Orleans",
+     "flight": "WN833",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montego Bay",
+     "flight": "DL1949",
+     "sched": "18:16",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "WN2105",
+     "sched": "18:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sarasota/Bradenton",
+     "flight": "DL1057",
+     "sched": "18:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "DL1071",
+     "sched": "18:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL1478",
+     "sched": "18:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL434",
+     "sched": "18:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "F91550",
+     "sched": "18:37",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "DL30",
+     "sched": "18:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "WN659",
+     "sched": "18:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cancun",
+     "flight": "DL1939",
+     "sched": "18:41",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "DL2879",
+     "sched": "18:42",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "F93458",
+     "sched": "18:42",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Destin/Fort Walton Beach",
+     "flight": "DL2803",
+     "sched": "18:43",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Juan",
+     "flight": "DL1861",
+     "sched": "18:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Jose",
+     "flight": "DL1931",
+     "sched": "18:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charlotte",
+     "flight": "DL2813",
+     "sched": "18:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL2891",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "WN261",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cincinnati",
+     "flight": "F94771",
+     "sched": "18:53",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pensacola",
+     "flight": "DL3021",
+     "sched": "18:54",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "DL2389",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL501",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mexico City",
+     "flight": "DL589",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "DL703",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Knoxville",
+     "flight": "9E5224",
+     "sched": "18:56",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "DL2670",
+     "sched": "18:57",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kansas City",
+     "flight": "DL1130",
+     "sched": "18:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "DL1284",
+     "sched": "18:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Austin",
+     "flight": "DL1170",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Austin",
+     "flight": "DL1170",
+     "sched": "19:01",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charleston",
+     "flight": "9E4669",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Columbus",
+     "flight": "9E5074",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Raleigh/Durham",
+     "flight": "DL1518",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oklahoma City",
+     "flight": "DL2784",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Key West",
+     "flight": "DL2815",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL2881",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Santiago",
+     "flight": "DL297",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Juan",
+     "flight": "F92300",
+     "sched": "19:06",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bristol/Johnson/Kingsport",
+     "flight": "9E5110",
+     "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gulfport/Biloxi",
+     "flight": "DL3178",
+     "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Evansville",
+     "flight": "9E5182",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Portland",
+     "flight": "DL2138",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Omaha",
+     "flight": "DL2707",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baton Rouge",
+     "flight": "DL3111",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "DL903",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brunswick",
+     "flight": "9E4692",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Valdosta",
+     "flight": "9E5443",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gainesville",
+     "flight": "DL1219",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New Orleans",
+     "flight": "DL1450",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "DL176",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Providence",
+     "flight": "DL2064",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Roanoke",
+     "flight": "DL2372",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wilmington",
+     "flight": "DL2996",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Memphis",
+     "flight": "DL3020",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR756",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nashville",
+     "flight": "DL1490",
+     "sched": "19:23",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Allentown",
+     "flight": "9E5035",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chattanooga",
+     "flight": "9E5199",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denver",
+     "flight": "F93599",
+     "sched": "19:26",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Diego",
+     "flight": "DL819",
+     "sched": "19:27",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fayetteville",
+     "flight": "9E5515",
+     "sched": "19:28",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Richmond",
+     "flight": "DL1263",
+     "sched": "19:29",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "UA2131",
+     "sched": "19:29",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Harrisburg",
+     "flight": "9E5157",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charlottesville",
+     "flight": "9E5206",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cincinnati",
+     "flight": "DL2248",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Panama City",
+     "flight": "DL2494",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Buenos Aires",
+     "flight": "DL279",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Birmingham",
+     "flight": "DL3044",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL468",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "F94026",
+     "sched": "19:33",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "F91532",
+     "sched": "19:34",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL1489",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "DL518",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL919",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "WN1536",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dayton",
+     "flight": "1I351",
+     "sched": "19:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL2215",
+     "sched": "19:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "South Bend",
+     "flight": "OO4109",
+     "sched": "19:38",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "DL108",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nashville",
+     "flight": "WN198",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nassau",
+     "flight": "DL1771",
+     "sched": "19:41",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL1457",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "DL1588",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "DL3161",
+     "sched": "19:48",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Albany",
+     "flight": "9E5129",
+     "sched": "19:49",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Wayne",
+     "flight": "9E4657",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alexandria",
+     "flight": "9E5168",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montgomery",
+     "flight": "9E5375",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "El Paso",
+     "flight": "DL1713",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "DL174",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "F91269",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "AS1408",
+     "sched": "19:51",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "White Plains",
+     "flight": "DL1616",
+     "sched": "19:53",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Burlington",
+     "flight": "DL1027",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Albuquerque",
+     "flight": "DL1531",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Savannah",
+     "flight": "DL2425",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "DL32",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL763",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rochester",
+     "flight": "DL2472",
+     "sched": "19:56",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Monroe",
+     "flight": "9E5452",
+     "sched": "19:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charleston",
+     "flight": "DL2493",
+     "sched": "19:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL2984",
+     "sched": "19:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL660",
+     "sched": "19:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rome",
+     "flight": "DL66",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "SK930",
+     "sched": "20:00",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL1262",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "DL2051",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "DL270",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Myrtle Beach",
+     "flight": "DL3074",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "DL74",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "WN2357",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mobile",
+     "flight": "9E5298",
+     "sched": "20:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF33",
+     "sched": "20:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Destin/Fort Walton Beach",
+     "flight": "9E5230",
+     "sched": "20:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Francisco",
+     "flight": "F91447",
+     "sched": "20:23",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Santiago",
+     "flight": "DL147",
+     "sched": "20:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "DL2315",
+     "sched": "20:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Louisville",
+     "flight": "DL2624",
+     "sched": "20:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shreveport",
+     "flight": "OO3507",
+     "sched": "20:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denver",
+     "flight": "DL493",
+     "sched": "20:32",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Springfield",
+     "flight": "9E4710",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dothan",
+     "flight": "9E4910",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "9E4923",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Columbus (Georgia)",
+     "flight": "9E5429",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Marrakech",
+     "flight": "DL186",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "F93923",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "F92174",
+     "sched": "20:43",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "DL955",
+     "sched": "20:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Augusta",
+     "flight": "DL5169",
+     "sched": "21:00",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1302",
+     "sched": "21:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL1868",
+     "sched": "21:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "F92912",
+     "sched": "21:06",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Johannesburg",
+     "flight": "DL200",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Des Moines",
+     "flight": "9E4941",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tallahassee",
+     "flight": "DL1569",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Greensboro/High Point",
+     "flight": "DL1617",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Birmingham",
+     "flight": "DL2257",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montreal",
+     "flight": "DL2416",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "DL2549",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2552",
+     "sched": "21:15",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "DL2833",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charlotte",
+     "flight": "DL3177",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "DL714",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Phoenix",
+     "flight": "DL842",
+     "sched": "21:17",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New Orleans",
+     "flight": "DL2072",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "DL2928",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "F91102",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fayetteville/Springdale",
+     "flight": "OO3709",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cleveland",
+     "flight": "F94036",
+     "sched": "21:24",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Asheville",
+     "flight": "9E5353",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Knoxville",
+     "flight": "9E5512",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "DL1076",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Memphis",
+     "flight": "DL1577",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cincinnati",
+     "flight": "DL2395",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "DL2435",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pittsburgh",
+     "flight": "DL2583",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Albany",
+     "flight": "DL2584",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Panama City",
+     "flight": "DL3131",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "DL331",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "DL865",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "B61320",
+     "sched": "21:27",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dallas",
+     "flight": "DL1104",
+     "sched": "21:27",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moline",
+     "flight": "9E4950",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lexington",
+     "flight": "9E5386",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bloomington/Normal",
+     "flight": "9E5410",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Richmond",
+     "flight": "DL1175",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cleveland",
+     "flight": "DL1320",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charleston",
+     "flight": "DL1663",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nashville",
+     "flight": "DL3002",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dayton",
+     "flight": "DL3167",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL520",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Francisco",
+     "flight": "DL656",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "F94602",
+     "sched": "21:34",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Lauderdale",
+     "flight": "DL1229",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Austin",
+     "flight": "DL1335",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Greenville-Spartanburg",
+     "flight": "DL2281",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "DL651",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "DL818",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "VS110",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Buenos Aires",
+     "flight": "DL101",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jackson",
+     "flight": "DL1083",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Columbus",
+     "flight": "DL1459",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Antonio",
+     "flight": "DL1508",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1736",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2386",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Toronto",
+     "flight": "DL2422",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Raleigh/Durham",
+     "flight": "DL2938",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Salt Lake City",
+     "flight": "DL453",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chattanooga",
+     "flight": "9E4896",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "DL1001",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL1560",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "DL1589",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Little Rock",
+     "flight": "DL2083",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tulsa",
+     "flight": "DL2857",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kansas City",
+     "flight": "DL3023",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "DL537",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Syracuse",
+     "flight": "DL2841",
+     "sched": "21:48",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "DL1174",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Buffalo",
+     "flight": "DL2334",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Indianapolis",
+     "flight": "DL2657",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pensacola",
+     "flight": "DL3086",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "DL84",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK32",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "DL1199",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milwaukee",
+     "flight": "DL1268",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL2731",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Daytona Beach",
+     "flight": "DL2810",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sarasota/Bradenton",
+     "flight": "DL2997",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Huntsville",
+     "flight": "DL3022",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Savannah",
+     "flight": "DL3168",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hartford",
+     "flight": "DL1011",
+     "sched": "21:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "DL1601",
+     "sched": "21:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Green Bay",
+     "flight": "DL2948",
+     "sched": "21:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Grand Rapids",
+     "flight": "DL5214",
+     "sched": "21:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sao Paulo",
+     "flight": "DL269",
+     "sched": "22:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "F91080",
+     "sched": "22:14",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lima",
+     "flight": "LA2483",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "DL36",
+     "sched": "22:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Raleigh/Durham",
+     "flight": "F91670",
+     "sched": "22:36",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "F93508",
+     "sched": "22:42",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL248",
+     "sched": "22:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rio de Janeiro",
+     "flight": "DL61",
+     "sched": "22:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "F92291",
+     "sched": "22:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "F94075",
+     "sched": "22:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "F94708",
+     "sched": "22:59",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seoul",
+     "flight": "DL27",
+     "sched": "23:50",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2026-12-26": {
+   "utcOffsetMin": -300,
+   "arr": [
+    {
+     "place": "Denver",
+     "flight": "F93600",
+     "sched": "00:01",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "B6719",
+     "sched": "00:08",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "UA451",
+     "sched": "00:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "F92899",
+     "sched": "00:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "F93457",
+     "sched": "00:34",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL8784",
+     "sched": "00:44",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Anchorage",
+     "flight": "KE285",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "F91157",
+     "sched": "00:57",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "F93691",
+     "sched": "01:03",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guatemala City",
+     "flight": "DL9960",
+     "sched": "02:25",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Buffalo",
+     "flight": "DL8853",
+     "sched": "03:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rio de Janeiro",
+     "flight": "DL60",
+     "sched": "04:46",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Los Angeles",
      "flight": "DL783",
      "sched": "05:01",
-     "status": "Landed",
-     "expected": "03:05"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Salt Lake City",
      "flight": "DL912",
      "sched": "05:01",
-     "status": "Estimated",
-     "expected": "03:08"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Sao Paulo",
      "flight": "DL268",
      "sched": "05:02",
-     "status": "Landed",
-     "expected": "20:10"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tel Aviv-Yafo",
+     "flight": "DL271",
+     "sched": "05:04",
+     "status": "Estimated",
+     "expected": "22:28"
     },
     {
      "place": "Phoenix",
      "flight": "DL929",
      "sched": "05:18",
-     "status": "Landed",
-     "expected": "03:35"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Santiago",
      "flight": "DL296",
      "sched": "05:20",
-     "status": "Landed",
-     "expected": "20:32"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Seattle",
      "flight": "DL567",
-     "sched": "05:29",
-     "status": "Landed",
-     "expected": "01:25"
+     "sched": "05:24",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "San Diego",
      "flight": "DL819",
      "sched": "05:31",
-     "status": "Landed",
-     "expected": "02:08"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Buenos Aires",
      "flight": "DL110",
      "sched": "05:38",
-     "status": "Landed",
-     "expected": "20:00"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Cape Town",
      "flight": "DL211",
      "sched": "05:50",
-     "status": "Landed",
-     "expected": "14:13"
-    },
-    {
-     "place": "San Juan",
-     "flight": "F92081",
-     "sched": "05:55",
      "status": "Estimated",
-     "expected": "03:22"
+     "expected": "01:42"
     },
     {
      "place": "Las Vegas",
      "flight": "DL722",
      "sched": "06:03",
-     "status": "Estimated",
-     "expected": "03:13"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Los Angeles",
      "flight": "DL899",
      "sched": "06:03",
-     "status": "Estimated",
-     "expected": "05:08"
-    },
-    {
-     "place": "Honolulu",
-     "flight": "DL398",
-     "sched": "06:07",
-     "status": "Estimated",
-     "expected": "22:42"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Quito",
      "flight": "DL632",
      "sched": "06:07",
-     "status": "Landed",
-     "expected": "00:56"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jacksonville",
+     "flight": "DL2722",
+     "sched": "06:08",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "San Francisco",
      "flight": "DL690",
      "sched": "06:12",
-     "status": "Cancelled",
+     "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Anchorage",
-     "flight": "DL416",
-     "sched": "06:30",
-     "status": "Estimated",
+     "place": "Honolulu",
+     "flight": "DL398",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Charleston",
+     "flight": "DL3055",
+     "sched": "06:20",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Lima",
      "flight": "DL150",
      "sched": "06:34",
-     "status": "Estimated",
-     "expected": "00:41"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Las Vegas",
      "flight": "WN2280",
      "sched": "06:35",
-     "status": "Estimated",
-     "expected": "03:10"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Seattle",
      "flight": "DL652",
      "sched": "06:36",
-     "status": "Estimated",
-     "expected": "06:05"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Calgary",
-     "flight": "WS1992",
-     "sched": "06:45",
-     "status": "Estimated",
-     "expected": "02:37"
-    },
-    {
-     "place": "Las Vegas",
-     "flight": "F92428",
-     "sched": "06:49",
-     "status": "Cancelled",
+     "place": "Richmond",
+     "flight": "DL1402",
+     "sched": "06:47",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Santiago",
      "flight": "DL146",
-     "sched": "06:56",
-     "status": "Cancelled",
+     "sched": "06:47",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tampa",
+     "flight": "DL2743",
+     "sched": "06:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk",
+     "flight": "DL2966",
+     "sched": "06:57",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1548",
+     "sched": "07:01",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "San Francisco",
      "flight": "UA2615",
-     "sched": "07:01",
-     "status": "Estimated",
-     "expected": "04:53"
+     "sched": "07:03",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1385",
+     "sched": "07:06",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Jacksonville",
      "flight": "DL2440",
      "sched": "07:10",
-     "status": "Estimated",
-     "expected": "06:16"
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL3055",
-     "sched": "07:11",
-     "status": "Estimated",
-     "expected": "06:18"
-    },
-    {
-     "place": "Columbus (Georgia)",
-     "flight": "DL5403",
-     "sched": "07:11",
-     "status": "Cancelled",
+     "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Augusta",
-     "flight": "9E5083",
+     "place": "Charlotte",
+     "flight": "DL3186",
+     "sched": "07:12",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Savannah",
+     "flight": "DL3098",
      "sched": "07:13",
-     "status": "Estimated",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Gainesville",
      "flight": "DL3181",
      "sched": "07:13",
-     "status": "Estimated",
-     "expected": "06:13"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Tallahassee",
      "flight": "DL1727",
      "sched": "07:15",
-     "status": "Estimated",
-     "expected": "06:19"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Detroit",
      "flight": "DL2375",
      "sched": "07:15",
-     "status": "Estimated",
-     "expected": "05:39"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Greensboro/High Point",
+     "flight": "DL3018",
+     "sched": "07:15",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Los Angeles",
      "flight": "DL579",
      "sched": "07:15",
-     "status": "Estimated",
-     "expected": "05:05"
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "KE8255",
-     "sched": "07:15",
-     "status": "Estimated",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Greenville-Spartanburg",
      "flight": "DL3028",
      "sched": "07:16",
-     "status": "Estimated",
-     "expected": "06:34"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Bristol/Johnson/Kingsport",
-     "flight": "9E5152",
+     "place": "Huntsville",
+     "flight": "DL2556",
+     "sched": "07:18",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Philadelphia",
+     "flight": "DL1269",
      "sched": "07:19",
-     "status": "Estimated",
+     "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Valdosta",
-     "flight": "9E5255",
-     "sched": "07:25",
-     "status": "Estimated",
+     "place": "Johannesburg",
+     "flight": "DL201",
+     "sched": "07:20",
+     "status": "Cancelled",
      "expected": ""
     },
     {
-     "place": "Columbia",
-     "flight": "9E5536",
-     "sched": "07:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "DL1392",
-     "sched": "07:29",
-     "status": "Estimated",
-     "expected": "06:15"
-    },
-    {
-     "place": "Louisville",
-     "flight": "DL2407",
-     "sched": "07:29",
-     "status": "Estimated",
-     "expected": "06:22"
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL2441",
-     "sched": "07:30",
-     "status": "Estimated",
-     "expected": "07:30"
-    },
-    {
-     "place": "Melbourne",
-     "flight": "DL2953",
-     "sched": "07:31",
-     "status": "Estimated",
-     "expected": "06:14"
-    },
-    {
-     "place": "Roanoke",
-     "flight": "DL2818",
-     "sched": "07:32",
-     "status": "Estimated",
-     "expected": "06:22"
-    },
-    {
-     "place": "Sarasota/Bradenton",
-     "flight": "DL1499",
-     "sched": "07:33",
-     "status": "Estimated",
-     "expected": "06:18"
-    },
-    {
-     "place": "Columbus",
-     "flight": "DL2469",
-     "sched": "07:33",
-     "status": "Estimated",
-     "expected": "06:15"
-    },
-    {
-     "place": "Wilmington",
-     "flight": "DL3187",
-     "sched": "07:33",
-     "status": "Estimated",
-     "expected": "06:14"
-    },
-    {
-     "place": "Miami",
-     "flight": "DL1249",
-     "sched": "07:34",
-     "status": "Estimated",
-     "expected": "06:09"
-    },
-    {
-     "place": "Honolulu",
-     "flight": "DL962",
-     "sched": "07:34",
-     "status": "Estimated",
-     "expected": "03:27"
-    },
-    {
-     "place": "Sao Paulo",
-     "flight": "DL104",
-     "sched": "07:36",
-     "status": "Estimated",
-     "expected": "22:04"
-    },
-    {
-     "place": "Pittsburgh",
-     "flight": "DL1504",
-     "sched": "07:36",
-     "status": "Estimated",
-     "expected": "05:56"
-    },
-    {
-     "place": "Dayton",
-     "flight": "DL3140",
-     "sched": "07:36",
-     "status": "Estimated",
-     "expected": "06:18"
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "F92173",
-     "sched": "07:36",
-     "status": "Estimated",
-     "expected": "05:45"
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL1702",
-     "sched": "07:37",
-     "status": "Estimated",
-     "expected": "06:35"
-    },
-    {
-     "place": "Fayetteville",
-     "flight": "9E5462",
-     "sched": "07:38",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "GB510",
-     "sched": "07:38",
-     "status": "Estimated",
+     "place": "Birmingham",
+     "flight": "DL2162",
+     "sched": "07:20",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Daytona Beach",
      "flight": "DL3154",
-     "sched": "07:39",
-     "status": "Estimated",
-     "expected": "06:30"
-    },
-    {
-     "place": "Miami",
-     "flight": "F92483",
-     "sched": "07:41",
-     "status": "Estimated",
-     "expected": "05:46"
-    },
-    {
-     "place": "Buenos Aires",
-     "flight": "DL278",
-     "sched": "07:44",
-     "status": "Estimated",
-     "expected": "21:36"
-    },
-    {
-     "place": "Washington",
-     "flight": "F91081",
-     "sched": "07:45",
-     "status": "Estimated",
-     "expected": "05:38"
-    },
-    {
-     "place": "Cleveland",
-     "flight": "F92467",
-     "sched": "07:45",
-     "status": "Estimated",
-     "expected": "05:56"
-    },
-    {
-     "place": "Lexington",
-     "flight": "9E5288",
-     "sched": "07:46",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL2327",
-     "sched": "07:46",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Charleston",
-     "flight": "9E4661",
-     "sched": "07:47",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "DL3075",
-     "sched": "07:47",
-     "status": "Estimated",
-     "expected": "06:41"
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL1726",
-     "sched": "07:48",
-     "status": "Estimated",
-     "expected": "10:59"
-    },
-    {
-     "place": "Cleveland",
-     "flight": "DL2734",
-     "sched": "07:50",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Chattanooga",
-     "flight": "9E4991",
-     "sched": "07:54",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL2950",
-     "sched": "07:56",
-     "status": "Estimated",
-     "expected": "06:14"
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "9E5227",
-     "sched": "07:58",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Charlottesville",
-     "flight": "9E5349",
-     "sched": "07:58",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Rome",
-     "flight": "ET518",
-     "sched": "08:00",
-     "status": "Estimated",
-     "expected": "08:43"
-    },
-    {
-     "place": "Fort Wayne",
-     "flight": "9E4632",
-     "sched": "08:01",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "DL1032",
-     "sched": "08:02",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "DL1192",
-     "sched": "08:02",
-     "status": "Estimated",
-     "expected": "06:35"
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "DL1269",
-     "sched": "08:03",
-     "status": "Estimated",
-     "expected": "06:16"
-    },
-    {
-     "place": "Grand Rapids",
-     "flight": "DL2453",
-     "sched": "08:03",
-     "status": "Estimated",
-     "expected": "06:23"
-    },
-    {
-     "place": "Richmond",
-     "flight": "DL1460",
-     "sched": "08:07",
-     "status": "Estimated",
-     "expected": "06:33"
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL1265",
-     "sched": "08:12",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Norfolk",
-     "flight": "DL1364",
-     "sched": "08:12",
-     "status": "Estimated",
-     "expected": "06:35"
-    },
-    {
-     "place": "South Bend",
-     "flight": "OO4107",
-     "sched": "08:13",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Albany",
-     "flight": "9E4691",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dothan",
-     "flight": "9E4912",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Harrisburg",
-     "flight": "9E5011",
-     "sched": "08:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Knoxville",
-     "flight": "9E5317",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Asheville",
-     "flight": "9E5468",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL1661",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pensacola",
-     "flight": "DL3019",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE33",
-     "sched": "08:15",
-     "status": "Estimated",
-     "expected": "08:06"
-    },
-    {
-     "place": "San Antonio",
-     "flight": "DL1073",
-     "sched": "08:16",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Fort Myers",
-     "flight": "DL1361",
-     "sched": "08:16",
-     "status": "Estimated",
-     "expected": "06:43"
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL2080",
-     "sched": "08:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wichita",
-     "flight": "DL2216",
-     "sched": "08:16",
-     "status": "Estimated",
-     "expected": "06:33"
-    },
-    {
-     "place": "Burlington",
-     "flight": "DL1382",
-     "sched": "08:17",
-     "status": "Estimated",
-     "expected": "05:36"
-    },
-    {
-     "place": "Memphis",
-     "flight": "DL1666",
-     "sched": "08:18",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL550",
-     "sched": "08:19",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL1062",
-     "sched": "08:20",
-     "status": "Estimated",
-     "expected": "07:13"
-    },
-    {
-     "place": "Montgomery",
-     "flight": "9E5337",
-     "sched": "08:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rochester",
-     "flight": "DL1200",
-     "sched": "08:21",
-     "status": "Estimated",
-     "expected": "06:18"
-    },
-    {
-     "place": "White Plains",
-     "flight": "DL2379",
-     "sched": "08:22",
-     "status": "Estimated",
-     "expected": "06:10"
-    },
-    {
-     "place": "Columbus",
-     "flight": "9E4927",
-     "sched": "08:24",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1215",
-     "sched": "08:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL1611",
-     "sched": "08:26",
-     "status": "Estimated",
-     "expected": "06:45"
-    },
-    {
-     "place": "Jackson",
-     "flight": "DL3041",
-     "sched": "08:27",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Buffalo",
-     "flight": "DL2664",
-     "sched": "08:28",
-     "status": "Estimated",
-     "expected": "06:33"
-    },
-    {
-     "place": "Boston",
-     "flight": "DL2242",
-     "sched": "08:29",
-     "status": "Estimated",
-     "expected": "05:57"
-    },
-    {
-     "place": "New York",
-     "flight": "DL2286",
-     "sched": "08:29",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL3003",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gulfport/Biloxi",
-     "flight": "DL3155",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "DL1344",
-     "sched": "08:31",
-     "status": "Estimated",
-     "expected": "06:47"
-    },
-    {
-     "place": "Huntsville",
-     "flight": "DL2556",
-     "sched": "08:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Syracuse",
-     "flight": "DL1108",
-     "sched": "08:33",
-     "status": "Estimated",
-     "expected": "06:26"
-    },
-    {
-     "place": "Omaha",
-     "flight": "DL1136",
-     "sched": "08:34",
-     "status": "Estimated",
-     "expected": "06:39"
-    },
-    {
-     "place": "Saint Louis",
-     "flight": "DL1524",
-     "sched": "08:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hartford",
-     "flight": "DL2933",
-     "sched": "08:34",
-     "status": "Estimated",
-     "expected": "06:16"
-    },
-    {
-     "place": "Greensboro/High Point",
-     "flight": "DL3004",
-     "sched": "08:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Evansville",
-     "flight": "9E5181",
-     "sched": "08:36",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oklahoma City",
-     "flight": "DL1184",
-     "sched": "08:38",
-     "status": "Estimated",
-     "expected": "06:44"
-    },
-    {
-     "place": "Albany",
-     "flight": "DL2429",
-     "sched": "08:38",
-     "status": "Estimated",
-     "expected": "06:21"
-    },
-    {
-     "place": "Toronto",
-     "flight": "DL2662",
-     "sched": "08:38",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "F91938",
-     "sched": "08:38",
-     "status": "Estimated",
-     "expected": "04:09"
-    },
-    {
-     "place": "Mobile",
-     "flight": "9E5473",
-     "sched": "08:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madison",
-     "flight": "DL1160",
-     "sched": "08:40",
-     "status": "Estimated",
-     "expected": "06:53"
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "DL401",
-     "sched": "08:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moline",
-     "flight": "9E4937",
-     "sched": "08:43",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "DL1618",
-     "sched": "08:43",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL2302",
-     "sched": "08:44",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cedar Rapids",
-     "flight": "DL2518",
-     "sched": "08:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Monroe",
-     "flight": "9E4940",
-     "sched": "08:47",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "DL1534",
-     "sched": "08:47",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Little Rock",
-     "flight": "DL1565",
-     "sched": "08:47",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Providence",
-     "flight": "DL1023",
-     "sched": "08:49",
-     "status": "Estimated",
-     "expected": "06:14"
-    },
-    {
-     "place": "Des Moines",
-     "flight": "DL5374",
-     "sched": "08:50",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Baton Rouge",
-     "flight": "DL1183",
-     "sched": "08:51",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Francisco",
-     "flight": "F91448",
-     "sched": "08:52",
-     "status": "Estimated",
-     "expected": "04:08"
-    },
-    {
-     "place": "Lafayette",
-     "flight": "9E5525",
-     "sched": "08:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL1285",
-     "sched": "08:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brunswick",
-     "flight": "9E4673",
-     "sched": "08:54",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL3001",
-     "sched": "08:54",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL1264",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Alexandria",
-     "flight": "9E5162",
-     "sched": "08:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL1486",
-     "sched": "08:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL2579",
-     "sched": "08:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Allentown",
-     "flight": "9E5453",
-     "sched": "08:57",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tulsa",
-     "flight": "DL2213",
-     "sched": "08:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shreveport",
-     "flight": "OO3504",
-     "sched": "08:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fayetteville/Springdale",
-     "flight": "OO3747",
-     "sched": "08:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Springfield",
-     "flight": "9E4708",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "DL1069",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Portland",
-     "flight": "DL1515",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "06:18"
-    },
-    {
-     "place": "Bloomington/Normal",
-     "flight": "DL5383",
-     "sched": "09:00",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "F92633",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "06:22"
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "F94797",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Appleton",
-     "flight": "OO3961",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "06:44"
-    },
-    {
-     "place": "New York",
-     "flight": "F94601",
-     "sched": "09:02",
-     "status": "Estimated",
-     "expected": "06:09"
-    },
-    {
-     "place": "Dallas",
-     "flight": "DL516",
-     "sched": "09:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "F91270",
-     "sched": "09:04",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kansas City",
-     "flight": "DL1204",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL1797",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Greenville-Spartanburg",
-     "flight": "DL1146",
-     "sched": "09:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "F91563",
-     "sched": "09:12",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Key West",
-     "flight": "DL1072",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Augusta",
-     "flight": "9E5431",
-     "sched": "09:17",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Haven",
-     "flight": "XP393",
-     "sched": "09:17",
-     "status": "Estimated",
-     "expected": "06:39"
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "DL1152",
-     "sched": "09:18",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL2569",
-     "sched": "09:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Juan",
-     "flight": "DL1879",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "05:45"
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL3046",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "WN1509",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Daytona Beach",
-     "flight": "DL1079",
-     "sched": "09:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1603",
-     "sched": "09:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "DL2478",
-     "sched": "09:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL695",
-     "sched": "09:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tallahassee",
-     "flight": "DL1101",
-     "sched": "09:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL1653",
-     "sched": "09:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "F91596",
-     "sched": "09:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Destin/Fort Walton Beach",
-     "flight": "9E4897",
-     "sched": "09:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "DL3156",
-     "sched": "09:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL686",
-     "sched": "09:36",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "DL845",
-     "sched": "09:36",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbus",
-     "flight": "DL2786",
-     "sched": "09:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Myers",
-     "flight": "DL1395",
-     "sched": "09:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "AA696",
-     "sched": "09:43",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "F91404",
-     "sched": "09:44",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Memphis",
-     "flight": "DL1624",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL3160",
-     "sched": "09:48",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "F92551",
-     "sched": "09:48",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Richmond",
-     "flight": "DL1415",
-     "sched": "09:49",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL1673",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL744",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Norfolk",
-     "flight": "DL1338",
-     "sched": "09:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "DL1258",
-     "sched": "09:54",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milwaukee",
-     "flight": "DL1236",
-     "sched": "09:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "DL1369",
-     "sched": "10:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL343",
-     "sched": "10:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE35",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:11"
-    },
-    {
-     "place": "Chicago",
-     "flight": "UA2444",
-     "sched": "10:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "DL2643",
-     "sched": "10:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "DL2788",
-     "sched": "10:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL1261",
-     "sched": "10:14",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL2562",
-     "sched": "10:14",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pensacola",
-     "flight": "DL3067",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Knoxville",
-     "flight": "9E5279",
-     "sched": "10:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Antonio",
-     "flight": "DL1066",
-     "sched": "10:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1505",
-     "sched": "10:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "UA2739",
-     "sched": "10:17",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fargo",
-     "flight": "OO3957",
-     "sched": "10:18",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL1674",
-     "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "WN987",
-     "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Winnipeg",
-     "flight": "WS1360",
-     "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL364",
-     "sched": "10:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nassau",
-     "flight": "DL1920",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "DL2522",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL2802",
-     "sched": "10:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL1247",
-     "sched": "10:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hartford",
-     "flight": "DL2233",
-     "sched": "10:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1326",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "WN2190",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sioux Falls",
-     "flight": "DL1237",
-     "sched": "10:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "DL1180",
-     "sched": "10:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "OH5510",
-     "sched": "10:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "B61698",
-     "sched": "10:38",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Louisville",
-     "flight": "DL2299",
-     "sched": "10:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL923",
-     "sched": "10:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sarasota/Bradenton",
-     "flight": "DL1445",
-     "sched": "10:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL609",
-     "sched": "10:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "YV4016",
-     "sched": "10:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oklahoma City",
-     "flight": "DL1158",
-     "sched": "10:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Juan",
-     "flight": "DL1763",
-     "sched": "10:47",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL2227",
-     "sched": "10:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fayetteville/Springdale",
-     "flight": "9E5497",
-     "sched": "10:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montego Bay",
-     "flight": "DL1987",
-     "sched": "10:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL341",
-     "sched": "10:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "El Paso",
-     "flight": "DL1741",
-     "sched": "10:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL1039",
-     "sched": "10:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "DL1315",
-     "sched": "10:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kansas City",
-     "flight": "DL1449",
-     "sched": "10:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL965",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL2328",
-     "sched": "11:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "F91241",
-     "sched": "11:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "F91853",
-     "sched": "11:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "DL2726",
-     "sched": "11:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "WN3269",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "DL2634",
-     "sched": "11:08",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "WN2857",
-     "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "WN42",
-     "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "F93960",
-     "sched": "11:11",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cleveland",
-     "flight": "DL2838",
-     "sched": "11:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbia",
-     "flight": "9E4933",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "B6519",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1213",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pittsburgh",
-     "flight": "DL1383",
-     "sched": "11:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "DL2639",
-     "sched": "11:17",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shreveport",
-     "flight": "OO4117",
-     "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tucson",
-     "flight": "DL886",
-     "sched": "11:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mexico City",
-     "flight": "DL590",
-     "sched": "11:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Huntsville",
-     "flight": "DL3009",
-     "sched": "11:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "DL918",
-     "sched": "11:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jackson",
-     "flight": "9E4901",
-     "sched": "11:24",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL3069",
-     "sched": "11:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL992",
-     "sched": "11:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL3011",
-     "sched": "11:27",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "DL2899",
-     "sched": "11:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guadalajara",
-     "flight": "Y41936",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Louis",
-     "flight": "DL1536",
-     "sched": "11:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "F91846",
-     "sched": "11:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gainesville",
-     "flight": "9E4954",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chattanooga",
-     "flight": "9E5309",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Omaha",
-     "flight": "DL1157",
-     "sched": "11:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Memphis",
-     "flight": "DL1625",
-     "sched": "11:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Destin/Fort Walton Beach",
-     "flight": "DL3051",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Greensboro/High Point",
-     "flight": "9E4920",
-     "sched": "11:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Salt Lake City",
-     "flight": "DL907",
-     "sched": "11:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Myers",
-     "flight": "DL1089",
-     "sched": "11:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "YX4540",
-     "sched": "11:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL9932",
-     "sched": "11:44",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Richmond",
-     "flight": "DL1462",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL2535",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "OH5079",
-     "sched": "11:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "F91773",
-     "sched": "11:49",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL2605",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Daytona Beach",
-     "flight": "DL3035",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL900",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "WN241",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Albuquerque",
-     "flight": "DL1688",
-     "sched": "11:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose",
-     "flight": "DL1794",
-     "sched": "11:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL2836",
-     "sched": "11:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "F92972",
-     "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kingston",
-     "flight": "DL1841",
-     "sched": "11:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL2856",
-     "sched": "11:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wichita",
-     "flight": "DL1637",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Little Rock",
-     "flight": "DL3033",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Norfolk",
-     "flight": "DL1336",
-     "sched": "12:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "DL3047",
-     "sched": "12:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL431",
-     "sched": "12:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Knoxville",
-     "flight": "9E5467",
-     "sched": "12:02",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL1904",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL926",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL963",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "F93287",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lexington",
-     "flight": "9E4683",
-     "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dallas",
-     "flight": "WN4817",
-     "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Augusta",
-     "flight": "9E5143",
-     "sched": "12:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tallahassee",
-     "flight": "DL2563",
-     "sched": "12:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pensacola",
-     "flight": "DL3129",
-     "sched": "12:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Asheville",
-     "flight": "9E5448",
-     "sched": "12:08",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL3091",
-     "sched": "12:11",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "WN3356",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL750",
-     "sched": "12:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL1409",
-     "sched": "12:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guadalajara",
-     "flight": "DL2180",
-     "sched": "12:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "WN1664",
-     "sched": "12:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1334",
-     "sched": "12:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL1324",
-     "sched": "12:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "DL1424",
-     "sched": "12:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL2326",
-     "sched": "12:34",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montgomery",
-     "flight": "9E5304",
-     "sched": "12:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "AA2578",
-     "sched": "12:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL1052",
-     "sched": "12:39",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL1063",
-     "sched": "12:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "DL901",
-     "sched": "12:42",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Las Vegas",
-     "flight": "DL755",
-     "sched": "12:43",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "DL1699",
-     "sched": "12:44",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wilmington",
-     "flight": "9E4701",
-     "sched": "12:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbus",
-     "flight": "DL1479",
-     "sched": "12:48",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL3045",
-     "sched": "12:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL1227",
-     "sched": "12:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mexico City",
-     "flight": "DL593",
-     "sched": "12:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "DL839",
-     "sched": "12:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL638",
-     "sched": "12:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gulfport/Biloxi",
-     "flight": "9E5303",
-     "sched": "12:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "DL3118",
-     "sched": "12:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milwaukee",
-     "flight": "DL2999",
-     "sched": "12:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL3054",
-     "sched": "12:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "DL83",
-     "sched": "13:00",
-     "status": "Estimated",
-     "expected": "10:40"
-    },
-    {
-     "place": "Birmingham",
-     "flight": "9E4996",
-     "sched": "13:04",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL1474",
-     "sched": "13:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL1155",
-     "sched": "13:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baton Rouge",
-     "flight": "DL1604",
-     "sched": "13:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "DL3190",
-     "sched": "13:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "DL390",
-     "sched": "13:09",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dallas",
-     "flight": "DL441",
-     "sched": "13:09",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "DL33",
-     "sched": "13:12",
-     "status": "Estimated",
-     "expected": "08:28"
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL801",
-     "sched": "13:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1658",
-     "sched": "13:14",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "WN2138",
-     "sched": "13:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "DL1100",
-     "sched": "13:19",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bristol/Johnson/Kingsport",
-     "flight": "9E5513",
-     "sched": "13:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Memphis",
-     "flight": "9E5469",
-     "sched": "13:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL993",
-     "sched": "13:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "DL1362",
-     "sched": "13:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL3188",
-     "sched": "13:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Salt Lake City",
-     "flight": "DL897",
-     "sched": "13:27",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "DL1509",
-     "sched": "13:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "DL3182",
-     "sched": "13:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1094",
-     "sched": "13:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Louisville",
-     "flight": "DL1481",
-     "sched": "13:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gainesville",
-     "flight": "9E5235",
-     "sched": "13:30",
+     "sched": "07:20",
      "status": "Scheduled",
      "expected": ""
     }
@@ -2496,139 +4554,153 @@
      "place": "Denver",
      "flight": "F91449",
      "sched": "05:01",
-     "status": "Departed",
-     "expected": "05:20"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "F92510",
+     "sched": "05:01",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Boston",
      "flight": "F93512",
      "sched": "05:01",
-     "status": "Departed",
-     "expected": "05:19"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
-     "place": "Baltimore/Washington",
-     "flight": "F92510",
-     "sched": "05:23",
-     "status": "Departed",
-     "expected": "05:37"
+     "place": "Tampa",
+     "flight": "F91854",
+     "sched": "05:30",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Washington",
      "flight": "UA257",
      "sched": "05:30",
-     "status": "Departed",
-     "expected": "05:33"
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "AA1675",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Miami",
      "flight": "AA2283",
      "sched": "06:00",
-     "status": "Estimated",
-     "expected": "06:18"
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Boston",
      "flight": "B6696",
      "sched": "06:00",
-     "status": "Estimated",
-     "expected": "06:14"
-    },
-    {
-     "place": "Anchorage",
-     "flight": "CX2091",
-     "sched": "06:00",
-     "status": "Estimated",
-     "expected": "06:10"
-    },
-    {
-     "place": "Dallas",
-     "flight": "WN2175",
-     "sched": "06:00",
-     "status": "Estimated",
-     "expected": "06:15"
-    },
-    {
-     "place": "Phoenix",
-     "flight": "WN254",
-     "sched": "06:05",
-     "status": "Estimated",
-     "expected": "06:20"
-    },
-    {
-     "place": "Washington",
-     "flight": "YX4518",
-     "sched": "06:05",
-     "status": "Estimated",
-     "expected": "06:24"
-    },
-    {
-     "place": "New York",
-     "flight": "B6320",
-     "sched": "06:15",
-     "status": "Estimated",
-     "expected": "06:29"
-    },
-    {
-     "place": "New York",
-     "flight": "F93454",
-     "sched": "06:16",
-     "status": "Estimated",
-     "expected": "06:34"
-    },
-    {
-     "place": "Tampa",
-     "flight": "F91854",
-     "sched": "06:19",
-     "status": "Estimated",
-     "expected": "06:35"
-    },
-    {
-     "place": "San Francisco",
-     "flight": "UA571",
-     "sched": "06:20",
-     "status": "Estimated",
-     "expected": "06:37"
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "AA1902",
-     "sched": "06:29",
-     "status": "Estimated",
-     "expected": "06:48"
-    },
-    {
-     "place": "Denver",
-     "flight": "WN215",
-     "sched": "06:35",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Fort Lauderdale",
-     "flight": "F92172",
-     "sched": "06:41",
+     "place": "New York",
+     "flight": "DL404",
+     "sched": "06:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Houston",
-     "flight": "F94105",
-     "sched": "06:41",
+     "place": "Orlando",
+     "flight": "WN524",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Orlando",
+     "flight": "DL1505",
+     "sched": "06:05",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Houston",
      "flight": "WN4716",
-     "sched": "06:50",
+     "sched": "06:05",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Nashville",
-     "flight": "WN2534",
-     "sched": "06:55",
+     "place": "Washington",
+     "flight": "YX4518",
+     "sched": "06:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "B6320",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dallas",
+     "flight": "WN4455",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "F93454",
+     "sched": "06:16",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "UA299",
+     "sched": "06:17",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Francisco",
+     "flight": "UA571",
+     "sched": "06:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Las Vegas",
+     "flight": "WN2041",
+     "sched": "06:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "EJM15",
+     "sched": "06:24",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Louis",
+     "flight": "WN4625",
+     "sched": "06:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "YX4337",
+     "sched": "06:49",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2643,7 +4715,7 @@
      "place": "Fort Lauderdale",
      "flight": "B61597",
      "sched": "07:00",
-     "status": "Cancelled",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -2668,6 +4740,13 @@
      "expected": ""
     },
     {
+     "place": "Phoenix",
+     "flight": "WN254",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Charlotte",
      "flight": "AA3236",
      "sched": "07:01",
@@ -2677,6 +4756,13 @@
     {
      "place": "Orlando",
      "flight": "DL1213",
+     "sched": "07:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "DL2836",
      "sched": "07:05",
      "status": "Scheduled",
      "expected": ""
@@ -2696,15 +4782,15 @@
      "expected": ""
     },
     {
-     "place": "New Orleans",
-     "flight": "F91371",
+     "place": "Cancun",
+     "flight": "F9153",
      "sched": "07:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Cancun",
-     "flight": "F9153",
+     "place": "Austin",
+     "flight": "F94211",
      "sched": "07:15",
      "status": "Scheduled",
      "expected": ""
@@ -2713,6 +4799,27 @@
      "place": "Seattle",
      "flight": "AS348",
      "sched": "07:18",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Austin",
+     "flight": "WN2828",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Myers",
+     "flight": "DL1089",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "DL1585",
+     "sched": "07:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2733,6 +4840,13 @@
     {
      "place": "Cancun",
      "flight": "DL2014",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "DL2325",
      "sched": "07:25",
      "status": "Scheduled",
      "expected": ""
@@ -2759,2235 +4873,44 @@
      "expected": ""
     },
     {
-     "place": "Aruba",
-     "flight": "DL1751",
-     "sched": "07:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seattle",
-     "flight": "DL444",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Las Vegas",
-     "flight": "WN590",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "YX4337",
-     "sched": "07:38",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "UA2053",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "WUP670",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "AA627",
-     "sched": "07:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Salt Lake City",
-     "flight": "DL830",
-     "sched": "07:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "F92898",
-     "sched": "07:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL513",
-     "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gainesville",
-     "flight": "9E4954",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL1324",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Punta Cana",
-     "flight": "DL1760",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Thomas Island",
-     "flight": "DL1850",
-     "sched": "08:05",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "DL2976",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "DL348",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Diego",
-     "flight": "DL725",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL750",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL801",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Francisco",
-     "flight": "UA217",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dallas",
-     "flight": "DL441",
-     "sched": "08:08",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montego Bay",
-     "flight": "DL1923",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL2432",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "WN240",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL1063",
-     "sched": "08:11",
+     "place": "Denver",
+     "flight": "WN1848",
+     "sched": "07:25",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Philadelphia",
      "flight": "DL1100",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL2420",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hartford",
-     "flight": "DL2951",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milwaukee",
-     "flight": "DL2999",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santo Domingo",
-     "flight": "DL3037",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "DL665",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Francisco",
-     "flight": "DL693",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Calgary",
-     "flight": "WS1831",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL3188",
-     "sched": "08:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "F94211",
-     "sched": "08:19",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Augusta",
-     "flight": "9E5143",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Antonio",
-     "flight": "DL1676",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL2235",
-     "sched": "08:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Tallahassee",
-     "flight": "DL2563",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Daytona Beach",
-     "flight": "DL3035",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL963",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "F92282",
-     "sched": "08:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "AC8502",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL1964",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL2960",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mexico City",
-     "flight": "DL577",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Las Vegas",
-     "flight": "DL777",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Destin/Fort Walton Beach",
-     "flight": "DL3051",
-     "sched": "08:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Juan",
-     "flight": "DL1757",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "UA2648",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "DL898",
-     "sched": "08:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "DL1509",
-     "sched": "08:33",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1094",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL1298",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "F91403",
-     "sched": "08:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cleveland",
-     "flight": "F92410",
-     "sched": "08:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "DL3047",
-     "sched": "08:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "F93442",
-     "sched": "08:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL2397",
-     "sched": "08:47",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "DL2957",
-     "sched": "08:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wilmington",
-     "flight": "9E4701",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fayetteville",
-     "flight": "9E5142",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Evansville",
-     "flight": "9E5372",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "B61797",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Key West",
-     "flight": "DL1281",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbus",
-     "flight": "DL1479",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Raleigh/Durham",
-     "flight": "DL1699",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nassau",
-     "flight": "DL1944",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL2326",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Spokane",
-     "flight": "DL566",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "DL2597",
-     "sched": "08:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbia",
-     "flight": "9E5387",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Knoxville",
-     "flight": "9E5467",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tulsa",
-     "flight": "DL1865",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL557",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santa Ana",
-     "flight": "DL826",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "DL961",
-     "sched": "09:02",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guatemala City",
-     "flight": "F941",
-     "sched": "09:02",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gulfport/Biloxi",
-     "flight": "9E5303",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montgomery",
-     "flight": "9E5304",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1658",
-     "sched": "09:05",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Kansas City",
-     "flight": "DL2908",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL3091",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose",
-     "flight": "DL809",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL8868",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "YX4606",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "DL3118",
-     "sched": "09:09",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madison",
-     "flight": "DL2681",
-     "sched": "09:11",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lexington",
-     "flight": "9E5209",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baton Rouge",
-     "flight": "DL1604",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Portland",
-     "flight": "DL539",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Anchorage",
-     "flight": "KE8256",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "OH5043",
-     "sched": "09:17",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Richmond",
-     "flight": "DL2650",
-     "sched": "09:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "UA1577",
-     "sched": "09:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oklahoma City",
-     "flight": "DL2490",
-     "sched": "09:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Little Rock",
-     "flight": "DL1347",
-     "sched": "09:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "DL1362",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "DL189",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Omaha",
-     "flight": "DL2632",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL3045",
-     "sched": "09:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sacramento",
-     "flight": "DL904",
-     "sched": "09:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "DL1322",
-     "sched": "09:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Grand Rapids",
-     "flight": "DL2547",
-     "sched": "09:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jackson",
-     "flight": "9E5092",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Memphis",
-     "flight": "9E5260",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chattanooga",
-     "flight": "9E5502",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pittsburgh",
-     "flight": "DL1345",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "DL295",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cleveland",
-     "flight": "DL2978",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL3054",
-     "sched": "09:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bogota",
-     "flight": "DL982",
-     "sched": "09:32",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Louisville",
-     "flight": "DL1481",
-     "sched": "09:33",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "White Plains",
-     "flight": "DL2973",
-     "sched": "09:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Addis Ababa",
-     "flight": "ET519",
-     "sched": "09:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "9E4996",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL1155",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL1510",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Pedro Sula",
-     "flight": "DL1782",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guanacaste",
-     "flight": "DL1898",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Puerto Vallarta",
-     "flight": "DL1941",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antigua",
-     "flight": "DL1977",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sarasota/Bradenton",
-     "flight": "DL2758",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Grenada",
-     "flight": "DL2781",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "DL2886",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Honolulu",
-     "flight": "DL837",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tucson",
-     "flight": "DL937",
-     "sched": "09:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Greensboro/High Point",
-     "flight": "9E5156",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fayetteville/Springdale",
-     "flight": "9E5243",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL1587",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Greenville-Spartanburg",
-     "flight": "DL1725",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Curacao",
-     "flight": "DL1786",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bridgetown",
-     "flight": "DL1985",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL380",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Aspen",
-     "flight": "OO4011",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Punta Cana",
-     "flight": "DL1796",
-     "sched": "09:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "DL1759",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Maarten",
-     "flight": "DL1894",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose",
-     "flight": "DL1937",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guadalajara",
-     "flight": "DL1992",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlotte",
-     "flight": "DL3190",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Salt Lake City",
-     "flight": "DL387",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Pensacola",
-     "flight": "DL2712",
-     "sched": "09:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Louis",
-     "flight": "DL1400",
-     "sched": "09:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Providenciales",
-     "flight": "DL1869",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "DL2894",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL586",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mexico City",
-     "flight": "DL588",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL855",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cartagena",
-     "flight": "DL984",
-     "sched": "09:56",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "DL1053",
-     "sched": "09:57",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Croix Island",
-     "flight": "DL1809",
-     "sched": "09:57",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Louis",
-     "flight": "F94473",
-     "sched": "09:57",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montego Bay",
-     "flight": "DL1997",
-     "sched": "09:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Myers",
-     "flight": "DL1153",
-     "sched": "09:59",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "F93021",
-     "sched": "09:59",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gainesville",
-     "flight": "9E5235",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hartford",
-     "flight": "DL1082",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hayden",
-     "flight": "DL1391",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "DL1682",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guatemala City",
-     "flight": "DL1830",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL371",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "DL827",
-     "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bristol/Johnson/Kingsport",
-     "flight": "9E5513",
-     "sched": "10:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Haven",
-     "flight": "XP394",
-     "sched": "10:02",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Antonio",
-     "flight": "DL1408",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santo Domingo",
-     "flight": "DL1958",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "DL3182",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL664",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Juan",
-     "flight": "F92082",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Anchorage",
-     "flight": "KE8256",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shreveport",
-     "flight": "OO3501",
-     "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Belize City",
-     "flight": "DL1228",
-     "sched": "10:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "F91242",
-     "sched": "10:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dayton",
-     "flight": "9E5084",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Huntsville",
-     "flight": "9E5381",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vail/Eagle",
-     "flight": "DL1559",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Lucia",
-     "flight": "DL1970",
-     "sched": "10:10",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Norfolk",
-     "flight": "DL2755",
-     "sched": "10:10",
+     "flight": "DL1336",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Seattle",
-     "flight": "DL774",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Diego",
-     "flight": "DL894",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Monterrey",
-     "flight": "DL1929",
-     "sched": "10:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose del Cabo",
-     "flight": "DL1815",
-     "sched": "10:14",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Wayne",
-     "flight": "9E4650",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charleston",
-     "flight": "9E5062",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Roatan",
-     "flight": "DL1808",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Francisco",
-     "flight": "DL672",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Salvador",
-     "flight": "F9219",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "WN210",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Salvador",
-     "flight": "DL1910",
-     "sched": "10:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Aruba",
-     "flight": "DL582",
-     "sched": "10:19",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "F92718",
-     "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Thomas Island",
-     "flight": "DL1899",
-     "sched": "10:24",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Albany",
-     "flight": "9E4694",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mobile",
-     "flight": "9E5339",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Asheville",
-     "flight": "9E5486",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Grand Cayman Island",
-     "flight": "DL600",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL995",
-     "sched": "10:25",
+     "place": "Jacksonville",
+     "flight": "DL2328",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Raleigh/Durham",
-     "flight": "DL2052",
-     "sched": "10:28",
+     "flight": "DL2634",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Las Vegas",
-     "flight": "DL824",
-     "sched": "10:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Springfield",
-     "flight": "9E4707",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "DL1240",
-     "sched": "10:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL2090",
-     "sched": "10:31",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "AA696",
-     "sched": "10:33",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL1512",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Juan",
-     "flight": "DL1882",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "F91441",
-     "sched": "10:37",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Columbus",
-     "flight": "DL1522",
-     "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montego Bay",
-     "flight": "F9125",
-     "sched": "10:41",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL1099",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL2401",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cincinnati",
-     "flight": "DL3149",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE34",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Palm Springs",
-     "flight": "DL940",
-     "sched": "10:46",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milwaukee",
-     "flight": "DL1151",
-     "sched": "10:52",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "F92298",
-     "sched": "10:53",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dallas",
-     "flight": "WN207",
-     "sched": "10:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "AA2671",
-     "sched": "10:57",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Philadelphia",
-     "flight": "DL2279",
-     "sched": "10:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "George Town",
-     "flight": "9E5278",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dallas",
-     "flight": "DL1115",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Albany",
-     "flight": "DL1137",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL1332",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Buffalo",
-     "flight": "DL1384",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Punta Cana",
-     "flight": "DL1916",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL460",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Marsh Harbour",
-     "flight": "OO4064",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "South Bend",
-     "flight": "OO4097",
-     "sched": "11:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Destin/Fort Walton Beach",
-     "flight": "9E4981",
-     "sched": "11:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL598",
-     "sched": "11:04",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "OH5510",
-     "sched": "11:04",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "UA1288",
-     "sched": "11:04",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Allentown",
-     "flight": "9E4972",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Roanoke",
-     "flight": "9E5436",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1030",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL1798",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "DL2711",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "DL414",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "WN595",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "YX4714",
-     "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guanacaste",
-     "flight": "DL1781",
-     "sched": "11:08",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "DL1444",
-     "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "WN3092",
-     "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Winnipeg",
-     "flight": "WS1361",
-     "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Syracuse",
-     "flight": "DL1375",
-     "sched": "11:12",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Burbank",
-     "flight": "DL483",
-     "sched": "11:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "UA554",
-     "sched": "11:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose",
-     "flight": "F9215",
-     "sched": "11:14",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Albuquerque",
-     "flight": "DL1004",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nassau",
-     "flight": "DL1938",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kansas City",
-     "flight": "DL2471",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tallahassee",
-     "flight": "DL3064",
-     "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jackson",
-     "flight": "DL1354",
-     "sched": "11:16",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tulum",
-     "flight": "DL1773",
-     "sched": "11:18",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "DL2923",
-     "sched": "11:19",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montego Bay",
-     "flight": "DL1801",
-     "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Des Moines",
-     "flight": "DL4911",
-     "sched": "11:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Rochester",
-     "flight": "DL2511",
-     "sched": "11:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guatemala City",
-     "flight": "DL1953",
-     "sched": "11:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Phoenix",
-     "flight": "DL687",
-     "sched": "11:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Colorado Springs",
-     "flight": "DL1173",
-     "sched": "11:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Puerto Plata",
-     "flight": "DL1777",
-     "sched": "11:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cozumel",
-     "flight": "DL1767",
-     "sched": "11:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL2380",
-     "sched": "11:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Providenciales",
-     "flight": "DL1996",
-     "sched": "11:28",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boise",
-     "flight": "DL2467",
-     "sched": "11:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Harrisburg",
-     "flight": "9E5115",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lafayette",
-     "flight": "9E5526",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New Orleans",
-     "flight": "DL2542",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "North Eleuthera",
-     "flight": "OO3730",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "YV3987",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brunswick",
-     "flight": "9E4686",
-     "sched": "11:33",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "DL2340",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Savannah",
-     "flight": "DL3038",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "DL862",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Jose del Cabo",
-     "flight": "DL1945",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Providence",
-     "flight": "DL2147",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bozeman",
-     "flight": "DL406",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Salt Lake City",
-     "flight": "DL663",
-     "sched": "11:44",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Lauderdale",
-     "flight": "B62097",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "El Paso",
-     "flight": "DL1002",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tampa",
-     "flight": "DL3135",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charlottesville",
-     "flight": "9E5155",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Austin",
-     "flight": "WN179",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "WN3330",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baltimore/Washington",
-     "flight": "WN994",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Thomas Island",
-     "flight": "DL1889",
-     "sched": "11:51",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jacksonville",
-     "flight": "9E4905",
-     "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nashville",
-     "flight": "DL2867",
-     "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Santa Ana",
-     "flight": "DL329",
-     "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Grand Cayman Island",
-     "flight": "DL1988",
-     "sched": "11:57",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Myers",
-     "flight": "DL1196",
-     "sched": "11:58",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Charleston",
-     "flight": "DL2179",
-     "sched": "11:59",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Myrtle Beach",
-     "flight": "9E4939",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "DL957",
-     "sched": "12:01",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Key West",
-     "flight": "DL1472",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seattle",
-     "flight": "DL629",
-     "sched": "12:03",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "B61420",
-     "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "DL1576",
-     "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "F93293",
-     "sched": "12:06",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Orlando",
-     "flight": "F93976",
-     "sched": "12:07",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "F94315",
-     "sched": "12:13",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "DL1029",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Greensboro/High Point",
-     "flight": "DL2376",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Daytona Beach",
-     "flight": "DL2827",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minneapolis/Saint Paul",
-     "flight": "DL2901",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Indianapolis",
-     "flight": "DL3013",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Louisville",
-     "flight": "DL3195",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Aspen",
-     "flight": "OO3675",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cancun",
-     "flight": "DL592",
-     "sched": "12:18",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mexico City",
-     "flight": "DL602",
-     "sched": "12:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "DL1017",
-     "sched": "12:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "YX4540",
-     "sched": "12:21",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Belize City",
-     "flight": "DL1981",
-     "sched": "12:22",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Las Vegas",
-     "flight": "DL549",
-     "sched": "12:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE36",
-     "sched": "12:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Punta Cana",
-     "flight": "DL1990",
-     "sched": "12:26",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "DL1579",
-     "sched": "12:29",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Louis",
-     "flight": "DL1102",
-     "sched": "12:30",
+     "place": "Charlotte",
+     "flight": "DL2639",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     }
