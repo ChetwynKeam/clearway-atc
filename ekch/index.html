@@ -7975,7 +7975,11 @@ function nextAtis(alert = true){ S.atis = ATIS_LETTERS[(ATIS_LETTERS.indexOf(S.a
 const P = (m, off=0) => rm(m, off);
 // a point marked hs (a holding position before a runway, New York) carries the runway's id: see stepGround
 // turn radius that fits the lead-in from the taxiway onto a stand: about 70% of the lead-in's length, no tighter than 8 m
-const standInR = (pts, st) => pts.length > 1 ? Math.max(8, dist(...pts[pts.length-2], ...st.p)*1852*0.7) : 8;
+// (tighter the sharper the turn: the arc needs R·tan(turn/2) of the lead-in to straighten up in)
+const standInR = (pts, st) => { if (pts.length < 2) return 8; const n = pts.length, c = pts[n-2], L = dist(...c, ...st.p)*1852;
+  let i = n - 3; while (i > 0 && dist(...pts[i], ...c)*1852 < 25) i--;
+  const th = i >= 0 ? Math.abs(angDiff(brg(...pts[i], ...c), brg(...c, ...st.p))) : 90;
+  return Math.max(8, Math.min(L*0.7, L*0.8/Math.tan(clamp(th, 20, 150)*D2R/2))); };
 // a runway crossing taxis straight across, from the last point before the runway to the first one beyond its far
 // side, not along the centreline between the points where the two taxiways meet it (Heathrow's S4W and N4E reach 27L
 // a few metres apart, so the route jogged sideways along the centreline paint)
@@ -8001,7 +8005,10 @@ const dedupPts = pts => pts.filter((p, i) => i === 0 || p.hs || p.tight || p.ext
 const offLine = (q, a, b) => { const dx = b[0]-a[0], dy = b[1]-a[1], u = clamp(((q[0]-a[0])*dx + (q[1]-a[1])*dy)/(dx*dx + dy*dy || 1e-12), 0, 1); return Math.hypot(q[0]-a[0]-dx*u, q[1]-a[1]-dy*u)*1852; };
 const thinPts = (start, pts) => { const out = []; let a = start, gone = [];
   for (let i = 0; i < pts.length; i++) { const p = pts[i], b = pts[i+1];
-    if (b && !p.hs && !p.tight && !p.ext && dist(...p, ...b)*1852 < 45 && [...gone, p].every(q => offLine(q, a, b) < 0.4)) { gone.push(p); continue; }
+    // before a sharp corner the same goes for points a little off the line (the short legs a curve or a junction is
+    // mapped with): the turn needs about 30 m of run-up
+    const sharp = b && pts[i+2] && Math.abs(angDiff(brg(...a, ...b), brg(...b, ...pts[i+2]))) >= 60, m = b && dist(...p, ...b)*1852;
+    if (b && !p.hs && !p.tight && !p.ext && ((m < 45 && [...gone, p].every(q => offLine(q, a, b) < 0.4)) || (sharp && m < 32 && [...gone, p].every(q => offLine(q, a, b) < 3)))) { gone.push(p); continue; }
     out.push(p); a = p; gone = []; }
   return out; };
 function setPath(ac, pts, spd, onDone, opts={}){ if (!opts.fine) pts = straightCross(pts); pts = dedupPts(pts); if (!opts.fine && !opts.reverse && !opts.tug) pts = thinPts([ac.x, ac.y], pts); ac.path = { pts: pts.map(p => { const q = [p[0],p[1]]; if (p.hs) q.hs = p.hs; if (p.tight) q.tight = true; if (p.ext) q.ext = true; return q; }), spd, onDone, ...opts }; }
@@ -9894,7 +9901,9 @@ function stepGround(ac, dt){
       // turn early so it rounds the corner on an arc instead of pivoting on the point
       // the last turn, off the taxiway onto a short stand lead-in line, is made slowly and tight (path.inR, metres), so the
       // aircraft lines up on the lead-in instead of sailing past the stand and coming back round
-      const R = ac.path.inR && ac.path.pts.length <= 2 ? Math.min(taxiR(ac), ac.path.inR) : tgt.tight || (ac.path.pts[1] && ac.path.pts[1].tight && d < 0.008) ? clamp(v*1.4, 12, taxiR(ac)) : taxiR(ac), want = brg(ac.x, ac.y, ...tgt);
+      // (one that has missed its stand line, pointing well away from it close in, comes round as tight as it can instead of circling)
+      const missed = ac.path.inR && ac.path.pts.length === 1 && d < 0.04 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 70;
+      const R = missed ? 8 : ac.path.inR && ac.path.pts.length <= 2 ? Math.min(taxiR(ac), ac.path.inR) : tgt.tight || (ac.path.pts[1] && ac.path.pts[1].tight && d < 0.008) ? clamp(v*1.4, 12, taxiR(ac)) : taxiR(ac), want = brg(ac.x, ac.y, ...tgt);
       // steer for a point a little way ahead along the route (about two thirds of a turn radius), not the next point
       // itself: on a curve drawn as many short legs it then follows the curve instead of weaving across it
       // past the end it looks on along the last leg, so the aircraft finishes lined up with it
