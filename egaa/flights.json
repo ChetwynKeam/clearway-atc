@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:55:25Z",
+ "updated": "2026-12-25T17:28:59Z",
  "source": "avionio.com",
  "days": {
   "2026-12-24": {
@@ -46,14 +46,6 @@
      "air": "C"
     },
     {
-     "place": "London",
-     "flight": "U246",
-     "sched": "21:45",
-     "status": "Landed",
-     "expected": "21:21",
-     "air": "A"
-    },
-    {
      "place": "Bristol",
      "flight": "U2106",
      "sched": "21:50",
@@ -81,10 +73,10 @@
    "dep": [
     {
      "place": "Amsterdam",
-     "flight": "WA950",
+     "flight": "KL950",
      "sched": "17:15",
-     "status": "Departed",
-     "expected": "17:18",
+     "status": "Scheduled",
+     "expected": "",
      "air": "C"
     },
     {
@@ -153,6 +145,14 @@
      "flight": "EMC6",
      "sched": "00:36",
      "status": "Unknown",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "EMC1",
+     "sched": "10:42",
+     "status": "Scheduled",
      "expected": "",
      "air": "A"
     }
