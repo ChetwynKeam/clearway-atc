@@ -7624,7 +7624,16 @@ function straightCross(pts){
 // a point on top of the one before (a holding point's link ending where the line onto the runway starts) is dropped: a
 // leg of no length has no direction, and the aircraft can lose its place on the path there (Newcastle's D1)
 const dedupPts = pts => pts.filter((p, i) => i === 0 || p.hs || p.tight || p.ext || dist(...pts[i-1], ...p) > 0.4/1852);
-function setPath(ac, pts, spd, onDone, opts={}){ if (!opts.fine) pts = straightCross(pts); pts = dedupPts(pts); ac.path = { pts: pts.map(p => { const q = [p[0],p[1]]; if (p.hs) q.hs = p.hs; if (p.tight) q.tight = true; if (p.ext) q.ext = true; return q; }), spd, onDone, ...opts }; }
+// a point lying in line just short of the next one (another stand's junction a few metres before this one's) is left out:
+// the aircraft starts a turn from the last point before the corner, so one there made it turn late and swing wide of
+// the stand line. Only where every point left out lies on the straight that replaces it, so curves keep their shape.
+const offLine = (q, a, b) => { const dx = b[0]-a[0], dy = b[1]-a[1], u = clamp(((q[0]-a[0])*dx + (q[1]-a[1])*dy)/(dx*dx + dy*dy || 1e-12), 0, 1); return Math.hypot(q[0]-a[0]-dx*u, q[1]-a[1]-dy*u)*1852; };
+const thinPts = (start, pts) => { const out = []; let a = start, gone = [];
+  for (let i = 0; i < pts.length; i++) { const p = pts[i], b = pts[i+1];
+    if (b && !p.hs && !p.tight && !p.ext && dist(...p, ...b)*1852 < 45 && [...gone, p].every(q => offLine(q, a, b) < 0.4)) { gone.push(p); continue; }
+    out.push(p); a = p; gone = []; }
+  return out; };
+function setPath(ac, pts, spd, onDone, opts={}){ if (!opts.fine) pts = straightCross(pts); pts = dedupPts(pts); if (!opts.fine && !opts.reverse && !opts.tug) pts = thinPts([ac.x, ac.y], pts); ac.path = { pts: pts.map(p => { const q = [p[0],p[1]]; if (p.hs) q.hs = p.hs; if (p.tight) q.tight = true; if (p.ext) q.ext = true; return q; }), spd, onDone, ...opts }; }
 // what an aircraft does at the end of a ground path. onDone is [name, args] (a closure can't be saved with a stint:
 // stint.js), args holding what the path was for: the stand, the holding point, the tow's destination
 const PATH_DONE = {
