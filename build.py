@@ -12,7 +12,8 @@ EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.h
 RJTT: dist/rjtt/index.html and dist/haneda-atc.html;
 LFPG: dist/lfpg/index.html and dist/paris-cdg-atc.html;
 LTFM: dist/ltfm/index.html and dist/istanbul-atc.html;
-YMML: dist/ymml/index.html and dist/melbourne-atc.html."""
+YMML: dist/ymml/index.html and dist/melbourne-atc.html;
+YBBN: dist/ybbn/index.html and dist/brisbane-atc.html."""
 import pathlib
 root = pathlib.Path(__file__).parent
 src = root/'src'
@@ -92,6 +93,9 @@ AIRPORTS = {
     'LFPG': dict(title='Paris CDG · Clearway ATC Simulator', desc='Clearway: air traffic control at Paris Charles de Gaulle (LFPG): two pairs of parallel runways with independent parallel approaches, the west and east flows, the STARs to BANOX, OKIPA, MOPAR and LORNI, twelve RNAV SID families, Terminals 1, 2 and 3 with their real stands, runway crossings and a real day of Air France hub traffic.',
                  geo='airports/lfpg.geo.json', profile=['airports/lfpg.js', 'airports/lfpg-ground.js', 'airports/lfpg-engine.js'], site=['airports/lfpg-site.js'], artifact='paris-cdg-atc.html', page='lfpg/index.html',
                  data=('LFPG', 'airports/lfpg.js')),
+    'YBBN': dict(title='Brisbane · Clearway ATC Simulator', desc='Clearway: air traffic control at Brisbane (YBBN): two parallel runways landing and departing at once, ILS approaches, RNAV SIDs and STARs, 149 bays and live traffic.',
+                 geo='airports/ybbn.geo.json', profile=['airports/ybbn.js', 'airports/ybbn-ground.js', 'airports/ybbn-engine.js'], site=['airports/ybbn-site.js'], artifact='brisbane-atc.html', page='ybbn/index.html',
+                 data=('YBBN', 'airports/ybbn.js')),
     'YMML': dict(title='Melbourne · Clearway ATC Simulator', desc='Clearway: air traffic control at Melbourne Tullamarine (YMML): two crossing runways with arrivals on one and departures on the other, ILS and RNP approaches, RNAV SIDs and STARs, 120 bays and live traffic.',
                  geo='airports/ymml.geo.json', profile=['airports/ymml.js', 'airports/ymml-ground.js', 'airports/ymml-engine.js'], site=['airports/ymml-site.js'], artifact='melbourne-atc.html', page='ymml/index.html',
                  data=('YMML', 'airports/ymml.js')),

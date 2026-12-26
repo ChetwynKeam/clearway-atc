@@ -89,7 +89,7 @@
   <footer class="footer2"><div class="wrap">
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a></div>
-    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ymml">Melbourne · YMML</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
+    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ybbn">Brisbane · YBBN</a><a href="#ymml">Melbourne · YMML</a><a href="#ymml">Melbourne · YMML</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
     <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
 </section>
@@ -125,6 +125,8 @@
       <tr><td>Paris CDG</td><td>Jeppesen charts, 2011 to 2014, LFPG.</td></tr>
       <tr><td>Madrid-Barajas</td><td>AIP España (ENAIRE), AD 2 LEMD.</td></tr>
       <tr><td>Geneva, Zurich</td><td>AIP Switzerland (skyguide), AD 2 LSGG and LSZH.</td></tr>
+      <tr><td>Brisbane</td><td>Airservices Australia AIP charts for YBBN.</td></tr>
+      <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Sydney</td><td>Aeronautical Information Package (Airservices Australia), DAP and ERSA.</td></tr>
       <tr><td>Dublin</td><td>AIP Ireland (AirNav Ireland), EIDW.</td></tr>
@@ -898,6 +900,90 @@
     </div>
   </div></div>
   <footer class="footer"><div class="wrap"><span>Clearway · Dubai OMDB</span><span>Opened in 1960 with a 1,800 m runway of compacted sand.</span></div></footer>
+</section>
+<section class="page" id="page-ybbn" data-page="ybbn" hidden>
+  <div class="aphead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>Oceania</span><span>›</span><b>Brisbane</b></nav>
+      <div class="ap-grid">
+        <div>
+          <div class="ap-id"><span class="icao">YBBN</span><span class="iata">BNE</span><span class="badge new">New</span></div>
+          <h1>Brisbane</h1>
+          <p class="lede">Two parallel runways, each landing and departing at once, and no curfew. Arrivals from one side of the compass take the western runway and the rest the eastern one. You work Brisbane Approach, Tower and Ground combined, from the STARs to the bay and out again on the RNAV departures.</p>
+          <div class="kv"><span>Approach <b>124.7</b></span><span>Tower <b>120.5 / 118.0</b></span><span>Ground <b>121.7</b></span><span>TA <b>10000 ft</b></span><span>Charts <b>Airservices AIP</b></span></div>
+          <div class="ctas"><a class="btn primary" href="#sim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Open the position</a></div>
+        </div>
+        <div class="ap-shot"><img loading="lazy" src="shots/ybbn-tower.jpg" width="1216" height="772" alt="Brisbane aerodrome in the simulator"><span class="fa-tag">AERODROME · MAPPED TO SCALE</span></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="facts">
+      <div><b>2</b><span>Parallel runways, 01L/19R and 01R/19L</span></div>
+      <div><b>3,566 m</b><span>Runway 01R/19L, the long one</span></div>
+      <div><b>15 ft</b><span>Aerodrome elevation</span></div>
+      <div><b>19</b><span>The preferred direction in light winds</span></div>
+      <div><b>10,000 ft</b><span>Transition altitude: flight levels above it, QNH in hectopascals</span></div>
+      <div><b>149</b><span>Bays on the two terminals, the freight and the remote aprons</span></div>
+    </div></div>
+  </div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">What makes it Brisbane</div><h2>Built from the charts.</h2></div>
+      <p>The runways, arrivals, departures, holds and approaches follow the Airservices Australia AIP charts for YBBN. The taxiway, bay and building layout follows OpenStreetMap, checked against the ground and apron charts.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4v24M22 4v24"/></svg><h3>Independent parallel runways</h3><p>Both runways land and depart at once. Arrivals are joined at 3,000 and 4,000 ft so the two streams stay apart until both are on their localisers.</p><div class="src">Aerodrome chart · ILS charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14M22 8h6v6"/></svg><h3>RNAV departures and STARs</h3><p>Eight arrivals, each with its own route to each of the four runway ends, and the Asiso, Bixad, Wacko, Saneg, Gumki and Scott departures. A runway a SID does not serve flies the Brisbane Four radar departure.</p><div class="src">SIDs · STARs</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 24h24M6 8l20 16"/></svg><h3>ILS on all four ends</h3><p>01L, 01R, 19L and 19R, with their start points, platform altitudes and missed approaches.</p><div class="src">Approach charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 7h18v18H7zM7 16h18"/></svg><h3>Terminals and bays</h3><p>Qantas, Virgin Australia and Jetstar at the domestic terminal, international flights at the international terminal, on the real bay numbers.</p><div class="src">Apron charts · OpenStreetMap</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9h22M5 16h16M5 23h10"/></svg><h3>No curfew</h3><p>Brisbane is open day and night. Sessions start between 05:00 and 23:00 local.</p><div class="src">Timetable</div></div>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Three positions, one console</div><h2>From the STARs to the bays.</h2></div>
+      <p>Brisbane Approach, Tower and Ground are combined on one position. Scroll out for Moreton Bay and the ranges, and scroll in for the runways, taxiways and bays.</p>
+    </div>
+    <div class="positions">
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/ymml-radar.jpg" width="1216" height="772" alt="Brisbane approach radar in the simulator"></div><div class="body"><div class="freq">BRISBANE APPROACH · 124.7</div><h3>Approach and departures</h3><p>Arrivals check in on their STAR. Descend them, space them on final and clear the ILS. Climb departures and hand them to Brisbane Centre.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/ymml-runway.jpg" width="1216" height="772" alt="Brisbane parallel runways in the simulator"></div><div class="body"><div class="freq">BRISBANE TOWER · 120.5 / 118.0</div><h3>Tower</h3><p>Clear arrivals to land and departures to go on both runways, each with its own traffic.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/ymml-ground.jpg" width="1216" height="772" alt="Brisbane terminals and bays in the simulator"></div><div class="body"><div class="freq">BRISBANE GROUND · 121.7</div><h3>Ground</h3><p>Push each departure, taxi it to its runway, and bring arrivals to their airline's terminal.</p></div></div>
+    </div>
+  </div></div>
+
+  <div class="section live-sec"><div class="wrap">
+    <div class="academy">
+      <div><div class="eyebrow"><span class="live-dot"></span>Live now at Brisbane</div><h2>Work today’s real traffic at YBBN.</h2><p>Pick Live now in the session setup and the position opens at the current time with Brisbane's real flights, live aircraft positions and the current METAR.</p><div class="ctas"><a class="btn primary" href="#sim" data-live>Control live traffic</a></div></div>
+      <ol class="steps3">
+        <li><b>Today’s real schedule</b><span>Brisbane's arrivals and departures for the next few hours, from avionio’s public BNE boards.</span></li>
+        <li><b>Aircraft in the air right now</b><span>Live ADS-B positions from the adsb.lol and adsb.fi networks.</span></li>
+        <li><b>The weather outside</b><span>The live YBBN METAR sets the runway configuration, the ATIS and the QNH.</span></li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Weather scenarios</div><h2>Pick the weather you want to work.</h2></div>
+      <p>Each scenario is a METAR the simulation reads for wind, visibility, cloud and the QNH. You can also switch on Live METAR to use the current YBBN report, or paste one yourself.</p>
+    </div>
+    <div class="scen" data-scen></div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="sources">
+      <div><div class="eyebrow">Sources and accuracy</div><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 16px">What is real and what is modelled.</h2>
+        <p class="note">Runways, procedures and approaches follow the Airservices Australia AIP charts for YBBN. Fix positions are worked out from the tracks and distances on the charts, so they can be about two miles out. Bay positions and taxiways come from OpenStreetMap. The night-time over-water arrangements are not modelled. The Centre and Departures sectors are representative, and the timetable traffic is representative, not a published schedule.</p></div>
+      <ul>
+        <li><b>Aerodrome and apron charts</b>Runways, taxiways, holding points and bays.</li>
+        <li><b>SIDs and STARs</b>The RNAV procedures.</li>
+        <li><b>ILS charts</b>Fixes, altitudes and missed approaches.</li>
+        <li><b>OpenStreetMap</b>Airfield geometry, the coastline and the service roads.</li>
+        <li><b>Live now</b>Flights from avionio.com; aircraft positions from adsb.lol and adsb.fi.</li>
+      </ul>
+    </div>
+  </div></div>
+  <footer class="footer"><div class="wrap"><span>Clearway · Brisbane YBBN</span><span>The second parallel runway opened in July 2020.</span></div></footer>
 </section>
 <section class="page" id="page-ymml" data-page="ymml" hidden>
   <div class="aphead">
@@ -2542,6 +2628,12 @@
         <div class="sub">OMDB · RWY 12L/30R 12R/30L · ELEV 62 ft · ILS CAT III · TA 13000 · Arrivals 124.9 · Tower 118.75 / 119.55 · Ground 118.35 / 121.65</div>
         <p style="margin-top:14px">You hold all three positions for the shift you pick below: choose a start time and the traffic comes from that slot of a representative Dubai day, or pick <b>Live now</b> to work today’s real flights from the current time with the live METAR. Turn the arrivals in off the long downwind legs onto the ILS, land them on one runway and depart the others off the second, and work the departures from the stand, stop bar by stop bar, to their RNAV SIDs and Emirates Radar.</p>
         </div>
+        <div data-only="YBBN">
+        <div class="eyebrow">Position briefing</div>
+        <h1>Brisbane Approach, Tower &amp; Ground</h1>
+        <div class="sub">YBBN · RWY 01L/19R 01R/19L · ELEV 15 ft · ILS · TA 10000 · Approach 124.7 · Tower 120.5 / 118.0 · Ground 121.7</div>
+        <p style="margin-top:14px">You hold all three positions for the shift you pick below, or pick <b>Live now</b> to work today’s real Brisbane flights with the live METAR. Bring arrivals off their STARs on to two parallel runways, and get the departures away from the same pair.</p>
+        </div>
         <div data-only="YMML">
         <div class="eyebrow">Position briefing</div>
         <h1>Melbourne Approach, Tower &amp; Ground</h1>
@@ -2735,6 +2827,11 @@
           <li>Departures enter at N10 or M14A for 30R, K17 or M20 for 30L, K1 or M4 for 12R, N1 or M1 for 12L. Every intermediate holding point has its chart name: <code>UAE201 TAXI KP</code> stops it at the KP stop bar.</li>
           <li>Type commands in the bar under the scope, for example <code>UAE5 DCT ULDOT A20</code> or <code>FDB1946 TAXI</code>, or use the buttons on the selected flight.</li>
         </ul>
+        <ul data-only="YBBN">
+          <li>Each runway lands and departs: check its final before you clear a take-off.</li>
+          <li>Each arrival is planned to the runway on the side its STAR serves.</li>
+          <li>Type commands in the bar under the scope, for example <code>SIA251 A60 APP</code> or <code>QFA541 CTO</code>, or use the buttons on the selected flight.</li>
+        </ul>
         <ul data-only="YMML">
           <li>The runways cross: check the arrival on final before you clear a take-off.</li>
           <li>Taxi routes that meet a runway in use hold short until you say <code>CROSS</code>.</li>
@@ -2827,7 +2924,7 @@
           <li>Type commands in the bar under the scope, for example <code>TAP1681 A30 APP</code>, or use the buttons on the selected flight.</li>
         </ul>
         <div class="row"><button class="btn primary" id="startBtn">Open the position</button><button class="btn" id="flyBtn" type="button" title="Open the session and pick a flight to fly yourself, with the AI controllers working every position">Fly a flight</button><button class="btn" id="newBtn" type="button">New session</button><a class="btn" href="#training">Training guide</a></div>
-        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
+        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YBBN">Data from Airservices Australia AIP charts for YBBN.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
       </div>
     </div>
   </div>

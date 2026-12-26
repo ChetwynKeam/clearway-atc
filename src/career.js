@@ -25,6 +25,7 @@ const BADGES = [
   { id: 'kennedy',  ap: 'KJFK', name: 'Kennedy endorsement', d: 'Complete the three New York JFK guided exercises.',     ic: 'M4 21V11l8-6 8 6v10M9 21v-6h6v6M2 21h20' },
   { id: 'collinstown', ap: 'EIDW', name: 'Collinstown endorsement', d: 'Complete the three Dublin guided exercises.', ic: 'M3 16h18M7 16l2-6h6l2 6M12 4v6M9 7h6' },
   { id: 'garhoud', ap: 'OMDB', name: 'Garhoud endorsement', d: 'Complete the three Dubai guided exercises.', ic: 'M3 16h18M7 16l2-6h6l2 6M12 4v6M9 7h6' },
+  { id: 'eaglefarm', ap: 'YBBN', name: 'Eagle Farm endorsement', d: 'Complete the three Brisbane guided exercises.', ic: 'M10 3v18M16 3v18M4 12h24' },
   { id: 'tullamarine', ap: 'YMML', name: 'Tullamarine endorsement', d: 'Complete the three Melbourne guided exercises.', ic: 'M3 17h18M6 17l4-9M18 7L8 17M12 3v5' },
   { id: 'kingsford', ap: 'YSSY', name: 'Kingsford Smith endorsement', d: 'Complete the three Sydney guided exercises.', ic: 'M2 18h20M5 18l3-8 4 5 3-4 4 7M12 3v4' },
   { id: 'gapfiller', ap: 'EGKK', name: 'Gap filler',       d: 'Fit a departure between two landings on Gatwick’s one runway ten times in one session.', ic: 'M2 12h20M5 8l-3 4 3 4M19 8l3 4-3 4M12 6v12' },
@@ -42,7 +43,7 @@ const BADGES = [
   { id: 'lulsgate', ap: 'EGGD', name: 'Lulsgate endorsement', d: 'Complete the three Bristol guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' },
   { id: 'cointrin', ap: 'LSGG', name: 'Cointrin endorsement', d: 'Complete the three Geneva guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' }
 ];
-const AP_NAME = { YMML: 'Melbourne', LTFM: 'Istanbul', LFPG: 'Paris CDG', LXGB: 'Gibraltar', LPMA: 'Madeira', EGLC: 'London City', LOWI: 'Innsbruck', KJFK: 'New York JFK', YSSY: 'Sydney', EGKK: 'London Gatwick', LEMD: 'Madrid-Barajas', EGCC: 'Manchester', EGLL: 'London Heathrow', EGGD: 'Bristol', EGAA: 'Belfast', LSGG: 'Geneva', EIDW: 'Dublin', OMDB: 'Dubai', KATL: 'Atlanta', RJTT: 'Tokyo Haneda' };
+const AP_NAME = { YBBN: 'Brisbane', YMML: 'Melbourne', LTFM: 'Istanbul', LFPG: 'Paris CDG', LXGB: 'Gibraltar', LPMA: 'Madeira', EGLC: 'London City', LOWI: 'Innsbruck', KJFK: 'New York JFK', YSSY: 'Sydney', EGKK: 'London Gatwick', LEMD: 'Madrid-Barajas', EGCC: 'Manchester', EGLL: 'London Heathrow', EGGD: 'Bristol', EGAA: 'Belfast', LSGG: 'Geneva', EIDW: 'Dublin', OMDB: 'Dubai', KATL: 'Atlanta', RJTT: 'Tokyo Haneda' };
 function careerLoad(){ try { const c = JSON.parse(localStorage.getItem(CAREER_KEY)); if (c && Array.isArray(c.sessions)) return { badges: {}, ex: {}, ...c }; } catch(e) {} return { sessions: [], badges: {}, ex: {} }; }
 function careerSave(c){ try { localStorage.setItem(CAREER_KEY, JSON.stringify(c)); } catch(e) {} }
 let CAR = careerLoad(), carCur = null, carDirty = false;
@@ -86,6 +87,7 @@ function careerCheck(){
   if (['kdep','karr','kcross'].every(k => CAR.ex[k])) careerAward('kennedy');
   if (['ydep','yarr','ymix'].every(k => CAR.ex[k])) careerAward('kingsford');
   if (['wdep','warr','wmix'].every(k => CAR.ex[k])) careerAward('tullamarine');
+  if (['xdep','xarr','xmix'].every(k => CAR.ex[k])) careerAward('eaglefarm');
   if (['edep','earr','emix'].every(k => CAR.ex[k])) careerAward('collinstown');
   if (['ddep','darr','dmix'].every(k => CAR.ex[k])) careerAward('garhoud');
   if (['gdep','garr','gmix'].every(k => CAR.ex[k])) careerAward('gatwick');

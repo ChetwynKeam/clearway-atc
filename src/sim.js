@@ -207,7 +207,7 @@ const luOthers = ac => S.acs.filter(o => o !== ac && o.kind === 'DEP' && o.groun
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five'];
 // how many may be lined up on one runway at once, each from its own holding point: three at the big airports with long
 // runways and several intersections (Heathrow, Gatwick, Manchester, JFK, Madrid, Sydney), two elsewhere
-const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM', 'YMML'].includes(APT.icao) ? 3 : 2);
+const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM', 'YMML', 'YBBN'].includes(APT.icao) ? 3 : 2);
 const luMaxWord = () => NUM_WORD[LU_MAX] || String(LU_MAX);
 // why this one can't join those already lined up (or null)
 const luFull = ac => { const o = luOthers(ac), same = o.find(x => x.hp && x.hp === ac.hp);
@@ -1852,7 +1852,8 @@ function starName(g, key){
   let best = null, bn = 1;
   for (const [k, st] of Object.entries(STAR_TABLE)) {
     if (st.rwy && st.rwy !== key) continue;
-    let j = 0, n = 0; for (const p of st.pts) { const at = rt.indexOf(p[0], j); if (at >= 0) { n++; j = at + 1; } }
+    const pts = st.pts || st[key]; if (!pts) continue;                 // (Brisbane: a route for each runway)
+    let j = 0, n = 0; for (const p of pts) { const at = rt.indexOf(p[0], j); if (at >= 0) { n++; j = at + 1; } }
     if (n > bn) { bn = n; best = st.name || k; }
   }
   return best;
@@ -1872,7 +1873,7 @@ function giveStar(ac, name, quiet){
   // on its way already: it joins the new route at the nearest fix that doesn't take it back out
   if (ac.state !== 'PRE' && ac.route && ac.route.length) {
     // (at a fix of the new arrival itself, never straight onto the downwind or base that follows it)
-    const nr = ARR_ROUTE[c.g][arrKey(ac)], st = Object.entries(STAR_TABLE || {}).find(([k, v]) => (v.name || k) === c.name), own = new Set(st ? st[1].pts.map(p => p[0]) : []);
+    const nr = ARR_ROUTE[c.g][arrKey(ac)], st = Object.entries(STAR_TABLE || {}).find(([k, v]) => (v.name || k) === c.name), own = new Set(st ? (st[1].pts || st[1][arrKey(ac)] || []).map(p => p[0]) : []);
     let j = 0, bd = Infinity; nr.forEach((id, i) => { const w = WP[id]; if (!w || !own.has(id)) return; const d = dist(ac.x, ac.y, ...w.p); if (d < bd) { bd = d; j = i; } });
     ac.route = nr.slice(j);
   }
