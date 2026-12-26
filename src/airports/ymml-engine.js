@@ -52,6 +52,17 @@ for (const [k, [node, rwy, on, m, off, dirs, end]] of Object.entries(G.holds)) {
     chain(rwy, ((G.hlink || {})[k] || []).map(([mm, oo]) => { const p = Rh.rm(mm, oo); return [mOf(p), offOf(p)]; }), node, HOLDS[k].base || HOLDS[k].ref); }
   FIL[k] = { W: G.fil[k], E: G.fil[k] };
 }
+// the holding points that only join a runway: the square line in to the centreline is not painted where curves are
+const LEADS = {};
+{ const straight = f => f.length < 3, off = h => Math.sign(h.off);
+  const across = h => Object.values(HOLDS).some(o => o.on === h.on && off(o) !== off(h) && Math.abs(o.m - h.m) < 90);
+  for (const k in FIL) { const h = HOLDS[k], all = Object.keys(HOLDS).filter(j => HOLDS[j].node === h.node).flatMap(j => (G.leads || {})[j] || [FIL[j].W]);
+    let own = (G.leads || {})[k] || [FIL[k].W];
+    if (!across(h) && all.some(f => !straight(f))) { own = own.filter(f => !straight(f));
+      // the aircraft's own way in from the centreline to the runway edge, under the curves: not painted either
+      const R = RWY_LIST.find(x => x.id === h.on), edge = Math.abs(FIL[k].W[FIL[k].W.length - 1][1]);
+      for (const e of GE) if (h.rwy === e.a || h.rwy === e.b) { const mid = [0, 1].map(i => (GN[e.a].p[i] + GN[e.b].p[i])/2); if (Math.abs(R.offOf(mid)) < edge) e.bare = true; } }
+    LEADS[k] = own; } }
 for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;
 // terminals: piers B and C are Terminal 1 (Qantas), D Terminal 2 (international), E Terminal 3 (Virgin), F Terminal 4
 // (Jetstar, Rex), G and H the southern freight apron
@@ -175,10 +186,16 @@ function drawYmml(){
       }
       for (const [rw, m0] of [[R.lo, R.thr[R.lo] + 70], [R.hi, R.thr[R.hi] - 70]]) drawRwyDesignator(...P2(R.rm(m0, 0)), rw, crsOf(rw), Math.max(9, 16*mpx));
     }
-    { const seen = new Set(), leads = []; for (const k in FIL) { for (const f of (G.leads || {})[k] || [FIL[k].W]) { const key = HOLDS[k].on + JSON.stringify(f); if (seen.has(key)) continue; seen.add(key);
+    cx.save();
+    clipOut(RWY_LIST.flatMap(R => [[R.thr[R.lo], 1], [R.thr[R.hi], -1]].flatMap(([m0, dir]) => {
+      const half = Math.abs(R.thr[R.hi] - R.thr[R.lo])/2, w = R.width/2 - 3;
+      return [[5, 37, w], [59, 81, 9], [150, 172, 18], [300, 322, 15], [400, 450, 17], [450, 472, 11], [600, 622, 11], [750, 772, 11]].filter(([a]) => a < 100 || a + 22 < half)
+        .map(([a, b, o]) => [R.rm(m0 + dir*a, -o), R.rm(m0 + dir*b, -o), R.rm(m0 + dir*b, o), R.rm(m0 + dir*a, o)].map(P2)); })));
+    { const seen = new Set(), leads = []; for (const k in FIL) { for (const f of LEADS[k]) { const key = HOLDS[k].on + JSON.stringify(f); if (seen.has(key)) continue; seen.add(key);
       const R = rwyById(HOLDS[k].on); leads.push(leadLine(f).map(p => P2(R.rm(...p)))); } }
       groundLines(lw(0.35), () => leads.forEach(strokeSmooth)); }
     paintEdgeLines(lw(0.35));
+    cx.restore();
     // runway holding positions: pattern A, two solid and two dashed lines across the taxiway
     for (const [id, rid] of Object.entries(G.hs)) {
       const n = GN[id]; if (!n) continue; const R = rwyById(rid), m = R.mOf(n.p), o = R.offOf(n.p), s = Math.sign(o);
@@ -363,7 +380,7 @@ const APT = {
   lineUpWords: hp => 'line up',
   terrain: { name: 'the Melbourne city towers', poly: [[-37.808, 144.950], [-37.808, 144.975], [-37.825, 144.975], [-37.825, 144.950]].map(LL), min: 2000, low: 1200, msg: ac => `${ac.cs} is over the city at ${Math.round(ac.alt)} ft` },
   restricted: null,
-  drawAirport: drawYmml, drawAirportTop: drawYmmlTop,
+  leadCurves: true, drawAirport: drawYmml, drawAirportTop: drawYmmlTop,
   gaEarly(ac, rw){},
   gaTurn(ac){ const rw = ac.gaRwy, F = FINAL[rw] || FINAL['16']; if (dist(ac.x, ac.y, ...THR[rw]) > 1.2 || ac.alt > ELEV + 1200) { ac.gaTurn = true; ac.mode = 'NAV'; ac.route = F.missed.slice(); ac.tgtAlt = ac.cleared = Math.max(ac.cleared || 0, F.missAlt); } },
   // departures climb straight ahead on the runway heading; an RNAV SID turns for its first fix at 400 ft
