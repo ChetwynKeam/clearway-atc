@@ -992,6 +992,47 @@ for (const t of STANDS) {
     }
     if (!done && severe) s.onLane = true;
   }
+  // room to pass: an aircraft taxiing by needs half its span and a margin, 21 m from the centreline for a narrowbody, so a
+  // parked one's whole outline stays that far off every taxiway, its own included (Manchester's 70 to 73, between D and E).
+  // The stop point moves along the lead-in; where no move gives the room at the stand's size, it takes the next size down
+  // that has it; where none has, it stops where it has the most.
+  const PASS = 21;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.onLane) continue;
+    const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 190; }).map(e => [GN[e.a].p, GN[e.b].p]);
+    // the outline's distance from the nearest centreline, not measured further once it is under "under"
+    const clear = (p, sp, under) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)), P = [n, r, t, l]; let m = 999;
+      for (const [a, b] of near) for (let i = 0; i < 4; i++) { m = Math.min(m, gap(P[i], P[(i+1) % 4], a, b)); if (m < under) return m; }
+      return m; };
+    const cur = Math.min(s.maxSpan || 36, 80), was = clear(s.p, cur, 0);
+    if (was >= PASS) continue;
+    const u = dirv(s.hdg), lp = s.lp || (s.node && GN[s.node].p), room = lp ? ((s.p[0] - lp[0])*u[0] + (s.p[1] - lp[1])*u[1])/M : 99;
+    const R = 140*M, by = blds.filter(P => P.box[0] < s.p[0] + R && P.box[1] > s.p[0] - R && P.box[2] < s.p[1] + R && P.box[3] > s.p[1] - R);
+    const solid = (p, sp) => by.length ? cross(p, s.hdg, sp*0.85, Math.min(LEN(sp), 74)*0.85).filter(q => by.some(P => q[0] >= P.box[0] && q[0] <= P.box[1] && q[1] >= P.box[2] && q[1] <= P.box[3] && inside(q, P))).length : 0;
+    const others = STANDS.filter(o => o !== s && o.p && o.hdg != null && dist(...o.p, ...s.p) < 140*M && !(o.nb || []).some(([x, d]) => x === s && d === 0) && String(o.id).replace(/(\d)[LRAB]$/, '$1') !== String(s.id).replace(/(\d)[LRAB]$/, '$1'));
+    const touch = (p, sp) => { const A = cross(p, s.hdg, sp, 38);
+      return others.filter(o => { const C = cross(o.p, o.hdg, Math.min(o.maxSpan || 36, 36), 38);
+        return [[A[0], A[1]], [A[2], A[3]]].some(v => [[C[0], C[1]], [C[2], C[3]]].some(w => gap(...v, ...w) < 2)); }).length; };
+    const at = d => [s.p[0] + u[0]*d*M, s.p[1] + u[1]*d*M];
+    const sizes = [cur, ...[65, 61, 52, 48, 36, 29].filter(v => v < cur)];
+    let to = null, size = cur;
+    for (const sp of sizes) { const nb = Math.min(sp, 36), walls = solid(s.p, nb), t0 = touch(s.p, nb);
+      for (let k = 0; k <= 60 && !to; k++) for (const d of k ? [-k, k] : [0]) {
+        if (to || (d < 0 && room + d < 6)) continue;
+        const p = at(d);
+        if (clear(p, sp, PASS) < PASS || solid(p, nb) > walls || touch(p, nb) > t0) continue;
+        to = p; size = sp; }
+      if (to) break;
+    }
+    if (!to) { // the most room there is, at a narrowbody's size or the stand's own if smaller
+      size = Math.min(cur, 36); const walls = solid(s.p, size), t0 = touch(s.p, size); let best = clear(s.p, size, 0);
+      for (let k = 1; k <= 60; k++) for (const d of [-k, k]) { if (d < 0 && room + d < 6) continue;
+        const p = at(d), c = clear(p, size, best + 1);
+        if (c > best + 1 && solid(p, size) <= walls && touch(p, size) <= t0) { best = c; to = p; } } }
+    if (size < cur) s.maxSpan = size;
+    if (to) { s.p = to; if (s.m != null) { s.m = mOf(to); s.off = offOf(to); } }
+  }
+  // the neighbours' spacing, from where the stands now are
+  for (const t of STANDS) if (t.p) for (const e of t.nb || []) if (e[1] > 0) e[1] = dist(...e[0].p, ...t.p)/M;
   // one the lane still runs through, wherever it is put, is not parked on
   for (const s of STANDS) if (s.onLane) { const sp = Math.min(s.maxSpan || 36, 36), [n, t, l, r] = cross(s.p, s.hdg, sp, LEN(sp));
     s.noUse = lanes.some(e => { const a = GN[e.a].p, b = GN[e.b].p; return gap(n, t, a, b) < 3 || gap(l, r, a, b) < 3; }); } }
