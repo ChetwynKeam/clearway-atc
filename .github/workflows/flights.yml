@@ -286,9 +286,19 @@ jobs:
           [ -n "$A" ] && [ -n "$D" ] || exit 0
           python3 tools/avionio_flights.py "${A#,}" "${D#,}" /tmp/ymml.json Australia/Melbourne || exit 0
           python3 -c "import json,sys; d=json.load(open('/tmp/ymml.json'))['days']; sys.exit(0 if d else 1)" && mkdir -p ymml && cp /tmp/ymml.json ymml/flights.json || echo "no Melbourne flights parsed"
+      - name: Fetch Brisbane's flight information
+        run: |
+          UA="Mozilla/5.0 (clearway-atc; github.com/ChetwynKeam/clearway-atc)"; A=""; D=""
+          for P in 0 1 2 3 4 5 6 7 8 9; do
+            curl -sSL --compressed -m 30 -A "$UA" -o /tmp/bne_a$P.html "https://www.avionio.com/en/airport/bne/arrivals?page=$P" && A="$A,/tmp/bne_a$P.html"
+            curl -sSL --compressed -m 30 -A "$UA" -o /tmp/bne_d$P.html "https://www.avionio.com/en/airport/bne/departures?page=$P" && D="$D,/tmp/bne_d$P.html"
+          done
+          [ -n "$A" ] && [ -n "$D" ] || exit 0
+          python3 tools/avionio_flights.py "${A#,}" "${D#,}" /tmp/ybbn.json Australia/Brisbane || exit 0
+          python3 -c "import json,sys; d=json.load(open('/tmp/ybbn.json'))['days']; sys.exit(0 if d else 1)" && mkdir -p ybbn && cp /tmp/ybbn.json ybbn/flights.json || echo "no Brisbane flights parsed"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in flights.json lpma/flights.json eglc/flights.json lowi/flights.json kjfk/flights.json katl/flights.json egkk/flights.json lemd/flights.json egcc/flights.json egll/flights.json eggd/flights.json egaa/flights.json yssy/flights.json eidw/flights.json omdb/flights.json lsgg/flights.json egph/flights.json egnt/flights.json eham/flights.json lszh/flights.json ekch/flights.json bikf/flights.json rjtt/flights.json lfpg/flights.json ltfm/flights.json ymml/flights.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in flights.json lpma/flights.json eglc/flights.json lowi/flights.json kjfk/flights.json katl/flights.json egkk/flights.json lemd/flights.json egcc/flights.json egll/flights.json eggd/flights.json egaa/flights.json yssy/flights.json eidw/flights.json omdb/flights.json lsgg/flights.json egph/flights.json egnt/flights.json eham/flights.json lszh/flights.json ekch/flights.json bikf/flights.json rjtt/flights.json lfpg/flights.json ltfm/flights.json ymml/flights.json ybbn/flights.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && { echo "unchanged"; exit 0; }
           git commit -qm "Flights update" && git pull -q --rebase origin main && git push -q origin HEAD:main
