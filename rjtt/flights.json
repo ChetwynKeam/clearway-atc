@@ -1,597 +1,72 @@
 {
- "updated": "2026-12-26T00:25:39Z",
+ "updated": "2026-12-26T02:09:45Z",
  "source": "avionio.com",
  "days": {
   "2026-12-26": {
    "utcOffsetMin": 540,
    "arr": [
     {
-     "place": "Aomori",
-     "flight": "JL140",
-     "sched": "09:00",
-     "status": "Landed",
-     "expected": "08:59"
-    },
-    {
-     "place": "Izumo",
-     "flight": "JL276",
-     "sched": "09:00",
-     "status": "Landed",
-     "expected": "08:58"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "JL302",
-     "sched": "09:00",
-     "status": "Landed",
-     "expected": "08:50"
-    },
-    {
-     "place": "Nagasaki",
-     "flight": "JL606",
-     "sched": "09:00",
-     "status": "Landed",
-     "expected": "08:53"
-    },
-    {
-     "place": "Kochi",
-     "flight": "NH562",
-     "sched": "09:00",
-     "status": "Landed",
-     "expected": "09:02"
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "6J52",
-     "sched": "09:05",
-     "status": "Landed",
-     "expected": "09:02"
-    },
-    {
-     "place": "Iwakuni",
-     "flight": "NH632",
-     "sched": "09:05",
-     "status": "Landed",
-     "expected": "08:56"
-    },
-    {
-     "place": "Ube",
-     "flight": "JL290",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:07"
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "JL622",
-     "sched": "09:10",
-     "status": "Landed",
-     "expected": "09:04"
-    },
-    {
-     "place": "Oita",
-     "flight": "JL662",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:59"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "NH50",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:52"
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "6J12",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:08"
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "JL688",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:16"
-    },
-    {
-     "place": "Munich",
-     "flight": "LH714",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:27"
-    },
-    {
-     "place": "Osaka",
-     "flight": "NH16",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:08"
-    },
-    {
-     "place": "Ube",
-     "flight": "NH692",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:17"
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "JL640",
-     "sched": "09:20",
-     "status": "Estimated",
-     "expected": "09:15"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "JL590",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "10:03"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "NH242",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "09:40"
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "NH620",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "09:20"
-    },
-    {
-     "place": "Kitakyushu",
-     "flight": "7G74",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "09:23"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "JL500",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "10:10"
-    },
-    {
-     "place": "Hakodate",
-     "flight": "NH552",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "HD12",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "JL106",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Okinawa",
-     "flight": "JL900",
-     "sched": "09:40",
-     "status": "Estimated",
-     "expected": "09:36"
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "NH642",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:33"
-    },
-    {
-     "place": "Seoul",
-     "flight": "NH862",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:34"
-    },
-    {
-     "place": "Okinawa",
-     "flight": "BC510",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:47"
-    },
-    {
-     "place": "Komatsu",
-     "flight": "JL184",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:37"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "JL304",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:52"
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "NH602",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:36"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "BC706",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": "10:07"
-    },
-    {
-     "place": "Akita",
-     "flight": "JL162",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "JL38",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": "10:18"
-    },
-    {
-     "place": "Hachijojima",
-     "flight": "NH1892",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Shonai",
-     "flight": "NH396",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Okinawa",
-     "flight": "JL980",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "09:57"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "NH244",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "09:58"
-    },
-    {
-     "place": "Nagasaki",
-     "flight": "NH662",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "09:54"
-    },
-    {
-     "place": "Oita",
-     "flight": "6J92",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:11"
-    },
-    {
-     "place": "Tokushima",
-     "flight": "JL454",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "BC302",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": "10:24"
-    },
-    {
-     "place": "Hiroshima",
-     "flight": "JL254",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "NH18",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tottori",
-     "flight": "NH294",
-     "sched": "10:10",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Yonago",
-     "flight": "NH384",
-     "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "NH52",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Okinawa",
-     "flight": "NH460",
-     "sched": "10:15",
-     "status": "Estimated",
-     "expected": "10:09"
-    },
-    {
-     "place": "Seoul",
-     "flight": "JL90",
-     "sched": "10:20",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "London",
-     "flight": "BA5",
-     "sched": "10:25",
-     "status": "Estimated",
-     "expected": "10:11"
-    },
-    {
-     "place": "Osaka",
-     "flight": "BC102",
-     "sched": "10:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "BC4",
-     "sched": "10:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kitakyushu",
-     "flight": "7G76",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "JL502",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Iwakuni",
-     "flight": "NH634",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "HD14",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Hakodate",
-     "flight": "HD58",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "JL624",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "JL642",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Takamatsu",
-     "flight": "NH534",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Obihiro",
-     "flight": "HD62",
-     "sched": "10:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Shirahama",
-     "flight": "JL212",
-     "sched": "10:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Izumo",
-     "flight": "JL278",
-     "sched": "10:40",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Hiroshima",
-     "flight": "NH674",
-     "sched": "10:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "JL110",
-     "sched": "10:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE2107",
-     "sched": "10:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "LH716",
-     "sched": "10:45",
-     "status": "Estimated",
-     "expected": "10:25"
-    },
-    {
-     "place": "Akita",
-     "flight": "NH404",
-     "sched": "10:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Okayama",
-     "flight": "NH654",
-     "sched": "10:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Aomori",
-     "flight": "JL142",
-     "sched": "10:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "NH622",
-     "sched": "10:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "NH96",
-     "sched": "10:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "JL306",
-     "sched": "10:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Takamatsu",
-     "flight": "JL476",
-     "sched": "10:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
      "place": "Fukuoka",
      "flight": "7G42",
      "sched": "11:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:09"
     },
     {
      "place": "Taipei",
      "flight": "BR192",
      "sched": "11:00",
-     "status": "Estimated",
-     "expected": "10:55"
+     "status": "Landed",
+     "expected": "10:35"
     },
     {
      "place": "Matsuyama",
      "flight": "JL432",
      "sched": "11:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:10"
     },
     {
      "place": "Kochi",
      "flight": "JL492",
      "sched": "11:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:01"
     },
     {
      "place": "Hakodate",
      "flight": "JL584",
      "sched": "11:00",
-     "status": "Estimated",
+     "status": "Cancelled",
      "expected": ""
     },
     {
      "place": "Seoul",
      "flight": "KE2101",
      "sched": "11:05",
-     "status": "Estimated",
-     "expected": ""
+     "status": "Landed",
+     "expected": "10:39"
     },
     {
      "place": "Matsuyama",
      "flight": "NH584",
      "sched": "11:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:03"
     },
     {
      "place": "Asahikawa",
      "flight": "HD82",
      "sched": "11:10",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:22"
     },
     {
      "place": "Yamagata",
      "flight": "JL174",
      "sched": "11:10",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:11"
     },
     {
      "place": "Osaka",
@@ -605,56 +80,56 @@
      "flight": "NH54",
      "sched": "11:10",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:55"
     },
     {
      "place": "Misawa",
      "flight": "JL152",
      "sched": "11:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:49"
     },
     {
      "place": "Kumamoto",
      "flight": "6J14",
      "sched": "11:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:35"
     },
     {
      "place": "Rome",
      "flight": "AZ792",
      "sched": "11:20",
      "status": "Estimated",
-     "expected": "11:09"
+     "expected": "11:27"
     },
     {
      "place": "Nagasaki",
      "flight": "6J32",
      "sched": "11:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:47"
     },
     {
      "place": "Okinawa",
      "flight": "BC512",
      "sched": "11:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:14"
     },
     {
      "place": "Ube",
      "flight": "JL292",
      "sched": "11:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:50"
     },
     {
      "place": "Memanbetsu",
      "flight": "JL562",
      "sched": "11:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:42"
     },
     {
      "place": "Fukuoka",
@@ -668,27 +143,27 @@
      "flight": "7G12",
      "sched": "11:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:23"
     },
     {
      "place": "Nagasaki",
      "flight": "JL608",
      "sched": "11:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:54"
     },
     {
      "place": "Saga",
      "flight": "NH454",
      "sched": "11:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:48"
     },
     {
      "place": "Kitakyushu",
      "flight": "7G78",
      "sched": "11:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -696,13 +171,13 @@
      "flight": "HD72",
      "sched": "11:40",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:46"
     },
     {
      "place": "Osaka",
      "flight": "JL112",
      "sched": "11:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -717,42 +192,42 @@
      "flight": "JL504",
      "sched": "11:40",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:08"
     },
     {
      "place": "Kochi",
      "flight": "NH564",
      "sched": "11:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Okayama",
      "flight": "JL234",
      "sched": "11:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Wajima",
      "flight": "NH748",
      "sched": "11:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Oita",
      "flight": "NH794",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:38"
     },
     {
      "place": "Obihiro",
      "flight": "JL570",
      "sched": "11:50",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:06"
     },
     {
      "place": "Fukuoka",
@@ -765,126 +240,126 @@
      "place": "Hiroshima",
      "flight": "NH676",
      "sched": "11:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kagoshima",
      "flight": "6J74",
      "sched": "11:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Fukuoka",
      "flight": "BC6",
      "sched": "11:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kitakyushu",
      "flight": "JL374",
      "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:54"
     },
     {
      "place": "Asahikawa",
      "flight": "JL552",
      "sched": "11:55",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:21"
     },
     {
      "place": "Miyazaki",
      "flight": "NH608",
      "sched": "11:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:57"
     },
     {
      "place": "Sapporo",
      "flight": "HD16",
      "sched": "12:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Oita",
      "flight": "JL664",
      "sched": "12:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Odate/Noshiro",
      "flight": "NH720",
      "sched": "12:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kushiro",
      "flight": "JL540",
      "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:58"
     },
     {
      "place": "Komatsu",
      "flight": "JL186",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kumamoto",
      "flight": "JL626",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Osaka",
      "flight": "NH22",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Tokushima",
      "flight": "NH282",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sapporo",
      "flight": "NH56",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Osaka",
      "flight": "BC106",
      "sched": "12:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sapporo",
      "flight": "BC710",
      "sched": "12:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Miyazaki",
      "flight": "JL690",
      "sched": "12:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -892,13 +367,13 @@
      "flight": "NH972",
      "sched": "12:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:08"
     },
     {
      "place": "Osaka",
      "flight": "7G22",
      "sched": "12:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -912,35 +387,35 @@
      "place": "Yonago",
      "flight": "NH386",
      "sched": "12:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kumamoto",
      "flight": "NH644",
      "sched": "12:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Okinawa",
      "flight": "6J22",
      "sched": "12:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:39"
     },
     {
      "place": "Shanghai",
      "flight": "FM815",
      "sched": "12:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:43"
     },
     {
      "place": "Osaka",
      "flight": "JL114",
      "sched": "12:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -954,28 +429,28 @@
      "place": "Okinawa",
      "flight": "JL902",
      "sched": "12:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Aomori",
      "flight": "JL144",
      "sched": "12:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Fukuoka",
      "flight": "JL310",
      "sched": "12:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kochi",
      "flight": "JL494",
      "sched": "12:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -983,13 +458,13 @@
      "flight": "NH964",
      "sched": "12:40",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:14"
     },
     {
      "place": "Okinawa",
      "flight": "NH994",
      "sched": "12:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -997,20 +472,20 @@
      "flight": "CA181",
      "sched": "12:50",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:53"
     },
     {
      "place": "Taipei",
      "flight": "CI220",
      "sched": "12:50",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:36"
     },
     {
      "place": "Toyama",
      "flight": "NH316",
      "sched": "12:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1018,55 +493,55 @@
      "flight": "JL20",
      "sched": "12:55",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:26"
     },
     {
      "place": "Takamatsu",
      "flight": "JL478",
      "sched": "12:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Matsuyama",
      "flight": "NH590",
      "sched": "12:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Nagasaki",
      "flight": "NH664",
      "sched": "12:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Masuda",
      "flight": "NH726",
      "sched": "12:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Miyazaki",
      "flight": "6J56",
      "sched": "13:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kagoshima",
      "flight": "BC304",
      "sched": "13:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sapporo",
      "flight": "HD18",
      "sched": "13:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1074,20 +549,20 @@
      "flight": "JL96",
      "sched": "13:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:52"
     },
     {
      "place": "Fukuoka",
      "flight": "NH248",
      "sched": "13:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Okinawa",
      "flight": "BC514",
      "sched": "13:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1108,35 +583,35 @@
      "place": "Akita",
      "flight": "NH406",
      "sched": "13:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sapporo",
      "flight": "NH58",
      "sched": "13:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kitakyushu",
      "flight": "7G80",
      "sched": "13:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Akita",
      "flight": "JL164",
      "sched": "13:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sapporo",
      "flight": "BC712",
      "sched": "13:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1164,7 +639,7 @@
      "place": "Sapporo",
      "flight": "JL508",
      "sched": "13:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1178,7 +653,7 @@
      "place": "Fukuoka",
      "flight": "NH250",
      "sched": "13:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1192,7 +667,7 @@
      "place": "Saga",
      "flight": "NH982",
      "sched": "13:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1213,7 +688,7 @@
      "place": "Shanghai",
      "flight": "MU537",
      "sched": "13:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1228,13 +703,13 @@
      "flight": "CZ385",
      "sched": "13:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:38"
     },
     {
      "place": "Okinawa",
      "flight": "JL904",
      "sched": "13:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1270,7 +745,7 @@
      "flight": "CX548",
      "sched": "13:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:34"
     },
     {
      "place": "Nagasaki",
@@ -1283,14 +758,14 @@
      "place": "Shanghai",
      "flight": "JL80",
      "sched": "13:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Okinawa",
      "flight": "JL906",
      "sched": "13:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1332,7 +807,7 @@
      "place": "Okinawa",
      "flight": "NH462",
      "sched": "13:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1353,15 +828,15 @@
      "place": "Beijing",
      "flight": "CZ647",
      "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:40"
     },
     {
      "place": "Atlanta",
      "flight": "DL295",
      "sched": "14:05",
      "status": "Estimated",
-     "expected": "06:53"
+     "expected": "23:59"
     },
     {
      "place": "Misawa",
@@ -1410,7 +885,7 @@
      "flight": "PR422",
      "sched": "14:10",
      "status": "Estimated",
-     "expected": ""
+     "expected": "14:13"
     },
     {
      "place": "Fukuoka",
@@ -1445,7 +920,7 @@
      "flight": "UA131",
      "sched": "14:20",
      "status": "Estimated",
-     "expected": "07:26"
+     "expected": "00:51"
     },
     {
      "place": "Helsinki",
@@ -1458,7 +933,7 @@
      "place": "Beijing",
      "flight": "CA133",
      "sched": "14:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1494,7 +969,7 @@
      "flight": "AA167",
      "sched": "14:35",
      "status": "Estimated",
-     "expected": "07:08"
+     "expected": "00:29"
     },
     {
      "place": "Minneapolis/Saint Paul",
@@ -1612,7 +1087,7 @@
      "place": "Monbetsu",
      "flight": "NH376",
      "sched": "14:55",
-     "status": "Scheduled",
+     "status": "Cancelled",
      "expected": ""
     },
     {
@@ -1654,7 +1129,7 @@
      "place": "Hanoi",
      "flight": "VN384",
      "sched": "15:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1781,7 +1256,7 @@
      "flight": "SQ632",
      "sched": "15:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "15:41"
     },
     {
      "place": "Obihiro",
@@ -2207,7 +1682,7 @@
      "place": "Bangkok",
      "flight": "NH848",
      "sched": "16:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -2333,6 +1808,13 @@
      "place": "Bangkok",
      "flight": "JL32",
      "sched": "17:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "JL126",
+     "sched": "17:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2372,10 +1854,31 @@
      "expected": ""
     },
     {
+     "place": "Osaka",
+     "flight": "BC112",
+     "sched": "17:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hiroshima",
+     "flight": "JL262",
+     "sched": "17:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "New York",
      "flight": "NH109",
      "sched": "17:40",
      "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Kochi",
+     "flight": "NH568",
+     "sched": "17:40",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -2404,7 +1907,14 @@
      "flight": "UA881",
      "sched": "17:45",
      "status": "Estimated",
-     "expected": "14:13"
+     "expected": "04:38"
+    },
+    {
+     "place": "Sapporo",
+     "flight": "HD28",
+     "sched": "17:50",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Chicago",
@@ -2417,6 +1927,20 @@
      "place": "Seoul",
      "flight": "KE2109",
      "sched": "17:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "BC18",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sapporo",
+     "flight": "BC720",
+     "sched": "17:55",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2435,9 +1959,114 @@
      "expected": ""
     },
     {
+     "place": "Wajima",
+     "flight": "NH750",
+     "sched": "17:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nagasaki",
+     "flight": "6J36",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Obihiro",
+     "flight": "JL574",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Okinawa",
      "flight": "JL914",
      "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "NH260",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Misawa",
+     "flight": "JL156",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Izumo",
+     "flight": "JL284",
+     "sched": "18:05",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Takamatsu",
+     "flight": "JL484",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "NH34",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Matsuyama",
+     "flight": "NH596",
+     "sched": "18:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hakodate",
+     "flight": "HD60",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "JL128",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oita",
+     "flight": "JL672",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sapporo",
+     "flight": "NH70",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oita",
+     "flight": "6J96",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "JL322",
+     "sched": "18:20",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2454,904 +2083,547 @@
      "sched": "18:25",
      "status": "Estimated",
      "expected": ""
-    }
-   ],
-   "dep": [
+    },
     {
-     "place": "Fukuoka",
-     "flight": "JL309",
-     "sched": "09:00",
+     "place": "Singapore",
+     "flight": "NH842",
+     "sched": "18:25",
      "status": "Estimated",
-     "expected": "09:10"
-    },
-    {
-     "place": "Osaka",
-     "flight": "NH17",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "09:10"
-    },
-    {
-     "place": "Yonago",
-     "flight": "NH383",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "09:12"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "NH55",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "09:10"
-    },
-    {
-     "place": "Wajima",
-     "flight": "NH747",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "09:04"
-    },
-    {
-     "place": "Shanghai",
-     "flight": "JL81",
-     "sched": "09:05",
-     "status": "Estimated",
-     "expected": "09:05"
-    },
-    {
-     "place": "Masuda",
-     "flight": "NH725",
-     "sched": "09:05",
-     "status": "Estimated",
-     "expected": "09:05"
-    },
-    {
-     "place": "Saga",
-     "flight": "NH981",
-     "sched": "09:05",
-     "status": "Estimated",
-     "expected": "09:15"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "7G43",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:20"
-    },
-    {
-     "place": "Osaka",
-     "flight": "BC103",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:20"
-    },
-    {
-     "place": "Tottori",
-     "flight": "NH293",
-     "sched": "09:10",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Matsuyama",
-     "flight": "NH585",
-     "sched": "09:10",
-     "status": "Estimated",
-     "expected": "09:20"
-    },
-    {
-     "place": "Kitakyushu",
-     "flight": "7G75",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "BC7",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Aomori",
-     "flight": "JL143",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Kochi",
-     "flight": "JL493",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Iwakuni",
-     "flight": "NH633",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:15"
-    },
-    {
-     "place": "Okinawa",
-     "flight": "NH995",
-     "sched": "09:15",
-     "status": "Estimated",
-     "expected": "09:27"
-    },
-    {
-     "place": "Komatsu",
-     "flight": "JL185",
-     "sched": "09:20",
-     "status": "Estimated",
-     "expected": "09:30"
-    },
-    {
-     "place": "Hiroshima",
-     "flight": "NH675",
-     "sched": "09:20",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Taipei",
-     "flight": "NH851",
-     "sched": "09:20",
-     "status": "Estimated",
-     "expected": "09:30"
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "NH923",
-     "sched": "09:20",
-     "status": "Estimated",
-     "expected": "09:20"
-    },
-    {
-     "place": "Takamatsu",
-     "flight": "NH533",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "09:25"
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "NH621",
-     "sched": "09:25",
-     "status": "Estimated",
-     "expected": "09:40"
-    },
-    {
-     "place": "Osaka",
-     "flight": "JL111",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "09:40"
-    },
-    {
-     "place": "Dalian",
-     "flight": "JL23",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "09:30"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "NH247",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "09:40"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "NH57",
-     "sched": "09:30",
-     "status": "Estimated",
-     "expected": "09:30"
-    },
-    {
-     "place": "Nagasaki",
-     "flight": "6J33",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": "09:45"
-    },
-    {
-     "place": "London",
-     "flight": "BA8",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "JL29",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": "09:45"
-    },
-    {
-     "place": "Takamatsu",
-     "flight": "JL477",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": "09:45"
-    },
-    {
-     "place": "Manila",
-     "flight": "NH869",
-     "sched": "09:35",
-     "status": "Estimated",
-     "expected": "09:45"
-    },
-    {
-     "place": "Oita",
-     "flight": "JL663",
-     "sched": "09:40",
-     "status": "Estimated",
-     "expected": "09:50"
-    },
-    {
-     "place": "Okinawa",
-     "flight": "JL909",
-     "sched": "09:40",
-     "status": "Estimated",
-     "expected": "09:50"
-    },
-    {
-     "place": "Oita",
-     "flight": "6J93",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:55"
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "JL689",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:55"
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE2106",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:55"
-    },
-    {
-     "place": "Hakodate",
-     "flight": "NH553",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:55"
-    },
-    {
-     "place": "Komatsu",
-     "flight": "NH753",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:55"
-    },
-    {
-     "place": "Qingdao",
-     "flight": "NH949",
-     "sched": "09:45",
-     "status": "Estimated",
-     "expected": "09:45"
-    },
-    {
-     "place": "Izumo",
-     "flight": "JL279",
-     "sched": "09:50",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "JL43",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:50"
-    },
-    {
-     "place": "Matsuyama",
-     "flight": "JL433",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "10:00"
-    },
-    {
-     "place": "Paris",
-     "flight": "NH215",
-     "sched": "09:50",
-     "status": "Estimated",
-     "expected": "09:50"
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "6J55",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "BC971",
-     "sched": "09:55",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "JL313",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "10:10"
-    },
-    {
-     "place": "Sapporo",
-     "flight": "JL509",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "10:10"
-    },
-    {
-     "place": "Osaka",
-     "flight": "NH19",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "10:10"
-    },
-    {
-     "place": "Okayama",
-     "flight": "NH653",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "10:00"
-    },
-    {
-     "place": "Shanghai",
-     "flight": "NH969",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "09:05"
-    },
-    {
-     "place": "Hiroshima",
-     "flight": "JL257",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:15"
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "JL627",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:15"
-    },
-    {
-     "place": "Kagoshima",
-     "flight": "JL645",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:15"
-    },
-    {
-     "place": "London",
-     "flight": "NH211",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "Toyama",
-     "flight": "NH315",
-     "sched": "10:05",
-     "status": "Estimated",
-     "expected": "10:05"
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "CX543",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": "10:20"
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "NH643",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": "10:20"
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "7G45",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "HD19",
-     "sched": "10:15",
-     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Akita",
-     "flight": "JL163",
-     "sched": "10:15",
+     "flight": "JL166",
+     "sched": "18:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Tokushima",
-     "flight": "JL455",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ube",
-     "flight": "NH693",
-     "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Taipei",
-     "flight": "BR189",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "JL511",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "NH112",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shonai",
-     "flight": "NH395",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hiroshima",
-     "flight": "NH677",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jakarta",
-     "flight": "NH855",
-     "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "JL113",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Okinawa",
-     "flight": "JL913",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fukuoka",
-     "flight": "NH249",
-     "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Okayama",
-     "flight": "JL233",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Monbetsu",
-     "flight": "NH375",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Delhi",
-     "flight": "NH837",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TG683",
-     "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kumamoto",
-     "flight": "6J13",
-     "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "NH102",
-     "sched": "10:40",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "NH223",
-     "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wakkanai",
-     "flight": "NH571",
-     "sched": "10:40",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Miyazaki",
-     "flight": "NH605",
-     "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "CZ3086",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Misawa",
-     "flight": "JL155",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miyakojima",
-     "flight": "JL933",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "LH715",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "NH114",
-     "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "JL37",
-     "sched": "10:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Obihiro",
-     "flight": "JL575",
-     "sched": "10:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "JL12",
-     "sched": "10:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nagasaki",
-     "flight": "NH663",
-     "sched": "10:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sapporo",
-     "flight": "BC711",
-     "sched": "11:00",
+     "place": "Ishigaki",
+     "flight": "NH92",
+     "sched": "18:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Asahikawa",
-     "flight": "JL553",
-     "sched": "11:00",
+     "flight": "JL556",
+     "sched": "18:35",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Osaka",
-     "flight": "NH21",
-     "sched": "11:00",
+     "place": "Seoul",
+     "flight": "KE2103",
+     "sched": "18:35",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Oita",
-     "flight": "NH793",
-     "sched": "11:00",
+     "place": "Sapporo",
+     "flight": "NH1106",
+     "sched": "18:35",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Shenzhen",
-     "flight": "NH965",
-     "sched": "11:00",
+     "place": "Honolulu",
+     "flight": "DL199",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "09:45"
+    },
+    {
+     "place": "New York",
+     "flight": "JL5",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "17:47"
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "NH262",
+     "sched": "18:45",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Miyakojima",
-     "flight": "BC613",
-     "sched": "11:05",
+     "flight": "NH88",
+     "sched": "18:45",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Vancouver",
+     "flight": "NH115",
+     "sched": "18:55",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Okinawa",
+     "flight": "BC518",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "NH117",
+     "sched": "19:15",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Okinawa",
+     "flight": "NH472",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "NH860",
+     "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Taipei",
+     "flight": "JL98",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Honolulu",
+     "flight": "AS831",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "10:30"
+    },
+    {
+     "place": "Aomori",
+     "flight": "JL148",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guangzhou",
+     "flight": "JL88",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beijing",
+     "flight": "NH962",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK198",
+     "sched": "19:45",
+     "status": "Estimated",
+     "expected": "19:31"
+    },
+    {
+     "place": "Beijing",
+     "flight": "CA421",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF274",
+     "sched": "19:55",
+     "status": "Estimated",
+     "expected": "18:19"
+    },
+    {
+     "place": "Guangzhou",
+     "flight": "CZ3085",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Honolulu",
+     "flight": "JL71",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": "10:50"
+    },
+    {
+     "place": "Manila",
+     "flight": "NH870",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF59",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": "10:10"
+    },
+    {
+     "place": "Sydney",
+     "flight": "NH890",
+     "sched": "20:15",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "JL26",
+     "sched": "20:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "NH125",
+     "sched": "21:05",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "NH111",
+     "sched": "21:10",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Singapore",
+     "flight": "SQ634",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "TG660",
+     "sched": "22:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "NH878",
+     "sched": "22:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kuala Lumpur",
+     "flight": "NH886",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK312",
+     "sched": "22:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kuala Lumpur",
+     "flight": "AK522",
+     "sched": "22:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guam",
+     "flight": "UA849",
+     "sched": "22:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR812",
+     "sched": "22:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "AA169",
+     "sched": "23:26",
+     "status": "Estimated",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Sapporo",
+     "flight": "BC711",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": "11:10"
+    },
+    {
+     "place": "Asahikawa",
+     "flight": "JL553",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": "11:10"
+    },
+    {
+     "place": "Osaka",
+     "flight": "NH21",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": "11:10"
+    },
+    {
+     "place": "Oita",
+     "flight": "NH793",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": "11:10"
+    },
+    {
+     "place": "Shenzhen",
+     "flight": "NH965",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": "11:00"
+    },
+    {
+     "place": "Miyakojima",
+     "flight": "BC613",
+     "sched": "11:05",
+     "status": "Estimated",
+     "expected": "11:15"
     },
     {
      "place": "Fukuoka",
      "flight": "JL315",
      "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:05"
     },
     {
      "place": "New York",
      "flight": "JL6",
      "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:15"
     },
     {
      "place": "Bangkok",
      "flight": "NH847",
      "sched": "11:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:15"
     },
     {
      "place": "Kochi",
      "flight": "NH563",
      "sched": "11:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:20"
     },
     {
      "place": "Kitakyushu",
      "flight": "7G77",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:25"
     },
     {
      "place": "Fukuoka",
      "flight": "BC9",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:15"
     },
     {
      "place": "Sapporo",
      "flight": "HD21",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:47"
     },
     {
      "place": "Memanbetsu",
      "flight": "HD77",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:25"
     },
     {
      "place": "Amami",
      "flight": "JL659",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:37"
     },
     {
      "place": "Okinawa",
      "flight": "NH471",
      "sched": "11:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:42"
     },
     {
      "place": "Bangkok",
      "flight": "JL31",
      "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:30"
     },
     {
      "place": "Kumamoto",
      "flight": "JL629",
      "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:30"
     },
     {
      "place": "Fukuoka",
      "flight": "NH251",
      "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:20"
     },
     {
      "place": "Hiroshima",
      "flight": "JL259",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:40"
     },
     {
      "place": "Takamatsu",
      "flight": "JL479",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:47"
     },
     {
      "place": "Sapporo",
      "flight": "JL513",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:55"
     },
     {
      "place": "Okinawa",
      "flight": "JL987",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:30"
     },
     {
      "place": "Kushiro",
      "flight": "NH741",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:40"
     },
     {
      "place": "Osaka",
      "flight": "JL115",
      "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:45"
     },
     {
      "place": "New York",
      "flight": "NH110",
      "sched": "11:35",
-     "status": "Scheduled",
+     "status": "Cancelled",
      "expected": ""
     },
     {
      "place": "Kagoshima",
      "flight": "NH623",
      "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:56"
     },
     {
      "place": "Miyazaki",
      "flight": "JL691",
      "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:57"
     },
     {
      "place": "Ishigaki",
      "flight": "NH91",
      "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:50"
     },
     {
      "place": "Jakarta",
      "flight": "GA875",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:55"
     },
     {
      "place": "Obihiro",
      "flight": "HD65",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:12"
     },
     {
      "place": "Shirahama",
      "flight": "JL215",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:55"
     },
     {
      "place": "Delhi",
      "flight": "JL39",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:45"
     },
     {
      "place": "Kagoshima",
      "flight": "JL647",
      "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:55"
     },
     {
      "place": "Fukuoka",
      "flight": "BC11",
      "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:50"
     },
     {
      "place": "Okinawa",
      "flight": "JL915",
      "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:00"
     },
     {
      "place": "Yonago",
      "flight": "NH1087",
      "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:00"
     },
     {
      "place": "Fukuoka",
@@ -4022,7 +3294,7 @@
      "place": "Izumo",
      "flight": "JL283",
      "sched": "14:30",
-     "status": "Scheduled",
+     "status": "Cancelled",
      "expected": ""
     },
     {
@@ -4397,8 +3669,71 @@
      "expected": ""
     },
     {
+     "place": "Matsuyama",
+     "flight": "JL439",
+     "sched": "16:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kushiro",
+     "flight": "HD73",
+     "sched": "16:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shirahama",
+     "flight": "JL219",
+     "sched": "16:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Okinawa",
+     "flight": "NH1095",
+     "sched": "16:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Toyama",
+     "flight": "NH319",
+     "sched": "16:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "7G51",
+     "sched": "16:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Atlanta",
      "flight": "DL294",
+     "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "JL127",
+     "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kagoshima",
+     "flight": "JL651",
+     "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "NH263",
      "sched": "16:25",
      "status": "Scheduled",
      "expected": ""
@@ -4411,8 +3746,120 @@
      "expected": ""
     },
     {
+     "place": "Izumo",
+     "flight": "JL285",
+     "sched": "16:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tottori",
+     "flight": "NH297",
+     "sched": "16:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kumamoto",
+     "flight": "6J17",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ube",
+     "flight": "JL295",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kochi",
+     "flight": "JL497",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nagasaki",
+     "flight": "NH667",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hanoi",
+     "flight": "VN385",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sapporo",
+     "flight": "JL523",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saga",
+     "flight": "NH455",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kagoshima",
+     "flight": "NH627",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Odate/Noshiro",
+     "flight": "NH723",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Singapore",
+     "flight": "SQ633",
+     "sched": "16:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "7G27",
+     "sched": "16:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Memanbetsu",
+     "flight": "HD79",
+     "sched": "16:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shanghai",
+     "flight": "JL89",
+     "sched": "16:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Seattle",
      "flight": "DL166",
+     "sched": "16:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oita",
+     "flight": "JL669",
      "sched": "16:50",
      "status": "Scheduled",
      "expected": ""
@@ -4425,8 +3872,120 @@
      "expected": ""
     },
     {
+     "place": "Sapporo",
+     "flight": "BC723",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Obihiro",
+     "flight": "HD67",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "JL327",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kushiro",
+     "flight": "JL545",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Okinawa",
+     "flight": "NH1097",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hakodate",
+     "flight": "NH557",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Okayama",
+     "flight": "JL239",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beijing",
+     "flight": "JL25",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Osaka",
+     "flight": "NH35",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Iwakuni",
+     "flight": "NH637",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sapporo",
+     "flight": "NH73",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kitakyushu",
+     "flight": "7G85",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Okinawa",
+     "flight": "BC521",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Los Angeles",
      "flight": "JL16",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hakodate",
+     "flight": "JL589",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miyazaki",
+     "flight": "JL695",
+     "sched": "17:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fukuoka",
+     "flight": "NH265",
      "sched": "17:05",
      "status": "Scheduled",
      "expected": ""
@@ -4484,6 +4043,13 @@
      "place": "San Francisco",
      "flight": "JL2",
      "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JL51",
+     "sched": "19:15",
      "status": "Scheduled",
      "expected": ""
     },
@@ -4596,7 +4162,92 @@
   },
   "2026-12-27": {
    "utcOffsetMin": 540,
-   "arr": [],
+   "arr": [
+    {
+     "place": "San Francisco",
+     "flight": "NH107",
+     "sched": "04:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "AA169",
+     "sched": "05:05",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "JL3",
+     "sched": "05:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "NH159",
+     "sched": "05:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "JL42",
+     "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "LH714",
+     "sched": "09:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH716",
+     "sched": "10:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Atlanta",
+     "flight": "DL295",
+     "sched": "14:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "UA131",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "AA167",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minneapolis/Saint Paul",
+     "flight": "DL121",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "San Francisco",
+     "flight": "UA875",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
    "dep": [
     {
      "place": "Vail/Eagle",
@@ -4616,6 +4267,55 @@
      "place": "Austin",
      "flight": "EJM58",
      "sched": "03:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "NH112",
+     "sched": "10:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "NH102",
+     "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "LH715",
+     "sched": "10:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "NH114",
+     "sched": "10:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "JL12",
+     "sched": "10:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "JL6",
+     "sched": "11:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH717",
+     "sched": "12:35",
      "status": "Scheduled",
      "expected": ""
     }

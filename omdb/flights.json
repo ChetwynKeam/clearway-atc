@@ -1,527 +1,86 @@
 {
- "updated": "2026-12-26T00:24:02Z",
+ "updated": "2026-12-26T02:07:30Z",
  "source": "avionio.com",
  "days": {
   "2026-12-26": {
    "utcOffsetMin": 240,
    "arr": [
     {
-     "place": "Kozhikode",
-     "flight": "6E1473",
-     "sched": "04:05",
-     "status": "Estimated",
-     "expected": "03:50"
-    },
-    {
-     "place": "Zanzibar",
-     "flight": "FZ1688",
-     "sched": "04:05",
-     "status": "Estimated",
-     "expected": "04:18"
-    },
-    {
-     "place": "Singapore",
-     "flight": "EK353",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "03:59"
-    },
-    {
-     "place": "Ho Chi Minh City",
-     "flight": "EK393",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "03:55"
-    },
-    {
-     "place": "Addis Ababa",
-     "flight": "ET612",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "03:53"
-    },
-    {
-     "place": "Tel Aviv-Yafo",
-     "flight": "FZ1016",
-     "sched": "04:15",
-     "status": "Estimated",
-     "expected": "04:10"
-    },
-    {
-     "place": "Nairobi",
-     "flight": "FZ1582",
-     "sched": "04:20",
-     "status": "Estimated",
-     "expected": "04:25"
-    },
-    {
-     "place": "Dhaka",
-     "flight": "EK585",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "04:16"
-    },
-    {
-     "place": "Mahe Island",
-     "flight": "EK708",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "03:59"
-    },
-    {
-     "place": "Amman",
-     "flight": "RJ612",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "04:02"
-    },
-    {
-     "place": "Entebbe",
-     "flight": "UR444",
-     "sched": "04:30",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "EK417",
-     "sched": "04:35",
-     "status": "Estimated",
-     "expected": "04:17"
-    },
-    {
-     "place": "Lagos",
-     "flight": "EK784",
-     "sched": "04:35",
-     "status": "Estimated",
-     "expected": "04:26"
-    },
-    {
-     "place": "Kannur",
-     "flight": "IX693",
-     "sched": "04:35",
-     "status": "Estimated",
-     "expected": "04:23"
-    },
-    {
-     "place": "Tokyo",
-     "flight": "EK321",
-     "sched": "04:40",
-     "status": "Estimated",
-     "expected": "03:59"
-    },
-    {
-     "place": "Kuala Lumpur",
-     "flight": "EK343",
-     "sched": "04:40",
-     "status": "Estimated",
-     "expected": "04:26"
-    },
-    {
-     "place": "Manila",
-     "flight": "EK335",
-     "sched": "04:45",
-     "status": "Estimated",
-     "expected": "04:13"
-    },
-    {
-     "place": "Taipei",
-     "flight": "EK367",
-     "sched": "04:45",
-     "status": "Estimated",
-     "expected": "04:39"
-    },
-    {
-     "place": "Nairobi",
-     "flight": "EK722",
-     "sched": "04:45",
-     "status": "Estimated",
-     "expected": "04:20"
-    },
-    {
-     "place": "Madinah",
-     "flight": "FZ828",
-     "sched": "04:45",
-     "status": "Estimated",
-     "expected": "05:07"
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "EK363",
-     "sched": "04:50",
-     "status": "Estimated",
-     "expected": "04:47"
-    },
-    {
-     "place": "Moscow",
-     "flight": "FZ966",
-     "sched": "04:50",
-     "status": "Estimated",
-     "expected": "03:47"
-    },
-    {
-     "place": "Istanbul",
-     "flight": "EK118",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "05:00"
-    },
-    {
-     "place": "Saint Petersburg",
-     "flight": "EK176",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "07:14"
-    },
-    {
-     "place": "Bangkok",
-     "flight": "EK385",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "04:49"
-    },
-    {
-     "place": "Gassim",
-     "flight": "FZ872",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "04:42"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV590",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "04:41"
-    },
-    {
-     "place": "Hanoi",
-     "flight": "EK395",
-     "sched": "05:00",
-     "status": "Estimated",
-     "expected": "05:03"
-    },
-    {
-     "place": "Seoul",
-     "flight": "EK323",
-     "sched": "05:05",
-     "status": "Estimated",
-     "expected": "04:29"
-    },
-    {
-     "place": "Mauritius",
-     "flight": "EK704",
-     "sched": "05:05",
-     "status": "Estimated",
-     "expected": "04:57"
-    },
-    {
-     "place": "Johannesburg",
-     "flight": "EK764",
-     "sched": "05:05",
-     "status": "Estimated",
-     "expected": "05:39"
-    },
-    {
-     "place": "Lahore",
-     "flight": "PA410",
-     "sched": "05:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Shanghai",
-     "flight": "EK303",
-     "sched": "05:10",
-     "status": "Estimated",
-     "expected": "04:57"
-    },
-    {
-     "place": "Kochi",
-     "flight": "FZ454",
-     "sched": "05:10",
-     "status": "Estimated",
-     "expected": "05:05"
-    },
-    {
-     "place": "Colombo",
-     "flight": "FZ570",
-     "sched": "05:10",
-     "status": "Estimated",
-     "expected": "05:04"
-    },
-    {
-     "place": "Auckland",
-     "flight": "EK449",
-     "sched": "05:15",
-     "status": "Estimated",
-     "expected": "04:48"
-    },
-    {
-     "place": "Saint Petersburg",
-     "flight": "FZ992",
-     "sched": "05:15",
-     "status": "Estimated",
-     "expected": "07:42"
-    },
-    {
-     "place": "Shenzhen",
-     "flight": "EK329",
-     "sched": "05:20",
-     "status": "Estimated",
-     "expected": "04:50"
-    },
-    {
-     "place": "Sydney",
-     "flight": "EK413",
-     "sched": "05:20",
-     "status": "Estimated",
-     "expected": "05:33"
-    },
-    {
-     "place": "Adelaide",
-     "flight": "EK441",
-     "sched": "05:20",
-     "status": "Estimated",
-     "expected": "05:16"
-    },
-    {
-     "place": "Moscow",
-     "flight": "FZ988",
-     "sched": "05:20",
-     "status": "Estimated",
-     "expected": "05:01"
-    },
-    {
-     "place": "Perth",
-     "flight": "EK421",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": "05:19"
-    },
-    {
-     "place": "Durban",
-     "flight": "EK776",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": "05:24"
-    },
-    {
-     "place": "Rome",
-     "flight": "EK96",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": "05:12"
-    },
-    {
-     "place": "Hyderabad",
-     "flight": "FZ436",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kolkata",
-     "flight": "FZ462",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": "06:02"
-    },
-    {
-     "place": "Beijing",
-     "flight": "EK307",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "05:23"
-    },
-    {
-     "place": "Osaka",
-     "flight": "EK317",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "05:40"
-    },
-    {
-     "place": "Tokyo",
-     "flight": "EK319",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "04:44"
-    },
-    {
-     "place": "Jakarta",
-     "flight": "EK359",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "05:12"
-    },
-    {
-     "place": "Brisbane",
-     "flight": "EK435",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "05:03"
-    },
-    {
-     "place": "Warsaw",
-     "flight": "FZ1840",
-     "sched": "05:35",
-     "status": "Estimated",
-     "expected": "05:13"
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "EK381",
-     "sched": "05:40",
-     "status": "Estimated",
-     "expected": "05:42"
-    },
-    {
-     "place": "Melbourne",
-     "flight": "EK407",
-     "sched": "05:40",
-     "status": "Estimated",
-     "expected": "05:15"
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "EK399",
-     "sched": "05:45",
-     "status": "Estimated",
-     "expected": "05:49"
-    },
-    {
-     "place": "Islamabad",
-     "flight": "EK615",
-     "sched": "05:45",
-     "status": "Estimated",
-     "expected": "05:50"
-    },
-    {
-     "place": "Colombo",
-     "flight": "EK649",
-     "sched": "05:45",
-     "status": "Estimated",
-     "expected": "05:33"
-    },
-    {
-     "place": "Nairobi",
-     "flight": "KQ304",
-     "sched": "05:45",
-     "status": "Estimated",
-     "expected": "07:31"
-    },
-    {
-     "place": "Yerevan",
-     "flight": "FZ8716",
-     "sched": "05:50",
-     "status": "Estimated",
-     "expected": "05:25"
-    },
-    {
-     "place": "Ankara",
-     "flight": "VF549",
-     "sched": "05:50",
-     "status": "Estimated",
-     "expected": "05:51"
-    },
-    {
-     "place": "London",
-     "flight": "EK32",
-     "sched": "05:55",
-     "status": "Estimated",
-     "expected": "05:57"
-    },
-    {
-     "place": "Bangkok",
-     "flight": "EK377",
-     "sched": "05:55",
-     "status": "Estimated",
-     "expected": "05:56"
-    },
-    {
-     "place": "Cape Town",
-     "flight": "EK771",
-     "sched": "05:55",
-     "status": "Estimated",
-     "expected": "05:46"
-    },
-    {
      "place": "Brussels",
      "flight": "EK182",
      "sched": "06:00",
-     "status": "Estimated",
-     "expected": "05:35"
+     "status": "Landed",
+     "expected": "05:18"
     },
     {
      "place": "Singapore",
      "flight": "EK349",
      "sched": "06:00",
      "status": "Estimated",
-     "expected": "06:07"
+     "expected": "06:10"
     },
     {
      "place": "Bahrain",
      "flight": "EK836",
      "sched": "06:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "05:59"
     },
     {
      "place": "Geneva",
      "flight": "EK84",
      "sched": "06:05",
-     "status": "Estimated",
-     "expected": "05:39"
+     "status": "Landed",
+     "expected": "05:31"
     },
     {
      "place": "Bucharest",
      "flight": "FZ1796",
      "sched": "06:05",
-     "status": "Estimated",
-     "expected": "05:45"
+     "status": "Landed",
+     "expected": "05:37"
     },
     {
      "place": "Barcelona",
      "flight": "EK188",
      "sched": "06:10",
-     "status": "Estimated",
-     "expected": "06:17"
+     "status": "Landed",
+     "expected": "05:43"
     },
     {
      "place": "Mumbai",
      "flight": "EK501",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "06:08"
+     "expected": "06:09"
     },
     {
      "place": "Cairo",
      "flight": "EK926",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "06:25"
+     "expected": "06:02"
     },
     {
      "place": "Giza",
      "flight": "FZ192",
      "sched": "06:10",
-     "status": "Estimated",
-     "expected": "05:46"
+     "status": "Landed",
+     "expected": "05:35"
     },
     {
      "place": "Lahore",
      "flight": "PK203",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "06:06"
+     "expected": "06:13"
     },
     {
      "place": "Ahmedabad",
      "flight": "EK539",
      "sched": "06:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:47"
     },
     {
      "place": "Kazan",
@@ -535,14 +94,14 @@
      "flight": "EK58",
      "sched": "06:20",
      "status": "Estimated",
-     "expected": "06:05"
+     "expected": "05:50"
     },
     {
      "place": "Moscow",
      "flight": "FZ976",
      "sched": "06:20",
-     "status": "Estimated",
-     "expected": "05:51"
+     "status": "Landed",
+     "expected": "04:45"
     },
     {
      "place": "Samara",
@@ -556,21 +115,21 @@
      "flight": "EK126",
      "sched": "06:25",
      "status": "Estimated",
-     "expected": "06:06"
+     "expected": "05:47"
     },
     {
      "place": "Lusaka",
      "flight": "EK714",
      "sched": "06:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:41"
     },
     {
      "place": "Ufa",
      "flight": "FZ986",
      "sched": "06:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:11"
     },
     {
      "place": "Hamburg",
@@ -584,56 +143,56 @@
      "flight": "EK513",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:02"
     },
     {
      "place": "Munich",
      "flight": "EK52",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": "06:48"
+     "expected": "06:07"
     },
     {
      "place": "Milan",
      "flight": "EK92",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": "06:42"
+     "expected": "05:58"
     },
     {
      "place": "Belgrade",
      "flight": "FZ1750",
      "sched": "06:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:44"
     },
     {
      "place": "Bangkok",
      "flight": "EK371",
      "sched": "06:40",
      "status": "Estimated",
-     "expected": "06:06"
+     "expected": "06:15"
     },
     {
      "place": "Frankfurt",
      "flight": "EK48",
      "sched": "06:40",
      "status": "Estimated",
-     "expected": "06:21"
+     "expected": "06:13"
     },
     {
      "place": "Hyderabad",
      "flight": "EK525",
      "sched": "06:40",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:01"
     },
     {
      "place": "Chennai",
      "flight": "EK543",
      "sched": "06:40",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:03"
     },
     {
      "place": "Tokyo",
@@ -647,98 +206,98 @@
      "flight": "EK788",
      "sched": "06:55",
      "status": "Estimated",
-     "expected": "07:07"
+     "expected": "06:21"
     },
     {
      "place": "Istanbul",
      "flight": "TK762",
      "sched": "06:55",
      "status": "Estimated",
-     "expected": "07:02"
+     "expected": "06:49"
     },
     {
      "place": "Budapest",
      "flight": "FZ1406",
      "sched": "07:00",
      "status": "Estimated",
-     "expected": "06:52"
+     "expected": "06:34"
     },
     {
      "place": "Kochi",
      "flight": "EK533",
      "sched": "07:05",
      "status": "Estimated",
-     "expected": "07:10"
+     "expected": "07:13"
     },
     {
      "place": "Zurich",
      "flight": "EK86",
      "sched": "07:05",
      "status": "Estimated",
-     "expected": "07:43"
+     "expected": "07:11"
     },
     {
      "place": "Bengaluru",
      "flight": "EK569",
      "sched": "07:10",
      "status": "Estimated",
-     "expected": ""
+     "expected": "08:23"
     },
     {
      "place": "London",
      "flight": "EK68",
      "sched": "07:10",
      "status": "Estimated",
-     "expected": "07:05"
+     "expected": "06:53"
     },
     {
      "place": "Thiruvananthapuram",
      "flight": "EK523",
      "sched": "07:15",
      "status": "Estimated",
-     "expected": "06:57"
+     "expected": "07:21"
     },
     {
      "place": "Mumbai",
      "flight": "FZ446",
      "sched": "07:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:11"
     },
     {
      "place": "London",
      "flight": "EK10",
      "sched": "07:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:06"
     },
     {
      "place": "Paris",
      "flight": "EK76",
      "sched": "07:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:44"
     },
     {
      "place": "Cape Town",
      "flight": "EK779",
      "sched": "07:25",
      "status": "Estimated",
-     "expected": "07:27"
+     "expected": "07:35"
     },
     {
      "place": "Istanbul",
      "flight": "FZ756",
      "sched": "07:25",
      "status": "Estimated",
-     "expected": "07:26"
+     "expected": "07:21"
     },
     {
      "place": "Amsterdam",
      "flight": "EK150",
      "sched": "07:30",
      "status": "Estimated",
-     "expected": "07:54"
+     "expected": "07:23"
     },
     {
      "place": "Prague",
@@ -752,14 +311,14 @@
      "flight": "LH638",
      "sched": "07:30",
      "status": "Estimated",
-     "expected": "07:07"
+     "expected": "06:57"
     },
     {
      "place": "Tashkent",
      "flight": "FZ1942",
      "sched": "07:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "08:12"
     },
     {
      "place": "Madrid",
@@ -780,35 +339,35 @@
      "flight": "FZ968",
      "sched": "07:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:18"
     },
     {
      "place": "Adler/Sochi",
      "flight": "FZ972",
      "sched": "07:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "07:56"
     },
     {
      "place": "Birmingham",
      "flight": "EK38",
      "sched": "07:50",
      "status": "Estimated",
-     "expected": "07:38"
+     "expected": "07:33"
     },
     {
      "place": "Dakar",
      "flight": "EK795",
      "sched": "07:50",
      "status": "Estimated",
-     "expected": "07:37"
+     "expected": "07:29"
     },
     {
      "place": "Manchester",
      "flight": "EK20",
      "sched": "07:55",
      "status": "Estimated",
-     "expected": "08:04"
+     "expected": "07:55"
     },
     {
      "place": "Yekaterinburg",
@@ -829,7 +388,7 @@
      "flight": "FZ1716",
      "sched": "08:00",
      "status": "Estimated",
-     "expected": "07:29"
+     "expected": "07:28"
     },
     {
      "place": "Edinburgh",
@@ -905,7 +464,7 @@
      "place": "Madinah",
      "flight": "EK808",
      "sched": "08:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -954,7 +513,7 @@
      "place": "Karachi",
      "flight": "EK605",
      "sched": "08:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -962,7 +521,7 @@
      "flight": "FZ754",
      "sched": "08:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "08:18"
     },
     {
      "place": "Dushanbe",
@@ -1010,7 +569,7 @@
      "place": "Surat",
      "flight": "IX335",
      "sched": "08:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1039,7 +598,7 @@
      "flight": "6E1485",
      "sched": "09:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "09:11"
     },
     {
      "place": "Almaty",
@@ -1052,7 +611,7 @@
      "place": "Cairo",
      "flight": "MS901",
      "sched": "09:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1080,7 +639,7 @@
      "place": "Delhi",
      "flight": "AI929",
      "sched": "10:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1108,28 +667,28 @@
      "place": "Hyderabad",
      "flight": "6E1465",
      "sched": "10:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Addis Ababa",
      "flight": "FZ642",
      "sched": "10:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Delhi",
      "flight": "6E1461",
      "sched": "10:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kozhikode",
      "flight": "FZ430",
      "sched": "10:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1164,14 +723,14 @@
      "place": "Kochi",
      "flight": "6E1475",
      "sched": "10:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Tashkent",
      "flight": "C6351",
      "sched": "10:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1186,27 +745,27 @@
      "flight": "EK70",
      "sched": "11:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:35"
     },
     {
      "place": "Tashkent",
      "flight": "HY333",
      "sched": "11:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Almaty",
      "flight": "KC899",
      "sched": "11:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Kochi",
      "flight": "IX505",
      "sched": "11:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1298,27 +857,27 @@
      "flight": "S75785",
      "sched": "11:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "11:13"
     },
     {
      "place": "Astana",
      "flight": "KC205",
      "sched": "11:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Dhaka",
      "flight": "BS343",
      "sched": "11:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Aktau",
      "flight": "FS7617",
      "sched": "11:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1385,6 +944,13 @@
      "expected": ""
     },
     {
+     "place": "Muscat",
+     "flight": "EK863",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Zanzibar",
      "flight": "FZ1686",
      "sched": "12:20",
@@ -1430,7 +996,7 @@
      "place": "Chittagong",
      "flight": "FZ564",
      "sched": "12:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1458,7 +1024,7 @@
      "place": "Astana",
      "flight": "KC207",
      "sched": "12:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1479,7 +1045,7 @@
      "place": "Phuket",
      "flight": "EK391",
      "sched": "12:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1492,6 +1058,13 @@
     {
      "place": "Addis Ababa",
      "flight": "ET660",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "FZ4",
      "sched": "12:55",
      "status": "Scheduled",
      "expected": ""
@@ -1535,14 +1108,14 @@
      "place": "Bangkok",
      "flight": "FZ1346",
      "sched": "13:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Bangkok",
      "flight": "EK375",
      "sched": "13:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1571,13 +1144,13 @@
      "flight": "EK337",
      "sched": "13:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "12:46"
     },
     {
      "place": "Kuala Lumpur",
      "flight": "EK345",
      "sched": "13:20",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1630,6 +1203,13 @@
      "expected": ""
     },
     {
+     "place": "Basrah",
+     "flight": "FZ1230",
+     "sched": "13:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Lahore",
      "flight": "PF786",
      "sched": "13:55",
@@ -1637,10 +1217,17 @@
      "expected": ""
     },
     {
+     "place": "Tehran",
+     "flight": "B99720",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Singapore",
      "flight": "EK315",
      "sched": "14:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1655,6 +1242,13 @@
      "flight": "SU520",
      "sched": "14:00",
      "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Erbil",
+     "flight": "FZ210",
+     "sched": "14:05",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -1693,6 +1287,13 @@
      "expected": ""
     },
     {
+     "place": "Amman",
+     "flight": "FZ148",
+     "sched": "14:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Lucknow",
      "flight": "FZ444",
      "sched": "14:40",
@@ -1714,6 +1315,13 @@
      "expected": ""
     },
     {
+     "place": "Damascus",
+     "flight": "FZ1116",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Bucharest",
      "flight": "FZ1710",
      "sched": "14:55",
@@ -1728,6 +1336,20 @@
      "expected": ""
     },
     {
+     "place": "Beirut",
+     "flight": "FZ158",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "MS912",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Bangkok",
      "flight": "FZ1584",
      "sched": "15:10",
@@ -1735,10 +1357,31 @@
      "expected": ""
     },
     {
+     "place": "Jaipur",
+     "flight": "IX209",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Addis Ababa",
+     "flight": "ET602",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Islamabad",
+     "flight": "PA216",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Moscow",
      "flight": "SU534",
      "sched": "15:50",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1763,6 +1406,13 @@
      "expected": ""
     },
     {
+     "place": "Mangalore",
+     "flight": "IX835",
+     "sched": "16:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Moscow",
      "flight": "FZ970",
      "sched": "16:20",
@@ -1777,10 +1427,24 @@
      "expected": ""
     },
     {
+     "place": "Kozhikode",
+     "flight": "IX391",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Moscow",
      "flight": "SU526",
      "sched": "17:00",
-     "status": "Scheduled",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tripoli",
+     "flight": "YI570",
+     "sched": "17:35",
+     "status": "Cancelled",
      "expected": ""
     },
     {
@@ -1815,14 +1479,14 @@
      "place": "Orlando",
      "flight": "EK220",
      "sched": "19:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:35"
     },
     {
      "place": "Chicago",
      "flight": "EK236",
      "sched": "19:10",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1884,235 +1548,39 @@
    ],
    "dep": [
     {
-     "place": "Ho Chi Minh City",
-     "flight": "EK364",
-     "sched": "04:00",
-     "status": "Estimated",
-     "expected": "04:00"
-    },
-    {
-     "place": "Ahmedabad",
-     "flight": "EK540",
-     "sched": "04:00",
-     "status": "Estimated",
-     "expected": "04:00"
-    },
-    {
-     "place": "Kabul",
-     "flight": "RQ902",
-     "sched": "04:00",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Dar es Salaam",
-     "flight": "TC405",
-     "sched": "04:00",
-     "status": "Estimated",
-     "expected": "06:01"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV599",
-     "sched": "04:05",
-     "status": "Estimated",
-     "expected": "04:05"
-    },
-    {
-     "place": "Johannesburg",
-     "flight": "EK761",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "04:20"
-    },
-    {
-     "place": "Cairo",
-     "flight": "EK929",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "04:10"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "FZ831",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "04:10"
-    },
-    {
-     "place": "Kathmandu",
-     "flight": "H9766",
-     "sched": "04:10",
-     "status": "Estimated",
-     "expected": "04:20"
-    },
-    {
-     "place": "Delhi",
-     "flight": "EK510",
-     "sched": "04:15",
-     "status": "Estimated",
-     "expected": "04:15"
-    },
-    {
-     "place": "Male",
-     "flight": "EK658",
-     "sched": "04:15",
-     "status": "Estimated",
-     "expected": "04:15"
-    },
-    {
-     "place": "Milan",
-     "flight": "EK101",
-     "sched": "04:20",
-     "status": "Estimated",
-     "expected": "04:20"
-    },
-    {
-     "place": "Jakarta",
-     "flight": "EK356",
-     "sched": "04:20",
-     "status": "Estimated",
-     "expected": "04:20"
-    },
-    {
-     "place": "Addis Ababa",
-     "flight": "ET601",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "04:25"
-    },
-    {
-     "place": "Kabul",
-     "flight": "FZ301",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "04:35"
-    },
-    {
-     "place": "Istanbul",
-     "flight": "VF144",
-     "sched": "04:25",
-     "status": "Estimated",
-     "expected": "04:25"
-    },
-    {
-     "place": "Dhaka",
-     "flight": "EK582",
-     "sched": "04:30",
-     "status": "Estimated",
-     "expected": "04:30"
-    },
-    {
-     "place": "Tashkent",
-     "flight": "FZ1401",
-     "sched": "04:40",
-     "status": "Estimated",
-     "expected": "04:40"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "EK801",
-     "sched": "04:45",
-     "status": "Estimated",
-     "expected": "04:55"
-    },
-    {
-     "place": "Delhi",
-     "flight": "FZ441",
-     "sched": "04:55",
-     "status": "Estimated",
-     "expected": "05:05"
-    },
-    {
-     "place": "Kabul",
-     "flight": "FG402",
-     "sched": "05:00",
-     "status": "Departed",
-     "expected": "03:34"
-    },
-    {
-     "place": "Cairo",
-     "flight": "MS911",
-     "sched": "05:00",
-     "status": "Estimated",
-     "expected": "05:10"
-    },
-    {
-     "place": "Islamabad",
-     "flight": "PA211",
-     "sched": "05:00",
-     "status": "Estimated",
-     "expected": "05:10"
-    },
-    {
-     "place": "Kozhikode",
-     "flight": "6E1474",
-     "sched": "05:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Doha",
-     "flight": "QR1003",
-     "sched": "05:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tiruchirappalli",
-     "flight": "IX620",
-     "sched": "05:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Addis Ababa",
-     "flight": "ET613",
-     "sched": "05:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kuwait",
-     "flight": "FZ53",
-     "sched": "05:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Karachi",
      "flight": "FZ333",
      "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:00"
     },
     {
      "place": "Lucknow",
      "flight": "FZ443",
      "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:00"
     },
     {
      "place": "Jeddah",
      "flight": "SV591",
      "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:10"
     },
     {
      "place": "Kannur",
      "flight": "IX694",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:15"
     },
     {
      "place": "Multan",
      "flight": "PA811",
      "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "15:45"
     },
     {
      "place": "Riyadh",
@@ -2122,11 +1590,18 @@
      "expected": ""
     },
     {
+     "place": "Entebbe",
+     "flight": "UR445",
+     "sched": "06:30",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
      "place": "Amman",
      "flight": "RJ613",
      "sched": "06:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:45"
     },
     {
      "place": "Amman",
@@ -3256,6 +2731,160 @@
      "expected": ""
     },
     {
+     "place": "Antalya",
+     "flight": "FZ759",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "SU525",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "SV567",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "EK131",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kathmandu",
+     "flight": "H9758",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ahmedabad",
+     "flight": "6E1478",
+     "sched": "11:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "6E1462",
+     "sched": "11:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baghdad",
+     "flight": "FZ201",
+     "sched": "11:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "EK209",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Taif",
+     "flight": "FZ873",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "XY202",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tel Aviv-Yafo",
+     "flight": "FZ1081",
+     "sched": "11:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chandigarh",
+     "flight": "6E1482",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "AI930",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "FZ7",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "RX242",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR1007",
+     "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "EK921",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baku",
+     "flight": "FZ8915",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almaty",
+     "flight": "KC900",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dammam",
+     "flight": "XY812",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kochi",
+     "flight": "IX506",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Saint Petersburg",
      "flight": "FZ991",
      "sched": "14:55",
@@ -3285,6 +2914,13 @@
      "place": "Saint Petersburg",
      "flight": "EK176",
      "sched": "04:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "EK449",
+     "sched": "05:15",
      "status": "Scheduled",
      "expected": ""
     },
@@ -3368,6 +3004,13 @@
      "expected": ""
     },
     {
+     "place": "Munich",
+     "flight": "LH639",
+     "sched": "09:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Saint Petersburg",
      "flight": "FZ991",
      "sched": "14:55",
@@ -3397,6 +3040,13 @@
      "place": "Saint Petersburg",
      "flight": "FZ992",
      "sched": "05:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "LH638",
+     "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
     }
