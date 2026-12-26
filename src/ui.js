@@ -788,7 +788,7 @@ function keepInView(ac, force){
 // fromStrip: picked from the strips (not tapped on the map), so on a phone the map goes to it if it is out of sight
 function tapSelect(ac, fromStrip){
   select(ac);
-  if (phoneMQ.matches && document.querySelector('.app').dataset.mtab !== 'flight') setMTab('flight');
+  if (phoneMQ.matches && document.querySelector('.app').dataset.mtab !== 'flight' && !(!pop.hidden && pop.classList.contains('sheet'))) setMTab('flight');   // not over a pop-out's map
   requestAnimationFrame(() => { if (S.sel !== ac) return; if (fromStrip) focusOn(ac); else keepInView(ac); });
 }
 // a strip picked: the map goes to its flight, closing in on the airfield for one on the ground (from the radar picture)
@@ -1259,7 +1259,8 @@ function drawTrackLine(T, dashed){
 function drawAirRoute(ac){ const r = airRoute(ac); if (r) drawPreview(r); }
 const pop = document.createElement('div'); pop.className = 'pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
 let popAc = null;
-function closePop(){ pop.hidden = true; popAc = null; S.preview = null; }
+let popTab = null;   // the phone panel put away while the pop-out is up
+function closePop(){ pop.hidden = true; popAc = null; S.preview = null; if (popTab) { setMTab(popTab); popTab = null; } }
 function placePop(anchor){
   const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
   if (vw < 700) { pop.classList.add('sheet'); pop.style.left = pop.style.top = ''; return; }
@@ -1267,10 +1268,45 @@ function placePop(anchor){
   let x = r.left - w - 12; if (x < 8) x = Math.min(vw - w - 8, r.left);
   pop.style.left = x + 'px'; pop.style.top = clamp(r.top - 40, 64, vh - h - 12) + 'px';
 }
+// on a phone there is no pointer to hover with, and the pop-out covers much of the map: a tap on a choice only shows its
+// route, in the part of the map left above the sheet, and the Send button gives the instruction
+function phonePop(){
+  // the strips or flight card underneath would hide more of the map: put them away until it closes
+  if (sheetOpen()) { popTab = document.querySelector('.app').dataset.mtab; setMTab('map'); }
+  const foot = document.createElement('div'); foot.className = 'pop-go';
+  const phr = pop.querySelector('.phr'); if (phr) foot.appendChild(phr);
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'pop-send'; foot.appendChild(go); pop.appendChild(foot);
+  let armed = null;
+  const arm = bt => {
+    armed = bt; pop.querySelectorAll('.opt').forEach(o => { o.classList.toggle('sel', o === bt); o.setAttribute('aria-pressed', o === bt); });
+    if (bt.onfocus) bt.onfocus();
+    const hp = bt.querySelector('.hp');
+    go.textContent = hp ? `Send: ${hp.textContent}` : `Send: ${bt.querySelector('b').textContent}`;
+    requestAnimationFrame(fitPreview);
+  };
+  pop.querySelectorAll('.opt').forEach(bt => { bt._send = bt.onclick; bt.onclick = () => arm(bt); });
+  go.onclick = () => { if (armed && armed._send) armed._send(); };
+  const first = pop.querySelector('.opt.rec') || pop.querySelector('.opt'); if (first) arm(first); else go.remove();
+}
+// zoom and move the map so the whole of the previewed route is in sight above the sheet
+function fitPreview(){
+  const pv = S.preview; if (pop.hidden || !pop.classList.contains('sheet') || !pv || !pv.pts.length) return;
+  const box = cv.getBoundingClientRect(); if (!box.height) return;
+  const top = mapViewport()[0] + 8, bottom = pop.getBoundingClientRect().top - box.top - 14, left = 24, right = W - 70;
+  if (bottom - top < 60) return;
+  const xs = pv.pts.map(q => q[0]), ys = pv.pts.map(q => MY(q[1]));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  // a short push is not blown up past a 350 m wide picture
+  V.scale = Math.min((right - left)/Math.max(x1 - x0, 1e-6), (bottom - top)/Math.max(y1 - y0, 1e-6), W/(350*M2NM));
+  V.cx = (x0 + x1)/2 - ((left + right)/2 - W/2)/V.scale;
+  V.cy = IMY((y0 + y1)/2 + ((top + bottom)/2 - H/2)/V.scale);
+  viewOff(); draw();
+}
 function showPop(ac, anchor, html, bind){
   popAc = ac; pop.innerHTML = html + `<button class="pop-x" aria-label="Close">×</button>`; pop.hidden = false;
   pop.querySelector('.pop-x').onclick = closePop;
   bind(); placePop(anchor);
+  if (pop.classList.contains('sheet')) phonePop();
   const first = pop.querySelector('.opt'); if (first) first.focus({ preventScroll: true });
 }
 const COMPASS = d => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".3"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="currentColor" stroke-opacity=".4"/><g transform="rotate(${d} 20 20)"><path d="M20 9l6 14h-12z" fill="currentColor"/><rect x="18.5" y="22" width="3" height="9" rx="1" fill="currentColor" opacity=".5"/></g></svg>`;
@@ -1390,7 +1426,8 @@ function openTowPop(ac, anchor){
   if (V.name !== 'gnd' && V.scale < 70) setView('gnd');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
-document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !(e.target.closest && e.target.closest('#sel'))) closePop(); });
+document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !(e.target.closest && e.target.closest('#sel'))
+    && !(pop.classList.contains('sheet') && (e.target === cv || e.target.closest && e.target.closest('.maprail')))) closePop(); });   // on a phone you may pan and zoom to look
 
 let stripSig = '';
 // one flight progress strip; doc is the document it goes in (the console, or the pop-out strip board)
