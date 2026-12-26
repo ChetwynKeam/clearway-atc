@@ -44,6 +44,30 @@ STANDS.forEach(s => { s.lp = GN[s.node].p; const L = dist(...s.lp, ...s.p)/M2NM,
   if (L > 12) { const u = [(s.lp[0] - s.p[0])/(L*M2NM), (s.lp[1] - s.p[1])/(L*M2NM)]; s.p = [s.p[0] + u[0]*k*M2NM, s.p[1] + u[1]*k*M2NM]; s.m = mOf(s.p); s.off = offOf(s.p); }
   s.hdg = L > 3 ? brg(...s.lp, ...s.p) : (s.h0 ?? 0); });
 """)
+# runway paint. The taxi guide lines break at the runway's own white markings; a line-up or turn-off is the curve alone
+# (no square stub beside it, and no run on along the centreline), except where the taxiway carries on across the runway
+sub("for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;",
+    """// the holding points that only join a runway: the square line in to the centreline is not painted where curves are
+const LEADS = {};
+{ const straight = f => f.length < 3, off = h => Math.sign(h.off);
+  const across = h => Object.values(HOLDS).some(o => o.on === h.on && off(o) !== off(h) && Math.abs(o.m - h.m) < 90);
+  for (const k in FIL) { const h = HOLDS[k], all = Object.keys(HOLDS).filter(j => HOLDS[j].node === h.node).flatMap(j => (G.leads || {})[j] || [FIL[j].W]);
+    let own = (G.leads || {})[k] || [FIL[k].W];
+    if (!across(h) && all.some(f => !straight(f))) { own = own.filter(f => !straight(f));
+      // the aircraft's own way in from the centreline to the runway edge, under the curves: not painted either
+      const R = RWY_LIST.find(x => x.id === h.on), edge = Math.abs(FIL[k].W[FIL[k].W.length - 1][1]);
+      for (const e of GE) if (h.rwy === e.a || h.rwy === e.b) { const mid = [0, 1].map(i => (GN[e.a].p[i] + GN[e.b].p[i])/2); if (Math.abs(R.offOf(mid)) < edge) e.bare = true; } }
+    LEADS[k] = own; } }
+for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;""")
+sub("for (const f of (G.leads || {})[k] || [FIL[k].W]) {", "for (const f of LEADS[k]) {")
+sub("    { const seen = new Set(), leads = [];", """    cx.save();
+    clipOut(RWY_LIST.flatMap(R => [[R.thr[R.lo], 1], [R.thr[R.hi], -1]].flatMap(([m0, dir]) => {
+      const half = Math.abs(R.thr[R.hi] - R.thr[R.lo])/2, w = R.width/2 - 3;
+      return [[5, 37, w], [59, 81, 9], [150, 172, 18], [300, 322, 15], [400, 450, 17], [450, 472, 11], [600, 622, 11], [750, 772, 11]].filter(([a]) => a < 100 || a + 22 < half)
+        .map(([a, b, o]) => [R.rm(m0 + dir*a, -o), R.rm(m0 + dir*b, -o), R.rm(m0 + dir*b, o), R.rm(m0 + dir*a, o)].map(P2)); })));
+    { const seen = new Set(), leads = [];""")
+sub("    paintEdgeLines(lw(0.35));\n", "    paintEdgeLines(lw(0.35));\n    cx.restore();\n")
+sub("drawAirport: drawYmml,", "leadCurves: true, drawAirport: drawYmml,")
 # a runway crossing (through an x node on the centreline) is the holding points' own links, drawn as those and the runway
 sub("for (const [a, b, tw, mid] of G.edges) chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw);",
     """for (const [a, b, tw, mid] of G.edges) { const n0 = GE.length; chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw);
