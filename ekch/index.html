@@ -7908,10 +7908,10 @@ function stepTows(){
     // from a hangar: the stand areas that hangar serves, in order; from a remote stand: the civil apron
     // a stand change from the Flights board (only): that stand and no other, once it is free
     const H = ac.stand.area === 'hangar' && ac.stand.hg, areas = H ? (typeof H.to === 'function' ? H.to(ac) : H.to || []) : ['civil'];
-    let to = ac.tow.pref && STANDS.find(s => s.id === ac.tow.pref && !s.occ && (ac.tow.only || areas.includes(s.area)));
+    let to = ac.tow.pref && STANDS.find(s => s.id === ac.tow.pref && !s.occ && !s.noUse && (ac.tow.only || areas.includes(s.area)));
     if (!to && !ac.tow.only && H && H.pick) to = H.pick(ac);   // New York: a gate at the airline's terminal
     if (!to && !ac.tow.only && !H && APT.remoteAreas && APT.standFor) to = APT.standFor(ac);   // Gatwick: from a remote stand to its terminal
-    if (!ac.tow.only) for (const a of areas) if (!to) to = STANDS.find(s => !s.occ && s.area === a);
+    if (!ac.tow.only) for (const a of areas) if (!to) to = STANDS.find(s => !s.occ && !s.noUse && s.area === a);
     if (!to) { ac.tow.at = S.t + 120; continue; }
     towCall(ac, to);
   }
@@ -7930,7 +7930,7 @@ const TOW_RATE = APT.towRate ?? Math.min(6, Math.max(1, STANDS.length/20));   //
 const towLen = (a, b) => { if (a === b) return 0; const r = route(a, b); return r ? pathLen(r.nodes) : Infinity; };   // NM
 // the nearest of these free places (by straight line, then by the taxi route), or one of the nearest few at random
 function nearestFree(ac, list, spread){
-  const from = ac.stand, c = list.filter(s => !s.occ && s !== from).sort((a, b) => dist(...a.p, ...from.p) - dist(...b.p, ...from.p)).slice(0, spread ? 6 : 4)
+  const from = ac.stand, c = list.filter(s => !s.occ && !s.noUse && s !== from).sort((a, b) => dist(...a.p, ...from.p) - dist(...b.p, ...from.p)).slice(0, spread ? 6 : 4)
     .map(s => [s, towLen(from.node, s.node)]).filter(([, L]) => L < 3.5).sort((a, b) => a[1] - b[1]);
   if (!c.length) return null;
   return (spread ? c[Math.floor(Math.random()*c.length)] : c[0])[0];
@@ -8011,7 +8011,7 @@ for (const t of STANDS) {
   for (const id of t.vacant || []) { const o = STANDS.find(s => s.id === id); if (o && o !== t) { const e = t.nb.find(x => x[0] === o); if (e) e[1] = 0; else t.nb.push([o, 0]); } }
   let own = t.occ || null;
   Object.defineProperty(t, 'occ', { enumerable: true, configurable: true, set(v){ own = v; },
-    get(){ if (own) return own; for (const [o, d] of t.nb) { const a = o.ownOcc; if (a && d < (spanOf(a) + 36)/2) return a; } return null; } });
+    get(){ if (own) return own; for (const [o, d] of t.nb) { const a = o.ownOcc; if (a && d < (spanOf(a) + 36)/2 + 1) return a; } return null; } });
   Object.defineProperty(t, 'ownOcc', { get: () => own });
 }
 // stand sizes. Where the airport doesn't publish them (Heathrow does), each stand takes the widest aircraft that fits the
@@ -8032,6 +8032,53 @@ for (const t of STANDS) {
     const fit = TIERS.find(T => T[0] <= Math.max(36, lat*1.12) && clear(T));
     s.maxSpan = fit ? fit[0] : 36;
   } }
+// ── no parked aircraft on a taxiway or in a terminal. Where the widest aircraft a stand takes would sit on a taxiway centreline (the mapped
+// stop point too near the lane, or the lane behind), the stop point moves along the lead-in, the least that clears it
+// (60 m at most, never further into a building or onto a neighbour); only if no such move does it does the stand take less.
+{ const M = M2NM, isR = id => id[0] === 'R';
+  const lanes = GE.filter(e => !e.bare && !isR(e.a) && !isR(e.b) && e.tw !== 'APRON' && dist(...GN[e.a].p, ...GN[e.b].p) > 1e-7 && !(APT.dualLane && APT.dualLane(e)));
+  const LEN = sp => sp >= 73 ? 73 : sp >= 65 ? 74 : sp >= 61 ? 64 : sp >= 52 ? 55 : sp >= 48 ? 48 : sp >= 34 ? 40 : 32;
+  let blds = []; try { blds = (eval(APT.icao + '_GROUND').buildings || []).map(b => { const P = b.pts.map(([e, n]) => EN(e, n)), x = P.map(q => q[0]), y = P.map(q => q[1]); P.box = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; return P; }); } catch (_) {}
+  const inside = (q, P) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > q[1]) !== (P[j][1] > q[1]) && q[0] < (P[j][0] - P[i][0])*(q[1] - P[i][1])/(P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; };
+  // the distance (m) between two stretches: none if they cross, else the nearest end to the other stretch
+  const side = (a, b, c) => (b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0]);
+  const gap = (a, b, c, d) => side(a, b, c)*side(a, b, d) < 0 && side(c, d, a)*side(c, d, b) < 0 ? 0 : Math.min(segDistM(a, c, d), segDistM(b, c, d), segDistM(c, a, b), segDistM(d, a, b));
+  // the outline as a cross: [nose, tail, left tip, right tip]
+  const cross = (p, h, sp, len) => [add(p, h, len/2*M), add(p, h + 180, len/2*M), add(p, h - 90, sp/2*M), add(p, h + 90, sp/2*M)];
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar') continue;
+    const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 130; }).map(e => [GN[e.a].p, GN[e.b].p]);
+    const cur = Math.min(s.maxSpan || 36, 80), nbSp = Math.min(cur, 36);
+    const onLane = (p, sp, wing, body) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)); return near.some(([a, b]) => gap(l, r, a, b) < wing || gap(n, t, a, b) < body); };
+    // how much of the outline (a little inside its tips) is in a building
+    const R = 130*M, by = blds.filter(P => P.box[0] < s.p[0] + R && P.box[1] > s.p[0] - R && P.box[2] < s.p[1] + R && P.box[3] > s.p[1] - R);
+    const solid = (p, sp) => by.length ? cross(p, s.hdg, sp*0.85, Math.min(LEN(sp), 74)*0.85).filter(q => by.some(P => q[0] >= P.box[0] && q[0] <= P.box[1] && q[1] >= P.box[2] && q[1] <= P.box[3] && inside(q, P))).length : 0;
+    // on the lane (tail within 11 m or wingtips within 11 m of a centreline), or its nose in a terminal
+    const lane = onLane(s.p, cur, 11, 11), wall = blds.length && solid(s.p, nbSp) > 0;
+    if (!lane && !wall) continue;
+    const u = dirv(s.hdg), lp = s.lp || (s.node && GN[s.node].p), room = lp ? ((s.p[0] - lp[0])*u[0] + (s.p[1] - lp[1])*u[1])/M : 99;
+    const others = STANDS.filter(o => o !== s && o.p && o.hdg != null && dist(...o.p, ...s.p) < 100*M && !(o.nb || []).some(([x, d]) => x === s && d === 0) && String(o.id).replace(/(\d)[LRAB]$/, '$1') !== String(s.id).replace(/(\d)[LRAB]$/, '$1'));
+    const touch = p => { const A = cross(p, s.hdg, nbSp, 38);
+      return others.filter(o => { const C = cross(o.p, o.hdg, Math.min(o.maxSpan || 36, 36), 38);
+        return [[A[0], A[1]], [A[2], A[3]]].some(v => [[C[0], C[1]], [C[2], C[3]]].some(w => gap(...v, ...w) < 2)); }).length; };
+    const severe = onLane(s.p, cur, 10, 6), t0 = touch(s.p);
+    // tries, best first: [the size it keeps, the size the outline is judged at, wingtip and tail clearance, wall points allowed]
+    const tries = [[cur, cur, 14, 12, 0]];
+    if (wall) tries.push([cur, nbSp, 14, 12, 0], [cur, nbSp, 10, 6, 0]);
+    if (severe) for (const x of [cur, ...[65, 61, 52, 48, 36, 29].filter(v => v < cur)]) tries.push([x, x, 10, 6, solid(s.p, x)]);
+    let done = false;
+    for (const [keep, sp, wing, body, walls] of tries) {
+      for (let k = 0; k <= 60 && !done; k += 1) for (const d of k ? [-k, k] : [0]) {
+        if (d < 0 && room + d < 6) continue;   // never back past the start of its lead-in
+        const p = [s.p[0] + u[0]*d*M, s.p[1] + u[1]*d*M];
+        if (onLane(p, sp, wing, body) || (!severe && onLane(p, cur, 10, 6)) || (blds.length && solid(p, sp) > walls) || touch(p) > t0) continue;
+        s.p = p; if (keep < cur) s.maxSpan = keep; if (s.m != null) { s.m = mOf(p); s.off = offOf(p); } done = true; break; }
+      if (done) break;
+    }
+    if (!done && severe) s.onLane = true;
+  }
+  // one the lane still runs through, wherever it is put, is not parked on
+  for (const s of STANDS) if (s.onLane) { const sp = Math.min(s.maxSpan || 36, 36), [n, t, l, r] = cross(s.p, s.hdg, sp, LEN(sp));
+    s.noUse = lanes.some(e => { const a = GN[e.a].p, b = GN[e.b].p; return gap(n, t, a, b) < 3 || gap(l, r, a, b) < 3; }); } }
 // the aircraft on or due at a stand next to st that leaves ac no room there (null: none)
 // dual-function taxiways (APT.dualLanes; Manchester's D between D9 and D10, NC, and LINK5 through stand 74: taxiway
 // or stand): while an aircraft is parked on a stand, the taxiway edges its wings or body cover (within 12 m of the
@@ -8054,9 +8101,9 @@ function refreshShut(){
   for (const s of DUAL) for (const e of s.under) e.closed = false;
   for (const s of on) for (const e of s.under) if (covers(s, s.ownOcc, e)) e.closed = true;
 }
-function standBy(st, ac){ for (const [o, d] of st.nb || []) { const a = o.ownOcc; if (a && a !== ac && d < (spanOf(a) + spanOf(ac))/2) return a; } return null; }
+function standBy(st, ac){ for (const [o, d] of st.nb || []) { const a = o.ownOcc; if (a && a !== ac && d < (spanOf(a) + spanOf(ac))/2 + 1) return a; } return null; }
 // a stand takes nothing wider than its size (st.maxSpan: published at Heathrow, from the room around it elsewhere)
-const standRoom = (st, ac) => !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
+const standRoom = (st, ac) => !st.noUse && !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
 // why a stand can't take it, for the controller: a neighbour in the way, or bigger than the stand is published for (st.maxType: Bristol's stand plan)
 const noRoomWhy = (st, ac) => { const b = standBy(st, ac); return b ? `is too wide for ${APT.standWord || 'stand'} ${st.id} with ${b.cs} next to it` : `is too big for ${APT.standWord || 'stand'} ${st.id}${st.maxType ? ` (${st.maxType} at most)` : ''}`; };
 // (a stand an arrival is waiting for, st.waitBy, is kept for it: nothing else is given it)
