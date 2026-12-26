@@ -1,75 +1,76 @@
 {
- "updated": "2026-12-25T22:02:10Z",
+ "updated": "2026-12-26T00:04:40Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-25": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Amsterdam",
-     "flight": "KL1083",
-     "sched": "22:10",
-     "status": "Estimated",
-     "expected": "21:51"
-    },
-    {
-     "place": "Sharm el-Sheikh",
-     "flight": "BY649",
-     "sched": "23:00",
-     "status": "Estimated",
-     "expected": "22:28"
-    }
-   ],
-   "dep": [
-    {
-     "place": "Sharm el-Sheikh",
-     "flight": "BY648",
-     "sched": "10:40",
-     "status": "Departed",
-     "expected": "10:49"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "BY6508",
-     "sched": "10:45",
-     "status": "Departed",
-     "expected": "11:54"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1078",
-     "sched": "10:55",
-     "status": "Departed",
-     "expected": "10:54"
-    },
-    {
-     "place": "Geneva",
-     "flight": "VJT486",
-     "sched": "12:30",
-     "status": "Departed",
-     "expected": "12:22"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1082",
-     "sched": "17:35",
-     "status": "Departed",
-     "expected": "17:25"
-    }
-   ]
-  },
   "2026-12-26": {
    "utcOffsetMin": 0,
    "arr": [
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR5518",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "Sofia",
      "flight": "FR4130",
      "sched": "07:30",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Nowy Dwor Mazowiecki",
+     "flight": "FR1575",
+     "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
-   "dep": []
+   "dep": [
+    {
+     "place": "Amsterdam",
+     "flight": "KL1074",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "U22713",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "U22721",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "U22883",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "BY6628",
+     "sched": "06:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lyon",
+     "flight": "U22777",
+     "sched": "06:05",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
   }
  }
 }

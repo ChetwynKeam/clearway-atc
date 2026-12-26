@@ -1,7 +1,38 @@
 {
- "updated": "2026-12-25T22:02:17Z",
+ "updated": "2026-12-26T00:04:47Z",
  "source": "avionio.com",
  "days": {
+  "2026-12-26": {
+   "utcOffsetMin": 0,
+   "arr": [
+    {
+     "place": "Alicante",
+     "flight": "FR7706",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    }
+   ],
+   "dep": [
+    {
+     "place": "London",
+     "flight": "RK130",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Geneva",
+     "flight": "U23063",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    }
+   ]
+  },
   "2026-12-24": {
    "utcOffsetMin": 0,
    "arr": [
@@ -44,30 +75,6 @@
      "status": "Landed",
      "expected": "19:48",
      "air": "C"
-    },
-    {
-     "place": "Bristol",
-     "flight": "U2106",
-     "sched": "21:50",
-     "status": "Landed",
-     "expected": "21:24",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "U2837",
-     "sched": "22:00",
-     "status": "Landed",
-     "expected": "21:36",
-     "air": "A"
-    },
-    {
-     "place": "Fuerteventura",
-     "flight": "U23016",
-     "sched": "23:20",
-     "status": "Landed",
-     "expected": "22:46",
-     "air": "A"
     }
    ],
    "dep": [
@@ -102,69 +109,6 @@
      "status": "Departed",
      "expected": "19:44",
      "air": "C"
-    },
-    {
-     "place": "Manchester",
-     "flight": "U2708",
-     "sched": "21:00",
-     "status": "Departed",
-     "expected": "21:39",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "U2636",
-     "sched": "21:00",
-     "status": "Departed",
-     "expected": "21:04",
-     "air": "A"
-    },
-    {
-     "place": "Liverpool",
-     "flight": "U2508",
-     "sched": "21:05",
-     "status": "Departed",
-     "expected": "21:01",
-     "air": "A"
-    },
-    {
-     "place": "London",
-     "flight": "EMC6",
-     "sched": "21:10",
-     "status": "Departed",
-     "expected": "20:58",
-     "air": "A"
-    }
-   ]
-  },
-  "2026-12-25": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "London",
-     "flight": "EMC6",
-     "sched": "00:36",
-     "status": "Unknown",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "EMC1",
-     "sched": "10:42",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    }
-   ],
-   "dep": [
-    {
-     "place": "Edinburgh",
-     "flight": "EMC1",
-     "sched": "08:50",
-     "status": "Departed",
-     "expected": "09:26",
-     "air": "A"
     }
    ]
   }

@@ -1,41 +1,7 @@
 {
- "updated": "2026-12-25T22:03:16Z",
+ "updated": "2026-12-26T00:05:42Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-25": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Paris",
-     "flight": "AF1886",
-     "sched": "22:15",
-     "status": "Estimated",
-     "expected": "21:56"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL933",
-     "sched": "23:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "LH964",
-     "sched": "23:15",
-     "status": "Estimated",
-     "expected": "22:55"
-    },
-    {
-     "place": "Tenerife",
-     "flight": "U23232",
-     "sched": "23:25",
-     "status": "Estimated",
-     "expected": "23:07"
-    }
-   ],
-   "dep": []
-  },
   "2026-12-26": {
    "utcOffsetMin": 0,
    "arr": [
@@ -51,13 +17,48 @@
      "flight": "QR31",
      "sched": "06:00",
      "status": "Estimated",
+     "expected": "05:45"
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "FR5688",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY1371",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U2853",
+     "sched": "07:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "EC4693",
+     "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gdansk",
+     "flight": "FR6123",
+     "sched": "07:55",
+     "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "New York",
      "flight": "UA36",
      "sched": "07:55",
-     "status": "Scheduled",
+     "status": "Cancelled",
      "expected": ""
     },
     {
@@ -68,9 +69,23 @@
      "expected": ""
     },
     {
+     "place": "Rome",
+     "flight": "FR5590",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Frankfurt",
      "flight": "LH960",
      "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR29",
+     "sched": "12:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -90,6 +105,90 @@
     }
    ],
    "dep": [
+    {
+     "place": "Amsterdam",
+     "flight": "KL922",
+     "sched": "05:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1887",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "FR2674",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "FR5685",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cork",
+     "flight": "FR3732",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tenerife",
+     "flight": "RK2969",
+     "sched": "05:55",
+     "status": "Estimated",
+     "expected": "05:55"
+    },
+    {
+     "place": "Sofia",
+     "flight": "FR5160",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bucharest",
+     "flight": "FR5614",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "FR7322",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "FR813",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "U23205",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "U23291",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "Frankfurt",
      "flight": "LH965",
