@@ -207,7 +207,7 @@ const luOthers = ac => S.acs.filter(o => o !== ac && o.kind === 'DEP' && o.groun
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five'];
 // how many may be lined up on one runway at once, each from its own holding point: three at the big airports with long
 // runways and several intersections (Heathrow, Gatwick, Manchester, JFK, Madrid, Sydney), two elsewhere
-const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM'].includes(APT.icao) ? 3 : 2);
+const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM', 'YMML'].includes(APT.icao) ? 3 : 2);
 const luMaxWord = () => NUM_WORD[LU_MAX] || String(LU_MAX);
 // why this one can't join those already lined up (or null)
 const luFull = ac => { const o = luOthers(ac), same = o.find(x => x.hp && x.hp === ac.hp);
@@ -279,9 +279,15 @@ function wxBest(){
   else { const lo = windComp(S.wx, CRS_LO).head, hi = windComp(S.wx, CRS_HI).head, b = lo > hi ? RW_LO : RW_HI; if (b !== S.rwy) best = b; }
   return best;
 }
+// Crossing runways (Melbourne): a shift can leave the landing runway fine and put a tailwind on the departure one.
+function depBest(){
+  if (!APT.depWatch || S.wx.vrb || S.wx.spd < 4 || windComp(S.wx, crsOf(depRw())).headG > -5) return null;
+  const d = APT.rwyFor(S.wx).dep; return d !== depRw() ? d : null;
+}
 function stepWindShift(){
   const W = S.wshift; if (!W || !S.running) return;
-  if (W.auto && S.t >= W.auto) { W.auto = 0; const b = wxBest(); if (b && AI_SEATS.every(k => S.seats[k] === 'AI')) { setRwy(b); sys(`Tower (automatic): runway ${b} now in use for the wind.`); } }
+  if (W.auto && S.t >= W.auto) { W.auto = 0; const b = wxBest(); if (b && AI_SEATS.every(k => S.seats[k] === 'AI')) { setRwy(b); sys(`Tower (automatic): runway ${b} now in use for the wind.`); }
+    const d = depBest(); if (d && AI_SEATS.every(k => S.seats[k] === 'AI')) setDepRwy(d); }
   if (S.t < W.next) return;
   W.n++; W.next = S.t + rnd(...(W.level === 'often' ? [20, 40] : [40, 70]))*60;
   const w = S.wx, calm = w.vrb || w.spd < 5, dir = calm ? Math.round(rnd(0, 360)/10)*10 : (Math.round((w.dir + (Math.random() < 0.5 ? -1 : 1)*rnd(70, 130))/10)*10 + 360) % 360 || 360;
@@ -293,6 +299,7 @@ function stepWindShift(){
   sys(`Wind shift: now ${String(dir).padStart(3, '0')}° ${spd}${gust ? ' gusting ' + gust : ''} kt. Information ${phonetic(S.atis)} is current.`, true);
   const b = wxBest();
   if (b) { sys(`Tailwind on runway ${S.rwy}: the wind now favours ${b}.`, true); W.auto = S.t + rnd(4, 8)*60; }
+  else if (depBest()) { sys(`Tailwind on departure runway ${depRw()}: the wind now favours ${depBest()}.`, true); W.auto = S.t + rnd(4, 8)*60; }
   if (typeof renderAtis === 'function') renderAtis();
 }
 function wxXwind(){ try { return windComp(S.wx, crsOf(S.rwy)).crossG; } catch (e) { return 0; } }
