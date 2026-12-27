@@ -3038,6 +3038,116 @@ function faceOff(ac, o){
 const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
 routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
 depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
+// ── aircraft are solid. The whole outline (fuselage, swept wings, tailplane) of one on the ground never moves into
+// another's, parked or moving, forwards or on the tug: it stops short, and if the two are then stuck one of them is
+// backed out of the way (stepSolid). Outlines are in metres.
+const outline = (mid, hdg, P) => { const L = P.len || 38, W = (P.span || 36)/2, h = hdg*D2R, fx = Math.sin(h), fy = Math.cos(h);
+  const at = (r, y) => [mid[0]*1852 + fy*r + fx*y, mid[1]*1852 - fx*r + fy*y];
+  const root = at(0, L*0.06), tr = at(0, -L*0.4);
+  return [[at(0, L/2), at(0, -L/2)], [root, at(W, -L*0.1)], [root, at(-W, -L*0.1)], [tr, at(W*0.36, -L*0.48)], [tr, at(-W*0.36, -L*0.48)]]; };
+function outlineGap(A, B){
+  const pd = (q, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], u = clamp(((q[0] - a[0])*dx + (q[1] - a[1])*dy)/(dx*dx + dy*dy || 1), 0, 1); return Math.hypot(q[0] - a[0] - dx*u, q[1] - a[1] - dy*u); };
+  const sd = (a, b, c) => (b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0]);
+  let m = Infinity;
+  for (const [a, b] of A) for (const [c, d] of B) { if (sd(a, b, c)*sd(a, b, d) < 0 && sd(c, d, a)*sd(c, d, b) < 0) return 0; m = Math.min(m, pd(a, c, d), pd(b, c, d), pd(c, a, b), pd(d, a, b)); }
+  return m;
+}
+// the aircraft ac would move into over its next stretch of route (null: none). Looks far enough ahead to stop in time.
+function solidAhead(ac){
+  const mid = acMid(ac), near = S.acs.filter(o => o !== ac && o.ground && o.state !== 'PRE' && dist(...mid, o.x, o.y) < 0.11);
+  if (!near.length) return null;
+  const now = outline(mid, bodyHdg(ac), ac.perf), others = near.map(o => [o, outline(acMid(o), bodyHdg(o), o.perf)]);
+  const was = others.map(([, B]) => outlineGap(now, B));
+  const rev = ac.path.reverse, reach = Math.max(14, Math.min(40, (ac.gs || 0)*2.2 + 8));
+  for (let d = 4; d <= reach; d += 6) {
+    // the pose d metres on along the route
+    let rem = d*M2NM, from = [ac.x, ac.y], to = null, dir = null;
+    for (const p of ac.path.pts) { const L = dist(...from, ...p); if (L >= rem && L > 1e-9) { to = [from[0] + (p[0] - from[0])*rem/L, from[1] + (p[1] - from[1])*rem/L]; dir = brg(...from, ...p); break; } rem -= L; if (L > 1e-9) dir = brg(...from, ...p); from = p; }
+    if (!to) to = from;
+    if (dir == null) return null;
+    let h, m;
+    if (rev) { h = norm(dir + 180); h = norm(bodyHdg(ac) + clamp(angDiff(bodyHdg(ac), h), -d*2, d*2)); m = [mid[0] + to[0] - ac.x, mid[1] + to[1] - ac.y]; }
+    else { h = norm(bodyHdg(ac) + clamp(angDiff(bodyHdg(ac), dir), -d*2.5, d*2.5)); const n = (ac.nose || 0)*M2NM; m = [to[0] - Math.sin(h*D2R)*n, to[1] - Math.cos(h*D2R)*n]; }
+    const A = outline(m, h, ac.perf);
+    for (let i = 0; i < others.length; i++) { const g = outlineGap(A, others[i][1]); if (g < 1 && g < was[i] - 0.3) return others[i][0]; }
+  }
+  return null;
+}
+// stopped 20 s short of o: if o is stuck too (or stopped for good), the one that can be pushed back clear is
+function stepSolid(ac, o){
+  if ((o.gs || 0) > 1) return false;
+  for (const [y, w] of [[o, ac], [ac, o]]) { if (y.state === 'VACATING' && (y.onRwy || y.xing)) continue; if (w.path && backOff(y, w)) return true; }
+  if (goRound(ac, o) || (o.path && goRound(o, ac))) return true;
+  ac.solidS = 0; return false;
+}
+// another way to where it was going, keeping off every stretch the aircraft standing near by leave it no room on
+function goRound(ac, o){ return byWing(goRoundFor)(ac, o); }
+function goRoundFor(ac, o){
+  if (!ac.path || ac.path.reverse || ac.path.tug || ac.onRwy || ac.xing || !(ac.state === 'TAXI' || ac.state === 'TOW' || ac.state === 'VACATING') || S.t - (ac.wentRound || -99) < 45) return false;
+  const P = ac.path.pts; let k = -1, to = null;   // the furthest point of its route that is on the taxiway network
+  for (let i = P.length - 1; i >= 0 && !to; i--) for (const id in GN) if (dist(...GN[id].p, ...P[i]) < 0.6*M2NM) { k = i; to = id; break; }
+  if (!to) return false;
+  const half = spanOf(ac)/2 + 1.5;
+  const bodies = S.acs.filter(x => x !== ac && x.ground && x.state !== 'PRE' && (x.gs || 0) < 1 && dist(x.x, x.y, ac.x, ac.y) < 0.5).map(x => outline(acMid(x), bodyHdg(x), x.perf));
+  const shut = e => { const a = GN[e.a].p, b = GN[e.b].p, seg = [[[a[0]*1852, a[1]*1852], [b[0]*1852, b[1]*1852]]]; return bodies.some(B => outlineGap(seg, B) < half); };
+  const [from, face] = taxiStart(ac), r = route(from, to, e => shut(e) ? 1000 : 1, face);
+  if (!r) return false;
+  for (let i = 1; i < r.nodes.length; i++) { const e = GE.find(e => (e.a === r.nodes[i-1] && e.b === r.nodes[i]) || (e.b === r.nodes[i-1] && e.a === r.nodes[i])); if (e && shut(e)) return false; }
+  ac.wentRound = S.t; const { pts, spd, onDone, prev, inR, thru } = ac.path;
+  setPath(ac, [...r.nodes.map(id => GN[id].p), ...pts.slice(k + 1)], spd, onDone, { inR, thru });
+  ac.waiting = null; ac.solid = null;
+  log('plt', `${ac.state === 'TOW' ? 'tug with ' + ac.cs : ac.cs}, not enough room to pass ${o.cs}, taking another way round`, ac.state === 'TOW' ? 'TUG' : ac.cs, ac);
+  return true;
+}
+// ── right of way reserved ahead. An aircraft on the move is cleared only as far as a spot where it can wait without
+// being in anyone's way, and only while nobody else is cleared through the stretch up to it. Two that would meet nose to
+// nose therefore never both set off: one waits, at its stand or short of the shared stretch, until the other is by.
+const RES_STEP = 12, RES_MORE = 220;
+const resMoves = a => a.ground && a.path && a.path.pts && a.path.pts.length > 0 && a.state !== 'PRE';
+// points every 12 m along what is left of a route: [x, y (m), direction x, y, distance (m)]
+function resRoute(a){
+  const out = []; let from = [a.x*1852, a.y*1852], D = 0;
+  for (const q of a.path.pts) { const to = [q[0]*1852, q[1]*1852], L = Math.hypot(to[0] - from[0], to[1] - from[1]); if (L < 0.05) continue;
+    const ux = (to[0] - from[0])/L, uy = (to[1] - from[1])/L, n = Math.max(1, Math.ceil(L/RES_STEP));
+    for (let i = 1; i <= n; i++) out.push([from[0] + ux*L*i/n, from[1] + uy*L*i/n, ux, uy, D + L*i/n]);
+    D += L; from = to; if (D > 2500) break; }
+  return out;
+}
+function resExtend(ac){
+  const mine = resRoute(ac); if (!mine.length) return;
+  const left = ac.res.left, r = spanOf(ac)/2, ends = mine[mine.length - 1][4];
+  const others = [];
+  for (const o of S.acs) { if (o === ac || !o.ground || o.state === 'PRE' || dist(o.x, o.y, ac.x, ac.y) > 1.6) continue;
+    const k = r + spanOf(o)/2 - 2;
+    if (resMoves(o)) others.push({ o, k, P: resRoute(o), clear: o.res && o.res.path === o.path ? o.res.left : 0 });
+    else if (!(o.state === 'PARKED' || o.state === 'ONSTAND')) others.push({ o, k, P: null, at: [o.x*1852, o.y*1852], h: [Math.sin(o.hdg*D2R), Math.cos(o.hdg*D2R)] }); }
+  // p against o: does it pass within a wingspan of where o goes (up to 'far' m along), other than the same way?
+  const meets = (p, x, far) => x.P.some(q => q[4] <= far && (q[0] - p[0])**2 + (q[1] - p[1])**2 < x.k*x.k && q[2]*p[2] + q[3]*p[3] < 0.5);
+  let got = left, who = null;
+  for (const p of mine) {
+    if (p[4] <= left) continue;
+    // somebody else is cleared through here, or is standing in the way
+    for (const x of others) {
+      if (x.P ? meets(p, x, x.clear) : ((x.at[0] - p[0])**2 + (x.at[1] - p[1])**2 < x.k*x.k && x.h[0]*p[2] + x.h[1]*p[3] < 0.5)) { who = x.o; break; }
+    }
+    if (who) break;
+    // a place to wait: nobody's way on passes it (the end of a stand's lead-in always is one)
+    const home = p[4] >= ends - 1 && ac.stand && ac.path.pts.length && dist(...ac.path.pts[ac.path.pts.length - 1], ...ac.stand.p) < 8*M2NM;
+    const block = home ? null : others.find(x => x.P && meets(p, x, Infinity));
+    if (!block) got = p[4]; else who = block.o;
+    if (got >= left + RES_MORE || (block && got > left)) break;
+  }
+  ac.res.left = got >= ends - 0.5 ? 1e9 : got; ac.res.who = who;   // cleared to the end of the route: no more to ask for
+}
+// how fast ac may go for what it is cleared to (null: no limit)
+function resLimit(ac, spd, dt){
+  if (!ac.res || ac.res.path !== ac.path) ac.res = { path: ac.path, left: 0, next: 0 };
+  ac.res.left = Math.max(0, ac.res.left - (ac.gs || 0)*0.5144*dt);
+  if (ac.onRwy || ac.xing) return spd;   // never held on a runway
+  if (ac.res.left < 90 && S.t >= ac.res.next) { ac.res.next = S.t + 2; resExtend(ac); }
+  if (ac.res.left < 2) { ac.waiting = ac.res.who ? ac.res.who.cs : ac.waiting; return 0; }
+  return Math.min(spd, Math.max(3, Math.sqrt(2*TAXI_DEC*ac.res.left/1852*3600)));
+}
 function stepGround(ac, dt){
   // at an airport with a Delivery frequency the crew asks for its IFR clearance first (CLR); the start-up request follows it
   if (APT.del && ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.clrd && !ac.tow && S.t >= ac.reqAt && !(typeof PL !== 'undefined' && PL && PL.ac === ac)) {
@@ -3125,10 +3235,15 @@ function stepGround(ac, dt){
     // backed off for traffic: wait off its route until it has gone by
     if (ac.yieldTo && !ac.backing) { const y = S.acs.find(x => x.cs === ac.yieldTo);
       if (y && y.ground && dist(ac.x, ac.y, y.x, y.y) < 0.08 && routeAhead(y, 0.15).some(q => dist(...q, ac.x, ac.y) < 40*M2NM)) spd = 0; else ac.yieldTo = null; }
+    let resv = false;
+    if (spd > 0) { const was = spd; spd = resLimit(ac, spd, dt); resv = spd === 0 && was > 0; }
+    if (spd > 0) { const o = solidAhead(ac);
+      if (o) { spd = 0; ac.waiting = o.cs; ac.solid = o.cs; ac.solidS = (ac.solidS || 0) + dt; if (ac.solidS > 20 && stepSolid(ac, o)) ac.solidS = 0; }
+      else { ac.solid = null; ac.solidS = 0; } }
     if (spd > 0) ac.waiting = null;
     // speed builds up and drops off gradually; a stop for traffic brakes harder
     if (spd > 12 && !ac.onRwy && wxLvp()) spd = Math.max(12, spd*0.75);   // low visibility: crews taxi slower
-    const cur = ac.gs || 0, v = spd >= cur ? Math.min(spd, cur + TAXI_ACC*dt) : Math.max(spd, cur - (spd === 0 || cur > spd + 8 ? 6 : TAXI_DEC)*dt);   // well over the limit for the turn ahead (off a runway at speed): firm braking
+    const cur = (ac.solid || resv) && spd === 0 ? 0 : ac.gs || 0, v = spd >= cur ? Math.min(spd, cur + TAXI_ACC*dt) : Math.max(spd, cur - (spd === 0 || cur > spd + 8 ? 6 : TAXI_DEC)*dt);   // well over the limit for the turn ahead (off a runway at speed): firm braking
     const mv = v/3600*dt; ac.gs = v; ac.ias = v;
     // the way it came (for backing off a nose-to-nose meeting): a point every 8 m, the last 500 m; a push back starts it afresh
     if (v > 0) { if (ac.path.reverse) { if (!ac.backing) ac.trail = []; }
