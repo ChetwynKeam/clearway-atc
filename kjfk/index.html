@@ -4786,6 +4786,10 @@ function heapPop(h){
 // shortest routes without a penalty, remembered until the graph changes (the push and taxi boxes ask for the same ones
 // every half second)
 const TAXI_MEMO = new Map();
+// half the wingspan of the wide aircraft a route is being planned for (0: a narrowbody or nothing in particular). A wide
+// one takes a stretch with a stand too close beside it (e.room, sim.js) only where there is no other way.
+let ROUTE_HALF = 0;
+const wingK = e => ROUTE_HALF && e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
@@ -4796,14 +4800,14 @@ const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e
 function route(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
   if (face != null) return routeFacing(from, to, pen, face, outB);
-  const ck = pen ? null : from + '>' + to;
+  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   const dd = new Map([[from, 0]]), prev = new Map(), done = new Set(), h = [[0, from]];
   let found = false;
   while (h.length) {
     const [d, u] = heapPop(h); if (done.has(u)) continue;
     if (u === to) { found = true; break; } done.add(u);
-    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
+    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
   }
   let r = null;
   if (found) { const nodes = [to], tws = []; let c = to; while (c !== from) { const [u, e] = prev.get(c); nodes.unshift(u); tws.unshift(e.tw); c = u; } r = { nodes, tws }; }
@@ -4836,12 +4840,12 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
     // how far the heading has swung within the hairpin window (in 30° steps): a cheaper way in that has swung further
     // must not shut out a dearer one that can still turn on (the search would miss routes that exist)
     const nh = histOn(hist, b, e.len); let sw = 0; for (const [hb] of nh) sw = Math.max(sw, Math.abs(angDiff(hb, b)));
-    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), k, e);
+    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e), k, e);
   }
 }
 function routeFacing(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1));
+  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   // states are (node, the node it came from, the one before that); the seed comes from nowhere, pointing `face`
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), prev = new Map(), done = new Set(), h = [[0, k0]];
@@ -4885,7 +4889,7 @@ function headsOut(from, face){
 function routesFrom(from, targets, face){
   if (typeof refreshShut === 'function') refreshShut();
   const out = new Map(), want = new Set(), facing = face != null;
-  const ck = t => facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t;
+  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   for (const t of targets) { if (t === from || out.has(t)) continue; const k = ck(t);
     if (TAXI_MEMO.has(k)) { const r = TAXI_MEMO.get(k); out.set(t, r && { nodes: r.nodes.slice(), tws: r.tws.slice() }); } else want.add(t); }
   if (!want.size) return out;
@@ -7409,6 +7413,11 @@ for (const t of STANDS) {
     }
     if (!done) s.noUse = true;
   }
+  // the room beside each stretch of taxiway: how near the outline of the widest aircraft on a stand by it comes (m)
+  { const outlines = STANDS.filter(s => s.p && s.hdg != null && !s.noUse).map(s => { const sp = Math.min(s.maxSpan || 36, 80), [n, t, l, r] = cross(s.p, s.hdg, sp, LENS(sp)); return [s.p, [n, r, t, l]]; });
+    for (const e of every) { const a = GN[e.a].p, b = GN[e.b].p; let m = 99;
+      for (const [p, P] of outlines) if (segDistM(p, a, b) < 100) for (let i = 0; i < 4; i++) m = Math.min(m, gap(P[i], P[(i+1) % 4], a, b));
+      e.room = m; } }
   // the neighbours' spacing, from where the stands now are
   for (const t of STANDS) if (t.p) for (const e of t.nb || []) if (e[1] > 0) e[1] = dist(...e[0].p, ...t.p)/M;
   // one the lane still runs through, wherever it is put, is not parked on
@@ -7696,7 +7705,7 @@ function queuePen(ac){
     for (const e of GE) if (e.a[0] !== 'R' && e.b[0] !== 'R' && segDistM([o.x, o.y], GN[e.a].p, GN[e.b].p) < 45) bad.add(e); }
   return bad.size ? e => bad.has(e) ? 8 : 1 : null;
 }
-const routeAc = (ac, to, pen, outB) => { const [from, face] = taxiStart(ac); return (outB != null && face != null && route(from, to, pen, face, outB)) || route(from, to, pen, face) || (face != null && route(from, to, pen)) || null; };
+let routeAc = (ac, to, pen, outB) => { const [from, face] = taxiStart(ac); return (outB != null && face != null && route(from, to, pen, face, outB)) || route(from, to, pen, face) || (face != null && route(from, to, pen)) || null; };
 function taxiRoute(ac, hp, via){
   if (via && via.length) { const o = !via.line && (taxiOptions(ac, hp).find(r => r.via.join('') === via.join('')) || taxiOptions(ac, hp).find(r => via.every(v => r.via.includes(v)))); if (o) return o;
     if (BIG_GROUND || via.line) { const r = routeAc(ac, HOLDS[hp].node, viaPen(via), holdOut(hp)); if (r) return r; } }   // big airports (or a line to keep to): keep to the named taxiways
@@ -9370,6 +9379,10 @@ function faceOff(ac, o){
   for (const [y, w] of order) { if (y.state === 'VACATING' && (y.onRwy || y.xing)) continue; if (backOff(y, w)) return true; }
   return false;
 }
+// every route planned for an aircraft knows how wide it is (core.js: ROUTE_HALF)
+const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
+routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
+depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
 function stepGround(ac, dt){
   // at an airport with a Delivery frequency the crew asks for its IFR clearance first (CLR); the start-up request follows it
   if (APT.del && ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.clrd && !ac.tow && S.t >= ac.reqAt && !(typeof PL !== 'undefined' && PL && PL.ac === ac)) {
@@ -15941,7 +15954,8 @@ function pickRoute(cands, F){
 }
 const aiViaWords = v => v.length && v.every(t => /^[A-Z]{1,2}\d{0,2}$/.test(t) && PHON[t]) ? ' VIA ' + v.join(' ') : null;
 // the taxi instruction for ac: TAXI, or TAXI ... VIA ... round the traffic
-function aiTaxiCmd(ac){
+function aiTaxiCmd(ac){ return byWing(aiTaxiPlan)(ac); }
+function aiTaxiPlan(ac){
   try {
     const F = groundFlows(ac), [from, face] = taxiStart(ac), pen = flowPen(F);
     if (ac.kind === 'ARR') {
