@@ -108,6 +108,11 @@ function crossLinks(){
     for (let i = 1; i < seq.length; i++) { ge(seq[i-1], seq[i], e.tw); const ne = GE[GE.length - 1]; if (hl) ne.hl = true; if (line) ne.line = line; } }
 }
 joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks(); crossLinks();
+const TWY_LIM = { Z1: 48, Z8: 36, Z15: 36, Z16: 24, Z20: 31, Z21: 31, Z22: 31, Z23: 32, Z24: 29, Z18: 1 };   // (Z18 is for push-backs only, HS12)
+for (const e of GE) {
+  if (TWY_LIM[e.tw]) e.lim = TWY_LIM[e.tw];
+  if (e.tw === 'S4') { const dx = GN[e.b].p[0] - GN[e.a].p[0], dy = GN[e.b].p[1] - GN[e.a].p[1]; if (Math.abs(dx) > Math.abs(dy)) e.ow = dx < 0 ? 1 : -1; }
+}
 const APRONS = G.aprons.map(r => r.map(([e, n]) => inF0(e, n)));
 // which side of each runway the terminals are on
 { const civ = STANDS.filter(s => s.area === 'civil'), c = civ.reduce((a, s) => [a[0] + s.p[0]/civ.length, a[1] + s.p[1]/civ.length], [0, 0]); for (const R of RWY_LIST) R.side = Math.sign(R.offOf(c)) || 1; }
@@ -201,7 +206,7 @@ function exitFor(ac, name){
 }
 
 // ═════════════════════════ aerodrome drawing ═════════════════════════
-const AD_SITE = { pave: { w: 23 }, aprons: APRONS, roads: [], buildings: [], twyExtra: [], shoulder: [0, RWY_M], serviceRoad: false, paag: [], floods: [], twyLabels: [], hotspots: [], labels: [] };
+const AD_SITE = { pave: { w: 23 }, aprons: APRONS, roads: [], buildings: [], twyExtra: [], shoulder: [0, RWY_M], serviceRoad: false, paag: [], floods: [], twyLabels: [], hotspots: (G.hotspots || []).map(([n, e, y]) => [n, ...inF0(e, y)]), labels: [] };
 const TERM_NAME = { T3: 'Terminal 3', T2: 'Terminal 2', W: 'west apron', N: 'cargo apron' };
 const TERM_LABELS = (() => { const by = {}; for (const s of STANDS) if (s.term === 'T3' || s.term === 'T2' || s.term === 'N') (by[s.term] ||= []).push(s.p); return Object.entries(by).map(([t, ps]) => [(t === 'N' ? 'CARGO' : TERM_NAME[t].toUpperCase()), ps.reduce((a, p) => [a[0] + p[0]/ps.length, a[1] + p[1]/ps.length], [0, 0])]); })();
 const paveW = tw => 23, RET_NODES = new Set();

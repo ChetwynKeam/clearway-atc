@@ -4887,7 +4887,8 @@ const TAXI_MEMO = new Map();
 // half the wingspan of the wide aircraft a route is being planned for (0: a narrowbody or nothing in particular). A wide
 // one takes a stretch with a stand too close beside it (e.room, sim.js) only where there is no other way.
 let ROUTE_HALF = 0;
-const wingK = e => ROUTE_HALF && e.room < ROUTE_HALF + 1.5 ? 3 : 1;
+// (e.lim: a taxiway published for a smaller wingspan is taken only where nothing else reaches)
+const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
@@ -9660,7 +9661,7 @@ function faceOff(ac, o){
   return false;
 }
 // every route planned for an aircraft knows how wide it is (core.js: ROUTE_HALF)
-const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
+const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 || (typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA') ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
 routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
 depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
 // ── aircraft are solid. The whole outline (fuselage, swept wings, tailplane) of one on the ground never moves into

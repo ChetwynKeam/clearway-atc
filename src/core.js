@@ -52,7 +52,8 @@ const TAXI_MEMO = new Map();
 // half the wingspan of the wide aircraft a route is being planned for (0: a narrowbody or nothing in particular). A wide
 // one takes a stretch with a stand too close beside it (e.room, sim.js) only where there is no other way.
 let ROUTE_HALF = 0;
-const wingK = e => ROUTE_HALF && e.room < ROUTE_HALF + 1.5 ? 3 : 1;
+// (e.lim: a taxiway published for a smaller wingspan is taken only where nothing else reaches)
+const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;

@@ -68,6 +68,20 @@ taxi = [w for w in taxi if any(-4300 < NODE[n][0] < 4300 and -4300 < NODE[n][1] 
 # some ways carry their name in name= instead of ref= (W2)
 for w in taxi:
     if not w['tags'].get('ref') and re.fullmatch(r'[A-Z]{1,2}\d{1,2}', w['tags'].get('name') or ''): w['tags'] = {**w['tags'], 'ref': w['tags']['name']}
+# names the chart prints that OpenStreetMap leaves off: the unnamed way nearest each label takes it
+# (tools/zbaa/chart_pos.json: where the Jeppesen drawings put their labels, holding points, hot spots and stands)
+CHART = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zbaa', 'chart_pos.json')))
+def _seg(p, a, b):
+    dx, dy = b[0]-a[0], b[1]-a[1]; L2 = dx*dx + dy*dy or 1e-9; u = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2))
+    return math.dist(p, (a[0] + dx*u, a[1] + dy*u))
+def _wd(p, w): return min(_seg(p, NODE[a], NODE[b]) for a, b in zip(w['nodes'], w['nodes'][1:]))
+def _wl(w): return sum(math.dist(NODE[a], NODE[b]) for a, b in zip(w['nodes'], w['nodes'][1:]))
+# (closest pairs first, so a short link's label doesn't take the long lane that runs past it)
+_named, _used, _done = [], set(), set()
+for d, name, k, wid in sorted((_wd(p, w), name, k, w['id']) for name, pts in CHART['twy'].items() for k, p in enumerate(pts) for w in taxi if not w['tags'].get('ref') and _wl(w) < 800):
+    if d > (75 if name in ('G0', 'G1', 'G2', 'Z23', 'Z24') else 45) or wid in _used or (name, k) in _done: continue
+    _used.add(wid); _done.add((name, k)); WAY[wid]['tags'] = {**WAY[wid]['tags'], 'ref': name}; _named.append(name)
+print('taxiways named off the chart', sorted(set(_named)), 'not placed', sorted(set(CHART['twy']) - set(_named)))
 def seg_d(p, a, b):
     dx, dy = b[0]-a[0], b[1]-a[1]; L2 = dx*dx + dy*dy or 1e-9; u = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2))
     return math.dist(p, (a[0] + dx*u, a[1] + dy*u))
@@ -84,6 +98,16 @@ def add_way(ref, pts, start=None, end=None):
     E.append(w); ways.append(w); taxi.append(w); WAY[w['id']] = w; return w
 def on_centre(rid, m):
     R = FR[rid]; return (R['a'][0] + R['U'][0]*m, R['a'][1] + R['U'][1]*m)
+# apron taxilanes the chart draws and OpenStreetMap lacks (J5 and J6 behind the cargo stands 951-958): from the taxiway
+# each one leaves, moved so that it starts exactly on it
+_lane_ends = []
+for ref, (frm, pts) in CHART.get('lanes', {}).items():
+    d, wid, i = min((seg_d(pts[0], NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]), w['id'], i) for w in taxi if tname(w['tags'].get('ref')) == frm for i in range(len(w['nodes']) - 1))
+    w = WAY[wid]; a_, b_ = NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]; dx, dy = b_[0]-a_[0], b_[1]-a_[1]
+    u = max(0.02, min(0.98, ((pts[0][0]-a_[0])*dx + (pts[0][1]-a_[1])*dy)/(dx*dx + dy*dy or 1)))
+    j = (a_[0] + dx*u, a_[1] + dy*u); off = (j[0]-pts[0][0], j[1]-pts[0][1])
+    n0 = insert_at(w, i, j)
+    lane = add_way(ref, [(p[0]+off[0], p[1]+off[1]) for p in pts[1:]], start=n0); _lane_ends.append(lane['nodes'][-1])
 # taxiways that cross with no shared node in OpenStreetMap (A19 over A19W and A19E): a junction where they cross
 def _xpt(p, q, a, b):
     d = (q[0]-p[0])*(b[1]-a[1]) - (q[1]-p[1])*(b[0]-a[0])
@@ -120,6 +144,41 @@ MANUAL_HOLDS = []
 # ── holding positions: OpenStreetMap's. Runway-holding ones (type runway) are holding points, named by their ref or their
 # taxiway's name; the CAT II/III ones (type ILS, further out on the same taxiway) are left out; the intermediate ones are
 # the IHPs (the named ones keep their names, the rest are numbered along their taxiway further on).
+# ── intermediate holding points: the chart's HP1 to HP21 where it draws them, and the game's own (HP31 on) on the main
+# taxiways short of junctions, so that there is one near wherever an aircraft has to wait
+def _add_hp(name, p, maxd=60):
+    d, wid, i = min((seg_d(p, NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]), w['id'], i) for w in taxi for i in range(len(w['nodes']) - 1))
+    if d > maxd: return False
+    w = WAY[wid]; a_, b_ = NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]; dx, dy = b_[0]-a_[0], b_[1]-a_[1]
+    u = max(0.04, min(0.96, ((p[0]-a_[0])*dx + (p[1]-a_[1])*dy)/(dx*dx + dy*dy or 1)))
+    insert_at(w, i, (a_[0] + dx*u, a_[1] + dy*u), {'aeroway': 'holding_position', 'holding_position:type': 'intermediate', 'ref': name})
+    IHP_NAMES.add(name); return True
+_hp_at = []
+for name, p in sorted(CHART['hp'].items()):
+    if _add_hp(name, p, 90): _hp_at.append(tuple(p))
+    else: print('chart holding point off the taxiways', name)
+MAIN = ('C', 'Z3', 'Z4', 'Z6', 'F', 'G', 'H', 'J', 'K', 'M', 'S4', 'S5', 'S6', 'S7', 'D4', 'Z2', 'Z9', 'Z0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'Y1', 'Y4', 'Y7', 'Z10', 'Z12')
+_use = collections.Counter(n for w in taxi for n in w['nodes'])
+_jpts = [NODE[n] for n, c_ in _use.items() if c_ > 1]
+_cands = []
+for w in taxi:
+    ref = tname(w['tags'].get('ref'))
+    if ref not in MAIN: continue
+    ns = w['nodes']; cum = [0]
+    for a, b in zip(ns, ns[1:]): cum.append(cum[-1] + math.dist(NODE[a], NODE[b]))
+    for k, n in enumerate(ns):
+        if _use[n] < 2: continue
+        for d in (cum[k] - 95, cum[k] + 95):
+            if not 0 <= d <= cum[-1]: continue
+            i = next(i for i in range(len(ns) - 1) if cum[i] <= d <= cum[i+1])
+            f = (d - cum[i])/((cum[i+1] - cum[i]) or 1); a, b = NODE[ns[i]], NODE[ns[i+1]]
+            _cands.append((ref, (a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f)))
+_next = 31
+for ref, q in sorted(_cands, key=lambda t: (MAIN.index(t[0]), -t[1][1], t[1][0])):
+    if any(abs(R['mo'](q)[1]) < 200 and -200 < R['mo'](q)[0] < R['L'] + 200 for R in FR.values()): continue
+    if any(math.dist(q, p) < 420 for p in _hp_at) or any(math.dist(q, j) < 75 for j in _jpts): continue
+    if _add_hp('HP%d' % _next, q, 1): _hp_at.append(q); _next += 1
+print('holding points added', len(_hp_at), 'of them the game\'s own', _next - 31)
 CHART_HOLDS = []
 _waysof = collections.defaultdict(list)
 for w in taxi:
@@ -180,6 +239,19 @@ def _synth():
     print('holding positions added on exits OpenStreetMap has none on', n_)
 _synth()
 CHART_HOLDS = [(n, (re.match(r'[AB]\d{1,2}[AB](?=[A-Z]\d)', nm or '') or [nm])[0], ihp) for n, nm, ihp in CHART_HOLDS]
+# a runway exit is named after its own link: where OpenStreetMap's holding position carries a name that isn't there
+# (the E4 name on the E6 turn-off), the nearest named way of that letter gives it
+def _fix_names():
+    named = [(tname(w['tags'].get('ref')), w) for w in taxi if tname(w['tags'].get('ref'))]
+    out = []
+    for n, name, ihp in CHART_HOLDS:
+        p = NODE[n]
+        if not ihp and name and not any(r == name and _wd(p, w) < 60 for r, w in named):
+            near = sorted((_wd(p, w), r) for r, w in named if r[0] == name[0] and re.search(r'\d', r))
+            if near and near[0][0] < 45: print('exit renamed', name, '->', near[0][1]); name = near[0][1]
+        out.append((n, name, ihp))
+    return out
+CHART_HOLDS = _fix_names()
 def _rwy_off(p): return min(abs(R['mo'](p)[1]) for R in FR.values())
 # two runway holds with one name on one taxiway within 150 m: the one nearer the runway
 _keep = []
@@ -482,6 +554,10 @@ for sid, ls in osm_lines.items():
     q = max(ls, key=lambda q: math.dist(q[0], q[-1]))
     if not (-4300 < q[0][0] < 4300 and -4300 < q[0][1] < 4300): continue
     AIP[sid] = q[-1] if _netd(q[-1]) > _netd(q[0]) else q[0]
+# the chart's stands OpenStreetMap lacks, where the parking drawings put them; those it marks as withdrawn are left out
+for sid, p in CHART['stands'].items():
+    if sid not in AIP: AIP[sid] = (p[0], p[1])
+for sid in ('105', '106', '112', '113', '604', '605'): AIP.pop(sid, None)
 # GA stands in dead-end nooks that can only be reached by turning round on the lane (the ground audit): left out
 for sid in []: AIP.pop(sid, None)
 STAND_IDS = sorted(AIP)
@@ -596,6 +672,15 @@ for g in gates:
     g[6] = r1(max(24, min(80, d - 7.5)))
 for g in gates:
     if 30 <= g[6] < 36: g[6] = 36.0
+# the aprons behind Z20 to Z24 take only what their taxiways do (chart 10-9: 31 m)
+for g in gates:
+    if re.fullmatch(r'W[56]\d\d', g[0]): g[6] = min(g[6], 31.0)
+for a_, b_ in (('510', '511'), ('820', '821'), ('N201', 'N202'), ('224', '225'), ('267', '268'), ('624', '628'), ('625', '629'), ('625', '630'), ('W502', 'W508'), ('W614', 'W615')):
+    if a_ in POS_ and b_ in POS_: vac[a_].add(b_); vac[b_].add(a_)
+# the largest aircraft a stand takes is no more than the only taxiway to it does
+for g in gates:
+    for ids, lim in ((('262', '263', '264', '267'), 24.0), (('252',), 36.0), (('733', '734', '735'), 36.0)):
+        if g[0] in ids: g[6] = min(g[6], lim)
 vac = {k: sorted(v) for k, v in sorted(vac.items())}
 print('stands', len(gates), 'overlapping pairs', sum(len(v) for v in vac.values())//2)
 byedge = collections.defaultdict(list)
@@ -683,7 +768,7 @@ while True:
         h1, h2 = math.atan2(a[0]-P0[0], a[1]-P0[1]), math.atan2(b[0]-P0[0], b[1]-P0[1])
         if abs((math.degrees(h1 - h2) + 180) % 360 - 180) < 30 and all(deg[e[0] if e[1] == n else e[1]] >= 3 for e in es): gone |= {id(e) for e in es}
     for n, d in deg.items():
-        if d != 1 or n in keep or n[0] in 'xRs': continue
+        if d != 1 or n in keep or n[0] in 'xRs' or n in {nid.get(x) for x in _lane_ends}: continue
         chain, cur, L = [], n, 0
         while True:
             e = next(e for e in edges if cur in e[:2] and id(e) not in {id(c) for c in chain}); chain.append(e); L += _elen(e)
@@ -704,7 +789,7 @@ for e in edges: e[3] = [q for q in e[3] if math.dist(q, _pos[e[0]]) > 0.5 and ma
 # corner goes. Holding points, stands, runway and crossing points keep their corners.
 FIL_R = 45
 pos = {n[0]: (n[1], n[2]) for n in nodes}
-keepN = {h[0] for h in holds.values()} | set(hs) | set(gnode.values()) | {n for n in pos if n[0] in 'Rxs'}
+keepN = {h[0] for h in holds.values()} | set(hs) | set(gnode.values()) | {i[1] for i in ihps} | {n for n in pos if n[0] in 'Rxs'}
 def plen(pl): return sum(math.dist(pl[i], pl[i+1]) for i in range(len(pl) - 1))
 def epl(e): return [pos[e[0]]] + [tuple(p) for p in e[3]] + [pos[e[1]]]
 def cut_at(pl, d):
@@ -990,8 +1075,9 @@ print('angled crossings at', len(ANGLED), 'holding positions')
 # 2,800 m), K2 (2,695 m), K3 (2,485 m: the noise rule's take-off point for jets by day), D (1,800 m); 30 from G1 (2,365 m)
 # (V2 is left out of the game's intersections: its stop bar shares its node with the I crossing of 22L, and a queue there
 # would block the crossing)
-INTX = {}
-TORA = {}
+# the intersections the chart publishes a take-off run for (10-9A)
+INTX = {'18R': ['P8'], '36L': ['P1'], '18L': ['W7'], '36R': ['E2', 'W2'], '19': ['Q8']}
+TORA = {('18R', 'P8'): 2980, ('36L', 'P1'): 2980, ('18L', 'W7'): 3420, ('36R', 'E2'): 3625, ('36R', 'W2'): 3420, ('19', 'Q8'): 3525}
 # runway crossings only straight over: the two holding points within 110 m of each other along the runway (the generator
 # also pairs holds diagonally across 10/28, from K to H and B, which no one taxis)
 _hm = {h[0]: h[3] for h in holds.values()}
@@ -1040,7 +1126,10 @@ for w in taxi:
     if len(run) > 1: paint.append(run)
 paint = [pl for pl in paint if sum(math.dist(x, y) for x, y in zip(pl, pl[1:])) > 25]
 print('painted only', len(paint))
-out = {'paint': paint, 'angled': sorted(ANGLED), 'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
+# A0, A1, A8 and A9 are for crossing only: no way off the runway or onto it by them (10-9A, HS3 and HS4)
+for k, h in holds.items():
+    if re.match(r'A[0189](?!\d)', k): h[5] = ''; h[6] = ''
+out = {'hotspots': [[k, v[0], v[1]] for k, v in sorted(CHART['hs'].items(), key=lambda t: int(t[0][2:]))], 'paint': paint, 'angled': sorted(ANGLED), 'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
        'holds': {k: h[:7] + [h[8]] for k, h in holds.items()}, 'hlink': {k: h[7] for k, h in holds.items() if h[7]}, 'fil': fil, 'hs': hs,
        'gates': gates, 'ihps': ihps, 'aprons': aprons_out, 'buildings': blds, 'hside': hside, 'leads': leads, 'vac': vac,
        'bridges': bridges, 'intx': INTX, 'tora': {f'{a}|{b}': v for (a, b), v in TORA.items()}}

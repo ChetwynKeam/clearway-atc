@@ -62,6 +62,14 @@ sub("defRwy: '34L', defWx: 'north',", "defRwy: '36L', defWx: 'north',")
 sub("liveName: 'Istanbul',", "liveName: 'Beijing Capital',")
 sub("turbName: 'Istanbul',", "turbName: 'Beijing',")
 sub("gnd: (() => { const c = EN(-1200, -700); return [mOf(c), offOf(c), 5600, 4600]; })()", "gnd: (() => { const c = EN(-100, -100); return [mOf(c), offOf(c), 5600, 5800]; })()")
+# the chart's taxiway rules: S4 westbound only (HS14), the narrower lanes' wingspan limits (10-9) and the hot spots
+sub("joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks(); crossLinks();", """joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks(); crossLinks();
+const TWY_LIM = { Z1: 48, Z8: 36, Z15: 36, Z16: 24, Z20: 31, Z21: 31, Z22: 31, Z23: 32, Z24: 29, Z18: 1 };   // (Z18 is for push-backs only, HS12)
+for (const e of GE) {
+  if (TWY_LIM[e.tw]) e.lim = TWY_LIM[e.tw];
+  if (e.tw === 'S4') { const dx = GN[e.b].p[0] - GN[e.a].p[0], dy = GN[e.b].p[1] - GN[e.a].p[1]; if (Math.abs(dx) > Math.abs(dy)) e.ow = dx < 0 ? 1 : -1; }
+}""")
+sub("twyLabels: [], hotspots: [], labels: [] };", "twyLabels: [], hotspots: (G.hotspots || []).map(([n, e, y]) => [n, ...inF0(e, y)]), labels: [] };")
 sub("twr: [0, 0, 4.2]", "twr: [1.15, -0.4, 4.8]")
 cut('    const order = t ===', '    for (const k of order)', "    const order = t === 'N' ? ['N', 'W'] : t === 'T2' ? ['T2', 'T3', 'W'] : ['T3', 'T2', 'W'];\n")
 sub("divertTo: ac => gateSide(ac.gate) === 'west' ? ['Sabiha Gokcen', 'SADIK'] : ['Ankara', 'ERSEN'],", "divertTo: ac => gateSide(ac.gate) === 'east' ? ['Tianjin', 'DUMAP'] : ['Daxing', 'AVBOX'],")

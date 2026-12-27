@@ -3074,7 +3074,7 @@ function faceOff(ac, o){
   return false;
 }
 // every route planned for an aircraft knows how wide it is (core.js: ROUTE_HALF)
-const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
+const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 || (typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA') ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
 routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
 depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
 // ── aircraft are solid. The whole outline (fuselage, swept wings, tailplane) of one on the ground never moves into
