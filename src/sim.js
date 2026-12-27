@@ -3102,7 +3102,7 @@ function goRoundFor(ac, o){
 // ── right of way reserved ahead. An aircraft on the move is cleared only as far as a spot where it can wait without
 // being in anyone's way, and only while nobody else is cleared through the stretch up to it. Two that would meet nose to
 // nose therefore never both set off: one waits, at its stand or short of the shared stretch, until the other is by.
-const RES_STEP = 12, RES_MORE = 220;
+const RES_STEP = 12, RES_MORE = 1e9;
 const resMoves = a => a.ground && a.path && a.path.pts && a.path.pts.length > 0 && a.state !== 'PRE';
 // points every 12 m along what is left of a route: [x, y (m), direction x, y, distance (m)]
 function resRoute(a){
@@ -3119,7 +3119,10 @@ function resExtend(ac){
   const others = [];
   for (const o of S.acs) { if (o === ac || !o.ground || o.state === 'PRE' || dist(o.x, o.y, ac.x, ac.y) > 1.6) continue;
     const k = r + spanOf(o)/2 - 2;
-    if (resMoves(o)) others.push({ o, k, P: resRoute(o), clear: o.res && o.res.path === o.path ? o.res.left : 0 });
+    // only a way actually cleared counts: one still waiting for its own is just an aircraft standing where it is
+    const clear = resMoves(o) && o.res && o.res.path === o.path ? o.res.left : 0, home0 = o.stand && dist(o.x, o.y, ...o.stand.p) < 25*M2NM;
+    if (clear > 2) others.push({ o, k, P: resRoute(o), clear });
+    else if (home0) continue;   // still on its stand: stands keep clear of the taxiways
     else if (!(o.state === 'PARKED' || o.state === 'ONSTAND')) others.push({ o, k, P: null, at: [o.x*1852, o.y*1852], h: [Math.sin(o.hdg*D2R), Math.cos(o.hdg*D2R)] }); }
   // p against o: does it pass within a wingspan of where o goes (up to 'far' m along), other than the same way?
   const meets = (p, x, far) => x.P.some(q => q[4] <= far && (q[0] - p[0])**2 + (q[1] - p[1])**2 < x.k*x.k && q[2]*p[2] + q[3]*p[3] < 0.5);
@@ -3137,6 +3140,8 @@ function resExtend(ac){
     if (!block) got = p[4]; else who = block.o;
     if (got >= left + RES_MORE || (block && got > left)) break;
   }
+  // all or nothing: off a stand or a waiting place only with the whole way clear (an arrival leaving the runway goes as it can)
+  if (got < ends - 0.5 && ac.state !== 'VACATING') got = left;
   ac.res.left = got >= ends - 0.5 ? 1e9 : got; ac.res.who = who;   // cleared to the end of the route: no more to ask for
 }
 // how fast ac may go for what it is cleared to (null: no limit)
