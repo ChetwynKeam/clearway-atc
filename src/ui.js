@@ -1098,6 +1098,7 @@ function renderSel(){
     }
     if (xingAhead(ac) >= 0) { const r = rwyName(ac.path.pts[xingAhead(ac)].hs); html += ac.xAfter ? b('CROSS ' + r, `Cross behind ${ac.xAfter.o.cs}`, false, 'on') : b('CROSS ' + r, 'Cross runway ' + r, true, ac.hsAt ? 'go' : ''); }
     html += b(ac.held ? 'RES' : 'HP', ac.held ? 'Continue taxi' : 'Hold position', !!ac.path && ac.state !== 'TAKEOFF');
+    if (['TAXI', 'TOW', 'VACATING', 'HOLDPT'].includes(ac.state)) html += b('TOWBACK', 'Tow back', !ac.onRwy && !ac.xing && !ac.backing && (ac.trail || []).length > 2, ac.stillT > 30 ? 'go' : '');
     html += `</div>`;
   }
   el.innerHTML = html; wireRm();

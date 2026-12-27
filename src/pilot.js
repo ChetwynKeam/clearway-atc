@@ -1132,7 +1132,7 @@ function plWire(){
   $('plCalls').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && PL.callsShown) plTransmit(PL.callsShown[+b.dataset.i]); });
   $('plJx').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && PL.g && PL.g.jx) { PL.g.jx.pick = b.dataset.v; plRender(true); } });
   $('plAct').addEventListener('pointerdown', e => { const b = e.target.closest('[data-act]'); if (!b) return; e.preventDefault(); const k = b.dataset.act;
-    if (k === 'ready') plCallReady(); else if (k === 'push') { PL.g.pushGo = true; plRender(true); } else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'land') plShowLanding(); });
+    if (k === 'ready') plCallReady(); else if (k === 'push') { PL.g.pushGo = true; plRender(true); } else if (k === 'toga') plToga(false); else if (k === 'rot') plRotate(false); else if (k === 'ga') plGoAround(); else if (k === 'tug') { const why = PL.ac && towBack(PL.ac); if (why) sys(`${PL.ac.cs} ${why}.`); plRender(true); } else if (k === 'land') plShowLanding(); });
   // the radio: swap, tune, requests
   $('plSwap').onclick = () => { if (!PL.com) return; [PL.com.act, PL.com.stby] = [PL.com.stby, PL.com.act]; PL.atisHeard = null; plRender(true); };
   $('plComA').onclick = $('plComS').onclick = () => plOpenTune();
@@ -1281,6 +1281,7 @@ function plRender(force){
   else if (ac.state === 'PUSH' && PL.g && !PL.g.pushGo) act = `<button type="button" class="pl-big-b pulse" data-act="push">Brakes off · start the push</button>`;
   else if (ac.state === 'LINEDUP') act = `<div class="pl-note">Lined up: waiting for take-off clearance</div>`;
   else if (ac.ground && PL.g && PL.g.hsAhead && PL.g.hsAhead.D < 0.15 && !(ac.xok || []).includes(PL.g.hsAhead.rid)) act = `<div class="pl-note warn">Runway ${rwyName(PL.g.hsAhead.rid)} ahead: stop and hold short (${Math.round(PL.g.hsAhead.D*1852)} m)</div>`;
+  else if (ac.ground && ac.stillT > 20) act = `<button type="button" class="pl-big-b pulse" data-act="tug">Stuck: call the tug to tow back</button>`;
   else if (ac.held && ac.ground) act = `<div class="pl-note warn">Hold position: stop</div>`;
   else if (ac.state === 'READY' || ac.state === 'PUSH') act = `<div class="pl-note">${ac.state === 'PUSH' ? 'Pushing back' : 'Engines starting: you will call ready to taxi'}</div>`;
   else if (ac.ground && PL.landing) act = `<button type="button" class="pl-big-b" data-act="land">Landing report</button>`;
