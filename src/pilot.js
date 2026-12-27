@@ -1281,7 +1281,7 @@ function plRender(force){
   else if (ac.state === 'PUSH' && PL.g && !PL.g.pushGo) act = `<button type="button" class="pl-big-b pulse" data-act="push">Brakes off · start the push</button>`;
   else if (ac.state === 'LINEDUP') act = `<div class="pl-note">Lined up: waiting for take-off clearance</div>`;
   else if (ac.ground && PL.g && PL.g.hsAhead && PL.g.hsAhead.D < 0.15 && !(ac.xok || []).includes(PL.g.hsAhead.rid)) act = `<div class="pl-note warn">Runway ${rwyName(PL.g.hsAhead.rid)} ahead: stop and hold short (${Math.round(PL.g.hsAhead.D*1852)} m)</div>`;
-  else if (ac.ground && ac.stillT > 20) act = `<button type="button" class="pl-big-b pulse" data-act="tug">Stuck: call the tug to tow back</button>`;
+  else if (ac.ground && ac.stillT > 20 && !ac.queueing) act = `<button type="button" class="pl-big-b pulse" data-act="tug">Stuck: call the tug to tow back</button>`;
   else if (ac.held && ac.ground) act = `<div class="pl-note warn">Hold position: stop</div>`;
   else if (ac.state === 'READY' || ac.state === 'PUSH') act = `<div class="pl-note">${ac.state === 'PUSH' ? 'Pushing back' : 'Engines starting: you will call ready to taxi'}</div>`;
   else if (ac.ground && PL.landing) act = `<button type="button" class="pl-big-b" data-act="land">Landing report</button>`;

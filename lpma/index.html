@@ -7500,7 +7500,7 @@ function setPath(ac, pts, spd, onDone, opts={}){ if (!opts.fine) pts = straightC
 // stint.js), args holding what the path was for: the stand, the holding point, the tow's destination
 const PATH_DONE = {
   // pushed back clear by a tug for traffic it met nose to nose (faceOff): forward again along the way it came, then on
-  backedOff: ac => { const b = ac.bk; ac.bk = null; ac.backing = null; if (b && b.hold) { ac.held = true; sys(`${ac.cs} has been towed back and is holding: give it a new taxi, or Continue.`); } if (!b || !b.path) return;
+  backedOff: ac => { const b = ac.bk; ac.bk = null; ac.backing = null; if (b && b.auto) { ac.held = true; ac.resumeAt = S.t + 40; } else if (b && b.hold) { ac.held = true; sys(`${ac.cs} has been towed back and is holding: give it a new taxi, or Continue.`); } if (!b || !b.path) return;
     ac.path = { ...b.path, pts: [...b.pts.slice(0, -1).reverse(), b.from, ...b.path.pts], prev: null }; },
 vacated: ac => { ac.vacated = true; ac.onRwy = false; ac.vacDec = null; if (!ac.taxiIn) { if (ac.emgStop && typeof emgStopped === 'function') emgStopped(ac); else if (standHeld(ac)) { const sw = APT.standWord || 'stand'; ac.need = 'Stand occupied'; const v = PH.vacated(ac); pilot(ac, /request taxi/.test(v) ? v.replace(/request taxi.*$/, `${sw} ${ac.stand.id} is still occupied, request instructions`) : v.replace(/, for (stand|gate) .*$/, '') + `, ${sw} ${ac.stand.id} is still occupied, request instructions`); } else if (ac.followV && ac.stand) { ac.need = 'Request follow-me'; pilot(ac, PH.vacated(ac).replace(/request taxi.*$/, `request follow-me to ${APT.standWord || 'stand'} ${ac.stand.id}`)); } else { ac.need = ac.stand ? 'Request taxi' : 'Needs a stand'; pilot(ac, PH.vacated(ac)); } } emit('vacated', ac); },
   holdIn: (ac, { hold }) => atHoldIn(ac, hold),
@@ -8238,6 +8238,10 @@ function clearPush(ac, face){
 function towBack(ac){
   if (!ac.ground || ac.onRwy || ac.xing) return 'is on or crossing a runway';
   if (ac.backing) return 'is already being backed up';
+  // towed back twice in the last ten minutes and stuck again: there is no way round, so the wing walkers see it past
+  ac.tows = (ac.tows || []).filter(t => S.t - t < 600);
+  if (ac.tows.length >= 2) { ac.tows = []; ac.walkPast = S.t + 90; ac.held = false; ac.stillT = 0; sys(`${ac.cs}: no way round, wing walkers are seeing it past.`); return null; }
+  ac.tows.push(S.t);
   const pts = []; let last = [ac.x, ac.y], L = 0;
   for (let i = (ac.trail || []).length - 1; i >= 0 && L < 120*M2NM; i--) { const q = ac.trail[i], d = dist(...last, ...q); if (d < 3*M2NM) continue; pts.push(q); L += d; last = q; }
   if (L < 10*M2NM) return 'has nowhere to be towed back to';
@@ -9328,11 +9332,9 @@ function outlineGap(A, B){
   for (const [a, b] of A) for (const [c, d] of B) { if (sd(a, b, c)*sd(a, b, d) < 0 && sd(c, d, a)*sd(c, d, b) < 0) return 0; m = Math.min(m, pd(a, c, d), pd(b, c, d), pd(c, a, b), pd(d, a, b)); }
   return m;
 }
-// switched on where simulated traffic showed no extra jams; elsewhere the older give-way rules alone
-const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPH', 'LPMA'].includes(AIRPORT);
 // the aircraft ac would move into over its next stretch of route (null: none). Looks far enough ahead to stop in time.
 function solidAhead(ac){
-  const mid = acMid(ac), near = S.acs.filter(o => o !== ac && o.ground && o.state !== 'PRE' && dist(...mid, o.x, o.y) < 0.11 && !(ac.pushFree && ac.path.reverse && (o.state === 'PARKED' || o.state === 'ONSTAND')));
+  const mid = acMid(ac), near = S.acs.filter(o => o !== ac && o.ground && o.state !== 'PRE' && dist(...mid, o.x, o.y) < 0.11 && !(ac.pushFree && ac.path.reverse && (o.state === 'PARKED' || o.state === 'ONSTAND')) && !(ac.walkPast > S.t && (o.gs || 0) < 1));
   if (!near.length) return null;
   const now = outline(mid, bodyHdg(ac), ac.perf), others = near.map(o => [o, outline(acMid(o), bodyHdg(o), o.perf)]);
   const was = others.map(([, B]) => outlineGap(now, B));
@@ -9359,11 +9361,14 @@ function stepSolid(ac, o){
   ac.solidS = 0; return false;
 }
 // another way to where it was going, keeping off every stretch the aircraft standing near by leave it no room on
+let nodeAt = null;   // taxiway nodes by where they are, to the metre
 function goRound(ac, o){ return byWing(goRoundFor)(ac, o); }
 function goRoundFor(ac, o){
   if (!ac.path || ac.path.reverse || ac.path.tug || ac.onRwy || ac.xing || !(ac.state === 'TAXI' || ac.state === 'TOW' || ac.state === 'VACATING') || S.t - (ac.wentRound || -99) < 45) return false;
   const P = ac.path.pts; let k = -1, to = null;   // the furthest point of its route that is on the taxiway network
-  for (let i = P.length - 1; i >= 0 && !to; i--) for (const id in GN) if (dist(...GN[id].p, ...P[i]) < 0.6*M2NM) { k = i; to = id; break; }
+  if (!nodeAt) { nodeAt = new Map(); for (const id in GN) nodeAt.set(Math.round(GN[id].p[0]*1852) + ',' + Math.round(GN[id].p[1]*1852), id); }
+  for (let i = P.length - 1; i >= 0 && !to; i--) { const id = nodeAt.get(Math.round(P[i][0]*1852) + ',' + Math.round(P[i][1]*1852)); if (id) { k = i; to = id; } }
+  ac.wentRound = S.t;   // one look in 45 s, found or not: the search is the costly part
   if (!to) return false;
   const half = spanOf(ac)/2 + 1.5;
   const bodies = S.acs.filter(x => x !== ac && x.ground && x.state !== 'PRE' && (x.gs || 0) < 1 && dist(x.x, x.y, ac.x, ac.y) < 0.5).map(x => outline(acMid(x), bodyHdg(x), x.perf));
@@ -9412,6 +9417,7 @@ function stepGround(ac, dt){
     const cap = ac.path.reverse || ac.path.tug || ac.state === 'TOW' || ac.onRwy ? ac.path.spd : taxiCruise(ac);
     let spd = ac.path.reverse ? ac.path.spd : Math.min(cap, taxiLimit(ac, cap), ac.onRwy ? Infinity : taxiWxLimit());
     if (ac.state === 'VACATING' && ac.onRwy) spd = Math.min(vacSpeed(ac, dt), spd < cap ? spd : Infinity);
+    if (ac.resumeAt && S.t >= ac.resumeAt) { ac.resumeAt = 0; ac.held = false; }
     if (ac.held) spd = 0;
     if (typeof fxTaxiSpd === 'function') spd = fxTaxiSpd(ac, spd);   // jet blast ahead, a slippery surface (fieldfx.js)
     // a runway in use ahead: stop at its holding position until cleared to cross (CROSS)
@@ -9464,13 +9470,19 @@ function stepGround(ac, dt){
     // backed off for traffic: wait off its route until it has gone by
     if (ac.yieldTo && !ac.backing) { const y = S.acs.find(x => x.cs === ac.yieldTo);
       if (y && y.ground && dist(ac.x, ac.y, y.x, y.y) < 0.08 && routeAhead(y, 0.15).some(q => dist(...q, ac.x, ac.y) < 40*M2NM)) spd = 0; else ac.yieldTo = null; }
-    if (spd > 0 && SOLID) { const o = solidAhead(ac);
+    if (spd > 0) { const o = solidAhead(ac);
       if (o) { spd = 0; ac.waiting = o.cs; ac.solid = o.cs; ac.solidS = (ac.solidS || 0) + dt; if (ac.solidS > 20 && stepSolid(ac, o)) ac.solidS = 0; }
       else { ac.solid = null; ac.solidS = 0; } }
     // stopped a minute for other traffic: the controller is told, once, that a tug can take it back
+    // (behind one going the same way it is only queueing, not stuck)
+    const inWay = spd === 0 && (ac.solid || ac.waiting) ? S.acs.find(o => o.cs === (ac.solid || ac.waiting)) : null;
+    const queue = inWay && !(inWay.state === 'PARKED' || inWay.state === 'ONSTAND') && Math.abs(angDiff(inWay.hdg, ac.hdg)) < 60;
     ac.stillT = spd === 0 && !ac.held && (ac.waiting || ac.solid) && !ac.path.reverse ? (ac.stillT || 0) + dt : 0;
-    if (ac.stillT > 60 && !ac.stuckSaid) { ac.stuckSaid = true; sys(`${ac.cs} is stuck behind ${ac.waiting || ac.solid}: select it and use Tow back.`); }
+    ac.queueing = !!queue;
+    if (ac.stillT > 60 && !ac.queueing && !ac.stuckSaid) { ac.stuckSaid = true; sys(`${ac.cs} is stuck behind ${ac.waiting || ac.solid}: select it and use Tow back.`); }
     if (!ac.stillT) ac.stuckSaid = false;
+    // the computer's controllers use the tug themselves, and let the aircraft go on after the traffic has had time to pass
+    if (ac.stillT > 90 && typeof aiOwns === 'function' && aiOwns(ac) && !towBack(ac)) { if (ac.bk) ac.bk.auto = true; spd = 0; }
     if (spd > 0) ac.waiting = null;
     // speed builds up and drops off gradually; a stop for traffic brakes harder
     if (spd > 12 && !ac.onRwy && wxLvp()) spd = Math.max(12, spd*0.75);   // low visibility: crews taxi slower
@@ -10821,7 +10833,7 @@ function renderSel(){
     }
     if (xingAhead(ac) >= 0) { const r = rwyName(ac.path.pts[xingAhead(ac)].hs); html += ac.xAfter ? b('CROSS ' + r, `Cross behind ${ac.xAfter.o.cs}`, false, 'on') : b('CROSS ' + r, 'Cross runway ' + r, true, ac.hsAt ? 'go' : ''); }
     html += b(ac.held ? 'RES' : 'HP', ac.held ? 'Continue taxi' : 'Hold position', !!ac.path && ac.state !== 'TAKEOFF');
-    if (['TAXI', 'TOW', 'VACATING', 'HOLDPT'].includes(ac.state)) html += b('TOWBACK', 'Tow back', !ac.onRwy && !ac.xing && !ac.backing && (ac.trail || []).length > 2, ac.stillT > 30 ? 'go' : '');
+    if (['TAXI', 'TOW', 'VACATING', 'HOLDPT'].includes(ac.state)) html += b('TOWBACK', 'Tow back', !ac.onRwy && !ac.xing && !ac.backing && (ac.trail || []).length > 2, ac.stillT > 30 && !ac.queueing ? 'go' : '');
     html += `</div>`;
   }
   el.innerHTML = html; wireRm();
@@ -22261,7 +22273,7 @@ function plRender(force){
   else if (ac.state === 'PUSH' && PL.g && !PL.g.pushGo) act = `<button type="button" class="pl-big-b pulse" data-act="push">Brakes off · start the push</button>`;
   else if (ac.state === 'LINEDUP') act = `<div class="pl-note">Lined up: waiting for take-off clearance</div>`;
   else if (ac.ground && PL.g && PL.g.hsAhead && PL.g.hsAhead.D < 0.15 && !(ac.xok || []).includes(PL.g.hsAhead.rid)) act = `<div class="pl-note warn">Runway ${rwyName(PL.g.hsAhead.rid)} ahead: stop and hold short (${Math.round(PL.g.hsAhead.D*1852)} m)</div>`;
-  else if (ac.ground && ac.stillT > 20) act = `<button type="button" class="pl-big-b pulse" data-act="tug">Stuck: call the tug to tow back</button>`;
+  else if (ac.ground && ac.stillT > 20 && !ac.queueing) act = `<button type="button" class="pl-big-b pulse" data-act="tug">Stuck: call the tug to tow back</button>`;
   else if (ac.held && ac.ground) act = `<div class="pl-note warn">Hold position: stop</div>`;
   else if (ac.state === 'READY' || ac.state === 'PUSH') act = `<div class="pl-note">${ac.state === 'PUSH' ? 'Pushing back' : 'Engines starting: you will call ready to taxi'}</div>`;
   else if (ac.ground && PL.landing) act = `<button type="button" class="pl-big-b" data-act="land">Landing report</button>`;
