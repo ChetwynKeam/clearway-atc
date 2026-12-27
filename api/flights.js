@@ -28,6 +28,7 @@ const BOARDS = {
   LSZH: { codes: ['zrh'], tz: 'Europe/Zurich', pages: [-1, 0, 1, 2, 3] },
   YBBN: { codes: ['bne'], tz: 'Australia/Brisbane', pages: [-1, 0, 1, 2, 3] },
   YMML: { codes: ['mel'], tz: 'Australia/Melbourne', pages: [-1, 0, 1, 2, 3] },
+  ZBAA: { codes: ['pek'], tz: 'Asia/Shanghai', pages: [-1, 0, 1, 2, 3] },
   LTFM: { codes: ['ist'], tz: 'Europe/Istanbul', pages: [-1, 0, 1, 2, 3] },
   LFPG: { codes: ['cdg'], tz: 'Europe/Paris', pages: [-1, 0, 1, 2, 3] },
   EKCH: { codes: ['cph'], tz: 'Europe/Copenhagen', pages: [-1, 0, 1, 2, 3] },
