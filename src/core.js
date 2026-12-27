@@ -49,6 +49,10 @@ function heapPop(h){
 // shortest routes without a penalty, remembered until the graph changes (the push and taxi boxes ask for the same ones
 // every half second)
 const TAXI_MEMO = new Map();
+// half the wingspan of the wide aircraft a route is being planned for (0: a narrowbody or nothing in particular). A wide
+// one takes a stretch with a stand too close beside it (e.room, sim.js) only where there is no other way.
+let ROUTE_HALF = 0;
+const wingK = e => ROUTE_HALF && e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
@@ -59,14 +63,14 @@ const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e
 function route(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
   if (face != null) return routeFacing(from, to, pen, face, outB);
-  const ck = pen ? null : from + '>' + to;
+  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   const dd = new Map([[from, 0]]), prev = new Map(), done = new Set(), h = [[0, from]];
   let found = false;
   while (h.length) {
     const [d, u] = heapPop(h); if (done.has(u)) continue;
     if (u === to) { found = true; break; } done.add(u);
-    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
+    for (const [v, e] of GN[u].adj) { if (e.closed || e.shut || (v !== to && v[0] === 'R')) continue; const nd = d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e), o = dd.get(v); if (o === undefined || nd < o) { dd.set(v, nd); prev.set(v, [u, e]); heapPush(h, [nd, v]); } }
   }
   let r = null;
   if (found) { const nodes = [to], tws = []; let c = to; while (c !== from) { const [u, e] = prev.get(c); nodes.unshift(u); tws.unshift(e.tw); c = u; } r = { nodes, tws }; }
@@ -99,12 +103,12 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
     // how far the heading has swung within the hairpin window (in 30° steps): a cheaper way in that has swung further
     // must not shut out a dearer one that can still turn on (the search would miss routes that exist)
     const nh = histOn(hist, b, e.len); let sw = 0; for (const [hb] of nh) sw = Math.max(sw, Math.abs(angDiff(hb, b)));
-    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u), k, e);
+    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e), k, e);
   }
 }
 function routeFacing(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1));
+  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   // states are (node, the node it came from, the one before that); the seed comes from nowhere, pointing `face`
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), prev = new Map(), done = new Set(), h = [[0, k0]];
@@ -148,7 +152,7 @@ function headsOut(from, face){
 function routesFrom(from, targets, face){
   if (typeof refreshShut === 'function') refreshShut();
   const out = new Map(), want = new Set(), facing = face != null;
-  const ck = t => facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t;
+  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
   for (const t of targets) { if (t === from || out.has(t)) continue; const k = ck(t);
     if (TAXI_MEMO.has(k)) { const r = TAXI_MEMO.get(k); out.set(t, r && { nodes: r.nodes.slice(), tws: r.tws.slice() }); } else want.add(t); }
   if (!want.size) return out;

@@ -1068,6 +1068,11 @@ for (const t of STANDS) {
     }
     if (!done) s.noUse = true;
   }
+  // the room beside each stretch of taxiway: how near the outline of the widest aircraft on a stand by it comes (m)
+  { const outlines = STANDS.filter(s => s.p && s.hdg != null && !s.noUse).map(s => { const sp = Math.min(s.maxSpan || 36, 80), [n, t, l, r] = cross(s.p, s.hdg, sp, LENS(sp)); return [s.p, [n, r, t, l]]; });
+    for (const e of every) { const a = GN[e.a].p, b = GN[e.b].p; let m = 99;
+      for (const [p, P] of outlines) if (segDistM(p, a, b) < 100) for (let i = 0; i < 4; i++) m = Math.min(m, gap(P[i], P[(i+1) % 4], a, b));
+      e.room = m; } }
   // the neighbours' spacing, from where the stands now are
   for (const t of STANDS) if (t.p) for (const e of t.nb || []) if (e[1] > 0) e[1] = dist(...e[0].p, ...t.p)/M;
   // one the lane still runs through, wherever it is put, is not parked on
@@ -1355,7 +1360,7 @@ function queuePen(ac){
     for (const e of GE) if (e.a[0] !== 'R' && e.b[0] !== 'R' && segDistM([o.x, o.y], GN[e.a].p, GN[e.b].p) < 45) bad.add(e); }
   return bad.size ? e => bad.has(e) ? 8 : 1 : null;
 }
-const routeAc = (ac, to, pen, outB) => { const [from, face] = taxiStart(ac); return (outB != null && face != null && route(from, to, pen, face, outB)) || route(from, to, pen, face) || (face != null && route(from, to, pen)) || null; };
+let routeAc = (ac, to, pen, outB) => { const [from, face] = taxiStart(ac); return (outB != null && face != null && route(from, to, pen, face, outB)) || route(from, to, pen, face) || (face != null && route(from, to, pen)) || null; };
 function taxiRoute(ac, hp, via){
   if (via && via.length) { const o = !via.line && (taxiOptions(ac, hp).find(r => r.via.join('') === via.join('')) || taxiOptions(ac, hp).find(r => via.every(v => r.via.includes(v)))); if (o) return o;
     if (BIG_GROUND || via.line) { const r = routeAc(ac, HOLDS[hp].node, viaPen(via), holdOut(hp)); if (r) return r; } }   // big airports (or a line to keep to): keep to the named taxiways
@@ -3029,6 +3034,10 @@ function faceOff(ac, o){
   for (const [y, w] of order) { if (y.state === 'VACATING' && (y.onRwy || y.xing)) continue; if (backOff(y, w)) return true; }
   return false;
 }
+// every route planned for an aircraft knows how wide it is (core.js: ROUTE_HALF)
+const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
+routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
+depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
 function stepGround(ac, dt){
   // at an airport with a Delivery frequency the crew asks for its IFR clearance first (CLR); the start-up request follows it
   if (APT.del && ac.state === 'PARKED' && ac.kind === 'DEP' && !ac.need && !ac.clrd && !ac.tow && S.t >= ac.reqAt && !(typeof PL !== 'undefined' && PL && PL.ac === ac)) {

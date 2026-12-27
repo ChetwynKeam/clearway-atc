@@ -319,7 +319,8 @@ function pickRoute(cands, F){
 }
 const aiViaWords = v => v.length && v.every(t => /^[A-Z]{1,2}\d{0,2}$/.test(t) && PHON[t]) ? ' VIA ' + v.join(' ') : null;
 // the taxi instruction for ac: TAXI, or TAXI ... VIA ... round the traffic
-function aiTaxiCmd(ac){
+function aiTaxiCmd(ac){ return byWing(aiTaxiPlan)(ac); }
+function aiTaxiPlan(ac){
   try {
     const F = groundFlows(ac), [from, face] = taxiStart(ac), pen = flowPen(F);
     if (ac.kind === 'ARR') {
