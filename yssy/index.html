@@ -7298,11 +7298,44 @@ for (const t of STANDS) {
     if (size < cur) s.maxSpan = size;
     if (to) { s.p = to; if (s.m != null) { s.m = mOf(to); s.off = offOf(to); } }
   }
+  // and no exceptions: no stand in use leaves a parked aircraft on any way an aircraft taxis, apron lanes and shared
+  // stand and taxiway strips included. What is still short of the room moves further (90 m at most), or takes a smaller
+  // aircraft still (down to the light ones); where nothing gives the room, the stand is closed (noUse).
+  const every = GE.filter(e => !e.bare && !isR(e.a) && !isR(e.b) && dist(...GN[e.a].p, ...GN[e.b].p) > 1e-7);
+  const LENS = sp => sp >= 28 ? LEN(sp) : sp >= 23 ? 27 : 16;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.noUse) continue;
+    const lp = s.lp || (s.node && GN[s.node].p);
+    // (a dead-end apron stub that stops at the stand is the way onto it, not a lane going past)
+    const near = every.filter(e => { const a = GN[e.a].p, b = GN[e.b].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, b) < 210 && !(e.tw === 'APRON' && [e.a, e.b].some(id => GN[id].adj.length < 2 && dist(...GN[id].p, ...s.p) < 8*M)); }).map(e => [GN[e.a].p, GN[e.b].p]);
+    const clear = (p, sp) => { const [n, t, l, r] = cross(p, s.hdg, sp, LENS(sp)), P = [n, r, t, l];
+      for (const [a, b] of near) for (let i = 0; i < 4; i++) if (gap(P[i], P[(i+1) % 4], a, b) < PASS - 0.5) return false;
+      return true; };
+    const cur = Math.min(s.maxSpan || 36, 80);
+    if (clear(s.p, cur)) continue;
+    const u = dirv(s.hdg), room = lp ? ((s.p[0] - lp[0])*u[0] + (s.p[1] - lp[1])*u[1])/M : 99;
+    const R = 160*M, by = blds.filter(P => P.box[0] < s.p[0] + R && P.box[1] > s.p[0] - R && P.box[2] < s.p[1] + R && P.box[3] > s.p[1] - R);
+    const solid = (p, sp) => by.length ? cross(p, s.hdg, sp*0.85, Math.min(LENS(sp), 74)*0.85).filter(q => by.some(P => q[0] >= P.box[0] && q[0] <= P.box[1] && q[1] >= P.box[2] && q[1] <= P.box[3] && inside(q, P))).length : 0;
+    const others = STANDS.filter(o => o !== s && o.p && o.hdg != null && !o.noUse && dist(...o.p, ...s.p) < 170*M && !(o.nb || []).some(([x, d]) => x === s && d === 0) && String(o.id).replace(/(\d)[LRAB]$/, '$1') !== String(s.id).replace(/(\d)[LRAB]$/, '$1'));
+    const touch = (p, sp) => { const A = cross(p, s.hdg, sp, Math.min(38, LENS(sp)));
+      return others.filter(o => { const C = cross(o.p, o.hdg, Math.min(o.maxSpan || 36, 36), Math.min(38, LENS(o.maxSpan || 36)));
+        return [[A[0], A[1]], [A[2], A[3]]].some(v => [[C[0], C[1]], [C[2], C[3]]].some(w => gap(...v, ...w) < 2)); }).length; };
+    let done = false;
+    for (const sp of [cur, ...[65, 61, 52, 48, 36, 29, 24, 17].filter(v => v < cur)]) {
+      const nb = Math.min(sp, 36), walls = solid(s.p, nb), t0 = touch(s.p, nb);
+      for (let k = 0; k <= 90 && !done; k++) for (const d of k ? [-k, k] : [0]) {
+        if (done || (d < 0 && room + d < 3)) continue;
+        const p = [s.p[0] + u[0]*d*M, s.p[1] + u[1]*d*M];
+        if (!clear(p, sp) || solid(p, nb) > walls || touch(p, nb) > t0) continue;
+        if (sp < cur) s.maxSpan = sp; s.p = p; if (s.m != null) { s.m = mOf(p); s.off = offOf(p); } done = true; }
+      if (done) break;
+    }
+    if (!done) s.noUse = true;
+  }
   // the neighbours' spacing, from where the stands now are
   for (const t of STANDS) if (t.p) for (const e of t.nb || []) if (e[1] > 0) e[1] = dist(...e[0].p, ...t.p)/M;
   // one the lane still runs through, wherever it is put, is not parked on
   for (const s of STANDS) if (s.onLane) { const sp = Math.min(s.maxSpan || 36, 36), [n, t, l, r] = cross(s.p, s.hdg, sp, LEN(sp));
-    s.noUse = lanes.some(e => { const a = GN[e.a].p, b = GN[e.b].p; return gap(n, t, a, b) < 3 || gap(l, r, a, b) < 3; }); } }
+    s.noUse = s.noUse || lanes.some(e => { const a = GN[e.a].p, b = GN[e.b].p; return gap(n, t, a, b) < 3 || gap(l, r, a, b) < 3; }); } }
 // the aircraft on or due at a stand next to st that leaves ac no room there (null: none)
 // dual-function taxiways (APT.dualLanes; Manchester's D between D9 and D10, NC, and LINK5 through stand 74: taxiway
 // or stand): while an aircraft is parked on a stand, the taxiway edges its wings or body cover (within 12 m of the
