@@ -7299,13 +7299,17 @@ for (const t of STANDS) {
       return others.filter(o => { const C = cross(o.p, o.hdg, Math.min(o.maxSpan || 36, 36), 38);
         return [[A[0], A[1]], [A[2], A[3]]].some(v => [[C[0], C[1]], [C[2], C[3]]].some(w => gap(...v, ...w) < 2)); }).length; };
     const at = d => [s.p[0] + u[0]*d*M, s.p[1] + u[1]*d*M];
+    // never further onto a shared stand and taxiway strip (APT.dualLane: it closes while the stand is in use)
+    const duals = APT.dualLane ? GE.filter(e => !e.bare && APT.dualLane(e) && dist(...GN[e.a].p, ...s.p) < 0.2).map(e => [GN[e.a].p, GN[e.b].p]) : [];
+    const onDual = (p, sp) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)); let m = 14; for (const [a, b] of duals) m = Math.min(m, gap(n, t, a, b), gap(l, r, a, b)); return m; };
+    const keeps = (p, sp) => !duals.length || onDual(p, sp) >= onDual(s.p, sp) - 0.5;
     const sizes = [cur, ...[65, 61, 52, 48, 36, 29].filter(v => v < cur)];
     let to = null, size = cur;
     for (const sp of sizes) { const nb = Math.min(sp, 36), walls = solid(s.p, nb), t0 = touch(s.p, nb);
       for (let k = 0; k <= 60 && !to; k++) for (const d of k ? [-k, k] : [0]) {
         if (to || (d < 0 && room + d < 6)) continue;
         const p = at(d);
-        if (clear(p, sp, PASS) < PASS || solid(p, nb) > walls || touch(p, nb) > t0) continue;
+        if (clear(p, sp, PASS) < PASS || !keeps(p, sp) || solid(p, nb) > walls || touch(p, nb) > t0) continue;
         to = p; size = sp; }
       if (to) break;
     }
@@ -7313,7 +7317,7 @@ for (const t of STANDS) {
       size = Math.min(cur, 36); const walls = solid(s.p, size), t0 = touch(s.p, size); let best = clear(s.p, size, 0);
       for (let k = 1; k <= 60; k++) for (const d of [-k, k]) { if (d < 0 && room + d < 6) continue;
         const p = at(d), c = clear(p, size, best + 1);
-        if (c > best + 1 && solid(p, size) <= walls && touch(p, size) <= t0) { best = c; to = p; } } }
+        if (c > best + 1 && keeps(p, size) && solid(p, size) <= walls && touch(p, size) <= t0) { best = c; to = p; } } }
     if (size < cur) s.maxSpan = size;
     if (to) { s.p = to; if (s.m != null) { s.m = mOf(to); s.off = offOf(to); } }
   }
