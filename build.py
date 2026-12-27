@@ -11,6 +11,7 @@ EGNT: dist/egnt/index.html and dist/newcastle-atc.html; LSZH: dist/lszh/index.ht
 EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html;
 RJTT: dist/rjtt/index.html and dist/haneda-atc.html;
 LFPG: dist/lfpg/index.html and dist/paris-cdg-atc.html;
+ZBAA: dist/zbaa/index.html and dist/beijing-atc.html;
 LTFM: dist/ltfm/index.html and dist/istanbul-atc.html;
 YMML: dist/ymml/index.html and dist/melbourne-atc.html;
 YBBN: dist/ybbn/index.html and dist/brisbane-atc.html."""
@@ -99,6 +100,9 @@ AIRPORTS = {
     'YMML': dict(title='Melbourne · Clearway ATC Simulator', desc='Clearway: air traffic control at Melbourne Tullamarine (YMML): two crossing runways with arrivals on one and departures on the other, ILS and RNP approaches, RNAV SIDs and STARs, 120 bays and live traffic.',
                  geo='airports/ymml.geo.json', profile=['airports/ymml.js', 'airports/ymml-ground.js', 'airports/ymml-engine.js'], site=['airports/ymml-site.js'], artifact='melbourne-atc.html', page='ymml/index.html',
                  data=('YMML', 'airports/ymml.js')),
+    'ZBAA': dict(title='Beijing Capital · Clearway ATC Simulator', desc='Clearway: air traffic control at Beijing Capital (ZBAA): three parallel runways with independent ILS approaches, the north and south flows, the RNAV STARs and SIDs, Terminals 2 and 3, 348 stands and a real day of Air China hub traffic.',
+                 geo='airports/zbaa.geo.json', profile=['airports/zbaa.js', 'airports/zbaa-ground.js', 'airports/zbaa-engine.js'], site=['airports/zbaa-site.js'], artifact='beijing-atc.html', page='zbaa/index.html',
+                 data=('ZBAA', 'airports/zbaa.js')),
     'LTFM': dict(title='Istanbul · Clearway ATC Simulator', desc='Clearway: air traffic control at Istanbul Airport (LTFM): six runways, three arrival and three departure streams at once, the north and south flows, the RNAV STARs, ILS approaches and SIDs, 436 stands and a real day of Turkish Airlines hub traffic.',
                  geo='airports/ltfm.geo.json', profile=['airports/ltfm.js', 'airports/ltfm-ground.js', 'airports/ltfm-engine.js'], site=['airports/ltfm-site.js'], artifact='istanbul-atc.html', page='ltfm/index.html',
                  data=('LTFM', 'airports/ltfm.js')),

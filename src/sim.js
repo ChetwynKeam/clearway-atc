@@ -207,7 +207,7 @@ const luOthers = ac => S.acs.filter(o => o !== ac && o.kind === 'DEP' && o.groun
 const NUM_WORD = ['zero', 'one', 'two', 'three', 'four', 'five'];
 // how many may be lined up on one runway at once, each from its own holding point: three at the big airports with long
 // runways and several intersections (Heathrow, Gatwick, Manchester, JFK, Madrid, Sydney), two elsewhere
-const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM', 'YMML', 'YBBN'].includes(APT.icao) ? 3 : 2);
+const LU_MAX = APT.luMax || (['EGLL', 'EGKK', 'EGCC', 'KJFK', 'LEMD', 'YSSY', 'LFPG', 'LTFM', 'YMML', 'YBBN', 'ZBAA'].includes(APT.icao) ? 3 : 2);
 const luMaxWord = () => NUM_WORD[LU_MAX] || String(LU_MAX);
 // why this one can't join those already lined up (or null)
 const luFull = ac => { const o = luOthers(ac), same = o.find(x => x.hp && x.hp === ac.hp);
@@ -846,7 +846,7 @@ const TOW_RATE = APT.towRate ?? Math.min(6, Math.max(1, STANDS.length/20));   //
 const towLen = (a, b) => { if (a === b) return 0; const r = route(a, b); return r ? pathLen(r.nodes) : Infinity; };   // NM
 // the nearest of these free places (by straight line, then by the taxi route), or one of the nearest few at random
 function nearestFree(ac, list, spread){
-  const from = ac.stand, c = list.filter(s => !s.occ && !s.noUse && s !== from).sort((a, b) => dist(...a.p, ...from.p) - dist(...b.p, ...from.p)).slice(0, spread ? 6 : 4)
+  const from = ac.stand, c = list.filter(s => s !== from && standFree(s, ac)).sort((a, b) => dist(...a.p, ...from.p) - dist(...b.p, ...from.p)).slice(0, spread ? 6 : 4)
     .map(s => [s, towLen(from.node, s.node)]).filter(([, L]) => L < 3.5).sort((a, b) => a[1] - b[1]);
   if (!c.length) return null;
   return (spread ? c[Math.floor(Math.random()*c.length)] : c[0])[0];
@@ -3074,7 +3074,7 @@ function faceOff(ac, o){
   return false;
 }
 // every route planned for an aircraft knows how wide it is (core.js: ROUTE_HALF)
-const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
+const byWing = fn => function(ac, ...rest){ const was = ROUTE_HALF, sp = spanOf(ac); ROUTE_HALF = sp > 38 || (typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA') ? sp/2 : 0; try { return fn.call(this, ac, ...rest); } finally { ROUTE_HALF = was; } };
 routeAc = byWing(routeAc); taxiRoute = byWing(taxiRoute); taxiIn = byWing(taxiIn); taxiOptions = byWing(taxiOptions); vacatePath = byWing(vacatePath);
 depVacate = byWing(depVacate); towPlan = byWing(towPlan); pushOpts = byWing(pushOpts);
 // ── aircraft are solid. The whole outline (fuselage, swept wings, tailplane) of one on the ground never moves into
@@ -3092,10 +3092,13 @@ function outlineGap(A, B){
   return m;
 }
 // switched on where simulated traffic showed no extra jams; elsewhere the older give-way rules alone
-const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPH', 'LPMA'].includes(AIRPORT);
+const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPH', 'LPMA', 'ZBAA'].includes(AIRPORT);
+// Beijing's lanes pass so close to parked aircraft that a wide one can end up with no way on or back. After this long
+// standing, it creeps past the one aircraft in its way (for a minute); everything else still stops it.
+const SOLID_PATIENCE = typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA' ? 150 : Infinity;
 // the aircraft ac would move into over its next stretch of route (null: none). Looks far enough ahead to stop in time.
 function solidAhead(ac){
-  const mid = acMid(ac), near = S.acs.filter(o => o !== ac && o.ground && o.state !== 'PRE' && dist(...mid, o.x, o.y) < 0.11 && !(ac.pushFree && ac.path.reverse && (o.state === 'PARKED' || o.state === 'ONSTAND')));
+  const mid = acMid(ac), near = S.acs.filter(o => o !== ac && o.ground && o.state !== 'PRE' && !(ac.squeeze && ac.squeeze.cs === o.cs && S.t < ac.squeeze.until) && dist(...mid, o.x, o.y) < 0.11 && !(ac.pushFree && ac.path.reverse && (o.state === 'PARKED' || o.state === 'ONSTAND')));
   if (!near.length) return null;
   const now = outline(mid, bodyHdg(ac), ac.perf), others = near.map(o => [o, outline(acMid(o), bodyHdg(o), o.perf)]);
   const was = others.map(([, B]) => outlineGap(now, B));
@@ -3234,6 +3237,11 @@ function stepGround(ac, dt){
     ac.stillT = spd === 0 && !ac.held && (ac.waiting || ac.solid) && !ac.path.reverse ? (ac.stillT || 0) + dt : 0;
     if (ac.stillT > 60 && !ac.stuckSaid) { ac.stuckSaid = true; sys(`${ac.cs} is stuck behind ${ac.waiting || ac.solid}: select it and use Tow back.`); }
     if (!ac.stillT) ac.stuckSaid = false;
+    // (timed from when it last moved: going round another way and ending up stopped again doesn't start the wait afresh)
+    if (SOLID_PATIENCE < Infinity) {
+      if (!ac.spot || dist(ac.x, ac.y, ...ac.spot.p) > 10*M2NM || !(ac.solid || ac.waiting) && spd > 0) ac.spot = { p: [ac.x, ac.y], t: S.t };
+      else if (S.t - ac.spot.t > SOLID_PATIENCE && (ac.solid || ac.waiting) && !ac.held) { ac.squeeze = { cs: ac.solid || ac.waiting, until: S.t + 60 }; ac.dlGo = S.t + 60; ac.dlIgnore = [ac.squeeze.cs]; ac.spot.t = S.t; }
+    }
     if (spd > 0) ac.waiting = null;
     // speed builds up and drops off gradually; a stop for traffic brakes harder
     if (spd > 12 && !ac.onRwy && wxLvp()) spd = Math.max(12, spd*0.75);   // low visibility: crews taxi slower
