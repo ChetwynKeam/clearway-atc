@@ -1,2333 +1,65 @@
 {
- "updated": "2026-12-30T07:37:41Z",
+ "updated": "2026-12-30T15:32:44Z",
  "source": "avionio.com",
  "days": {
   "2026-12-30": {
    "utcOffsetMin": 180,
    "arr": [
     {
-     "place": "Baghdad",
-     "flight": "IA215",
-     "sched": "10:00",
-     "status": "Landed",
-     "expected": "09:37"
-    },
-    {
-     "place": "Kirkuk",
-     "flight": "IA251",
-     "sched": "10:00",
-     "status": "Landed",
-     "expected": "09:28"
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "SU812",
-     "sched": "10:00",
-     "status": "Landed",
-     "expected": "09:25"
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2311",
-     "sched": "10:10",
-     "status": "Landed",
-     "expected": "09:35"
-    },
-    {
-     "place": "Baku",
-     "flight": "TK339",
-     "sched": "10:10",
-     "status": "Landed",
-     "expected": "09:39"
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2123",
-     "sched": "10:15",
-     "status": "Landed",
-     "expected": "09:55"
-    },
-    {
-     "place": "Tbilisi",
-     "flight": "TK377",
-     "sched": "10:15",
-     "status": "Landed",
-     "expected": "09:51"
-    },
-    {
-     "place": "Madinah",
-     "flight": "TK99",
-     "sched": "10:20",
-     "status": "Landed",
-     "expected": "09:23"
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2132",
-     "sched": "10:25",
-     "status": "Landed",
-     "expected": "10:25"
-    },
-    {
-     "place": "Almaty",
-     "flight": "TK351",
-     "sched": "10:25",
-     "status": "Landed",
-     "expected": "09:53"
-    },
-    {
-     "place": "Yerevan",
-     "flight": "TK361",
-     "sched": "10:25",
-     "status": "Landed",
-     "expected": "10:13"
-    },
-    {
-     "place": "Karachi",
-     "flight": "TK709",
-     "sched": "10:25",
-     "status": "Landed",
-     "expected": "10:18"
-    },
-    {
-     "place": "Erbil",
-     "flight": "TK805",
-     "sched": "10:25",
-     "status": "Landed",
-     "expected": "09:44"
-    },
-    {
-     "place": "Cancun",
-     "flight": "TK182",
-     "sched": "10:30",
-     "status": "Landed",
-     "expected": "23:51"
-    },
-    {
-     "place": "Moscow",
-     "flight": "TK408",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": "11:01"
-    },
-    {
-     "place": "Islamabad",
-     "flight": "TK711",
-     "sched": "10:30",
-     "status": "Landed",
-     "expected": "09:49"
-    },
-    {
-     "place": "Lahore",
-     "flight": "TK715",
-     "sched": "10:30",
-     "status": "Landed",
-     "expected": "09:59"
-    },
-    {
-     "place": "Athens",
-     "flight": "A3990",
-     "sched": "10:35",
-     "status": "Landed",
-     "expected": "10:15"
-    },
-    {
-     "place": "Konya",
-     "flight": "TK2033",
-     "sched": "10:35",
-     "status": "Landed",
-     "expected": "10:22"
-    },
-    {
-     "place": "Lagos",
-     "flight": "TK6423",
-     "sched": "10:35",
-     "status": "Unknown",
-     "expected": ""
-    },
-    {
-     "place": "Riyadh",
-     "flight": "TK145",
-     "sched": "10:45",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "TK97",
-     "sched": "10:45",
-     "status": "Landed",
-     "expected": "10:07"
-    },
-    {
-     "place": "Bucharest",
-     "flight": "RO261",
-     "sched": "10:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV265",
-     "sched": "10:55",
-     "status": "Estimated",
-     "expected": "10:44"
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "A46073",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:05"
-    },
-    {
-     "place": "Tashkent",
-     "flight": "HY271",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "10:52"
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "LO2101",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "10:32"
-    },
-    {
-     "place": "Singapore",
-     "flight": "TK23",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "11:06"
-    },
-    {
-     "place": "Bodrum",
-     "flight": "TK2505",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "10:52"
-    },
-    {
-     "place": "Ashgabat",
-     "flight": "TK325",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "10:47"
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK6404",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "TK6573",
-     "sched": "11:10",
-     "status": "Landed",
-     "expected": "10:01"
-    },
-    {
-     "place": "Cairo",
-     "flight": "SM303",
-     "sched": "11:15",
-     "status": "Estimated",
-     "expected": "12:05"
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2409",
-     "sched": "11:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2453",
-     "sched": "11:15",
-     "status": "Estimated",
-     "expected": "10:48"
-    },
-    {
-     "place": "Douala",
-     "flight": "TK669",
-     "sched": "11:15",
-     "status": "Estimated",
-     "expected": "11:22"
-    },
-    {
-     "place": "Beirut",
-     "flight": "ME265",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": "11:06"
-    },
-    {
-     "place": "Dalaman",
-     "flight": "TK2553",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": "10:59"
-    },
-    {
-     "place": "Urgench",
-     "flight": "TK263",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": "10:39"
-    },
-    {
-     "place": "Samsun",
-     "flight": "TK2807",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": "11:02"
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "FX5030",
-     "sched": "11:21",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Kayseri",
-     "flight": "TK2011",
-     "sched": "11:25",
-     "status": "Estimated",
-     "expected": "11:10"
-    },
-    {
-     "place": "Tabriz",
-     "flight": "IS8302",
-     "sched": "11:27",
-     "status": "Estimated",
-     "expected": "11:13"
-    },
-    {
-     "place": "Barcelona",
-     "flight": "TK1852",
-     "sched": "11:30",
-     "status": "Estimated",
-     "expected": "11:04"
-    },
-    {
-     "place": "Gaziantep",
-     "flight": "TK2221",
-     "sched": "11:30",
-     "status": "Estimated",
-     "expected": "11:08"
-    },
-    {
-     "place": "Trabzon",
-     "flight": "TK2827",
-     "sched": "11:30",
-     "status": "Estimated",
-     "expected": "11:15"
-    },
-    {
-     "place": "Delhi",
-     "flight": "TK717",
-     "sched": "11:30",
-     "status": "Estimated",
-     "expected": "11:08"
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2172",
-     "sched": "11:35",
-     "status": "Estimated",
-     "expected": "10:56"
-    },
-    {
-     "place": "Rome",
-     "flight": "TK1362",
-     "sched": "11:35",
-     "status": "Estimated",
-     "expected": "11:15"
-    },
-    {
-     "place": "Berlin",
-     "flight": "TK1728",
-     "sched": "11:40",
-     "status": "Estimated",
-     "expected": "10:56"
-    },
-    {
-     "place": "Vienna",
-     "flight": "TK1890",
-     "sched": "11:40",
-     "status": "Estimated",
-     "expected": "11:08"
-    },
-    {
-     "place": "Tehran",
-     "flight": "QB2213",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "11:29"
-    },
-    {
-     "place": "Varna",
-     "flight": "TK1072",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "TK134",
-     "sched": "11:45",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "TK1912",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "11:08"
-    },
-    {
-     "place": "Sao Paulo",
-     "flight": "TK216",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "13:38"
-    },
-    {
-     "place": "Nairobi",
-     "flight": "TK608",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "11:27"
-    },
-    {
-     "place": "Mumbai",
-     "flight": "TK721",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "11:46"
-    },
-    {
-     "place": "Paris",
-     "flight": "TO3280",
-     "sched": "11:45",
-     "status": "Estimated",
-     "expected": "10:59"
-    },
-    {
-     "place": "Tabriz",
-     "flight": "B99709",
-     "sched": "11:47",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tunis",
-     "flight": "BJ640",
-     "sched": "11:50",
-     "status": "Estimated",
-     "expected": "11:45"
-    },
-    {
-     "place": "Munich",
-     "flight": "TK1638",
-     "sched": "11:50",
-     "status": "Estimated",
-     "expected": "11:07"
-    },
-    {
-     "place": "Abu Dhabi",
-     "flight": "TK867",
-     "sched": "11:50",
-     "status": "Estimated",
-     "expected": "12:04"
-    },
-    {
-     "place": "Baku",
-     "flight": "J275",
-     "sched": "11:55",
-     "status": "Estimated",
-     "expected": "11:32"
-    },
-    {
-     "place": "London",
-     "flight": "QE922",
-     "sched": "11:55",
-     "status": "Estimated",
-     "expected": "11:47"
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2127",
-     "sched": "11:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Ordu/Giresun",
-     "flight": "TK2849",
-     "sched": "11:55",
-     "status": "Estimated",
-     "expected": "11:21"
-    },
-    {
-     "place": "Tehran",
-     "flight": "B99710",
-     "sched": "12:00",
-     "status": "Unknown",
-     "expected": ""
-    },
-    {
-     "place": "Sarajevo",
-     "flight": "TK1024",
-     "sched": "12:00",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Sofia",
-     "flight": "TK1028",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "TK1530",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:15"
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK1598",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:28"
-    },
-    {
-     "place": "Hamburg",
-     "flight": "TK1668",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:24"
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1878",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:06"
-    },
-    {
-     "place": "Brussels",
-     "flight": "TK1942",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:18"
-    },
-    {
-     "place": "Moscow",
-     "flight": "TK420",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:34"
-    },
-    {
-     "place": "Dar es Salaam",
-     "flight": "TK604",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:40"
-    },
-    {
-     "place": "Hyderabad",
-     "flight": "TK6132",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK961",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "11:48"
-    },
-    {
-     "place": "Adler/Sochi",
-     "flight": "A45069",
-     "sched": "12:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2313",
-     "sched": "12:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Almaty",
-     "flight": "TK6527",
-     "sched": "12:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "TK6883",
-     "sched": "12:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "TK12",
-     "sched": "12:08",
-     "status": "Estimated",
-     "expected": "12:29"
-    },
-    {
-     "place": "Hong Kong",
-     "flight": "FX5023",
-     "sched": "12:16",
-     "status": "Estimated",
-     "expected": "12:50"
-    },
-    {
-     "place": "Doha",
-     "flight": "QR239",
-     "sched": "12:20",
-     "status": "Estimated",
-     "expected": "11:51"
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK6406",
-     "sched": "12:20",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2140",
-     "sched": "12:25",
-     "status": "Estimated",
-     "expected": "12:04"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "TK115",
-     "sched": "12:25",
-     "status": "Estimated",
-     "expected": "12:15"
-    },
-    {
-     "place": "Sanliurfa",
-     "flight": "TK2243",
-     "sched": "12:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tabriz",
-     "flight": "B99709",
-     "sched": "12:30",
-     "status": "Estimated",
-     "expected": "11:51"
-    },
-    {
-     "place": "Madinah",
-     "flight": "SV259",
-     "sched": "12:30",
-     "status": "Estimated",
-     "expected": "12:10"
-    },
-    {
-     "place": "Skopje",
-     "flight": "TK1004",
-     "sched": "12:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1830",
-     "sched": "12:30",
-     "status": "Estimated",
-     "expected": "11:49"
-    },
-    {
-     "place": "Denizli",
-     "flight": "TK2577",
-     "sched": "12:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TK59",
-     "sched": "12:35",
-     "status": "Estimated",
-     "expected": "11:46"
-    },
-    {
-     "place": "Bucharest",
-     "flight": "TK1044",
-     "sched": "12:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Cluj-Napoca",
-     "flight": "TK1048",
-     "sched": "12:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tirana",
-     "flight": "TK1074",
-     "sched": "12:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Belgrade",
-     "flight": "TK1082",
-     "sched": "12:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Chisinau",
-     "flight": "TK270",
-     "sched": "12:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Dubai",
-     "flight": "TK763",
-     "sched": "12:45",
-     "status": "Estimated",
-     "expected": "13:49"
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "FX5030",
-     "sched": "12:46",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Abu Dhabi",
-     "flight": "EY541",
-     "sched": "12:50",
-     "status": "Estimated",
-     "expected": "12:30"
-    },
-    {
-     "place": "Podgorica",
-     "flight": "TK1086",
-     "sched": "12:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "TK1844",
-     "sched": "12:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kabul",
-     "flight": "TK707",
-     "sched": "12:50",
-     "status": "Estimated",
-     "expected": "12:52"
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "TK180",
-     "sched": "12:55",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Almaty",
-     "flight": "TK6599",
-     "sched": "12:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Makhachkala",
-     "flight": "BYS1024",
-     "sched": "13:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "FQ750",
-     "sched": "13:00",
-     "status": "Estimated",
-     "expected": "12:38"
-    },
-    {
-     "place": "Cairo",
-     "flight": "MS737",
-     "sched": "13:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Benghazi",
-     "flight": "NB301",
-     "sched": "13:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Nevsehir",
-     "flight": "TK2005",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amman",
-     "flight": "RJ165",
-     "sched": "13:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK6406",
-     "sched": "13:05",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "LN192",
-     "sched": "13:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kayseri",
-     "flight": "TK2013",
-     "sched": "13:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gazipasa",
-     "flight": "TK2593",
-     "sched": "13:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cape Town",
-     "flight": "TK47",
-     "sched": "13:10",
-     "status": "Estimated",
-     "expected": "12:10"
-    },
-    {
-     "place": "Delhi",
-     "flight": "6E11",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "13:03"
-    },
-    {
-     "place": "Shiraz",
-     "flight": "B99731",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "12:58"
-    },
-    {
-     "place": "Kuwait",
-     "flight": "KU155",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "12:55"
-    },
-    {
-     "place": "Oslo",
-     "flight": "TK1748",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "12:44"
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2139",
-     "sched": "13:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Entebbe",
-     "flight": "TK612",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "12:33"
-    },
-    {
-     "place": "Dhaka",
-     "flight": "TK713",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": "12:58"
-    },
-    {
-     "place": "Tehran",
-     "flight": "ZO3070",
-     "sched": "13:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Sharjah",
-     "flight": "G9321",
-     "sched": "13:20",
-     "status": "Estimated",
-     "expected": "13:09"
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2319",
-     "sched": "13:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "TK82",
-     "sched": "13:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "PJV650",
-     "sched": "13:22",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Budapest",
-     "flight": "TK1036",
-     "sched": "13:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1930",
-     "sched": "13:25",
-     "status": "Estimated",
-     "expected": "12:34"
-    },
-    {
-     "place": "Tashkent",
-     "flight": "TK369",
-     "sched": "13:25",
-     "status": "Estimated",
-     "expected": "12:44"
-    },
-    {
-     "place": "Zanzibar",
-     "flight": "TK567",
-     "sched": "13:25",
-     "status": "Estimated",
-     "expected": "12:56"
-    },
-    {
-     "place": "Shymkent",
-     "flight": "TK6219",
-     "sched": "13:25",
-     "status": "Estimated",
-     "expected": "12:36"
-    },
-    {
-     "place": "Beirut",
-     "flight": "TK831",
-     "sched": "13:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tehran",
-     "flight": "I36617",
-     "sched": "13:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kilimanjaro",
-     "flight": "TK563",
-     "sched": "13:30",
-     "status": "Estimated",
-     "expected": "12:11"
-    },
-    {
-     "place": "Helsinki",
-     "flight": "TK6314",
-     "sched": "13:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "TK6329",
-     "sched": "13:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tabriz",
-     "flight": "VRH6840",
-     "sched": "13:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2411",
-     "sched": "13:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2455",
-     "sched": "13:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nantes",
-     "flight": "TO3420",
-     "sched": "13:35",
-     "status": "Estimated",
-     "expected": "12:38"
-    },
-    {
-     "place": "Kahramanmaras",
-     "flight": "TK2201",
-     "sched": "13:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "TK299",
-     "sched": "13:40",
-     "status": "Estimated",
-     "expected": "12:53"
-    },
-    {
-     "place": "Dubai",
-     "flight": "TK759",
-     "sched": "13:40",
-     "status": "Estimated",
-     "expected": "13:31"
-    },
-    {
-     "place": "Madinah",
-     "flight": "F3813",
-     "sched": "13:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2130",
-     "sched": "13:45",
-     "status": "Estimated",
-     "expected": "14:11"
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV257",
-     "sched": "13:45",
-     "status": "Estimated",
-     "expected": "13:22"
-    },
-    {
-     "place": "Zagreb",
-     "flight": "TK1054",
-     "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "TK1780",
-     "sched": "13:45",
-     "status": "Estimated",
-     "expected": "13:11"
-    },
-    {
-     "place": "Astana",
-     "flight": "TK357",
-     "sched": "13:45",
-     "status": "Estimated",
-     "expected": "13:11"
-    },
-    {
-     "place": "Ljubljana",
-     "flight": "TK1062",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "TK1272",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Naples",
-     "flight": "TK1454",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hatay",
-     "flight": "TK2253",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tbilisi",
-     "flight": "TK379",
-     "sched": "13:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Cairo",
-     "flight": "TK691",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Colombo",
-     "flight": "TK731",
-     "sched": "13:50",
-     "status": "Estimated",
-     "expected": "13:47"
-    },
-    {
-     "place": "Amman",
-     "flight": "TK817",
-     "sched": "13:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK975",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "BA676",
-     "sched": "13:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Malta",
-     "flight": "TK1370",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gaziantep",
-     "flight": "TK2223",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Malatya",
-     "flight": "TK2631",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Warsaw",
-     "flight": "LO133",
-     "sched": "14:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Diyarbakir",
-     "flight": "TK2603",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zonguldak",
-     "flight": "TK2733",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Trabzon",
-     "flight": "TK2829",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "TS314",
-     "sched": "14:05",
-     "status": "Estimated",
-     "expected": "09:39"
-    },
-    {
-     "place": "Dubai",
-     "flight": "EK123",
-     "sched": "14:10",
-     "status": "Estimated",
-     "expected": "14:01"
-    },
-    {
-     "place": "Catania",
-     "flight": "TK1394",
-     "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "TK2",
-     "sched": "14:10",
-     "status": "Estimated",
-     "expected": "09:56"
-    },
-    {
-     "place": "Elazig",
-     "flight": "TK2643",
-     "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Warsaw",
-     "flight": "TK1266",
-     "sched": "14:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "TK1840",
-     "sched": "14:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Venice",
-     "flight": "TK1868",
-     "sched": "14:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "TK206",
-     "sched": "14:15",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Prague",
-     "flight": "TK1768",
-     "sched": "14:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "TK18",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "14:21"
-    },
-    {
-     "place": "Vienna",
-     "flight": "TK1884",
-     "sched": "14:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2143",
-     "sched": "14:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2321",
-     "sched": "14:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Almaty",
-     "flight": "TK353",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "13:48"
-    },
-    {
-     "place": "Lahore",
-     "flight": "TK745",
-     "sched": "14:20",
-     "status": "Estimated",
-     "expected": "14:23"
-    },
-    {
-     "place": "Almaty",
-     "flight": "TK6671",
-     "sched": "14:24",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2413",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Islamabad",
-     "flight": "TK751",
-     "sched": "14:25",
-     "status": "Estimated",
-     "expected": "13:59"
-    },
-    {
-     "place": "Tashkent",
-     "flight": "C6301",
-     "sched": "14:30",
-     "status": "Estimated",
-     "expected": "13:53"
-    },
-    {
-     "place": "Makhachkala",
-     "flight": "DP941",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "MB391",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Erzurum",
-     "flight": "TK2705",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Isparta",
-     "flight": "TK2861",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baghdad",
-     "flight": "TK843",
-     "sched": "14:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tehran",
-     "flight": "IRZ8256",
-     "sched": "14:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kuala Lumpur",
-     "flight": "TK63",
-     "sched": "14:40",
-     "status": "Estimated",
-     "expected": "14:29"
-    },
-    {
-     "place": "Riyadh",
-     "flight": "SV263",
-     "sched": "14:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Van",
-     "flight": "TK2747",
-     "sched": "14:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tivat",
-     "flight": "4O400",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Minsk",
-     "flight": "B2783",
-     "sched": "14:50",
-     "status": "Estimated",
-     "expected": "14:21"
-    },
-    {
-     "place": "Madrid",
-     "flight": "UX1683",
-     "sched": "14:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "TK6450",
-     "sched": "15:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Riga",
-     "flight": "BT711",
-     "sched": "15:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adler/Sochi",
-     "flight": "SU6729",
-     "sched": "15:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vladikavkaz",
-     "flight": "DP861",
-     "sched": "15:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Budapest",
-     "flight": "TK6512",
-     "sched": "15:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "A46069",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Algiers",
-     "flight": "AH3016",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kazan",
-     "flight": "DP973",
-     "sched": "15:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2147",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "U6783",
-     "sched": "15:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Bahrain",
-     "flight": "GF43",
-     "sched": "15:20",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2323",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2457",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Igdir",
-     "flight": "TK2719",
-     "sched": "15:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "TK8",
-     "sched": "15:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Almaty",
-     "flight": "RH9487",
-     "sched": "15:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2136",
-     "sched": "15:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Batman",
-     "flight": "TK2683",
-     "sched": "15:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bologna",
-     "flight": "TK1322",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vilnius",
-     "flight": "TK1408",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nuremberg",
-     "flight": "TK1504",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Stuttgart",
-     "flight": "TK1702",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hanoi",
-     "flight": "TK253",
-     "sched": "15:35",
-     "status": "Estimated",
-     "expected": "14:40"
-    },
-    {
-     "place": "Baku",
-     "flight": "TK333",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "TK900",
-     "sched": "15:35",
-     "status": "Estimated",
-     "expected": "15:21"
-    },
-    {
-     "place": "Kayseri",
-     "flight": "TK2025",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "5Y6084",
-     "sched": "15:45",
-     "status": "Unknown",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "A3992",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2415",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sarajevo",
-     "flight": "TK6924",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Male",
-     "flight": "TK741",
-     "sched": "15:45",
-     "status": "Estimated",
-     "expected": "15:14"
-    },
-    {
-     "place": "Thessaloniki",
-     "flight": "A3504",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "TK1630",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1874",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Benghazi",
-     "flight": "TK642",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oran",
-     "flight": "AH3024",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "DP769",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Belgrade",
-     "flight": "JU422",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Colombo",
-     "flight": "TK1131",
-     "sched": "15:55",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Berlin",
-     "flight": "TK1722",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "TK1784",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rome",
-     "flight": "TK1862",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tunis",
-     "flight": "TK662",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Algiers",
-     "flight": "TK852",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK977",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "TK1354",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hamburg",
-     "flight": "TK1662",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lyon",
-     "flight": "TK1808",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "TK1908",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Geneva",
-     "flight": "TK1918",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tehran",
-     "flight": "VRH2000",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Urumiyeh",
-     "flight": "VRH6846",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "TK1524",
-     "sched": "16:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK1588",
-     "sched": "16:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nice",
-     "flight": "TK1814",
-     "sched": "16:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "TK6",
-     "sched": "16:05",
-     "status": "Estimated",
-     "expected": "07:02"
-    },
-    {
-     "place": "Basel/Mulhouse",
-     "flight": "TK6423",
-     "sched": "16:05",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "DP995",
-     "sched": "16:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK6434",
-     "sched": "16:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Yekaterinburg",
-     "flight": "U6773",
-     "sched": "16:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Kazan",
-     "flight": "N41015",
-     "sched": "16:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2151",
-     "sched": "16:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "A46069",
-     "sched": "16:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TK6212",
-     "sched": "16:35",
-     "status": "Estimated",
-     "expected": "16:14"
-    },
-    {
-     "place": "Mahe Island",
-     "flight": "TK739",
-     "sched": "16:35",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "TK21",
-     "sched": "16:40",
-     "status": "Estimated",
-     "expected": "15:53"
-    },
-    {
-     "place": "Atlanta",
-     "flight": "TK32",
-     "sched": "16:40",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "TK5089",
-     "sched": "16:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "NH219",
-     "sched": "16:45",
-     "status": "Estimated",
-     "expected": "16:02"
-    },
-    {
-     "place": "Marseille",
-     "flight": "TK1366",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tallinn",
-     "flight": "TK1422",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cologne/Bonn",
-     "flight": "TK1672",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Helsinki",
-     "flight": "TK1762",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Stockholm",
-     "flight": "TK1794",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Goteborg",
-     "flight": "TK1798",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toulouse",
-     "flight": "TK1804",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1822",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lagos",
-     "flight": "TK616",
-     "sched": "16:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TK65",
-     "sched": "16:45",
-     "status": "Estimated",
-     "expected": "16:39"
-    },
-    {
-     "place": "Casablanca",
-     "flight": "AT910",
-     "sched": "16:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Petersburg",
-     "flight": "TK402",
-     "sched": "16:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL1959",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kutahya",
-     "flight": "TK2055",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1982",
-     "sched": "17:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2459",
-     "sched": "17:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "TK640",
-     "sched": "17:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "TK1938",
-     "sched": "17:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Algiers",
-     "flight": "TK652",
-     "sched": "17:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shanghai",
-     "flight": "TK281",
-     "sched": "17:10",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Madinah",
-     "flight": "TK109",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "TK1642",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oslo",
-     "flight": "TK1752",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2155",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "SU892",
-     "sched": "17:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "TK192",
-     "sched": "17:20",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2327",
-     "sched": "17:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK4901",
-     "sched": "17:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Djibouti",
-     "flight": "TK660",
-     "sched": "17:23",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV275",
-     "sched": "17:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2419",
-     "sched": "17:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dubai",
-     "flight": "FZ727",
-     "sched": "17:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Warsaw",
-     "flight": "LO135",
-     "sched": "17:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Valencia",
-     "flight": "TK1302",
-     "sched": "17:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TO3288",
-     "sched": "17:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Saint Petersburg",
-     "flight": "2S118",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Van",
-     "flight": "TK2749",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Muscat",
-     "flight": "WY165",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amman",
-     "flight": "R5271",
-     "sched": "17:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "TK1952",
-     "sched": "17:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Manila",
-     "flight": "TK265",
-     "sched": "17:45",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Basel/Mulhouse",
-     "flight": "TK6585",
-     "sched": "17:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "BA678",
-     "sched": "17:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sharjah",
-     "flight": "G9287",
-     "sched": "17:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairo",
-     "flight": "MS735",
-     "sched": "17:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "AF1390",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1242",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "TK1854",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Birmingham",
-     "flight": "TK1968",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chisinau",
-     "flight": "TK274",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Batumi",
-     "flight": "TK4914",
-     "sched": "17:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Basrah",
      "flight": "IA221",
      "sched": "18:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:55"
     },
     {
      "place": "Konya",
      "flight": "TK2035",
      "sched": "18:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:48"
     },
     {
      "place": "New York",
      "flight": "TK30",
      "sched": "18:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "18:02"
     },
     {
      "place": "Houston",
      "flight": "TK34",
      "sched": "18:00",
-     "status": "Cancelled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:29"
     },
     {
      "place": "Moscow",
      "flight": "TK414",
      "sched": "18:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:39"
     },
     {
      "place": "Dakar",
      "flight": "TK502",
      "sched": "18:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "17:48"
     },
     {
      "place": "Tokyo",
      "flight": "TK51",
      "sched": "18:00",
-     "status": "Estimated",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:19"
     },
     {
      "place": "Vancouver",
      "flight": "TK76",
      "sched": "18:00",
-     "status": "Cancelled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:40"
     },
     {
      "place": "Miami",
@@ -2340,15 +72,15 @@
      "place": "Bucharest",
      "flight": "TK1040",
      "sched": "18:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:35"
     },
     {
      "place": "Manchester",
      "flight": "TK1994",
      "sched": "18:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:23"
     },
     {
      "place": "Seattle",
@@ -2361,2003 +93,1835 @@
      "place": "Samsun",
      "flight": "TK2809",
      "sched": "18:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:50"
     },
     {
      "place": "Jeddah",
      "flight": "TK93",
      "sched": "18:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:29"
     },
     {
      "place": "Frankfurt",
      "flight": "LH1300",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:08"
     },
     {
      "place": "Budapest",
      "flight": "TK1034",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:37"
     },
     {
      "place": "New York",
      "flight": "TK12",
      "sched": "18:10",
-     "status": "Estimated",
-     "expected": "13:13"
+     "status": "Landed",
+     "expected": "17:13"
     },
     {
      "place": "Sevilla",
      "flight": "TK1298",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:37"
     },
     {
      "place": "Edinburgh",
      "flight": "TK1344",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:32"
     },
     {
      "place": "Berlin",
      "flight": "TK1730",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "17:26"
     },
     {
      "place": "Dublin",
      "flight": "TK1976",
      "sched": "18:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:47"
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2015",
+     "sched": "18:10",
+     "status": "Estimated",
+     "expected": "17:52"
     },
     {
      "place": "Caracas",
      "flight": "TK224",
      "sched": "18:10",
      "status": "Estimated",
-     "expected": "18:16"
+     "expected": "17:53"
     },
     {
      "place": "Damascus",
      "flight": "RB443",
      "sched": "18:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:34"
     },
     {
      "place": "Madrid",
      "flight": "TK1858",
      "sched": "18:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:43"
     },
     {
      "place": "London",
      "flight": "TK1980",
      "sched": "18:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "17:46"
     },
     {
      "place": "Mumbai",
      "flight": "6E17",
      "sched": "18:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "18:16"
     },
     {
      "place": "Ercan",
      "flight": "PC1983",
      "sched": "18:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:47"
     },
     {
      "place": "Nevsehir",
      "flight": "TK2007",
      "sched": "18:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "18:06"
     },
     {
      "place": "Kathmandu",
      "flight": "TK727",
      "sched": "18:20",
      "status": "Estimated",
-     "expected": ""
+     "expected": "18:05"
     },
     {
      "place": "Taipei",
      "flight": "TK125",
      "sched": "18:25",
      "status": "Estimated",
-     "expected": ""
-    }
-   ],
-   "dep": [
-    {
-     "place": "Saint Petersburg",
-     "flight": "2S117",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "10:12"
-    },
-    {
-     "place": "Tashkent",
-     "flight": "HH576",
-     "sched": "10:00",
-     "status": "Estimated",
-     "expected": "10:17"
-    },
-    {
-     "place": "Tehran",
-     "flight": "TBN7282",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "10:13"
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2138",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "10:06"
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2318",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "10:09"
-    },
-    {
-     "place": "Batman",
-     "flight": "TK2682",
-     "sched": "10:10",
-     "status": "Estimated",
-     "expected": "10:35"
-    },
-    {
-     "place": "Tehran",
-     "flight": "SHR5292",
-     "sched": "10:15",
-     "status": "Estimated",
-     "expected": "10:40"
+     "expected": "19:33"
     },
     {
      "place": "Athens",
-     "flight": "TK1839",
-     "sched": "10:15",
+     "flight": "TK1850",
+     "sched": "18:25",
      "status": "Estimated",
-     "expected": "10:27"
+     "expected": "18:28"
+    },
+    {
+     "place": "Beirut",
+     "flight": "TK825",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "17:58"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "VY8610",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "18:13"
     },
     {
      "place": "Dubai",
-     "flight": "MB6200",
-     "sched": "10:20",
+     "flight": "EK121",
+     "sched": "18:30",
      "status": "Estimated",
-     "expected": "10:42"
+     "expected": "18:10"
     },
     {
-     "place": "Athens",
-     "flight": "GQ671",
-     "sched": "10:30",
+     "place": "Sofia",
+     "flight": "TK1032",
+     "sched": "18:30",
      "status": "Estimated",
-     "expected": "10:51"
+     "expected": "18:04"
     },
     {
-     "place": "Munich",
-     "flight": "TK1641",
-     "sched": "10:30",
+     "place": "Malaga",
+     "flight": "TK1304",
+     "sched": "18:30",
      "status": "Estimated",
-     "expected": "10:55"
-    },
-    {
-     "place": "Chisinau",
-     "flight": "W2276",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Madrid",
-     "flight": "TK1357",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": "10:56"
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1823",
-     "sched": "10:35",
-     "status": "Estimated",
-     "expected": "10:56"
-    },
-    {
-     "place": "Saint Petersburg",
-     "flight": "2S117",
-     "sched": "10:40",
-     "status": "Departed",
-     "expected": "10:12"
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2412",
-     "sched": "10:40",
-     "status": "Estimated",
-     "expected": "11:02"
-    },
-    {
-     "place": "Tbilisi",
-     "flight": "TK6338",
-     "sched": "10:50",
-     "status": "Estimated",
-     "expected": "11:13"
-    },
-    {
-     "place": "Shymkent",
-     "flight": "DV486",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:10"
-    },
-    {
-     "place": "Baghdad",
-     "flight": "IA216",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:21"
-    },
-    {
-     "place": "Kirkuk",
-     "flight": "IA252",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:10"
-    },
-    {
-     "place": "Tehran",
-     "flight": "IR718",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:12"
-    },
-    {
-     "place": "Isfahan",
-     "flight": "JI4868",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2142",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:22"
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2320",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "11:24"
-    },
-    {
-     "place": "Sarajevo",
-     "flight": "TK6923",
-     "sched": "11:00",
-     "status": "Estimated",
-     "expected": "10:50"
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2456",
-     "sched": "11:05",
-     "status": "Estimated",
-     "expected": "11:28"
-    },
-    {
-     "place": "Berlin",
-     "flight": "TK1729",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "11:04"
-    },
-    {
-     "place": "Zonguldak",
-     "flight": "TK2732",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "11:35"
-    },
-    {
-     "place": "Isparta",
-     "flight": "TK2860",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "11:00"
-    },
-    {
-     "place": "Algiers",
-     "flight": "TK6437",
-     "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "SU893",
-     "sched": "11:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "A3991",
-     "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "TK1957",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK976",
-     "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bucharest",
-     "flight": "RO262",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1933",
-     "sched": "11:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Constantine",
-     "flight": "TK1411",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "TK1525",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hamburg",
-     "flight": "TK1665",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "TK1847",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Casablanca",
-     "flight": "TK617",
-     "sched": "11:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "TK1781",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kayseri",
-     "flight": "TK2024",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Marrakech",
-     "flight": "TK619",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "A43070",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2146",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2322",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2414",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tabriz",
-     "flight": "VRH6841",
-     "sched": "12:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krakow/Balice",
-     "flight": "LO2102",
-     "sched": "12:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV266",
-     "sched": "12:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairo",
-     "flight": "SM304",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Van",
-     "flight": "TK2748",
-     "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Beirut",
-     "flight": "ME266",
-     "sched": "12:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Geneva",
-     "flight": "TK1921",
-     "sched": "12:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tashkent",
-     "flight": "HY272",
-     "sched": "12:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1895",
-     "sched": "12:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1895",
-     "sched": "12:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TO3281",
-     "sched": "12:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK1591",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Munich",
-     "flight": "TK1633",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Berlin",
-     "flight": "TK1725",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1825",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
+     "expected": "18:14"
     },
     {
      "place": "Vienna",
-     "flight": "TK1885",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "TK1913",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "TK1943",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Baku",
-     "flight": "TK340",
-     "sched": "12:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tunis",
-     "flight": "BJ641",
-     "sched": "12:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2458",
-     "sched": "12:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rome",
-     "flight": "TK1865",
-     "sched": "12:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Batumi",
-     "flight": "TK4913",
-     "sched": "12:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2173",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Budapest",
-     "flight": "TK1033",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lisbon",
-     "flight": "TK1759",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2150",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK4900",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Beirut",
-     "flight": "TK824",
-     "sched": "13:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adler/Sochi",
-     "flight": "A45070",
-     "sched": "13:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tehran",
-     "flight": "QB2212",
-     "sched": "13:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bologna",
-     "flight": "TK1323",
-     "sched": "13:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Prague",
-     "flight": "TK1771",
-     "sched": "13:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tehran",
-     "flight": "B99711",
-     "sched": "13:15",
-     "status": "Scheduled",
-     "expected": ""
+     "flight": "TK1886",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "18:15"
     },
     {
      "place": "Singapore",
-     "flight": "SQ391",
-     "sched": "13:15",
-     "status": "Scheduled",
-     "expected": ""
+     "flight": "TK209",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "18:54"
     },
     {
-     "place": "Venice",
-     "flight": "TK1871",
-     "sched": "13:15",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "Porto",
+     "flight": "TK1450",
+     "sched": "18:35",
+     "status": "Estimated",
+     "expected": "18:02"
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2421",
+     "sched": "18:35",
+     "status": "Estimated",
+     "expected": "18:17"
     },
     {
      "place": "Kars",
-     "flight": "TK2716",
-     "sched": "13:15",
+     "flight": "TK2717",
+     "sched": "18:35",
      "status": "Cancelled",
      "expected": ""
     },
     {
-     "place": "Baku",
-     "flight": "J276",
-     "sched": "13:20",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "Doha",
+     "flight": "QR245",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "18:26"
     },
     {
-     "place": "Igdir",
-     "flight": "TK6948",
-     "sched": "13:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "SU657",
-     "sched": "13:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Porto",
-     "flight": "TK1451",
-     "sched": "13:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Johannesburg",
-     "flight": "TK242",
-     "sched": "13:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sirnak",
-     "flight": "TK2668",
-     "sched": "13:30",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "Gassim",
+     "flight": "SV267",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "18:16"
     },
     {
      "place": "Mus",
-     "flight": "TK2694",
-     "sched": "13:30",
-     "status": "Scheduled",
+     "flight": "TK2695",
+     "sched": "18:40",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Agri",
-     "flight": "TK2730",
-     "sched": "13:30",
-     "status": "Scheduled",
+     "place": "Ercan",
+     "flight": "TK4917",
+     "sched": "18:40",
+     "status": "Cancelled",
      "expected": ""
     },
     {
-     "place": "Tbilisi",
-     "flight": "TK382",
-     "sched": "13:40",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "Jeddah",
+     "flight": "TK121",
+     "sched": "18:45",
+     "status": "Estimated",
+     "expected": "18:48"
     },
     {
-     "place": "Krasnodar",
-     "flight": "A43070",
-     "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tabriz",
-     "flight": "B99708",
-     "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madinah",
-     "flight": "SV258",
-     "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2418",
-     "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Doha",
-     "flight": "QR240",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dublin",
-     "flight": "TK1977",
-     "sched": "13:50",
-     "status": "Scheduled",
+     "place": "Bodrum",
+     "flight": "TK2523",
+     "sched": "18:45",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "San Francisco",
-     "flight": "TK79",
-     "sched": "13:50",
-     "status": "Scheduled",
+     "flight": "TK80",
+     "sched": "18:45",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Los Angeles",
-     "flight": "TK9",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Panama City",
-     "flight": "TK903",
-     "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Abu Dhabi",
-     "flight": "EY542",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bucharest",
-     "flight": "TK1039",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bilbao",
-     "flight": "TK1317",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madrid",
-     "flight": "TK1859",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1985",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chisinau",
-     "flight": "TK273",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Batumi",
-     "flight": "TK392",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "TK6411",
-     "sched": "13:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "FQ751",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tabriz",
-     "flight": "I36602",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairo",
-     "flight": "MS738",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Benghazi",
-     "flight": "NB302",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Malaga",
-     "flight": "TK1305",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kutahya",
-     "flight": "TK2054",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ankara",
-     "flight": "TK2154",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Edremit",
-     "flight": "TK2264",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Izmir",
-     "flight": "TK2326",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kastamonu",
-     "flight": "TK2738",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK4908",
-     "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sharjah",
-     "flight": "G9322",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amman",
-     "flight": "RJ166",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Diyarbakir",
-     "flight": "TK2610",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Samsun",
-     "flight": "TK2808",
-     "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "SU813",
-     "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kayseri",
-     "flight": "TK2014",
-     "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Budapest",
-     "flight": "TK6391",
-     "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK4916",
-     "sched": "14:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "CZ8066",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Athens",
-     "flight": "TK1849",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "TK191",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Trabzon",
-     "flight": "TK2830",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ashgabat",
-     "flight": "TK320",
-     "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mashhad",
-     "flight": "B99734",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Manchester",
-     "flight": "TK1995",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nevsehir",
-     "flight": "TK2006",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Konya",
-     "flight": "TK2034",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nantes",
-     "flight": "TO3421",
-     "sched": "14:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "LN193",
-     "sched": "14:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kahramanmaras",
-     "flight": "TK2204",
-     "sched": "14:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ercan",
-     "flight": "TK968",
-     "sched": "14:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madinah",
-     "flight": "F3814",
-     "sched": "14:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kuwait",
-     "flight": "KU156",
-     "sched": "14:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Antalya",
-     "flight": "TK2420",
-     "sched": "14:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1833",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Detroit",
-     "flight": "TK205",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Houston",
-     "flight": "TK33",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sarajevo",
-     "flight": "TK4911",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Algiers",
-     "flight": "TK653",
-     "sched": "14:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mumbai",
-     "flight": "6E18",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sofia",
-     "flight": "TK1031",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Belgrade",
-     "flight": "TK1079",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denver",
-     "flight": "TK201",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "TK415",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Prague",
-     "flight": "TK6449",
-     "sched": "14:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "BA677",
-     "sched": "15:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Warsaw",
-     "flight": "LO134",
-     "sched": "15:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "PJV650",
-     "sched": "15:00",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Bodrum",
-     "flight": "TK2522",
-     "sched": "15:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mardin",
-     "flight": "TK2678",
-     "sched": "15:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Makhachkala",
-     "flight": "DP942",
-     "sched": "15:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Accra",
-     "flight": "TK629",
-     "sched": "15:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Beijing",
-     "flight": "TK196",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amasya",
-     "flight": "TK2854",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TK58",
-     "sched": "15:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "New York",
-     "flight": "TK1",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "TK126",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bordeaux",
-     "flight": "TK1391",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "TK22",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Ho Chi Minh City",
-     "flight": "TK250",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kuala Lumpur",
-     "flight": "TK62",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lagos",
-     "flight": "TK625",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tunis",
-     "flight": "TK663",
-     "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Jeddah",
-     "flight": "SV256",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Valencia",
-     "flight": "TK1313",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Toronto",
-     "flight": "TK17",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Oslo",
-     "flight": "TK1753",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "TK1953",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "TK1971",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Atlanta",
-     "flight": "TK31",
-     "sched": "15:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "TK50",
-     "sched": "15:25",
-     "status": "Scheduled",
+     "place": "Igdir",
+     "flight": "TK6949",
+     "sched": "18:50",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Tehran",
-     "flight": "IRZ8257",
-     "sched": "15:30",
-     "status": "Scheduled",
+     "flight": "TBN7273",
+     "sched": "18:54",
+     "status": "Estimated",
+     "expected": "19:05"
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "TK10",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "06:36"
+    },
+    {
+     "place": "Sirnak",
+     "flight": "TK2669",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "18:29"
+    },
+    {
+     "place": "Agri",
+     "flight": "TK2731",
+     "sched": "18:55",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Madinah",
-     "flight": "TK118",
-     "sched": "15:30",
-     "status": "Scheduled",
+     "place": "Batumi",
+     "flight": "TK393",
+     "sched": "18:55",
+     "status": "Estimated",
+     "expected": "18:45"
+    },
+    {
+     "place": "Tehran",
+     "flight": "B99700",
+     "sched": "19:00",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Helsinki",
-     "flight": "TK1763",
-     "sched": "15:30",
-     "status": "Scheduled",
+     "place": "Trabzon",
+     "flight": "TK2831",
+     "sched": "19:00",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Stockholm",
-     "flight": "TK1795",
-     "sched": "15:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Paris",
-     "flight": "TK1827",
-     "sched": "15:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "TK1855",
-     "sched": "15:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Caracas",
-     "flight": "TK223",
-     "sched": "15:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seattle",
-     "flight": "TK203",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chicago",
-     "flight": "TK5",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Vancouver",
-     "flight": "TK75",
-     "sched": "15:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Chengdu",
-     "flight": "3U3828",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tivat",
-     "flight": "4O401",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "TK1593",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Brussels",
-     "flight": "TK1939",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gaziantep",
-     "flight": "TK2228",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Miami",
-     "flight": "TK77",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Boston",
-     "flight": "TK81",
-     "sched": "15:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bremen",
-     "flight": "TK1333",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "TK1355",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "TK1527",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hannover",
-     "flight": "TK1555",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cologne/Bonn",
-     "flight": "TK1675",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "TK1785",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Goteborg",
-     "flight": "TK1799",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Lyon",
-     "flight": "TK1809",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Shanghai",
-     "flight": "TK328",
-     "sched": "15:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "TK35",
-     "sched": "15:45",
-     "status": "Scheduled",
+     "place": "Amasya",
+     "flight": "TK2855",
+     "sched": "19:00",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Ercan",
-     "flight": "TK966",
-     "sched": "15:45",
-     "status": "Scheduled",
+     "flight": "TK969",
+     "sched": "19:00",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Minsk",
-     "flight": "B2784",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "Kahramanmaras",
+     "flight": "TK2205",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": "18:50"
     },
     {
-     "place": "Vladikavkaz",
-     "flight": "DP862",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Marseille",
-     "flight": "TK1367",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1875",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Geneva",
-     "flight": "TK1919",
-     "sched": "15:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tashkent",
-     "flight": "C6302",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Riga",
-     "flight": "TK1775",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "TK1875",
-     "sched": "15:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Riga",
-     "flight": "BT712",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kazan",
-     "flight": "DP974",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hamburg",
-     "flight": "TK1663",
-     "sched": "16:00",
-     "status": "Scheduled",
+     "place": "Diyarbakir",
+     "flight": "TK2611",
+     "sched": "19:05",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Ankara",
-     "flight": "TK2162",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
+     "flight": "TK2163",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "19:00"
     },
     {
-     "place": "Izmir",
-     "flight": "TK2330",
-     "sched": "16:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mersin",
-     "flight": "TK2462",
-     "sched": "16:00",
-     "status": "Scheduled",
+     "place": "Copenhagen",
+     "flight": "TK6467",
+     "sched": "19:15",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Dubai",
-     "flight": "EK124",
-     "sched": "16:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "SU2131",
-     "sched": "16:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adler/Sochi",
-     "flight": "SU6730",
-     "sched": "16:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Washington",
-     "flight": "TK7",
-     "sched": "16:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Riyadh",
-     "flight": "SV264",
-     "sched": "16:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bahrain",
-     "flight": "GF44",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tripoli",
-     "flight": "TK1139",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Turin",
-     "flight": "TK1311",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Basel/Mulhouse",
-     "flight": "TK1925",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Dubai",
-     "flight": "TK6210",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "U6784",
-     "sched": "16:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mineralnye Vody",
-     "flight": "A46070",
-     "sched": "16:25",
-     "status": "Scheduled",
-     "expected": ""
+     "flight": "TK765",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "18:56"
     },
     {
      "place": "Algiers",
-     "flight": "AH3017",
-     "sched": "16:25",
-     "status": "Scheduled",
-     "expected": ""
+     "flight": "AH3012",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "19:19"
     },
     {
-     "place": "Kayseri",
-     "flight": "TK2016",
-     "sched": "16:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "TS315",
-     "sched": "16:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bangkok",
-     "flight": "TG901",
-     "sched": "16:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denizli",
-     "flight": "TK2578",
-     "sched": "16:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madrid",
-     "flight": "TK6415",
-     "sched": "16:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Thessaloniki",
-     "flight": "A3505",
-     "sched": "16:40",
-     "status": "Scheduled",
+     "place": "Krasnodar",
+     "flight": "SU656",
+     "sched": "19:20",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Belgrade",
-     "flight": "JU423",
-     "sched": "16:40",
-     "status": "Scheduled",
+     "flight": "TK1080",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "19:02"
+    },
+    {
+     "place": "Milan",
+     "flight": "TK1896",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "19:01"
+    },
+    {
+     "place": "Izmir",
+     "flight": "TK2331",
+     "sched": "19:20",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Moscow",
-     "flight": "SU2137",
-     "sched": "16:40",
-     "status": "Scheduled",
+     "place": "Lisbon",
+     "flight": "TK1756",
+     "sched": "19:25",
+     "status": "Estimated",
+     "expected": "18:41"
+    },
+    {
+     "place": "Paris",
+     "flight": "TK1824",
+     "sched": "19:25",
+     "status": "Estimated",
+     "expected": "19:08"
+    },
+    {
+     "place": "Venice",
+     "flight": "TK1872",
+     "sched": "19:25",
+     "status": "Estimated",
+     "expected": "18:46"
+    },
+    {
+     "place": "Bologna",
+     "flight": "TK1324",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "18:55"
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "TK1526",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "19:22"
+    },
+    {
+     "place": "Munich",
+     "flight": "TK1634",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "19:23"
+    },
+    {
+     "place": "Hamburg",
+     "flight": "TK1666",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "19:15"
+    },
+    {
+     "place": "Prague",
+     "flight": "TK1772",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "18:55"
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "TK1782",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "19:00"
+    },
+    {
+     "place": "Tbilisi",
+     "flight": "TK383",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": "19:18"
+    },
+    {
+     "place": "Sarajevo",
+     "flight": "TK4912",
+     "sched": "19:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Constantine",
+     "flight": "TK1412",
+     "sched": "19:35",
+     "status": "Estimated",
+     "expected": "19:28"
+    },
+    {
+     "place": "Berlin",
+     "flight": "TK1726",
+     "sched": "19:35",
+     "status": "Estimated",
+     "expected": "19:11"
+    },
+    {
+     "place": "Almaty",
+     "flight": "TK6671",
+     "sched": "19:43",
+     "status": "Estimated",
+     "expected": "20:11"
+    },
+    {
+     "place": "Rome",
+     "flight": "TK1866",
+     "sched": "19:45",
+     "status": "Estimated",
+     "expected": "19:21"
+    },
+    {
+     "place": "Zurich",
+     "flight": "TK1914",
+     "sched": "19:45",
+     "status": "Estimated",
+     "expected": "19:28"
+    },
+    {
+     "place": "Budapest",
+     "flight": "TK6392",
+     "sched": "19:45",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "TK1922",
+     "sched": "19:50",
+     "status": "Estimated",
+     "expected": "19:09"
+    },
+    {
+     "place": "Baku",
+     "flight": "TK341",
+     "sched": "19:50",
+     "status": "Estimated",
+     "expected": "19:32"
+    },
+    {
+     "place": "Krasnodar",
+     "flight": "A43069",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tripoli",
+     "flight": "BM502",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "F3573",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "TK1592",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "TK1958",
+     "sched": "20:00",
+     "status": "Estimated",
+     "expected": "19:43"
+    },
+    {
+     "place": "Seoul",
+     "flight": "KE955",
+     "sched": "20:05",
+     "status": "Estimated",
+     "expected": "19:28"
+    },
+    {
+     "place": "Tashkent",
+     "flight": "HY273",
+     "sched": "20:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Gaziantep",
+     "flight": "TK2229",
+     "sched": "20:10",
+     "status": "Estimated",
+     "expected": "19:49"
+    },
+    {
+     "place": "Denizli",
+     "flight": "TK2579",
+     "sched": "20:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Nouakchott",
+     "flight": "TK571",
+     "sched": "20:10",
+     "status": "Estimated",
+     "expected": "19:24"
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK967",
+     "sched": "20:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Baghdad",
+     "flight": "IF221",
+     "sched": "20:13",
+     "status": "Estimated",
+     "expected": "20:14"
+    },
+    {
+     "place": "Mersin",
+     "flight": "TK2463",
+     "sched": "20:15",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tehran",
+     "flight": "SHR5291",
+     "sched": "20:19",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Izmir",
+     "flight": "PC3306",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2017",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Mardin",
+     "flight": "TK2679",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Kazan",
+     "flight": "TK430",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Beirut",
+     "flight": "ME267",
+     "sched": "20:25",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "XY299",
+     "sched": "20:25",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Ashgabat",
+     "flight": "T5923",
+     "sched": "20:30",
+     "status": "Estimated",
+     "expected": "20:27"
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2425",
+     "sched": "20:30",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "F3807",
+     "sched": "20:35",
+     "status": "Estimated",
+     "expected": "20:16"
+    },
+    {
+     "place": "Madrid",
+     "flight": "TK1358",
+     "sched": "20:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "TK1944",
+     "sched": "20:45",
+     "status": "Estimated",
+     "expected": "20:47"
+    },
+    {
+     "place": "Sharm el-Sheikh",
+     "flight": "H5763",
+     "sched": "20:54",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Athens",
-     "flight": "A3993",
-     "sched": "16:45",
+     "flight": "A3994",
+     "sched": "21:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Zurich",
-     "flight": "TK1909",
-     "sched": "16:45",
-     "status": "Scheduled",
+     "place": "Mogadishu",
+     "flight": "TK4919",
+     "sched": "21:00",
+     "status": "Estimated",
+     "expected": "20:00"
+    },
+    {
+     "place": "Amman",
+     "flight": "RJ163",
+     "sched": "21:05",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Antalya",
-     "flight": "TK2424",
-     "sched": "16:45",
-     "status": "Scheduled",
+     "place": "Jeddah",
+     "flight": "SV261",
+     "sched": "21:10",
+     "status": "Estimated",
+     "expected": "21:06"
+    },
+    {
+     "place": "Paris",
+     "flight": "TK1826",
+     "sched": "21:10",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Doha",
-     "flight": "TK6140",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Abuja",
-     "flight": "TK623",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcelona",
-     "flight": "TK6287",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madrid",
-     "flight": "UX1684",
-     "sched": "16:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Krasnodar",
-     "flight": "DP770",
-     "sched": "16:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Prague",
-     "flight": "TK6509",
-     "sched": "16:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Stuttgart",
-     "flight": "TK1705",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Berlin",
-     "flight": "TK1723",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nice",
-     "flight": "TK1815",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "TK318",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mumbai",
-     "flight": "TK6358",
-     "sched": "16:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Moscow",
-     "flight": "DP1996",
-     "sched": "17:00",
+     "place": "Ankara",
+     "flight": "TK2171",
+     "sched": "21:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Almaty",
-     "flight": "RH9486",
-     "sched": "17:00",
-     "status": "Scheduled",
+     "flight": "KC911",
+     "sched": "21:20",
+     "status": "Estimated",
+     "expected": "20:50"
+    },
+    {
+     "place": "Bahrain",
+     "flight": "ES712",
+     "sched": "21:25",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Munich",
-     "flight": "TK1635",
-     "sched": "17:00",
-     "status": "Scheduled",
+     "place": "Baku",
+     "flight": "J277",
+     "sched": "21:25",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Izmir",
-     "flight": "TK2332",
-     "sched": "17:00",
-     "status": "Scheduled",
+     "place": "Tabriz",
+     "flight": "I36601",
+     "sched": "21:30",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Tehran",
-     "flight": "VRH6847",
-     "sched": "17:00",
-     "status": "Scheduled",
+     "flight": "QB2215",
+     "sched": "21:30",
+     "status": "Estimated",
      "expected": ""
     },
     {
-     "place": "Palermo",
-     "flight": "TK1375",
-     "sched": "17:05",
+     "place": "Amman",
+     "flight": "R5271",
+     "sched": "21:45",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "MB6201",
+     "sched": "21:49",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK117",
+     "sched": "21:55",
+     "status": "Estimated",
+     "expected": "21:23"
+    },
+    {
+     "place": "Trabzon",
+     "flight": "TK2833",
+     "sched": "22:00",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Hong Kong",
-     "flight": "TK170",
-     "sched": "17:05",
+     "flight": "TK6885",
+     "sched": "22:00",
+     "status": "Estimated",
+     "expected": "21:29"
+    },
+    {
+     "place": "Erzincan",
+     "flight": "TK2655",
+     "sched": "22:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "TK6265",
+     "sched": "22:10",
+     "status": "Unknown",
+     "expected": ""
+    },
+    {
+     "place": "Tunis",
+     "flight": "TK664",
+     "sched": "22:10",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Baku",
-     "flight": "TK334",
-     "sched": "17:05",
+     "flight": "7L1401",
+     "sched": "22:11",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sivas",
+     "flight": "TK2661",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK4903",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "TK6335",
+     "sched": "22:20",
+     "status": "Estimated",
+     "expected": "21:12"
+    },
+    {
+     "place": "Tehran",
+     "flight": "IR769",
+     "sched": "22:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Maastricht",
+     "flight": "TK6038",
+     "sched": "22:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sao Paulo",
+     "flight": "TK16",
+     "sched": "22:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Van",
+     "flight": "TK2753",
+     "sched": "22:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH1304",
+     "sched": "22:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kabul",
+     "flight": "RQ9909",
+     "sched": "23:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1934",
+     "sched": "23:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2019",
+     "sched": "23:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2175",
+     "sched": "23:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Izmir",
+     "flight": "TK2337",
+     "sched": "23:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gaziantep",
+     "flight": "TK2235",
+     "sched": "23:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2429",
+     "sched": "23:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ordu/Giresun",
+     "flight": "TK2853",
+     "sched": "23:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Konya",
+     "flight": "TK2039",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hatay",
+     "flight": "TK2255",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mersin",
+     "flight": "TK2467",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Erzurum",
+     "flight": "TK2709",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Samsun",
+     "flight": "TK2815",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "TK6437",
+     "sched": "23:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Palermo",
+     "flight": "TK1376",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hannover",
+     "flight": "TK1556",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "TK1834",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nevsehir",
+     "flight": "TK2009",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sanliurfa",
+     "flight": "TK2247",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bodrum",
+     "flight": "TK2525",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dalaman",
+     "flight": "TK2563",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Diyarbakir",
+     "flight": "TK2613",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Elazig",
+     "flight": "TK2647",
+     "sched": "23:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Turin",
+     "flight": "TK1312",
+     "sched": "23:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bilbao",
+     "flight": "TK1318",
+     "sched": "23:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "TK1594",
+     "sched": "23:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1986",
+     "sched": "23:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK4907",
+     "sched": "23:20",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Marrakech",
+     "flight": "TK620",
+     "sched": "23:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bremen",
+     "flight": "TK1334",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Luxembourg",
+     "flight": "TK1356",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cologne/Bonn",
+     "flight": "TK1676",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riga",
+     "flight": "TK1776",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "TK1786",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lyon",
+     "flight": "TK1810",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Casablanca",
+     "flight": "TK618",
+     "sched": "23:25",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "TK6412",
+     "sched": "23:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Basel/Mulhouse",
+     "flight": "TK1926",
+     "sched": "23:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Marseille",
+     "flight": "TK1368",
+     "sched": "23:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Algiers",
+     "flight": "TK654",
+     "sched": "23:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Agri",
+     "flight": "TK6989",
+     "sched": "23:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Salzburg",
+     "flight": "TK1384",
+     "sched": "23:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "TK1528",
+     "sched": "23:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamburg",
+     "flight": "TK1664",
+     "sched": "23:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "TK1940",
+     "sched": "23:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Constanta",
+     "flight": "TK1068",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madinah",
+     "flight": "TK119",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "TK1636",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Warsaw",
+     "flight": "TK1766",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Goteborg",
+     "flight": "TK1800",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "TK1888",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "TK1910",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "TK1920",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ashgabat",
+     "flight": "TK321",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stuttgart",
+     "flight": "TK1706",
+     "sched": "23:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "TK1876",
+     "sched": "23:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Naples",
+     "flight": "TK1880",
+     "sched": "23:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "TK1306",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bordeaux",
+     "flight": "TK1392",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Porto",
+     "flight": "TK1452",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lisbon",
+     "flight": "TK1760",
+     "sched": "23:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "TK1764",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "TK1796",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "TK1856",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "TK1954",
+     "sched": "23:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nottingham",
+     "flight": "7L654",
+     "sched": "23:59",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Riga",
+     "flight": "2U8514",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL1960",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "18:21"
+    },
+    {
+     "place": "Vienna",
+     "flight": "TK1887",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "17:51"
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2170",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "17:50"
+    },
+    {
+     "place": "Sivas",
+     "flight": "TK2660",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "17:50"
+    },
+    {
+     "place": "Erzurum",
+     "flight": "TK2708",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "17:59"
+    },
+    {
+     "place": "Almaty",
+     "flight": "TK450",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "18:25"
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK4902",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "18:20"
+    },
+    {
+     "place": "Dubai",
+     "flight": "TK6333",
+     "sched": "18:00",
+     "status": "Estimated",
+     "expected": "18:17"
+    },
+    {
+     "place": "Casablanca",
+     "flight": "AT911",
+     "sched": "18:10",
+     "status": "Estimated",
+     "expected": "18:35"
+    },
+    {
+     "place": "Venice",
+     "flight": "TK1869",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "Naples",
+     "flight": "TK1879",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:31"
+    },
+    {
+     "place": "Ulaanbaatar",
+     "flight": "TK236",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:15"
+    },
+    {
+     "place": "Diyarbakir",
+     "flight": "TK2612",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:09"
+    },
+    {
+     "place": "Bishkek",
+     "flight": "TK346",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:36"
+    },
+    {
+     "place": "Addis Ababa",
+     "flight": "TK676",
+     "sched": "18:15",
+     "status": "Estimated",
+     "expected": "18:05"
+    },
+    {
+     "place": "Moscow",
+     "flight": "SU2133",
+     "sched": "18:20",
+     "status": "Estimated",
+     "expected": "20:30"
+    },
+    {
+     "place": "Malta",
+     "flight": "TK1371",
+     "sched": "18:20",
+     "status": "Estimated",
+     "expected": "18:42"
+    },
+    {
+     "place": "Astana",
+     "flight": "TK354",
+     "sched": "18:20",
+     "status": "Estimated",
+     "expected": "18:30"
+    },
+    {
+     "place": "Cairo",
+     "flight": "TK694",
+     "sched": "18:20",
+     "status": "Estimated",
+     "expected": "18:13"
+    },
+    {
+     "place": "Jeddah",
+     "flight": "SV278",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "18:35"
+    },
+    {
+     "place": "Ljubljana",
+     "flight": "TK1063",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "18:50"
+    },
+    {
+     "place": "Sanliurfa",
+     "flight": "TK2246",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "18:19"
+    },
+    {
+     "place": "Conakry",
+     "flight": "TK553",
+     "sched": "18:25",
+     "status": "Estimated",
+     "expected": "18:50"
+    },
+    {
+     "place": "Warsaw",
+     "flight": "LO136",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "18:40"
+    },
+    {
+     "place": "Amman",
+     "flight": "R5272",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "18:45"
+    },
+    {
+     "place": "Madrid",
+     "flight": "TK6415",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "19:30"
+    },
+    {
+     "place": "Muscat",
+     "flight": "WY166",
+     "sched": "18:30",
+     "status": "Estimated",
+     "expected": "18:30"
+    },
+    {
+     "place": "Dubai",
+     "flight": "FZ728",
+     "sched": "18:35",
+     "status": "Estimated",
+     "expected": "18:54"
+    },
+    {
+     "place": "Elazig",
+     "flight": "TK2646",
+     "sched": "18:35",
+     "status": "Estimated",
+     "expected": "18:29"
+    },
+    {
+     "place": "Liege",
+     "flight": "5Y6079",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Sharjah",
+     "flight": "G9288",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "18:57"
+    },
+    {
+     "place": "Gaziantep",
+     "flight": "TK2234",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "18:30"
+    },
+    {
+     "place": "Hatay",
+     "flight": "TK2254",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "19:01"
+    },
+    {
+     "place": "Paris",
+     "flight": "TO3289",
+     "sched": "18:40",
+     "status": "Estimated",
+     "expected": "18:53"
+    },
+    {
+     "place": "London",
+     "flight": "BA679",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "MS736",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ordu/Giresun",
+     "flight": "TK2852",
+     "sched": "18:50",
+     "status": "Estimated",
+     "expected": "18:46"
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "FZ991",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minsk",
+     "flight": "FZ1715",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Basrah",
+     "flight": "IA222",
+     "sched": "19:00",
+     "status": "Estimated",
+     "expected": "19:10"
+    },
+    {
+     "place": "Ouagadougou",
+     "flight": "MB1313",
+     "sched": "19:00",
+     "status": "Estimated",
+     "expected": "19:25"
+    },
+    {
+     "place": "Tokyo",
+     "flight": "NH220",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zagreb",
+     "flight": "TK1055",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2174",
+     "sched": "19:00",
+     "status": "Estimated",
+     "expected": "18:53"
+    },
+    {
+     "place": "Izmir",
+     "flight": "TK2336",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mersin",
+     "flight": "TK2466",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK4906",
+     "sched": "19:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH1301",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": "19:15"
+    },
+    {
+     "place": "Leipzig/Halle",
+     "flight": "MB9345",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "PC1984",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": "19:35"
+    },
+    {
+     "place": "Ho Chi Minh City",
+     "flight": "TK6378",
+     "sched": "19:05",
+     "status": "Estimated",
+     "expected": "19:15"
+    },
+    {
+     "place": "Budapest",
+     "flight": "TK1037",
+     "sched": "19:10",
+     "status": "Estimated",
+     "expected": "19:01"
+    },
+    {
+     "place": "Bari",
+     "flight": "TK1465",
+     "sched": "19:10",
+     "status": "Estimated",
+     "expected": "19:01"
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2018",
+     "sched": "19:10",
+     "status": "Estimated",
+     "expected": "19:10"
+    },
+    {
+     "place": "Dushanbe",
+     "flight": "TK254",
+     "sched": "19:10",
+     "status": "Estimated",
+     "expected": "19:20"
+    },
+    {
+     "place": "Muscat",
+     "flight": "TK774",
+     "sched": "19:10",
+     "status": "Estimated",
+     "expected": "19:20"
+    },
+    {
+     "place": "Damascus",
+     "flight": "RB444",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "19:25"
+    },
+    {
+     "place": "Samsun",
+     "flight": "TK2814",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "19:40"
+    },
+    {
+     "place": "Colombo",
+     "flight": "TK730",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "19:05"
+    },
+    {
+     "place": "Beirut",
+     "flight": "TK826",
+     "sched": "19:15",
+     "status": "Estimated",
+     "expected": "19:35"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "TK1955",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "19:20"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "VY8611",
+     "sched": "19:20",
+     "status": "Estimated",
+     "expected": "19:31"
+    },
+    {
+     "place": "Konya",
+     "flight": "TK2038",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2428",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nottingham",
+     "flight": "MB9393",
+     "sched": "19:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -4369,9 +1933,359 @@
      "expected": ""
     },
     {
+     "place": "Moscow",
+     "flight": "TK409",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zanzibar",
+     "flight": "TK568",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dar es Salaam",
+     "flight": "TK603",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kigali",
+     "flight": "TK606",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dhaka",
+     "flight": "TK712",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sarajevo",
+     "flight": "TK1025",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "TK11",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tashkent",
+     "flight": "TK370",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kilimanjaro",
+     "flight": "TK564",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "TK760",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "6E12",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nevsehir",
+     "flight": "TK2008",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dalaman",
+     "flight": "TK2562",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Belgrade",
+     "flight": "TK1083",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mauritius",
+     "flight": "TK1176",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bodrum",
+     "flight": "TK2524",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK399",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gassim",
+     "flight": "SV268",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK962",
+     "sched": "19:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bucharest",
+     "flight": "TK1045",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tirana",
+     "flight": "TK1077",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Podgorica",
+     "flight": "TK1087",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Asmara",
+     "flight": "TK576",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "TK64",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Abu Dhabi",
+     "flight": "TK868",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "2S85",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cologne/Bonn",
+     "flight": "MB610",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almaty",
+     "flight": "TK6230",
+     "sched": "20:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK122",
+     "sched": "20:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "MB9405",
+     "sched": "20:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pristina",
+     "flight": "TK1019",
+     "sched": "20:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1983",
+     "sched": "20:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "QR246",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "TK1845",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "TK1915",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2430",
+     "sched": "20:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tehran",
+     "flight": "B99701",
+     "sched": "20:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chisinau",
+     "flight": "TK271",
+     "sched": "20:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "SU2141",
+     "sched": "20:20",
+     "status": "Estimated",
+     "expected": "20:20"
+    },
+    {
+     "place": "Algiers",
+     "flight": "AH3013",
+     "sched": "20:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "TK411",
+     "sched": "20:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Skopje",
+     "flight": "TK1005",
+     "sched": "20:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sofia",
+     "flight": "TK1029",
+     "sched": "20:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Saint Petersburg",
      "flight": "TK399",
      "sched": "20:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Algiers",
+     "flight": "TK655",
+     "sched": "20:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Doha",
+     "flight": "TK780",
+     "sched": "20:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Thessaloniki",
+     "flight": "TK1893",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mersin",
+     "flight": "TK2470",
+     "sched": "20:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2020",
+     "sched": "20:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dammam",
+     "flight": "TK150",
+     "sched": "20:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamburg",
+     "flight": "TK1667",
+     "sched": "20:50",
      "status": "Scheduled",
      "expected": ""
     },
@@ -4383,9 +2297,499 @@
      "expected": ""
     },
     {
+     "place": "Brussels",
+     "flight": "TK1941",
+     "sched": "20:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Izmir",
+     "flight": "PC3307",
+     "sched": "20:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "TK1359",
+     "sched": "20:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "TK1637",
+     "sched": "20:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mineralnye Vody",
+     "flight": "A46074",
+     "sched": "21:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tripoli",
+     "flight": "BM503",
+     "sched": "21:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "TK1597",
+     "sched": "21:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2182",
+     "sched": "21:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Izmir",
+     "flight": "TK2340",
+     "sched": "21:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Colombo",
+     "flight": "TK1130",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rome",
+     "flight": "TK1361",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "TK140",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "TK1529",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "TK1787",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Minsk",
+     "flight": "TK285",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kuwait",
+     "flight": "TK772",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bahrain",
+     "flight": "TK778",
+     "sched": "21:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gaziantep",
+     "flight": "TK2236",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Trabzon",
+     "flight": "TK2838",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ashgabat",
+     "flight": "TK322",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK403",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "TK94",
+     "sched": "21:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lisbon",
+     "flight": "TK1779",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "TK1911",
+     "sched": "21:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beirut",
+     "flight": "ME268",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madinah",
+     "flight": "TK136",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1987",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Islamabad",
+     "flight": "TK710",
+     "sched": "21:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1929",
+     "sched": "21:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "F3808",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "TK1889",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "TK421",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riyadh",
+     "flight": "XY300",
+     "sched": "21:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tashkent",
+     "flight": "HY274",
+     "sched": "21:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "TK758",
+     "sched": "21:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baghdad",
+     "flight": "IF222",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Leipzig/Halle",
+     "flight": "MB9345",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tashkent",
+     "flight": "TK364",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "TK6116",
+     "sched": "21:50",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Casablanca",
+     "flight": "TK6445",
+     "sched": "21:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seoul",
+     "flight": "KE956",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "TK1851",
+     "sched": "21:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "A3995",
+     "sched": "22:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tehran",
+     "flight": "I36618",
+     "sched": "22:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nottingham",
+     "flight": "MB9393",
+     "sched": "22:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ashgabat",
+     "flight": "T5924",
+     "sched": "22:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2184",
+     "sched": "22:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Saint Petersburg",
      "flight": "TK403",
      "sched": "22:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amman",
+     "flight": "RJ164",
+     "sched": "22:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2432",
+     "sched": "22:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baghdad",
+     "flight": "TK302",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Erbil",
+     "flight": "TK316",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baku",
+     "flight": "TK336",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Yerevan",
+     "flight": "TK358",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Samarkand",
+     "flight": "TK372",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Aleppo",
+     "flight": "TK844",
+     "sched": "22:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almaty",
+     "flight": "KC912",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tbilisi",
+     "flight": "TK386",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "TK52",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tunis",
+     "flight": "TK657",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amman",
+     "flight": "TK812",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Damascus",
+     "flight": "TK848",
+     "sched": "22:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baku",
+     "flight": "J278",
+     "sched": "22:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "SV260",
+     "sched": "22:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "TK686",
+     "sched": "22:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mahe Island",
+     "flight": "TK738",
+     "sched": "22:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cologne/Bonn",
+     "flight": "MB600",
+     "sched": "22:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amman",
+     "flight": "R5272",
+     "sched": "22:45",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Tehran",
+     "flight": "QB2214",
+     "sched": "23:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "EK118",
+     "sched": "23:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tehran",
+     "flight": "IR768",
+     "sched": "23:55",
      "status": "Scheduled",
      "expected": ""
     }
@@ -4393,7 +2797,855 @@
   },
   "2026-12-31": {
    "utcOffsetMin": 180,
-   "arr": [],
+   "arr": [
+    {
+     "place": "Bucharest",
+     "flight": "TK1046",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ljubljana",
+     "flight": "TK1064",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bologna",
+     "flight": "TK1326",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Prague",
+     "flight": "TK1770",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nice",
+     "flight": "TK1816",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "TK1860",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "TK1978",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "TK1996",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Accra",
+     "flight": "TK650",
+     "sched": "00:05",
+     "status": "Estimated",
+     "expected": "23:23"
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK963",
+     "sched": "00:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "SU2138",
+     "sched": "00:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Belgrade",
+     "flight": "TK1084",
+     "sched": "00:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Valencia",
+     "flight": "TK1314",
+     "sched": "00:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Chisinau",
+     "flight": "TK272",
+     "sched": "00:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sofia",
+     "flight": "TK1030",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "TK1038",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malta",
+     "flight": "TK1372",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "TK1724",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Thessaloniki",
+     "flight": "TK1894",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baku",
+     "flight": "TK335",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "TK416",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beirut",
+     "flight": "TK827",
+     "sched": "00:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Skopje",
+     "flight": "TK1006",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Pristina",
+     "flight": "TK1020",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sarajevo",
+     "flight": "TK1026",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zagreb",
+     "flight": "TK1056",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tirana",
+     "flight": "TK1078",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Podgorica",
+     "flight": "TK1088",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tripoli",
+     "flight": "TK1140",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "TK127",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bari",
+     "flight": "TK1466",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "TK1754",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Venice",
+     "flight": "TK1870",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1998",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "TK695",
+     "sched": "00:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rome",
+     "flight": "TK1864",
+     "sched": "00:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "TK1828",
+     "sched": "00:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2183",
+     "sched": "00:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kayseri",
+     "flight": "TK2021",
+     "sched": "00:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Algiers",
+     "flight": "AH3014",
+     "sched": "00:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "TK1846",
+     "sched": "00:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Antalya",
+     "flight": "TK2431",
+     "sched": "00:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "TK1972",
+     "sched": "00:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "TK6430",
+     "sched": "00:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mersin",
+     "flight": "TK2471",
+     "sched": "00:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "FZ755",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "TK6450",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vilnius",
+     "flight": "TK6520",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA680",
+     "sched": "01:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ankara",
+     "flight": "TK2185",
+     "sched": "01:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Annaba",
+     "flight": "AH3020",
+     "sched": "01:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "TK6288",
+     "sched": "01:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ercan",
+     "flight": "TK4905",
+     "sched": "01:20",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Gaziantep",
+     "flight": "TK2237",
+     "sched": "01:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "TK6445",
+     "sched": "01:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madinah",
+     "flight": "SV251",
+     "sched": "02:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "TK6276",
+     "sched": "02:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tunis",
+     "flight": "TU216",
+     "sched": "02:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "MS745",
+     "sched": "02:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tripoli",
+     "flight": "UZ904",
+     "sched": "03:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK400",
+     "sched": "03:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Algiers",
+     "flight": "AH3018",
+     "sched": "03:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "TK1956",
+     "sched": "03:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Colombo",
+     "flight": "TK6136",
+     "sched": "03:50",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Hanoi",
+     "flight": "TK6225",
+     "sched": "03:50",
+     "status": "Estimated",
+     "expected": "03:18"
+    },
+    {
+     "place": "Madrid",
+     "flight": "TK6416",
+     "sched": "03:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dubai",
+     "flight": "TK6211",
+     "sched": "04:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zaragoza",
+     "flight": "MB1549",
+     "sched": "04:32",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "2S86",
+     "sched": "04:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Moscow",
+     "flight": "TK410",
+     "sched": "04:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK404",
+     "sched": "05:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ho Chi Minh City",
+     "flight": "TK163",
+     "sched": "05:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Mauritius",
+     "flight": "TK177",
+     "sched": "05:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Phuket",
+     "flight": "TK173",
+     "sched": "05:25",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Male",
+     "flight": "TK735",
+     "sched": "05:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bahrain",
+     "flight": "GF45",
+     "sched": "05:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cape Town",
+     "flight": "TK45",
+     "sched": "05:30",
+     "status": "Estimated",
+     "expected": "04:27"
+    },
+    {
+     "place": "Hanoi",
+     "flight": "TK165",
+     "sched": "05:35",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Denpasar-Bali",
+     "flight": "TK67",
+     "sched": "05:40",
+     "status": "Estimated",
+     "expected": "04:31"
+    },
+    {
+     "place": "Miami",
+     "flight": "TK158",
+     "sched": "05:45",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Tokyo",
+     "flight": "TK199",
+     "sched": "05:45",
+     "status": "Estimated",
+     "expected": "04:34"
+    },
+    {
+     "place": "Manila",
+     "flight": "TK85",
+     "sched": "05:45",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Taipei",
+     "flight": "TK25",
+     "sched": "05:50",
+     "status": "Estimated",
+     "expected": "04:24"
+    },
+    {
+     "place": "Singapore",
+     "flight": "TK55",
+     "sched": "05:50",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Jakarta",
+     "flight": "TK57",
+     "sched": "05:50",
+     "status": "Estimated",
+     "expected": "05:27"
+    },
+    {
+     "place": "Osaka",
+     "flight": "TK87",
+     "sched": "05:50",
+     "status": "Estimated",
+     "expected": "04:28"
+    },
+    {
+     "place": "Chengdu",
+     "flight": "TK227",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Johannesburg",
+     "flight": "TK43",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "TK69",
+     "sched": "05:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Guangzhou",
+     "flight": "TK73",
+     "sched": "05:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Seoul",
+     "flight": "TK91",
+     "sched": "05:55",
+     "status": "Estimated",
+     "expected": "04:20"
+    },
+    {
+     "place": "Moscow",
+     "flight": "SU2134",
+     "sched": "06:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Bangkok",
+     "flight": "TG900",
+     "sched": "06:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shanghai",
+     "flight": "TK27",
+     "sched": "06:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Kuala Lumpur",
+     "flight": "TK61",
+     "sched": "06:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "TK71",
+     "sched": "06:10",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Lagos",
+     "flight": "TK626",
+     "sched": "06:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "TK6362",
+     "sched": "06:20",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "TK4",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beijing",
+     "flight": "TK89",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Astana",
+     "flight": "TK355",
+     "sched": "06:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beijing",
+     "flight": "CZ679",
+     "sched": "06:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Abuja",
+     "flight": "TK624",
+     "sched": "06:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Delhi",
+     "flight": "TK6563",
+     "sched": "06:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Addis Ababa",
+     "flight": "TK677",
+     "sched": "06:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Accra",
+     "flight": "TK630",
+     "sched": "06:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Almaty",
+     "flight": "TK451",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "TK186",
+     "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "TK188",
+     "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK406",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Guangzhou",
+     "flight": "TK6575",
+     "sched": "10:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shanghai",
+     "flight": "TK6589",
+     "sched": "11:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Singapore",
+     "flight": "TK169",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sao Paulo",
+     "flight": "TK216",
+     "sched": "11:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "TK180",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "TK1874",
+     "sched": "16:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "TK402",
+     "sched": "16:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Saint Petersburg",
+     "flight": "2S118",
+     "sched": "17:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH1300",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "TK1896",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH1304",
+     "sched": "22:45",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
    "dep": [
     {
      "place": "Mexico City",
@@ -4462,6 +3714,90 @@
      "place": "Saint Petersburg",
      "flight": "2S117",
      "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "TK1895",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "TK191",
+     "sched": "14:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Detroit",
+     "flight": "TK205",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Houston",
+     "flight": "TK33",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "TK1",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Seattle",
+     "flight": "TK203",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "TK5",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Miami",
+     "flight": "TK77",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Boston",
+     "flight": "TK81",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montreal",
+     "flight": "TK35",
+     "sched": "15:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "TK7",
+     "sched": "16:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montreal",
+     "flight": "TS315",
+     "sched": "16:25",
      "status": "Scheduled",
      "expected": ""
     },
