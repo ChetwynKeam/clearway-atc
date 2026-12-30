@@ -1,32 +1,30 @@
 {
- "updated": "2026-12-30T15:28:41Z",
+ "updated": "2026-12-30T23:14:37Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-30": {
+  "2026-12-31": {
    "utcOffsetMin": 60,
    "arr": [
     {
      "place": "Amsterdam",
      "flight": "HV6609",
-     "sched": "18:00",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Vienna",
-     "flight": "OS107",
-     "sched": "18:10",
+     "sched": "08:40",
      "status": "Scheduled",
      "expected": ""
     }
    ],
+   "dep": []
+  },
+  "2026-12-30": {
+   "utcOffsetMin": 60,
+   "arr": [],
    "dep": [
     {
      "place": "London",
      "flight": "U28696",
      "sched": "16:00",
-     "status": "Estimated",
-     "expected": "16:15"
+     "status": "Departed",
+     "expected": "16:02"
     },
     {
      "place": "Oxford",
@@ -36,18 +34,25 @@
      "expected": "17:10"
     },
     {
-     "place": "Amsterdam",
-     "flight": "HV6610",
-     "sched": "18:50",
-     "status": "Scheduled",
-     "expected": ""
+     "place": "London",
+     "flight": "H5357",
+     "sched": "18:15",
+     "status": "Departed",
+     "expected": "18:28"
     },
     {
      "place": "Vienna",
      "flight": "OS108",
      "sched": "18:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "19:04"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "HV6610",
+     "sched": "18:50",
+     "status": "Departed",
+     "expected": "18:47"
     }
    ]
   }

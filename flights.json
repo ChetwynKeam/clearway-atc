@@ -1,56 +1,7 @@
 {
- "updated": "2026-12-30T15:28:38Z",
+ "updated": "2026-12-30T23:14:33Z",
  "source": "gibraltarairport.gi",
  "days": {
-  "2026-12-30": {
-   "utcOffsetMin": 60,
-   "arr": [
-    {
-     "place": "London Gatwick",
-     "flight": "EZY8791",
-     "sched": "10:20",
-     "status": "Arrived",
-     "expected": "10:12"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA490",
-     "sched": "10:25",
-     "status": "Arrived",
-     "expected": "10:30"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA492",
-     "sched": "15:30",
-     "status": "Arrived",
-     "expected": ""
-    }
-   ],
-   "dep": [
-    {
-     "place": "London Gatwick",
-     "flight": "EZY8792",
-     "sched": "11:00",
-     "status": "Departed",
-     "expected": "11:08"
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA491",
-     "sched": "11:15",
-     "status": "Departed",
-     "expected": ""
-    },
-    {
-     "place": "London Heathrow",
-     "flight": "BA493",
-     "sched": "16:20",
-     "status": "On time",
-     "expected": ""
-    }
-   ]
-  },
   "2026-12-31": {
    "utcOffsetMin": 60,
    "arr": [
@@ -431,6 +382,41 @@
      "place": "London Heathrow",
      "flight": "BA493",
      "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2027-01-07": {
+   "utcOffsetMin": 60,
+   "arr": [
+    {
+     "place": "London Heathrow",
+     "flight": "BA490",
+     "sched": "13:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA492",
+     "sched": "16:50",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "London Heathrow",
+     "flight": "BA491",
+     "sched": "14:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London Heathrow",
+     "flight": "BA493",
+     "sched": "17:50",
      "status": "Scheduled",
      "expected": ""
     }
