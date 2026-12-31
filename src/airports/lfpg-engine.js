@@ -61,6 +61,12 @@ const P_LANES = {};
 for (const [a, b, tw, mid] of G.edges) { const n0 = GE.length; chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw);
   if (a[0] === 'x' || b[0] === 'x') for (let i = n0; i < GE.length; i++) GE[i].bare = true;
   const ow = P_LANES[a + '>' + b]; if (ow) for (let i = n0; i < GE.length; i++) GE[i].ow = ow; }
+// W3 and W4 cross between runway 08L/26R and their holding points; the ground data joined each hold to the other's line, back round the
+// crossing. W3 is 26R's rapid exit and W4 08L's, each straight on to its own hold
+{ const h = G.holds, f = G.fil, l = G.hlink || (G.hlink = {}), r3 = h.W4[1], f3 = f.W4, r4 = h['W3~2'][1], f4 = f['W3~2'];
+  h.W3[1] = r3; h.W3[5] = '26R'; f.W3 = f3; l.W3 = [[1828, 130.7], [1812, 137], [1801, 140.5]];
+  h.W4[1] = r4; h.W4[5] = '08L'; f.W4 = f4; l.W4 = [[1788, 128], [1819, 138.7], [1828, 142]];
+  for (const k of ['W3~2', 'W4~2']) { delete h[k]; delete f[k]; delete l[k]; if (G.leads) delete G.leads[k]; } if (G.leads) { delete G.leads.W3; delete G.leads.W4; } }
 const HOLDS = {}, FIL = {};
 for (const [k, [node, rwy, on, m, off, dirs, end]] of Object.entries(G.holds)) {
   HOLDS[k] = { node, rwy, on, m, off, dirs: dirs.split(',').filter(Boolean), end: end || null, ref: k.replace(/~\d+$/, '') };

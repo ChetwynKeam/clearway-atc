@@ -49,3 +49,9 @@ show, and left forwards, never pushed back. The dashed ones round the western sa
 An aircraft can't turn round on a taxiway, so the wrong exit means a lap round the block to such a stand. The exit is chosen with
 that in mind (`exitLap`, `VAC_LAP` in `sim.js`; `vacAround` in `ai.js`): when adding an airport with such stands, check no arrival is
 sent past its stand and round again where another exit avoids it.
+
+## Exits off the runway go the right way
+
+An angled exit is for one landing direction only. Used from the other it is a hairpin at the runway edge, so it isn't offered (`exitKink` in
+`sim.js`) while another exit is available. Aircraft follow the painted curve for the way they are going (`G.leads`), not a square corner. For a
+new airport check each rapid exit joins its own holding point: Paris W3 and W4 were joined to each other's.

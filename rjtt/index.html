@@ -7159,6 +7159,12 @@ const holdLink = hp => { const H = HOLDS[hp], r = H && route(H.node, H.rwy); ret
 const vacFace = hp => { const L = holdLink(hp), H = HOLDS[hp]; return brg(...(L.length ? L[0] : GN[H.rwy].p), ...GN[H.node].p); };
 // the way onto that bend from the holding point: a route to it arrives able to carry on (see route's outB)
 const holdOut = hp => { const L = holdLink(hp), H = HOLDS[hp]; return brg(...GN[H.node].p, ...(L.length ? L[0] : GN[H.rwy].p)); };
+// where the ground data has the turn-off as a square corner but paints a curve each way (G.leads: Paris, Sydney ...), aircraft follow the
+// painted curve for the way they are going: W (rolling up the runway) the one that leaves it going up, E the one going down
+{ const LD = typeof G === 'object' && G && G.leads || {};
+  for (const k in LD) { const F = FIL[k]; if (!F) continue;
+    for (const d of ['W', 'E']) { const f = F[d], z = f && f[f.length-1]; if (!f || f.length < 2 || Math.abs(z[0] - f[0][0]) >= 0.4*Math.abs(z[1] - f[0][1])) continue;
+      const c = LD[k].find(l => l.length > 3 && (l[l.length-1][0] - l[0][0])*(d === 'W' ? 1 : -1) > 8 && Math.abs(l[l.length-1][0] - z[0]) < 4 && l[l.length-1][1]*z[1] > 0); if (c) F[d] = c; } } }
 // intermediate holding points along the taxiways (APT.ihps, from the aerodrome chart): { id, node } or { id, tw, at }
 const IHPS = {};
 for (const h of APT.ihps || []) {
@@ -7182,7 +7188,7 @@ for (const id of Object.keys(IHPS)) if (id !== id.toUpperCase() && !(id.toUpperC
 // while the aircraft taxied or waited) does not: from there it would face the wrong way or have no runway ahead
 // can an aircraft at holding point k turn onto the runway to take off on rw: not through much more than 100 degrees
 function turnOnto(k, rw){
-  const H = HOLDS[k], R = rwyOf(rw), f = FIL[k] && FIL[k].W; if (!H || !R || !f || !f.length) return false;
+  const H = HOLDS[k], R = rwyOf(rw), F = FIL[k], f = F && (rw === (R.lo || RW_LO) && F.W.length && F.E.length ? F.E : F.W); if (!H || !R || !f || !f.length) return false;   // (lining up goes out along the curve that way: E up the runway)
   const a = f[f.length-1], b = f[0], dm = b[0] - a[0], L = Math.hypot(dm, b[1] - a[1]);
   return !L || dm*(rw === (R.lo || RW_LO) ? 1 : -1)/L >= -0.17;
 }
@@ -8528,7 +8534,7 @@ function exitCheck(ac, ex){
 // the exits to offer: those it can still make, in the order it meets them (with turning pads, the airport's own list)
 function vacChoices(ac){
   const P = vacPos(ac); if (!P) return [];
-  const all = vacAll(ac).map(e => [e, exitCheck(ac, e)]).filter(([, c]) => c && c.ok);
+  const all = (P.R.ends ? noKink(vacAll(ac).filter(e => !HOLDS[e].on || HOLDS[e].on === P.R.id), P.dir) : vacAll(ac)).map(e => [e, exitCheck(ac, e)]).filter(([, c]) => c && c.ok);
   if (!P.R.ends) { const ok = all.map(([e]) => e); return APT.vacExits ? APT.vacExits(ac).filter(e => ok.includes(e)) : ok; }
   // the side its stand is on (the airport's first choice of exit): Heathrow's Terminal 4 is south of the southern runway
   const first = (APT.vacPrefs(ac.stand || null, ac) || []).find(e => HOLDS[e] && HOLDS[e].on === P.R.id), sd = first ? Math.sign(HOLDS[first].off) : P.R.side;
@@ -8555,6 +8561,24 @@ function planVac(ac){
   if (c.back || c.dec <= VAC_SOFT) return;
   ac.vacDec = Math.min(vacMax(ac), c.dec*1.05); startVacate(ac, false);
 }
+// an exit whose line doubles back on itself for an aircraft moving that way (dir, 1 or -1 along the runway): a rapid exit angled for the other
+// landing direction, or a line that hooks back at the runway edge. No crew takes one with another exit to go for: its line swings
+// round more than 100 degrees within 50 m, and more than 140 from the way the aircraft was rolling. (A long smooth curve back, Geneva's D from 04, is fine)
+const EXIT_KINK = new Map();
+function exitKink(ex, dir){
+  const ck = ex + dir; if (EXIT_KINK.has(ck)) return EXIT_KINK.get(ck);
+  const H = HOLDS[ex], R = rwyById(H.on), P = [...filIn(ex, dir > 0 ? 'W' : 'E'), GN[H.rwy].p, ...holdLink(ex).reverse(), GN[H.node].p].map(q => [R.mOf(q)*dir, R.offOf(q)]);
+  const Q = [[P[0][0] - 20, P[0][1]], ...P], hs = []; let back = 0;
+  for (let i = 1; i < Q.length; i++) { const x = Q[i][0] - Q[i-1][0], y = Q[i][1] - Q[i-1][1], L = Math.hypot(x, y); if (L < 1) continue;
+    const h = Math.atan2(y, x)*R2D; if (Math.abs(h) > 140) back += L; for (let d = 0; d < L; d += 4) hs.push(h); }
+  const bad = back > 40 && hs.some((h, i) => { for (let j = i + 1; j <= i + 12 && j < hs.length; j++) if (Math.abs(angDiff(h, hs[j])) > 100) return true; return false; });
+  EXIT_KINK.set(ck, bad); return bad;
+}
+// (nor the square-cornered line of a taxiway that has a curved one off the runway for the same way: Paris W1)
+const exitSquare = (e, dir) => { const f = FIL[e][dir > 0 ? 'W' : 'E']; return !!f && f.length > 1 && Math.abs(f[f.length-1][0] - f[0][0]) < 0.4*Math.abs(f[f.length-1][1] - f[0][1]); };
+const noKink = (L, dir) => { const k = L.filter(e => !FIL[e] || !exitKink(e, dir));
+  const c = k.filter(e => !FIL[e] || !exitSquare(e, dir) || !k.some(o => o !== e && FIL[o] && HOLDS[o].node === HOLDS[e].node && HOLDS[o].on === HOLDS[e].on && !exitSquare(o, dir) && (FIL[o][dir > 0 ? 'W' : 'E'].slice(-1)[0][0] - FIL[o][dir > 0 ? 'W' : 'E'][0][0])*dir > 0));
+  return c.length ? c : k.length ? k : L; };
 // the taxi in from an exit to a stand (len, m) and how much of it is only going round to face the stand's line (lap, m)
 function exitLap(st, e){ const n = HOLDS[e].node, f = vacFace(e), a = route(n, st.node, undefined, f, leadInB(st)) || route(n, st.node, undefined, f), b = route(n, st.node);
   return a && b ? { len: pathLen(a.nodes)/M2NM, lap: (pathLen(a.nodes) - pathLen(b.nodes))/M2NM } : null; }
@@ -8572,7 +8596,8 @@ function vacatePath(ac){
   const ahead = 15 + stopDist(ac.gs || 0, ac.reqExit && ac.vacDec || VAC_DEC);
   // an exit it can reach the stand from without turning round on the taxiway, if there is one (see route)
   const canGo = e => !st || !!route(HOLDS[e].node, st.node, undefined, vacFace(e));
-  const want = ac.reqExit && HOLDS[ac.reqExit] ? [ac.reqExit] : prefs.filter(canGo).length ? prefs.filter(canGo) : prefs;
+  const good = R.ends ? noKink(prefs, dir) : prefs;   // (with turning pads it may come back the other way)
+  const want = ac.reqExit && HOLDS[ac.reqExit] ? [ac.reqExit] : good.filter(canGo).length ? good.filter(canGo) : good;
   let ex = want.find(e => (filM(e, dir) - m)*dir > ahead);
   // from some exits the way in is a lap: the stand is entered from the other side only (Geneva's drive-through stands off Outer), so an
   // aircraft that can't turn round goes right round the block to it. Another exit without one, if firmer braking makes it or it is
@@ -8581,7 +8606,7 @@ function vacatePath(ac){
     const lapOf = e => exitLap(st, e), now = lapOf(ex);
     if (now && now.lap > VAC_LAP) {
       const firm = 15 + stopDist(ac.gs || 0, vacMax(ac)*0.95), alt = want.filter(e => e !== ex && Math.sign(HOLDS[e].off) === Math.sign(HOLDS[ex].off) && (filM(e, dir) - m)*dir > firm)
-        .map(e => [e, lapOf(e)]).filter(([, l]) => l && l.lap <= VAC_LAP && l.len < now.len - 250).sort((a, b) => a[1].len - b[1].len)[0];
+        .map(e => [e, lapOf(e)]).filter(([, l]) => l && l.lap <= VAC_LAP && l.len < now.len - 150).sort((a, b) => a[1].len - b[1].len)[0];
       if (alt) { ex = alt[0]; const c = exitCheck(ac, ex); if (c && c.dec > VAC_DEC) ac.vacDec = Math.min(vacMax(ac), c.dec*1.05); } } }
   ac.backtrack = false;
   // no turning circles (New York): too late for the exits it wanted, it takes the last one ahead of it
@@ -10340,7 +10365,10 @@ function stepGround(ac, dt){
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
           // a corner is rounded from as far short of it as there is room for (a curve drawn as short legs is simply followed)
-          const lead = th < 12 ? 0 : Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), dist(...tgt, ...nxt)*(PA.pts.length > 2 ? 0.5 : 0.9), L0*0.6);
+          // (the room beyond is the whole straight run, however many pieces it is mapped in: New York's D, a 9 m piece and then 83 m)
+          let run = dist(...tgt, ...nxt), more = PA.pts.length > 2; if (th >= 12) { const b0 = brg(...tgt, ...nxt);
+            for (let i = 2; i < PA.pts.length && run < 0.08 && Math.abs(angDiff(b0, brg(...PA.pts[i-1], ...PA.pts[i]))) < 16; i++) { run += dist(...PA.pts[i-1], ...PA.pts[i]); more = i < PA.pts.length - 1; } }
+          const lead = th < 12 ? 0 : Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), run*(more ? 0.5 : 0.9), L0*0.6);
           const s1 = L0 > 1e-6 ? ((ac.x - A[0])*lx0 + (ac.y - A[1])*ly0)/L0 : L0;
           if (d2 <= Math.max(lead, mv, 0.0008) || (s1 >= L0 - 1e-7 && d2 < 2*R/1852) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) { done(); if (PA === ac.path) PA.cut = lead > 0 ? Math.min(d2, lead) : 0; }   // reached, or already passed
         }
