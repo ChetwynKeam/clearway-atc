@@ -229,6 +229,9 @@ const NOISE_RULES = {
   // the SIDs and the omnidirectional departures, until 4,000 ft unless ATC authorise otherwise.
   EGNT: { name: 'Newcastle', night: [23*60, 7*60], quotas: [],
     npr: ac => isProp(ac) && mtomOf(ac) <= 5700 ? 0 : 4000 },
+  // Aberdeen. No quota count and no noise preferential routes are published in EGPD AD 2; the preferred departures (AD 2.22) go
+  // straight ahead to about 1,000 ft above the aerodrome before they turn
+  EGPD: { name: 'Aberdeen', night: [23*60, 7*60], quotas: [], npr: ac => 1000 },
   // Schiphol. No quota count: the Besluit luchtverkeer limits the night (23:00 to 07:00 local) to a number of
   // movements, and the capacity declaration shares it out (winter 2026/27, Airport Coordination Netherlands: 8,839 night
   // movements over the 22-week season; summer the rest of the yearly 27,000, 18,161). Aircraft with a cumulative noise

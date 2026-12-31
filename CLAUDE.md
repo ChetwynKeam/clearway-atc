@@ -7,13 +7,26 @@ Rules from the owner that apply to every airport, existing and future.
 - When adding or reviewing an airport, go through its parking and ground charts at high zoom and list every dashed line before drawing any.
 - How: `s.dashed = true` on a stand (its lead-in and the line through the stand), and `e.dashed` on taxiway edges, painted as a separate
   set. Geneva is the worked example: `DASHED` and `DASH_EXTRA` in `src/airports/lsgg-engine.js`, and the `dash` list written by
-  `tools/lsgg_ground.py`.
+  `tools/lsgg_ground.py`. Aberdeen uses the shared helpers instead: the chart's dashed lines go in the ground data's `dashed` (polylines in
+  metres) and the dashed lead-ins in `dashStands`, then `dashedLines(...)` (`src/ground-common.js`, hides the solid line underneath) and
+  `paintStandLeads(...)` (`src/ui.js`). Prefer these for a new airport.
+- Read the pattern from the chart itself: AIP charts are vector PDFs and the dashes are in the drawing operators
+  (`tools/egpd/chart_lines.py`). Never guess it from the map data.
 - Don't add decorative dashed turn-in curves where the chart has none: set `s.dash = null` on the stands.
 
+- The same goes for lines on the runway: paint lead-on and lead-off curves only where the chart shows them. Where the chart ends its taxi
+  lines at the holding positions (Aberdeen), the game ends them there too. Never leave a curve that stops short of the centreline.
+
 ## Runway holding points: one line, one place
+- Every position with a full holding line on the chart gets one, helicopter runways included (`APT.moreBars` for those off the taxi graph).
 - The painted holding position, its red stop bar lights and its runway sign all come from `holdBars()` in `src/ui.js`. An airport engine
   calls `drawHoldBars()` in its paint and nothing else: don't draw a bar, a row of lights or a runway sign separately, and don't work out
   a second angle for it.
 - The line is square to the taxiway's own centreline and as wide as the pavement, the dashes on the runway side, the lights along it on
   the taxiway side. Two lanes through one holding position get a single line. Heathrow's lie along the runway (`APT.holdSpan`).
 - Signs and taxiway letters never sit on the line. Check a few at close, middle and wide zoom when adding an airport.
+
+## Helicopters
+- An airport with helicopter operations uses the shared engine `src/heli.js`: add `fx=['heli.js']` in `build.py` and a `heli` block in the
+  airport's `APT` (its options are listed at the top of `heli.js`). Aberdeen is the worked example.
+- Paint helicopter runways as charted: their real width, a threshold bar, the number with an "H" beyond it, no centreline unless one is shown.

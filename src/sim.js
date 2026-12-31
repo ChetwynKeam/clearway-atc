@@ -3103,7 +3103,7 @@ function outlineGap(A, B){
   return m;
 }
 // switched on where simulated traffic showed no extra jams; elsewhere the older give-way rules alone
-const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPH', 'LPMA', 'ZBAA'].includes(AIRPORT);
+const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPD', 'EGPH', 'LPMA', 'ZBAA'].includes(AIRPORT);
 // Beijing's lanes pass so close to parked aircraft that a wide one can end up with no way on or back. After this long
 // standing, it creeps past the one aircraft in its way (for a minute); everything else still stops it.
 const SOLID_PATIENCE = typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA' ? 150 : Infinity;

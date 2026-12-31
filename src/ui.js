@@ -257,13 +257,26 @@ function clipOut(blds){ if (!blds.length) return; cx.beginPath(); cx.rect(0, 0, 
 // off the screen and the unpainted links (e.bare)
 function edgeSegs(){
   const out = [];
-  for (const e of GE) { if (e.bare) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
-    if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null]); }
+  for (const e of GE) { if (e.bare || e.onDash) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
+    if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null, !!e.dashed]); }
   return out;
 }
-// the taxi graph's lines painted on the ground: yellow, the blue and orange lines of three-line lanes in their colours
+// lines the charts draw dashed are painted dashed (CLAUDE.md): 2.5 m on, 2 m off
+const chartDash = () => [2.5*V.scale/1852, 2*V.scale/1852];
+// the taxi graph's lines painted on the ground: yellow, the blue and orange lines of three-line lanes in their colours;
+// the edges the chart draws dashed (e.dashed), and the profile's dashed lines (dashedLines, ground-common.js), dashed
 function paintEdgeLines(w){ const segs = edgeSegs();
-  for (const col of [null, ...Object.values(LINE_COL)]) groundLines(w, () => { for (const [x1, y1, x2, y2, c] of segs) if (c === col) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); } }, col); }
+  for (const col of [null, ...Object.values(LINE_COL)]) groundLines(w, () => { for (const [x1, y1, x2, y2, c, d] of segs) if (c === col && !d) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); } }, col);
+  if (!CHART_DASHED.length && !segs.some(s => s[5])) return;
+  cx.save(); cx.lineCap = 'butt'; cx.setLineDash(chartDash());
+  groundLines(w, () => { for (const [x1, y1, x2, y2, , d] of segs) if (d) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); }
+    for (const l of CHART_DASHED) { cx.beginPath(); l.forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } });
+  cx.restore(); }
+// the stands' lead-in lines: solid, or dashed where the chart has them dashed (s.dashed)
+function paintStandLeads(w){ cx.save(); cx.lineCap = 'butt';
+  for (const d of [false, true]) { const L = STANDS.filter(s => !s.noLead && !!s.dashed === d); if (!L.length) continue; cx.setLineDash(d ? chartDash() : []);
+    groundLines(w, () => { for (const s of L) { cx.beginPath(); (s.line || [s.lp, s.p]).forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } }); }
+  cx.restore(); }
 function drawPavement(lines, blds, mpx){
   const P = AD.pave || {}, byW = new Map();
   // one opaque path per width, so where stretches overlap at a junction the shading never shows a darker patch
@@ -353,6 +366,7 @@ function holdBars(){
     if (a.rid !== b.rid || !(s < 12 && D < 60 || D < 45 && al < 6 && s < a.hw + b.hw)) continue;
     a.d = md; const w = Math.abs(Math.sin(angDiff(a.d, brg(...a.p, ...b.p))*D2R))*s;
     a.p = [(a.p[0] + b.p[0])/2, (a.p[1] + b.p[1])/2]; a.hw = Math.max(a.hw, b.hw) + w/2; a.ids.push(...b.ids); list.splice(j--, 1); }
+  if (APT.moreBars) list.push(...APT.moreBars());   // lines at positions that aren't on the aeroplanes' taxi graph: { p, d, hw, rid, sign, k, ids: [] }
   HBARS = { key, list }; return list;
 }
 // the paint at this zoom, in pixels: how many lines, how far apart; back: how far short of the bar's middle the lights stand
@@ -399,7 +413,7 @@ function drawGroundSigns(){
   if (own ? sc > 220 : APT.runways && sc > (APT.holdSigns ? 150 : 800)) { const fr = clamp(3*mpx, 9.5, 14); cx.font = `700 ${fr}px ${FONT_L}`;
     const nameAt = {}; if (APT.holdSigns) for (const [k, Hd] of Object.entries(HOLDS)) if (!(Hd.node in nameAt)) nameAt[Hd.node] = Hd.ref;
     // beside the taxiway, off the end of the bar (the left side, or the right where something is in the way), never on the paint
-    for (const hb of holdBars()) { const R = rwyById(hb.rid), t = own ? `${RW_LO}-${RW_HI}` : `${R.lo}-${R.hi}`, nm = hb.k || hb.ids.map(i => nameAt[i]).find(Boolean) || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = own || sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, hh = fr*1.25; if (!w) continue;
+    for (const hb of holdBars()) { const R = hb.sign ? null : rwyById(hb.rid), t = hb.sign ? hb.sign : own ? `${RW_LO}-${RW_HI}` : `${R.lo}-${R.hi}`, nm = hb.k || hb.ids.map(i => nameAt[i]).find(Boolean) || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = own || sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, hh = fr*1.25; if (!w) continue;
       const { X, Y, u, v, h } = holdBarXY(hb), out = h + 7 + Math.abs(v[0])*w/2 + Math.abs(v[1])*hh/2, B = holdBarPx().back; let at = null;
       for (const g of [0, hh*1.5, -hh*1.5]) { for (const s of [-1, 1]) { const x = X + s*v[0]*(out + (hb.rgl ? 6 : 0)) - u[0]*(B + g) - w/2, y = Y + s*v[1]*(out + (hb.rgl ? 6 : 0)) - u[1]*(B + g) - hh/2; if (!onBar(x, y, w, hh) && free(x, y, w, hh)) { at = [x, y]; break; } } if (at) break; }
       if (!at) continue; const [x, y] = at;
@@ -1823,7 +1837,7 @@ function start(){
     S.running = true; S.rwy = newRwy; if (APT.onStart) APT.onStart(newRwy, /^live/.test(mode)); S.depRwy = RF ? (ex && ex.depRwy) || RF.dep : null; S.mode = mode; S.atis = ATIS_LETTERS[8 + Math.floor(Math.random()*6)];
     const live = /^live/.test(mode), now = new Date(Math.floor(Date.now()/60e3)*60e3);
     const day = live ? (now.getUTCDay() + 6) % 7 : +daySel.value, hour = live ? now.getUTCHours() + now.getUTCMinutes()/60 : +hourSel.value; S.day = day; S.hour = hour;
-    if (live) { S.start = +now; S.speed = 1; $('tgSpeed').textContent = '1×'; } else if (!ex) S.start = Date.UTC(2026, 9, 5 + day, hour, 0, 0); else S.start = Date.UTC(2026, 9, 4, 18, 55, 0);
+    if (live) { S.start = +now; S.speed = 1; $('tgSpeed').textContent = '1×'; } else if (!ex) S.start = Date.UTC(2026, 9, 5 + day, hour, 0, 0); else S.start = Date.UTC(2026, 9, 4, ...(ex.at || '18:55').split(':').map(Number), 0);   // (an exercise can set its own time, at: 'HH:MM' UTC)
     if (!live) S.wx = parseMetar(S.wx.raw.replace(new RegExp(`^(${APT.icao} )\\d{6}Z`), (m, p) => { const z = new Date(S.start - 600e3); return p + String(z.getUTCDate()).padStart(2,'0') + String(z.getUTCHours()).padStart(2,'0') + '50Z'; }));
     S.sched = buildSchedule(mode, day, hour);
     S.liveWait = live && typeof liveJoin === 'function' ? 20 : 0;   // Real world: arrivals wait (up to 20 s) for the live traffic, which may already be flying them
@@ -1842,7 +1856,7 @@ function start(){
     flowInit(ex ? 'off' : ($('flowSel') ? $('flowSel').value : 'some'));
     if (S.flow.rate) sys(`Area control may stop departures now and then this session (${S.flow.level === 'often' ? 'often' : 'occasionally'}): take-offs are refused until the stop ends, so hold them, or vacate the runway (VAC) and taxi back later.`);
     if (S.emg.rate) sys(`Emergencies are ${S.emg.level === 'often' ? 'frequent' : 'occasional'} this session: expect MAYDAYs, medical diversions, bird strikes and runway closures.`);
-    step(0.01); setView(ex && ex.sched[0].k === 'DEP' ? 'gnd' : 'app');
+    step(0.01); setView(ex && (ex.sched[0] || ex.heli[0]).k === 'DEP' ? 'gnd' : 'app');
     emit('start', mode);
   } else { nextAtis(); sys(`Weather updated: ${S.wx.raw}. Information ${phonetic(S.atis)}.`); if (newRwy !== S.rwy) sys(`Wind now favours runway ${newRwy}${RF ? ' for landing' : ''}.`); if (RF && RF.dep !== depRw()) sys(`Wind now favours departures from runway ${RF.dep}.`); }
   $('setup').hidden = true; S.paused = false; $('tgPause').textContent = 'Pause';

@@ -1245,7 +1245,7 @@ function conflictWith(a, b, lv){
 // a flight cleared for the approach is descending to lv nearby: that level is its, not for holding at
 // (every level from where it is now down to where it is going: it will descend through them)
 const appPathBusy = (ac, lv) => !ac.app && S.acs.some(o => o !== ac && o.kind === 'ARR' && o.airborne && o.app && o.state !== 'MISSED' && lv < o.alt + 990 && lv > Math.min(o.tgtAlt ?? o.alt, o.alt) - 990 && dist(o.x, o.y, ac.x, ac.y) < 12);
-const airNow = () => S.acs.filter(a => a.airborne && a.state !== 'PRE' && a.alt > 500);   // handed-off ones still fly here
+const airNow = () => S.acs.filter(a => a.airborne && a.state !== 'PRE' && a.alt > 500 && !(a.kind === 'HELI' && a.h.rules !== 'IFR'));   // a helicopter flying visually sees and avoids (heli.js)   // handed-off ones still fly here
 // a level for ac that conflicts with nobody (null: none of the candidates works)
 function safeLevel(ac, cands){
   const air = airNow().filter(o => o !== ac);
@@ -1255,7 +1255,7 @@ function safeLevel(ac, cands){
 // approach to one that is; otherwise the later callsign
 const yieldRank = a => a.emerg ? 4 : a.kind === 'DEP' ? 0 : a.state === 'MISSED' ? 1 : !a.app ? 2 : 3;   // (an emergency never)
 // (a flight on the approach can still be stopped in its descent, until it is on the final)
-const canMove = a => aiOwns(a) && a.mode !== 'FINAL' && !(a.kind === 'ARR' && a.aiSlot != null) && !(a.kind === 'DEP' && a.alt < ELEV + 2500) && ['APP', 'DEP', 'TWR'].includes(seatOf(a));
+const canMove = a => a.kind !== 'HELI' && aiOwns(a) && a.mode !== 'FINAL' && !(a.kind === 'ARR' && a.aiSlot != null) && !(a.kind === 'DEP' && a.alt < ELEV + 2500) && ['APP', 'DEP', 'TWR'].includes(seatOf(a));
 // two on the approach: the one behind (further to go) gives way to the one ahead
 const yields = (a, o) => !!a.emerg !== !!o.emerg ? !a.emerg : a.kind === 'ARR' && o.kind === 'ARR' && a.app && o.app && a.state !== 'MISSED' && o.state !== 'MISSED' ? eta(a) > eta(o) : yieldRank(a) < yieldRank(o) || (yieldRank(a) === yieldRank(o) && a.cs > o.cs);
 function aiProbe(){

@@ -89,7 +89,7 @@
   <footer class="footer2"><div class="wrap">
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a></div>
-    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ybbn">Brisbane · YBBN</a><a href="#ymml">Melbourne · YMML</a><a href="#ymml">Melbourne · YMML</a><a href="#zbaa">Beijing Capital · ZBAA</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
+    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ybbn">Brisbane · YBBN</a><a href="#ymml">Melbourne · YMML</a><a href="#ymml">Melbourne · YMML</a><a href="#zbaa">Beijing Capital · ZBAA</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egpd">Aberdeen · EGPD</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
     <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
 </section>
@@ -130,6 +130,7 @@
       <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Sydney</td><td>Aeronautical Information Package (Airservices Australia), DAP and ERSA.</td></tr>
+      <tr><td>Aberdeen</td><td>UK AIP (NATS), AD 2 EGPD, ENR 1.6, 2.1 and 6, and the VATSIM UK Aberdeen documents.</td></tr>
       <tr><td>Dublin</td><td>AIP Ireland (AirNav Ireland), EIDW.</td></tr>
       <tr><td>Dubai</td><td>AIP United Arab Emirates (GCAA), OMDB.</td></tr>
       <tr><td>Amsterdam</td><td>AIP Netherlands (LVNL), EHAM.</td></tr>
@@ -2006,6 +2007,94 @@
   </div></div>
   <footer class="footer"><div class="wrap"><span>Clearway · Newcastle EGNT</span><span>Opened as Woolsington Aerodrome in July 1935; the runway was strengthened and extended in the winter of 1965–66, and the new terminal opened in 1967.</span></div></footer>
 </section>
+<section class="page" id="page-egpd" data-page="egpd" hidden>
+  <div class="aphead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Aberdeen</b></nav>
+      <div class="ap-grid">
+        <div>
+          <div class="ap-id"><span class="icao">EGPD</span><span class="iata">ABZ</span><span class="badge new">New</span></div>
+          <h1>Aberdeen</h1>
+          <p class="lede">The North Sea's helicopter gateway, at Dyce, five miles north-west of the city. Airliners share runway 16/34 with flights to the oil and gas platforms, which have three runways of their own crossing it and beside it. You work Aberdeen Radar, the helicopter sector, Tower and Ground combined, out to the platforms and back to the stands.</p>
+          <div class="kv"><span>Radar <b>119.055</b></span><span>Helicopters <b>134.100</b></span><span>Tower <b>118.105</b></span><span>Ground <b>121.705</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
+          <div class="ctas"><a class="btn primary" href="#sim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Open the position</a></div>
+        </div>
+        <div class="ap-shot"><img loading="lazy" src="shots/egpd-tower.jpg" width="1240" height="770" alt="Aberdeen aerodrome in the simulator"><span class="fa-tag">AERODROME · MAPPED TO SCALE</span></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="facts">
+      <div><b>4</b><span>Runways: 16/34 for everyone, 05/23, 14/32 and 36 for helicopters</span></div>
+      <div><b>1,953 m</b><span>Runway 16/34, 46 m wide</span></div>
+      <div><b>32</b><span>HMRI routes, three degrees apart, from the ADN VOR to the platforms</span></div>
+      <div><b>40</b><span>Helicopter parking spots on the operators' aprons, and 26 aircraft stands</span></div>
+      <div><b>CAT I</b><span>ILS on both ends: when the haar is thick, nobody lands</span></div>
+      <div><b>FL110</b><span>The usual first level, with a release for every departure</span></div>
+    </div></div>
+  </div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">What makes it Aberdeen</div><h2>Two kinds of traffic on one field.</h2></div>
+      <p>The runways, holding points, stands, frequencies, airspace and helicopter routes come from the UK AIP. The taxiway centrelines are OpenStreetMap's, checked against the aerodrome chart, and the stands sit at their AIP coordinates.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h24"/><path d="M16 7v5"/><path d="M8 18a8 5 0 0 1 16 0v4H12a4 4 0 0 1-4-4z"/><path d="M10 27h13"/></svg><h3>Helicopters, worked like the aeroplanes</h3><p>Each has a strip, a clearance, a runway and a parking spot. It asks for its route, starts its rotors, taxis on its wheels or air taxis (<code>ATX</code>) to its runway, lifts, and goes to the offshore radar sector. Coming home it waits for your clearance to enter controlled airspace.</p><div class="src">AD 2 EGPD, VATSIM UK Aberdeen helicopter procedures</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 27L27 5"/><path d="M5 5l22 22"/><path d="M12 2v28" stroke-dasharray="3 2"/></svg><h3>Runways that cross</h3><p>05/23 and 14/32 cross 16/34. Hold the helicopter until the aeroplane is past the crossing, or land it on 23 or 32 to stop short. Runway 36 climbs out beside 34, so it waits for the main runway too. 14/32 and 36 close at night.</p><div class="src">Aerodrome chart, AD 2.20 and 2.22</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 28L28 6M4 28L30 14M4 28L30 22M4 28L22 3"/></svg><h3>The HMRI routes</h3><p>The real tracks from the Aberdeen VOR, outbound and inbound in turn, with Whiskey and Echo along the coast swapping direction with the runway, the named departures (SPIKE, SHRUB, GORSE, PETOX, ATSIB) and the platforms where the charts put them.</p><div class="src">ENR 1.6, ENR 6-24 and 6-26</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22h24M7 17h18M10 12h12"/></svg><h3>When the haar comes in</h3><p>In clear weather helicopters fly visually. When the cloud or visibility is too low, every one goes IFR: out at 3,000 feet and back on the ILS, in the same sequence as the airliners.</p><div class="src">AD 2.22, instrument approach charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>No SIDs, no STARs</h3><p>A departure is cleared by an airway and released with an instruction: straight ahead, then left or right for its first fix. You vector the arrivals to RIKKY or AZDAT for the ILS.</p><div class="src">AD 2.22, approach charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h8v16H3zM13 8h8v16h-8z"/><path d="M23 24c4 0 6-3 6-8" stroke-dasharray="2.5 2"/></svg><h3>Stands drawn as charted</h3><p>Where the parking chart shows a dashed line, so does the simulator: the lead-ins to 1A, 7A and 10A, and the curves by which stands 30 and 31 taxi out forwards.</p><div class="src">Parking and docking chart</div></div>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Every position, one console</div><h2>From the platforms to the stand.</h2></div>
+      <p>Scroll out for the North Sea and the routes to the platforms, scroll in for the aprons. The helicopter desk lists every offshore flight, in and out.</p>
+    </div>
+    <div class="positions">
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-radar.jpg" width="1240" height="770" alt="Aberdeen approach radar in the simulator"></div><div class="body"><div class="freq">ABERDEEN RADAR · 119.055 · HELICOPTERS 134.100</div><h3>Approach</h3><p>Vector the airliners onto the ILS, release the departures, and clear the helicopters in and out of the zone by their HMRI routes, with a level that keeps them apart.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-runway.jpg" width="1240" height="770" alt="The crossing runways at Aberdeen in the simulator"></div><div class="body"><div class="freq">ABERDEEN TOWER · 118.105</div><h3>Tower</h3><p>One picture, four runways. Fit the helicopters through the gaps on the crossing runways and the airliners through the gaps on 16/34.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-ground.jpg" width="1240" height="770" alt="The aprons at Aberdeen in the simulator"></div><div class="body"><div class="freq">ABERDEEN GROUND · 121.705</div><h3>Ground</h3><p>Taxi the airliners along Mike and the helicopters from the Bristow, CHC, OHS and NHV aprons to their holding points, across each other's paths at A4, C3 and D2.</p></div></div>
+    </div>
+  </div></div>
+
+  <div class="section live-sec"><div class="wrap">
+    <div class="academy">
+      <div><div class="eyebrow"><span class="live-dot"></span>Live now at Aberdeen</div><h2>Work today’s real traffic at EGPD.</h2><p>Pick Live now in the session setup and the position opens at the current time with Aberdeen's real airline flights, live aircraft positions over the North East and the current METAR. The helicopter flights are simulated.</p><div class="ctas"><a class="btn primary" href="#sim" data-live>Control live traffic</a></div></div>
+      <ol class="steps3">
+        <li><b>Today’s real schedule</b><span>Every airline arrival and departure for the next few hours, from avionio’s public ABZ boards.</span></li>
+        <li><b>Aircraft in the air right now</b><span>Live ADS-B positions from the adsb.lol and adsb.fi networks. When a real Aberdeen inbound comes within range, it becomes your flight.</span></li>
+        <li><b>The weather outside</b><span>The live EGPD METAR sets the runway, the ATIS, the QNH and whether the helicopters can fly visually.</span></li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Weather scenarios</div><h2>Pick the weather you want to work.</h2></div>
+      <p>Each scenario is a METAR the simulation reads for wind, visibility, cloud and QNH. You can also switch on Live METAR to use the current EGPD report, or paste one yourself.</p>
+    </div>
+    <div class="scen" data-scen></div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="sources">
+      <div><div class="eyebrow">Sources and accuracy</div><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 16px">What is real and what is modelled.</h2>
+        <p class="note">The runways, holding points, stands, frequencies, fixes, airspace, ILS and HMRI routes come from the UK AIP (AIRAC 24 December 2026). The initial levels, usual stands and the helicopters' named departures and arrivals follow the VATSIM UK Aberdeen documents, which are written for online flying, not the real unit's manual. The platforms are read from the AIP's offshore charts to within about half a mile, and four floating ones come from OpenStreetMap. The airline timetable is one real day, 29 December 2026. The helicopter flights are invented: the operators are real, but the callsigns, fleet mix, destinations and hourly numbers are estimates, and so is NHV's radio callsign. Which helicopter lands or leaves on which side of the field, the helicopter's intercept level on the ILS and the spot kept for the air ambulance are also choices made for the simulator. Aberdeen really splits these positions between several controllers. This is a training game and is not for real-world navigation. It is not affiliated with Aberdeen International Airport, NATS or any operator.</p></div>
+      <ul>
+        <li><b>Aerodrome chart</b>The runways, taxiways, holding points and hot spots.</li>
+        <li><b>Parking and docking chart</b>The 26 stands and their dashed and solid lines.</li>
+        <li><b>ENR 1.6 and ENR 6 charts</b>The HMRI routes, the offshore sectors and the platforms.</li>
+        <li><b>ENR 2.1</b>The control zone and control areas.</li>
+        <li><b>Approach charts</b>The ILS 16 and 34, their fixes, glidepaths and missed approaches.</li>
+        <li><b>VATSIM UK</b>Aberdeen aerodrome, approach and helicopter procedures.</li>
+        <li><b>OpenStreetMap</b>Taxiway centrelines, helicopter spots, buildings, roads and the street map.</li>
+        <li><b>Live now</b>Airline flights from avionio.com; live aircraft positions from adsb.lol and adsb.fi.</li>
+      </ul>
+    </div>
+  </div></div>
+  <footer class="footer"><div class="wrap"><span>Clearway · Aberdeen EGPD</span><span>About half of Aberdeen's movements are helicopters.</span></div></footer>
+</section>
 <section class="page" id="page-egaa" data-page="egaa" hidden>
   <div class="aphead">
     <div class="wrap">
@@ -2817,6 +2906,12 @@
         <div class="sub">EGNT · RWY 07/25 2330 × 45 m · ELEV 266 ft · ILS · TA 6000 · Radar 124.380 · Director 125.830 · Tower 119.705 · Ground 121.730</div>
         <p style="margin-top:14px">You hold all four positions for the shift you pick below: choose a day and a start time and the traffic comes from that slot of the weekly timetable, or pick <b>Live now</b> to work every one of today’s real Newcastle flights from the current time with the live METAR. Bring arrivals off their STARs onto the ILS, and fit the departures, each released by Newcastle Radar, between the landings on the one runway.</p>
         </div>
+        <div data-only="EGPD">
+        <div class="eyebrow">Position briefing</div>
+        <h1>Aberdeen Radar, Tower &amp; Ground, and the helicopters</h1>
+        <div class="sub">EGPD · RWY 16/34 1953 × 46 m · helicopter runways 05/23, 14/32 and 36 · ELEV 215 ft · ILS CAT I · TA 6000 · Radar 119.055 · Helicopters 134.100 · Tower 118.105 · Ground 121.705</div>
+        <p style="margin-top:14px">You hold every position for the shift you pick below: choose a day and a start time and the traffic comes from that slot of the timetable, or pick <b>Live now</b> to work today’s real Aberdeen flights from the current time with the live METAR. Vector the arrivals onto the ILS, get a release for every departure, and work the North Sea helicopters in between: out and back on the HMRI routes, on their own runways when they can see, on the ILS with everyone else when they can’t. Set how busy they are with <b>Helicopters</b>.</p>
+        </div>
         <div data-only="EGAA">
         <div class="eyebrow">Position briefing</div>
         <h1>Aldergrove Approach, Tower &amp; Ground, with Belfast City</h1>
@@ -3006,6 +3101,11 @@
           <li>Runway 25 departures enter at D1 at the east end, runway 07 departures at A1 at the west end; the south side lines up from F, E or G and backtracks. Every departure needs a release from Newcastle Radar (<code>REL</code>) and goes within five minutes of it.</li>
           <li>Type commands in the bar under the scope, for example <code>EXS583 PUSH</code> or <code>KLM953 A40 APP</code>, or use the buttons on the selected flight.</li>
         </ul>
+        <ul data-only="EGPD">
+          <li>Runway 34 departures enter at M1, runway 16 departures at M9 or M7. There are no SIDs: each one needs a release (<code>REL</code>) and goes straight ahead before it turns.</li>
+          <li>Helicopters leave from 05, 14 and 36 and land on 23 and 32. 05/23 and 14/32 cross runway 16/34, so check both. The desk (<code>HELI</code>) lists every offshore flight with its route.</li>
+          <li>Type commands in the bar under the scope, for example <code>BAW1303 PUSH</code>, <code>BHL68A CLR</code>, <code>BHL68A TAXI 36</code> or <code>ULR25 APP 23</code>, or use the buttons on the selected flight.</li>
+        </ul>
         <ul data-only="EGAA">
           <li>Each airfield has its own runway switch in the ATIS panel: Aldergrove 25 or 07, Belfast City 22 or 04. Arrivals for the two airfields turn onto their finals close together over the Lough, so keep them apart.</li>
           <li>Belfast City departures need a release from you (Aldergrove Radar) and are handed on by 2,000 ft. There are no SIDs: departures follow their airway route after the runway heading.</li>
@@ -3022,7 +3122,7 @@
           <li>Type commands in the bar under the scope, for example <code>TAP1681 A30 APP</code>, or use the buttons on the selected flight.</li>
         </ul>
         <div class="row"><button class="btn primary" id="startBtn">Open the position</button><button class="btn" id="flyBtn" type="button" title="Open the session and pick a flight to fly yourself, with the AI controllers working every position">Fly a flight</button><button class="btn" id="newBtn" type="button">New session</button><a class="btn" href="#training">Training guide</a></div>
-        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="ZBAA">Data from Jeppesen charts (cycle 05-2025) and OpenStreetMap.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YBBN">Data from Airservices Australia AIP charts for YBBN.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
+        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPD">Data from UK AIP AD 2 EGPD and ENR 1.6.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="ZBAA">Data from Jeppesen charts (cycle 05-2025) and OpenStreetMap.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YBBN">Data from Airservices Australia AIP charts for YBBN.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
       </div>
     </div>
   </div>

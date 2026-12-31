@@ -149,6 +149,7 @@ function barDropped(h){
     if (!ac.ground || dist(ac.x, ac.y, ...h.p) > 0.12) continue;
     if (ac.xing === h.rid || (ac.xok || []).includes(h.rid)) return true;
     if (ac.kind === 'DEP' && (ac.luq || ac.cto) && rwyOf(depRw(ac)).id === h.rid) return true;
+    if (ac.kind === 'HELI' && ac.h && ((ac.h.xok || []).includes(h.hrid || h.rid) || (ac.luq || ac.cto || ac.state === 'LINEUP') && (h.ends || []).includes(ac.h.end))) return true;
   }
   return false;
 }
@@ -160,7 +161,7 @@ function drawLvpLights(){
   // stop bars: a row of lights along the painted holding position, just short of it (holdBars, ui.js), on a runway in use
   const lr = clamp(0.45*k, 1.2, 4), back = holdBarPx().back, sd = (X, Y, col) => { cx.fillStyle = col; cx.beginPath(); cx.arc(X, Y, lr, 0, 7); cx.fill(); };
   for (const h of holdBars()) {
-    if (!activeRwy(h.rid)) continue;
+    if (!h.sign && !activeRwy(h.rid)) continue;
     const drop = barDropped(h), { X, Y, u, v, h: L } = holdBarXY(h), n = Math.max(1, Math.round(L/Math.max(3*k, lr*3)));
     for (let i = -n; i <= n; i++) sd(X - u[0]*back + v[0]*L*i/n, Y - u[1]*back + v[1]*L*i/n, drop ? 'rgba(255,60,60,.12)' : 'rgba(255,45,45,.95)');
   }

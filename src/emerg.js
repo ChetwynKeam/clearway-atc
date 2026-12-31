@@ -12,7 +12,8 @@ const DIVERTS = APT.diverts || [
 ];
 const MAYDAYS = ['engine failure', 'engine fire, fire is out', 'smoke in the cabin', 'hydraulic failure'];
 const MEDICAL = ['a passenger with suspected heart attack', 'a passenger having a stroke', 'a passenger unconscious, not responding', 'a crew member taken seriously ill'];
-const pob = ac => ac.perf.wake === 'L' ? Math.round(rnd(3, 9)) : ac.t === 'AT76' ? Math.round(rnd(40, 68)) : Math.round(rnd(120, 186));
+const POB_OF = { DH8D: [40, 80], AT46: [24, 50], JS32: [8, 20], E145: [24, 52], E190: [60, 104] };
+const pob = ac => ac.h && ac.h.pob ? ac.h.pob : POB_OF[ac.t] ? Math.round(rnd(...POB_OF[ac.t])) : ac.perf.wake === 'L' ? Math.round(rnd(3, 9)) : ac.t === 'AT76' ? Math.round(rnd(40, 68)) : Math.round(rnd(120, 186));
 function emgInit(level){
   S.emg = { level, rate: EMG_RATE[level] || 0, next: S.t + rnd(7, 13)*60, rwyBlock: null, incursion: null, ws: null, inspectAfter: null, handled: 0 };
 }
@@ -50,7 +51,7 @@ function block(why, mins, rw = S.rwy){
 
 const EVENTS = {
   mayday(){
-    const c = S.acs.filter(a => !a.fxGA && a.airborne && !a.emerg && a.state !== 'PRE' && !a.handed && a.state !== 'MISSED' && a.state !== 'DIVERTING' &&
+    const c = S.acs.filter(a => !a.fxGA && a.kind !== 'HELI' && a.airborne && !a.emerg && a.state !== 'PRE' && !a.handed && a.state !== 'MISSED' && a.state !== 'DIVERTING' &&
       ((a.kind === 'ARR' && ['INBOUND','VECTORS','HOLDING'].includes(a.state) && Math.hypot(a.x - RADAR_REF[0], a.y - RADAR_REF[1]) > 10) || (a.kind === 'DEP' && a.state === 'CLIMB' && a.alt > 2500)));
     if (!c.length) return false;
     const ac = c[Math.floor(Math.random()*c.length)], why = MAYDAYS[Math.floor(Math.random()*MAYDAYS.length)];
@@ -104,7 +105,7 @@ const EVENTS = {
   },
   incursion(){
     if (!APT.xing || S.xing.st !== 'CLOSED' || S.emg.incursion) return false;
-    const ac = S.acs.find(a => !a.fxGA && onFinalNear(a, 4) && finalDist(a) > 1.2); if (!ac) return false;
+    const ac = S.acs.find(a => !a.fxGA && a.kind !== 'HELI' && onFinalNear(a, 4) && finalDist(a) > 1.2); if (!ac) return false;
     S.emg.incursion = { until: S.t + rnd(70, 110), ac: ac.cs, gaBy: null };
     sys(`RUNWAY INCURSION: a pedestrian has climbed the barrier at Winston Churchill Avenue and is on the runway. ${ac.cs} is on ${finalDist(ac).toFixed(1)} NM final: send it around (GA).`, true);
     emit('incursion', ac); if (S.sel !== ac) select(ac);

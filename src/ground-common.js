@@ -202,6 +202,14 @@ function standsClearLanes(){
   }
   return n;
 }
+// the lines the airport's chart draws dashed that are not a stand's lead-in: map points, from the profile. They are painted
+// dashed (ui.js paintEdgeLines) and the taxi graph's edges that run along them are not painted solid underneath
+var CHART_DASHED = [];
+function dashedLines(polys){
+  CHART_DASHED = polys; if (!polys.length) return;
+  const on = p => polys.some(l => l.some((q, i) => i && segDistM(p, l[i-1], q) < 2.5));
+  for (const e of GE) { const a = GN[e.a].p, b = GN[e.b].p; if (on(a) && on(b) && on([(a[0] + b[0])/2, (a[1] + b[1])/2])) e.onDash = true; }
+}
 // ── gaps: a lane that ends within a few metres of another lane it isn't joined to (two surveyed lines that stop just
 // short of each other) is joined to the nearest point on it. Returns the number joined.
 function joinGaps(maxM = 8){
