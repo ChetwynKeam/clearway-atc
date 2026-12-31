@@ -35,7 +35,43 @@ def match(cfg, year):
             st.append((l[ok].mean(0), l[ok].std(0)))
         _match[year] = st
     return _match[year]
+_stac = {}
+def stac(cfg, year, e, n, w, px):
+    """from a catalogue of whole photos (cfg stac: search address, collection, token address), laid on the same north-up grid"""
+    import json, os, rasterio; from rasterio.warp import transform; from rasterio.windows import Window
+    for k, v in dict(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_HTTP_TIMEOUT='40', GDAL_HTTP_CONNECTTIMEOUT='10').items(): os.environ.setdefault(k, v)
+    c = cfg['stac']; H = {'Content-Type': 'application/json', 'User-Agent': 'airport-ground-surface-tool/1.0'}
+    get = lambda u, b=None: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H, data=b and json.dumps(b).encode()), timeout=50))
+    west, south, east, north = map(float, url(cfg, '{lonlat}', e, n, w, px).split(','))
+    if 'token' not in _stac or time.time() > _stac['until']: _stac.update(token=get(c['token'])['token'], until=time.time() + 1200)
+    f = get(c['search'], dict(collections=[c['collection']], bbox=[west, south, east, north], datetime=f'{year}-01-01T00:00:00Z/{year}-12-31T23:59:59Z', limit=100))['features']
+    out = np.zeros((px, px, 3), np.uint8); todo = np.ones((px, px), bool)
+    for a in sorted(x['assets']['image']['href'] for x in f):
+        ok = np.zeros((px, px), bool)
+        for k in range(4):
+            try:
+                with rasterio.open(f"{a}?{_stac['token']}") as d:
+                    g = np.linspace(0, px, 33); X, Y = np.meshgrid(west + g/px*(east-west), north - g/px*(north-south))      # where each point of the picture is on this photo
+                    x, y = transform('EPSG:4326', d.crs, X.ravel(), Y.ravel()); q = ~d.transform; x, y = np.array(x), np.array(y)
+                    cx, cy = (q.a*x + q.b*y + q.c).reshape(33, 33), (q.d*x + q.e*y + q.f).reshape(33, 33)
+                    z = max(1, (cx.max() - cx.min())/px); o = int(8*z)
+                    x0, x1, y0, y1 = max(0, int(cx.min()) - o), min(d.width, int(cx.max()) + o), max(0, int(cy.min()) - o), min(d.height, int(cy.max()) + o)
+                    if x1 <= x0 or y1 <= y0: break
+                    h, v = max(1, round((y1-y0)/z)), max(1, round((x1-x0)/z))
+                    r = d.read([3, 2, 1], window=Window(x0, y0, x1-x0, y1-y0), out_shape=(3, h, v), resampling=rasterio.enums.Resampling.average).transpose(1, 2, 0)
+                    t = np.float32([[32/px, 0, 16/px], [0, 32/px, 16/px]]); at = lambda m, o, f: cv2.warpAffine(((m - o)*f - .5).astype(np.float32), t, (px, px), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+                    mx, my = at(cx, x0, v/(x1-x0)), at(cy, y0, h/(y1-y0)); r = cv2.remap(np.ascontiguousarray(r), mx, my, cv2.INTER_CUBIC)
+                    ok = todo & (mx > 2) & (mx < v - 3) & (my > 2) & (my < h - 3) & (r.max(-1) > 0)          # clear of its edge: they overlap
+                break
+            except rasterio.errors.RasterioIOError as x:
+                if k == 3: raise SystemExit(f'failed {a}: {x}')
+                time.sleep(3 + 4*k)
+        if ok.any(): out[ok] = r[ok]
+        todo &= ~ok
+        if not todo.any(): break
+    out[todo] = 255; return out
 def picture(cfg, year, e, n, w, px):
+    if 'stac' in cfg: return stac(cfg, year, e, n, w, px)
     if px > cfg.get('most', 4096):             # more than the service gives at once: in quarters
         h = w/2; a, b, c, d = [picture(cfg, year, e + x*h, n - y*h, h, px//2) for y in (0, 1) for x in (0, 1)]; return np.vstack([np.hstack([a, b]), np.hstack([c, d])])
     im = ask(url(cfg, cfg['wms'], e, n, w, px, year))
