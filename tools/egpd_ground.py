@@ -437,6 +437,7 @@ for rid, (wid, lo, hi) in HRW.items():
     if rid == '1634': a, b = FR['1634']['a'], (FR['1634']['a'][0] + FR['1634']['U'][0]*FR['1634']['L'], FR['1634']['a'][1] + FR['1634']['U'][1]*FR['1634']['L'])
     else:
         a = en(*T[lo]) if lo in T else a; b = en(*T[hi]) if hi and hi in T else b
+    if rid == '36': k = 260/math.dist(a, b); b = (a[0] + (b[0] - a[0])*k, a[1] + (b[1] - a[1])*k)   # its published length (AD 2.12); the map's way stops short
     hrw.append({'id': rid, 'lo': lo, 'hi': hi, 'a': [r1(x) for x in a], 'b': [r1(x) for x in b], 'len': r1(math.dist(a, b)), 'w': {'1634': 46, '0523': 46, '1432': 36, '36': 36}[rid]})
 def segd(p, a, b):
     ex, ey = b[0]-a[0], b[1]-a[1]; u = max(0, min(1, ((p[0]-a[0])*ex + (p[1]-a[1])*ey)/(ex*ex + ey*ey))); return math.dist(p, (a[0]+ex*u, a[1]+ey*u))

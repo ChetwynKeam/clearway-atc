@@ -62,6 +62,16 @@ for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;
 // stands (AD 2-EGPD-2-2, at their published coordinates): 1-9 on the terminal's east side, 10-22 along its north and west, 30 and 31 on
 // the island opposite, which are taxied out of forwards by the curves the chart draws dashed. Each takes up to the size in
 // egpd.js's STAND_SPAN; 1A, 7A, 10A, 10L and 10R are laid over their neighbours.
+// 30 and 31 are taxi in, taxi out: in from Charlie along the chart's curved lead-in, out forwards onto Delta along its dashed one
+const LEAD_IN = {
+  30: [[-532.1, -13.5], [-529.3, -10.7], [-525.7, -9.0], [-522.6, -9.0], [-519.2, -10.0], [-516.0, -12.1], [-512.0, -15.8], [-508.8, -18.4], [-505.6, -19.7], [-501.0, -20.7]],
+  31: [[-503.3, 22.5], [-500.3, 23.9], [-497.3, 23.7], [-494.4, 22.3], [-491.8, 19.6], [-488.2, 15.6], [-485.5, 13.1], [-482.2, 11.1], [-478.1, 9.8]] };
+// a line read off the chart point by point, drawn as the smooth curve it is there (Catmull-Rom, 4 steps a leg)
+const smoothLine = L => { const o = [L[0]], at = i => L[Math.max(0, Math.min(L.length - 1, i))];
+  for (let i = 0; i < L.length - 1; i++) for (let j = 1; j <= 4; j++) { const t = j/4, [a, b, c, d] = [at(i-1), at(i), at(i+1), at(i+2)];
+    o.push([0, 1].map(k => 0.5*(2*b[k] + (c[k] - a[k])*t + (2*a[k] - 5*b[k] + 4*c[k] - d[k])*t*t + (3*b[k] - a[k] - 3*c[k] + d[k])*t*t*t))); }
+  return o; };
+for (const k of [0, 1]) G.dashed[k] = smoothLine(G.dashed[k]);
 const DRIVE_OUT = { 31: 0, 30: 1 };                        // stand → its exit curve in G.dashed
 const STANDS = G.gates.map(([id, term, [e, n], node, hdg, line]) => { const p = EN(e, n);
   return { id, term, p, m: mOf(p), off: offOf(p), node, area: 'civil', occ: null, noLead: !line, h0: hdg, dashed: G.dashStands.includes(id),
@@ -71,16 +81,19 @@ for (const [c, hs] of Object.entries(EGPD.STAND_VACANT)) for (const h of hs) { c
 STANDS.forEach(s => { s.lp = GN[s.node].p; s.hdg = s.h0 ?? brg(...s.lp, ...s.p); });
 // the published coordinate is where the nose stops: the stand's point is the aircraft's middle, set back along its line
 standsNoseToMiddle({ same: (a, b) => (a.vacant || []).includes(b.id) });
+for (const [id, L] of Object.entries(LEAD_IN)) { const s = STANDS.find(x => x.id === id); if (!s || !s.line) continue;
+  const c = smoothLine(L).map(([e, n]) => EN(e, n)); s.line = [s.lp, ...c, s.line[s.line.length - 1]]; s.inPts = c; s.straight = dist(...c[c.length - 1], ...s.p)/M2NM; }
 // shared graph repairs (core), as at Newcastle
-joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
+joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks(); roundBends(G.ihps.map(h => h[1]));
+for (const s of STANDS) if (s.line) s.line[0] = s.lp;
 // what the parking chart draws dashed is painted dashed: the lead-ins of 1A, 7A and 10A, and the way out of 30 and 31
 // from the holding positions to the runway the lines are painted by heli.js (paintLeads), not from the aeroplanes' graph
 { const q = Object.keys(GN).filter(id => id[0] === 'R'), inn = new Set(q); while (q.length) for (const [v] of GN[q.pop()].adj) if (!inn.has(v) && !GN[v].p.hs) { inn.add(v); q.push(v); }
   for (const e of GE) if (inn.has(e.a) || inn.has(e.b)) e.onDash = true; }
 dashedLines(G.dashed.map(l => l.map(([e, n]) => EN(e, n))));
 for (const [id, k] of Object.entries(DRIVE_OUT)) { const s = STANDS.find(x => x.id === id), c = G.dashed[k] && G.dashed[k].map(([e, n]) => EN(e, n)); if (!s || !c) continue;
-  const pts = dist(...c[0], ...s.p) < dist(...c[c.length-1], ...s.p) ? c.slice() : c.slice().reverse(), end = pts[pts.length-1];
-  const node = Object.keys(GN).filter(i => i[0] !== 'R' && GN[i].adj.some(([, e]) => !e.bare)).sort((a, b) => dist(...GN[a].p, ...end) - dist(...GN[b].p, ...end))[0];
+  const pts = dist(...c[0], ...s.p) < dist(...c[c.length-1], ...s.p) ? c.slice() : c.slice().reverse(), end = pts[pts.length-1], fin = brg(...pts[pts.length-3], ...end);
+  const node = Object.keys(GN).filter(i => i[0] !== 'R' && GN[i].adj.filter(([, e]) => !e.bare && e.tw === 'D').length > 1 && Math.abs(angDiff(fin, brg(...end, ...GN[i].p))) < 60).sort((a, b) => dist(...GN[a].p, ...end) - dist(...GN[b].p, ...end))[0];
   if (node && dist(...GN[node].p, ...end) < 25*M2NM) s.out = { node, pts: [s.p, ...pts.slice(1), ...(dist(...GN[node].p, ...end) > 1*M2NM ? [GN[node].p] : [])] }; }
 const APRONS = G.aprons.map(r => r.map(([e, n]) => inF0(e, n)));
 R0.side = -1;                                              // the terminal, Mike and every exit are west of the runway
@@ -142,7 +155,7 @@ function heliBars(){
   return out;
 }
 const HOTSPOTS = [['HS1', HELI_HOLD.M1], ['HS2', HELI_HOLD.E8], ['HS3', HELI_HOLD.E7], ['HS4', HELI_HOLD.E5]].filter(h => h[1]);
-const TERM_LABELS = (() => { const by = {}; for (const s of STANDS) (by[s.term] ||= []).push(s.p); return Object.entries(by).map(([t, ps]) => [TERM_NAME[t].toUpperCase(), ps.reduce((a, p) => [a[0] + p[0]/ps.length, a[1] + p[1]/ps.length], [0, 0])]); })();
+const TERM_LABELS = (() => { const by = {}; for (const s of STANDS) if (s.term !== 'C') (by[s.term] ||= []).push(s.p); return Object.entries(by).map(([t, ps]) => [TERM_NAME[t].toUpperCase(), ps.reduce((a, p) => [a[0] + p[0]/ps.length, a[1] + p[1]/ps.length], [0, 0])]); })();
 function drawEgpd(){
   const sc = V.scale, mpx = sc/1852, IMG = mapImagery();
   const P2 = p => [sx(p[0]), sy(p[1])];
@@ -378,7 +391,9 @@ const HELI_CFG = (() => {
   const looks = { BHL: ['#f3f5f7', '#1b3f8b', '#c8102e'], HKS: ['#ffffff', '#c8102e', '#1f2a44'], ULR: ['#f4d21f', '#1d2b3a', '#ffffff'], NHZ: ['#f5f6f7', '#e4002b', '#8f99a3'], HLE: ['#ffd400', '#0a7d3c', '#0a7d3c'] };
   return {
     unit: unit(EGPD.UNITS.heli), net: { ...N, spots }, xy: EN, main: '1634', mainId: '1634', squawks: [4250, 4267],
-    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
+    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], onMap: nm => /^E\d*$/.test(nm), lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]],   // the pavement between C3 and the starts of 36 and 05
+      [[-242.2, 340.7], [-242.2, 486.5], [-247.9, 546.1], [-220.1, 543.6], [-157.1, 366.0], [-172.9, 362.9], [-191.8, 358.4], [-203.1, 349.6]]],   // and, from the aerodrome chart, 36's surface on to where it runs into 16/34
+    twyPave: [[[-302.0, 808.6], [-289.4, 798.4], [-256.1, 811.7], [-194.9, 813.7], [-157.1, 811.1], [-157.1, 795.3], [-194.9, 797.2], [-209.4, 779.4], [-208.8, 559.4], [-264.2, 670.4], [-314.6, 784.5]]],   // the old runway beyond 16/34, up to E9 (aerodrome chart)
     lineEnds: ['M1', 'M5', 'M7', 'M9', 'E2', 'E3', 'E4', 'E6', 'E9', 'D2', 'A4', 'C3'],
     ends: {
       // 05, 14 and 36 are for departures, 23 and 32 for landing (AD 2.13: no landing or take-off distance published the other way),

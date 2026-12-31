@@ -1177,9 +1177,10 @@ function renderSel(){
     else if (ac.kind === 'DEP') {
       const south = ac.stand && ac.stand.area === 'south', canTaxi = ac.state === 'READY' || (ac.state === 'PARKED' && !!ac.need && ac.need !== 'Request tow') || ac.state === 'TAXI' || ac.state === 'HOLDPT';
       const startReq = ac.state === 'PARKED' && !!ac.need && ac.need !== 'Request tow';
-      html += b('POP:push','Start &amp; push…', startReq, startReq ? 'go' : '');
+      const fwd = ac.state === 'PARKED' && !!driveOut(ac);   // a taxi-out stand: no push back, straight to the taxi
+      if (!fwd) html += b('POP:push','Start &amp; push…', startReq, startReq ? 'go' : '');
       if (ac.state === 'PUSH' || ac.state === 'READY') html += b('PULL', `Pull back to ${APT.standWord || 'stand'} ${ac.stand ? ac.stand.id : ''}`, !ac.leftStand);
-      html += b('POP:taxi', ac.state === 'TAXI' ? 'Re-route taxi…' : 'Taxi…', canTaxi && ac.state !== 'HOLDPT', ac.state === 'READY' && ac.need ? 'go' : '');
+      html += b('POP:taxi', ac.state === 'TAXI' ? 'Re-route taxi…' : fwd ? 'Start &amp; taxi out…' : 'Taxi…', canTaxi && ac.state !== 'HOLDPT', (ac.state === 'READY' && ac.need) || (fwd && startReq) ? 'go' : '');
       const R = ac.rel, relOk = !needRel(ac) || (R && R.st === 'OK' && !(R.nb && S.t < R.nb)), canRel = ac.state !== 'TOW';
       if (needRel(ac)) html += b('REL', R && R.st === 'REQ' ? 'Release requested…' : relOk ? 'Released' : 'Request release', canRel && (!R || R.st === 'EXP'), ac.state === 'HOLDPT' && !R ? 'go' : '');
       // taxiing to the runway, it can be cleared on before it reaches the holding point, and won't stop there
@@ -1553,6 +1554,7 @@ function stripNext(ac){
   if (!ac || aiOwns(ac) || (ac.emerg && !ac.emerg.ack)) return null;
   const n = ac.need || '';
   if (n === 'Request clearance' && ac.state === 'PARKED') return { cmd: 'CLR', label: 'Clearance', to: 'push' };
+  if (n === 'Request start-up' && ac.state === 'PARKED' && driveOut(ac)) return { cmd: 'TAXI', label: 'Taxi', to: 'taxi' };   // taxis out forwards
   if (n === 'Request start-up' && ac.state === 'PARKED') return { cmd: 'PUSH', label: 'Push', to: 'push' };
   if (n === 'Request EAT' || (n === 'Minimum fuel' && ac.mode === 'HOLD' && !ac.eat)) return { cmd: 'EAT', label: 'EAT' };
   if (n === 'Weather ahead' && ac.stormHdg) return { cmd: 'H' + String(ac.stormHdg).padStart(3, '0'), label: 'Heading ' + String(ac.stormHdg).padStart(3, '0') };
