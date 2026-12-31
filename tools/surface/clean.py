@@ -5,6 +5,7 @@ survey has something parked, it is filled from the ground around it. Painted lin
 too: the game paints its own. usage: clean.py <config.json> <src dir> <out dir> [i,j ...: only these tiles again]"""
 import cv2, numpy as np, json, sys, os
 from concurrent.futures import ProcessPoolExecutor
+from imagery import blank, rings
 cfg = json.load(open(sys.argv[1])); SRC, OUT = sys.argv[2], sys.argv[3]
 R, (E0, N1), (W, H) = cfg['res'], cfg['origin'], cfg['size']
 YEARS, B = cfg['years'], int(cfg['block']/cfg['res'])
@@ -41,20 +42,40 @@ def local_median(L, ok, m=21):
     out = np.dstack([cv2.medianBlur(np.uint8(np.clip(s[..., c] + (0 if c == 0 else 128), 0, 255)), m).astype(np.float32) - (0 if c == 0 else 128) for c in range(3)])
     return cv2.resize(cv2.GaussianBlur(out, (0, 0), 2), (L.shape[1], L.shape[0]))
 
-def tile(t):
-    ti, tj = t; x0, y0 = ti*T - PAD, tj*T - PAD; x1, y1 = x0 + T + 2*PAD, y0 + T + 2*PAD
-    raw = [window(y, x0, y0, x1, y1) for y in YEARS]
-    if raw[0].max() == 0: return
-    shp = raw[0].shape[:2]; F = [r.astype(np.float32) for r in raw]
-    # grass is green in the summer surveys, whatever the newest one's season
-    exg = np.max([2*f[..., 1] - f[..., 2] - f[..., 0] for f in F], 0)
-    # (and still not grey in the newest: an apron laid since on what was grass is pavement now)
-    l0 = lab(cv2.GaussianBlur(F[0], (0, 0), 2)); col = l0[..., 2] - np.maximum(0, l0[..., 1])*.3
-    grass = ((cv2.medianBlur(np.uint8(np.clip(exg, 0, 255)), 7) > cfg.get('grassExg', 26)) & (col > cfg.get('grassB', 6.5)) & (l0[..., 2] < 30)).astype(np.uint8)
-    grass = cv2.morphologyEx(cv2.morphologyEx(grass, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-    new = polymask(shp, cfg.get('newPaving', []), x0, y0); grass[new > 0] = 0
-    bld = polymask(shp, cfg['buildings'], x0, y0, 5); rw = polymask(shp, cfg['runwayPolys'], x0, y0, 14)
-    pave = ((grass == 0) & (bld == 0)).astype(np.uint8)
+def mixed(F, pave, rw):
+    """where concrete and asphalt lie side by side: each spot is judged only against itself in the other surveys, so
+    neighbouring materials never run into each other. gives the picture without what was parked, and where it had to guess"""
+    small = lambda i: cv2.resize(i, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+    a = small(F[0]); N = [F[0]]; sh = (F[0].shape[1], F[0].shape[0])
+    for f in F[1:]:                              # brought to the newest one's light: a straight line for each colour, then what drifts across the tile
+        b = small(f); out = np.empty_like(f); bs = np.empty_like(b)
+        for c in range(3):
+            x, y = b[..., c].ravel(), a[..., c].ravel(); k = np.ones(len(x), bool); m, q = 1., 0.
+            for _ in range(6):
+                X, Y = x[k], y[k]; sx = X.std() + 1e-3; m = np.clip(Y.std()/sx if _ == 0 else ((X-X.mean())*(Y-Y.mean())).mean()/sx**2, .5, 2); q = Y.mean() - m*X.mean()
+                r = np.abs(y - m*x - q); k = r <= max(6, np.percentile(r, 65))
+            out[..., c] = f[..., c]*m + q; bs[..., c] = b[..., c]*m + q
+        d = cv2.resize(a - bs, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+        d = np.dstack([cv2.medianBlur(np.uint8(np.clip(d[..., c] + 128, 0, 255)), 25).astype(np.float32) - 128 for c in range(3)])
+        N.append(np.clip(out + cv2.resize(cv2.GaussianBlur(d, (0, 0), 3), sh), 0, 255))
+    st = np.stack(N); med = np.median(st, 0).astype(np.float32)
+    soft = [cv2.GaussianBlur(n, (0, 0), 1.2) for n in N]; ms = cv2.GaussianBlur(med, (0, 0), 1.2)
+    far = np.stack([np.abs(n - ms).max(-1) for n in soft])
+    el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    obj = ((far[0] > 15) & (pave > 0) & (rw == 0)).astype(np.uint8); obj = cv2.dilate(cv2.morphologyEx(obj, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), el(9))*pave
+    # too few of them agree: something stands there most of the time
+    hole = (((far < 13).sum(0) < min(3, len(N))) & (pave > 0) & (rw == 0)).astype(np.uint8); hole = cv2.dilate(cv2.morphologyEx(hole, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), el(9))*pave
+    out = np.where(obj[..., None] > 0, med, N[0]); good = (pave & (1 - hole)).astype(np.float32); guess = blur_fill(out, good, 4)
+    # there: whichever survey looks most like the bare ground round it, if any does
+    e = np.stack([np.abs(n - guess).max(-1) for n in soft]); best = e.argmin(0); pick = np.take_along_axis(st, best[None, ..., None], 0)[0]
+    t = cv2.GaussianBlur(np.clip((13 - e.min(0))/6, 0, 1).astype(np.float32), (0, 0), 2)[..., None]
+    grain = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, pave.shape).astype(np.float32), (0, 0), 1.0)[..., None]*6
+    fill = pick*t + (guess + grain)*(1 - t); h = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]; h = np.clip(h*2, 0, 1); k = np.clip(cv2.GaussianBlur(obj.astype(np.float32), (0, 0), 1.5)[..., None]*2, 0, 1)
+    new = lab(np.clip(med*(1 - h) + fill*h, 0, 255)); new[..., 1] = np.clip(new[..., 1], -1.5, 1.5); new[..., 2] = np.clip(new[..., 2], -4, 7)      # paving is grey, whatever tint the other survey had
+    k = np.maximum(k, h); return N[0]*(1 - k) + cv2.cvtColor(new, cv2.COLOR_Lab2BGR)*255*k
+
+def plain(F, pave, rw, new, shp, grain):
+    """where the paving is much the same all over"""
     # 1. each survey: what does not look like the pavement round it
     odd, base = [], []
     for k, f in enumerate(F):
@@ -85,12 +106,36 @@ def tile(t):
         o = cv2.morphologyEx(o, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); o = cv2.dilate(o, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))*pave
         hole = np.where(new > 0, o, hole).astype(np.uint8); obj = np.where(new > 0, 0, obj).astype(np.uint8); out[new > 0] = N[0][new > 0]
     good = (pave & (1 - hole)).astype(np.float32); fil = blur_fill(out, good, 4)
-    rng = np.random.default_rng(ti*100 + tj); grain = cv2.GaussianBlur(rng.normal(0, 1, shp).astype(np.float32), (0, 0), 1.0)*7
     out = np.where(hole[..., None] > 0, fil + grain[..., None], out)
     a = cv2.GaussianBlur(np.maximum(obj, hole).astype(np.float32), (0, 0), 1.5)[..., None]; out = np.where(a > 0.02, out*np.clip(a*2, 0, 1) + N[0]*(1 - np.clip(a*2, 0, 1)), out)
+    return out
+
+def tile(t):
+    ti, tj = t; x0, y0 = ti*T - PAD, tj*T - PAD; x1, y1 = x0 + T + 2*PAD, y0 + T + 2*PAD
+    raw = [window(y, x0, y0, x1, y1) for y in YEARS]
+    if raw[0].max() == 0: return
+    raw = raw[:1] + [r for r in raw[1:] if not blank(r).any()]            # a survey that stops short of here is no guide
+    shp = raw[0].shape[:2]; F = [r.astype(np.float32) for r in raw]
+    # grass is green in the summer surveys, whatever the newest one's season
+    exg = np.max([2*f[..., 1] - f[..., 2] - f[..., 0] for f in F], 0)
+    # (and still not grey in the newest: an apron laid since on what was grass is pavement now)
+    l0 = lab(cv2.GaussianBlur(F[0], (0, 0), 2)); col = l0[..., 2] - np.maximum(0, l0[..., 1])*.3
+    grass = ((cv2.medianBlur(np.uint8(np.clip(exg, 0, 255)), 7) > cfg.get('grassExg', 26)) & (col > cfg.get('grassB', 6.5)) & (l0[..., 2] < 30)).astype(np.uint8)
+    grass = cv2.morphologyEx(cv2.morphologyEx(grass, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    if 'paving' in cfg:
+        m = polymask(shp, cfg['paving']['areas'], x0, y0, 6 if cfg.get('dry') else 24)
+        for w in cfg['paving']['lines']: cv2.polylines(m, [np.int32([[px(e, n)[0] - x0, px(e, n)[1] - y0] for e, n in w])], False, 1, 56 if cfg.get('dry') else 120)
+        if cfg.get('dry'): grass = 1 - m         # dry country: colour cannot tell the ground from paving, the map can
+    new = polymask(shp, cfg.get('newPaving', []), x0, y0); grass[new > 0] = 0
+    bld = polymask(shp, cfg['buildings'], x0, y0, 5); rw = polymask(shp, cfg['runwayPolys'], x0, y0, 14)
+    pave = ((grass == 0) & (bld == 0)).astype(np.uint8)
+    if 'paving' in cfg: pave *= m
+    rng = np.random.default_rng(ti*100 + tj); grain = cv2.GaussianBlur(rng.normal(0, 1, shp).astype(np.float32), (0, 0), 1.0)*7
+    if cfg.get('mixed'): out = mixed(F, pave, rw)
+    else: out = plain(F, pave, rw, new, shp, grain)
     # 3. painted lines and signs: colour the concrete does not have, or thin and brighter than both sides
     l = lab(out); mm = np.dstack([cv2.blur(cv2.medianBlur(np.uint8(np.clip(l[..., c] + (0 if c == 0 else 128), 0, 255)), 21), (5, 5)).astype(np.float32) - (0 if c == 0 else 128) for c in range(3)])
-    d = l - mm; wide = l - local_median(l, pave)          # signs painted on the ground are wider than the lines
+    d = l - mm; wide = l - (local_median(l, pave, 9) if cfg.get('mixed') else local_median(l, pave))          # signs painted on the ground are wider than the lines
     paint = ((d[..., 2] > 2.2) | (wide[..., 2] > 7) | (wide[..., 1] > 7) | (d[..., 1] > 3.5) | ((d[..., 0] > 6) & (rw == 0) & (cv2.morphologyEx(l[..., 0], cv2.MORPH_TOPHAT, np.ones((9, 9), np.uint8)) > 6))) & (pave > 0)
     paint = cv2.dilate(paint.astype(np.uint8), np.ones((3, 3), np.uint8))*pave
     edge = cv2.dilate(grass, np.ones((5, 5), np.uint8)); paint[edge > 0] = 0
@@ -129,7 +174,7 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); cv2.setNumThreads(1)
     ts = [(i, j) for i in range(PW//T) for j in range(PH//T)]
     # only the tiles the airfield reaches
-    s0 = np.zeros((PH//16, PW//16), np.uint8); cv2.fillPoly(s0, [np.int32([[px(e, n)[0]/16, px(e, n)[1]/16] for e, n in cfg['boundary']])], 1); s0 = cv2.dilate(s0, np.ones((9, 9), np.uint8))
+    s0 = np.zeros((PH//16, PW//16), np.uint8); cv2.fillPoly(s0, [np.int32([[px(e, n)[0]/16, px(e, n)[1]/16] for e, n in b]) for b in rings(cfg)], 1); s0 = cv2.dilate(s0, np.ones((9, 9), np.uint8))
     ts = [(i, j) for i, j in ts if s0[j*T//16:(j+1)*T//16, i*T//16:(i+1)*T//16].any()]
     every = ts
     if len(sys.argv) > 4: ts = [tuple(map(int, a.split(','))) for a in sys.argv[4:]]

@@ -1,6 +1,7 @@
 """Ground surface from aerial photos, last step: lay the cleaned airfield into the country round it (wide.py) and cut it all
 into tiles for src/surface.js. usage: tiles.py <config.json> <src dir> <out dir> <airport dir>/surface"""
 import cv2, numpy as np, json, sys, os
+from imagery import rings
 cfg = json.load(open(sys.argv[1])); SRC, WORK, OUT = sys.argv[2:5]; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):
     if f.endswith('.webp'): os.remove(f'{OUT}/{f}')
@@ -14,7 +15,7 @@ def grade(im, m=None):
     l[..., 0] = np.clip(L*cfg.get('light', 1), 0, 255); l[..., 1:] = np.clip((l[..., 1:].astype(np.float32) - 128)*cfg.get('colour', 1) + 128, 0, 255)
     return cv2.cvtColor(l, cv2.COLOR_Lab2BGR)
 raw = np.vstack([np.hstack([cv2.imread(f"{SRC}/{cfg['years'][0]}_{i}_{j}.jpg") for i in range(W//B)]) for j in range(H//B)])
-m = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([[(e-E0)/R, (N1-n)/R] for e, n in cfg['boundary']])], 255)
+m = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([[(e-E0)/R, (N1-n)/R] for e, n in b]) for b in rings(cfg)], 255)
 near = cv2.dilate(cv2.resize(m, None, fx=1/16, fy=1/16, interpolation=cv2.INTER_AREA), np.ones((25, 25), np.uint8))
 m = cv2.resize(cv2.GaussianBlur(cv2.resize(m, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 6), (m.shape[1], m.shape[0])).astype(np.float32)/255
 clean = cv2.imread(f'{WORK}/clean.png'); a = m[..., None]
