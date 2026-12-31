@@ -14,8 +14,9 @@ Rules from the owner that apply to every airport, existing and future.
   (`tools/egpd/chart_lines.py`). Never guess it from the map data.
 - Don't add decorative dashed turn-in curves where the chart has none: set `s.dash = null` on the stands.
 
-- The same goes for lines on the runway: paint lead-on and lead-off curves only where the chart shows them. Where the chart ends its taxi
-  lines at the holding positions (Aberdeen), the game ends them there too. Never leave a curve that stops short of the centreline.
+- Lines onto the runway are painted at every airport even where the chart leaves them out (Aberdeen's does): from the holding position the
+  taxi line curves onto the runway and runs on beside its centreline for a set distance past where they meet, 60 m on a main runway, 30 m
+  on a short helicopter one. Never a curve that stops short of the centreline. Aberdeen: `paintLeads` in `src/heli.js`; others: `leadLine`.
 
 ## Runway holding points: one line, one place
 - Every position with a full holding line on the chart gets one, helicopter runways included (`APT.moreBars` for those off the taxi graph).

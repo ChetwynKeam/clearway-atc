@@ -709,13 +709,34 @@ if (HELI.on) (() => {
     const c = _clr(ac); TAGS.jobs.push({ ac, X, Y, col, own: col, sel, l1: ac.cs + (ac.need && !ai ? ' ◆' : ''), l2, l3, ck: c ? '✓ ' + c : '', ai: ai ? 'AI ' + seatOf(ac) : '', need: !!ac.need && !ai, air: !ac.ground, quiet: ac.ground && ac.state === 'PARKED' && !ac.need, alert: conf, warn: !!(ac.held || h.wait) });
   }; }
   // the yellow lines painted: every lane but those on the runway side of the holding positions where the chart ends them (K.lineEnds)
-  let YL = null;
+  let YL = null, INN = new Set();
   function yellowLines(){
-    if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = new Set();
+    if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = INN;
     if (ends.size) { const q = Object.keys(node).filter(id => !ends.has(id) && onStrip(RW[K.main], node[id].m)); q.forEach(x => inn.add(x)); while (q.length) for (const { to } of adj[q.pop()]) if (!inn.has(to) && !ends.has(to)) { inn.add(to); q.push(to); } }
     return YL = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => [node[a].m, ...mid, node[b].m])
       .concat(K.lineRuns || []);   // and the lines the chart carries along a runway, in metres
   }
+  // the lines from the holding positions onto the runways: along the surveyed lines, then beside the runway's centreline for a set distance
+  // past where they meet it (0.9 m to the side they came from; 60 m on the main runway, 30 m on the short ones), as aerodromes paint them
+  let RL = null;
+  function leadLines(){
+    if (RL) return RL; yellowLines(); RL = [];
+    for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || !(INN.has(a) || INN.has(b)) || (K.noLead || []).some(q => q.includes(a) && q.includes(b))) continue;
+      const L = [node[a].m, ...mid, node[b].m];
+      for (const end of [1, 0]) { const id = end ? b : a, rx = adj[id].filter(x => x.nm.startsWith('RWY')); if (!rx.length || !INN.has(id) || adj[id].filter(x => !x.nm.startsWith('RWY')).length > 1) continue; if (!end) L.reverse();   // (two lanes meeting there: it goes straight over)
+        const q = L[L.length - 1], p = L[L.length - 2], h = brg(p[0], p[1], q[0], q[1]); let best = null;
+        for (const x of rx) { const r = RW[N.runways.find(r => x.nm === 'RWY' + r.id)?.id]; if (!r) continue; const E = END[r.lo]; for (const e of [E, r.hi && END[r.hi]]) { if (!e) continue; const d = Math.abs(angDiff(h, e.crs)); if (d < 50 && (!best || d < best.d)) best = { d, e, r }; } }
+        if (best) { const e = best.e, m = e.m(q), run = e.main ? 60 : 30; if (m > 25 && m + run < e.len) { const o = e.off(L[Math.max(0, L.length - 4)]), s = Math.sign(o)*0.9, at = (m, o) => toM(e.at(m, o)); L[L.length - 1] = at(m, s); L.push(at(m + run/2, s), at(m + run, s)); } }
+        if (!end) L.reverse(); }
+      RL.push(L); }
+    for (const [from, end, m] of K.leadOn || []) {   // a line that isn't surveyed: from a holding position onto a runway, m metres from its start
+      const E = END[end], H = HOLD[from].m, m0 = E.m(H), o0 = E.off(H), s = Math.sign(o0)*0.9, L = []; for (let i = 0; i <= 10; i++) { const t = i/10, w = 1 - t; L.push(toM(E.at(w*w*m0 + 2*w*t*m0 + t*t*m + 2*w*t*(m - m0)*0.35, w*w*o0 + 2*w*t*s + t*t*s))); } L.push(toM(E.at(m + 30, s))); RL.push(L); }
+    return RL;
+  }
+  // (broken where they would cross a runway's number)
+  HELI.paintLeads = w => { const P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; }, box = [];
+    for (const e in END) { const E = END[e], [m0, m1, z] = E.main ? [(E.thr || 0) + 48, (E.thr || 0) + 74, 11] : [2, 32, 9]; box.push([[m0, -z], [m1, -z], [m1, z], [m0, z]].map(([m, o]) => { const p = E.at(m, o); return [sx(p[0]), sy(p[1])]; })); }
+    cx.save(); clipOut(box); groundLines(w, () => leadLines().forEach(L => strokeSmooth(L.map(P)))); cx.restore(); };
   // the helicopter runways, taxiways and aprons that the aeroplanes' chart doesn't have, under everything else
   function drawField(){
     const sc = V.scale; if (sc <= 70 || (typeof mapImagery === 'function' && mapImagery())) return; const m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; };

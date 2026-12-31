@@ -5828,7 +5828,7 @@ standsNoseToMiddle({ same: (a, b) => (a.vacant || []).includes(b.id) });
 // shared graph repairs (core), as at Newcastle
 joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
 // what the parking chart draws dashed is painted dashed: the lead-ins of 1A, 7A and 10A, and the way out of 30 and 31
-// the charts end every taxi line at its holding position: nothing is painted from there to the runway
+// from the holding positions to the runway the lines are painted by heli.js (paintLeads), not from the aeroplanes' graph
 { const q = Object.keys(GN).filter(id => id[0] === 'R'), inn = new Set(q); while (q.length) for (const [v] of GN[q.pop()].adj) if (!inn.has(v) && !GN[v].p.hs) { inn.add(v); q.push(v); }
   for (const e of GE) if (inn.has(e.a) || inn.has(e.b)) e.onDash = true; }
 dashedLines(G.dashed.map(l => l.map(([e, n]) => EN(e, n))));
@@ -5944,7 +5944,8 @@ function drawEgpd(){
       }
     }
     for (const [rw, m0] of [[R.lo, R.thr[R.lo] + 60], [R.hi, R.thr[R.hi] - 60]]) drawRwyDesignator(...P2(R.rm(m0, 0)), rw, crsOf(rw), Math.max(9, 16*mpx));
-    // (no lead-on or lead-off lines on the runways: Aberdeen's charts end every taxi line at its holding position)
+    // the lines from the holding positions onto the runways (surveyed; the aerodrome chart leaves them out)
+    if (typeof __heli !== 'undefined') __heli.paintLeads(lw(0.35));
     // taxiway centrelines, ending at the holding positions; the charted dashed ones dashed
     paintEdgeLines(lw(0.35));
     drawHoldBars();
@@ -6131,7 +6132,7 @@ const HELI_CFG = (() => {
   const looks = { BHL: ['#f3f5f7', '#1b3f8b', '#c8102e'], HKS: ['#ffffff', '#c8102e', '#1f2a44'], ULR: ['#f4d21f', '#1d2b3a', '#ffffff'], NHZ: ['#f5f6f7', '#e4002b', '#8f99a3'], HLE: ['#ffd400', '#0a7d3c', '#0a7d3c'] };
   return {
     unit: unit(EGPD.UNITS.heli), net: { ...N, spots }, xy: EN, main: '1634', mainId: '1634', squawks: [4250, 4267],
-    aim: ['23', 'E6', 0.356], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
+    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
     lineEnds: ['M1', 'M5', 'M7', 'M9', 'E2', 'E3', 'E4', 'E6', 'E9', 'D2', 'A4', 'C3'],
     ends: {
       // 05, 14 and 36 are for departures, 23 and 32 for landing (AD 2.13: no landing or take-off distance published the other way),
@@ -23887,13 +23888,34 @@ if (HELI.on) (() => {
     const c = _clr(ac); TAGS.jobs.push({ ac, X, Y, col, own: col, sel, l1: ac.cs + (ac.need && !ai ? ' ◆' : ''), l2, l3, ck: c ? '✓ ' + c : '', ai: ai ? 'AI ' + seatOf(ac) : '', need: !!ac.need && !ai, air: !ac.ground, quiet: ac.ground && ac.state === 'PARKED' && !ac.need, alert: conf, warn: !!(ac.held || h.wait) });
   }; }
   // the yellow lines painted: every lane but those on the runway side of the holding positions where the chart ends them (K.lineEnds)
-  let YL = null;
+  let YL = null, INN = new Set();
   function yellowLines(){
-    if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = new Set();
+    if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = INN;
     if (ends.size) { const q = Object.keys(node).filter(id => !ends.has(id) && onStrip(RW[K.main], node[id].m)); q.forEach(x => inn.add(x)); while (q.length) for (const { to } of adj[q.pop()]) if (!inn.has(to) && !ends.has(to)) { inn.add(to); q.push(to); } }
     return YL = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => [node[a].m, ...mid, node[b].m])
       .concat(K.lineRuns || []);   // and the lines the chart carries along a runway, in metres
   }
+  // the lines from the holding positions onto the runways: along the surveyed lines, then beside the runway's centreline for a set distance
+  // past where they meet it (0.9 m to the side they came from; 60 m on the main runway, 30 m on the short ones), as aerodromes paint them
+  let RL = null;
+  function leadLines(){
+    if (RL) return RL; yellowLines(); RL = [];
+    for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || !(INN.has(a) || INN.has(b)) || (K.noLead || []).some(q => q.includes(a) && q.includes(b))) continue;
+      const L = [node[a].m, ...mid, node[b].m];
+      for (const end of [1, 0]) { const id = end ? b : a, rx = adj[id].filter(x => x.nm.startsWith('RWY')); if (!rx.length || !INN.has(id) || adj[id].filter(x => !x.nm.startsWith('RWY')).length > 1) continue; if (!end) L.reverse();   // (two lanes meeting there: it goes straight over)
+        const q = L[L.length - 1], p = L[L.length - 2], h = brg(p[0], p[1], q[0], q[1]); let best = null;
+        for (const x of rx) { const r = RW[N.runways.find(r => x.nm === 'RWY' + r.id)?.id]; if (!r) continue; const E = END[r.lo]; for (const e of [E, r.hi && END[r.hi]]) { if (!e) continue; const d = Math.abs(angDiff(h, e.crs)); if (d < 50 && (!best || d < best.d)) best = { d, e, r }; } }
+        if (best) { const e = best.e, m = e.m(q), run = e.main ? 60 : 30; if (m > 25 && m + run < e.len) { const o = e.off(L[Math.max(0, L.length - 4)]), s = Math.sign(o)*0.9, at = (m, o) => toM(e.at(m, o)); L[L.length - 1] = at(m, s); L.push(at(m + run/2, s), at(m + run, s)); } }
+        if (!end) L.reverse(); }
+      RL.push(L); }
+    for (const [from, end, m] of K.leadOn || []) {   // a line that isn't surveyed: from a holding position onto a runway, m metres from its start
+      const E = END[end], H = HOLD[from].m, m0 = E.m(H), o0 = E.off(H), s = Math.sign(o0)*0.9, L = []; for (let i = 0; i <= 10; i++) { const t = i/10, w = 1 - t; L.push(toM(E.at(w*w*m0 + 2*w*t*m0 + t*t*m + 2*w*t*(m - m0)*0.35, w*w*o0 + 2*w*t*s + t*t*s))); } L.push(toM(E.at(m + 30, s))); RL.push(L); }
+    return RL;
+  }
+  // (broken where they would cross a runway's number)
+  HELI.paintLeads = w => { const P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; }, box = [];
+    for (const e in END) { const E = END[e], [m0, m1, z] = E.main ? [(E.thr || 0) + 48, (E.thr || 0) + 74, 11] : [2, 32, 9]; box.push([[m0, -z], [m1, -z], [m1, z], [m0, z]].map(([m, o]) => { const p = E.at(m, o); return [sx(p[0]), sy(p[1])]; })); }
+    cx.save(); clipOut(box); groundLines(w, () => leadLines().forEach(L => strokeSmooth(L.map(P)))); cx.restore(); };
   // the helicopter runways, taxiways and aprons that the aeroplanes' chart doesn't have, under everything else
   function drawField(){
     const sc = V.scale; if (sc <= 70 || (typeof mapImagery === 'function' && mapImagery())) return; const m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; };

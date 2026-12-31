@@ -74,7 +74,7 @@ standsNoseToMiddle({ same: (a, b) => (a.vacant || []).includes(b.id) });
 // shared graph repairs (core), as at Newcastle
 joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
 // what the parking chart draws dashed is painted dashed: the lead-ins of 1A, 7A and 10A, and the way out of 30 and 31
-// the charts end every taxi line at its holding position: nothing is painted from there to the runway
+// from the holding positions to the runway the lines are painted by heli.js (paintLeads), not from the aeroplanes' graph
 { const q = Object.keys(GN).filter(id => id[0] === 'R'), inn = new Set(q); while (q.length) for (const [v] of GN[q.pop()].adj) if (!inn.has(v) && !GN[v].p.hs) { inn.add(v); q.push(v); }
   for (const e of GE) if (inn.has(e.a) || inn.has(e.b)) e.onDash = true; }
 dashedLines(G.dashed.map(l => l.map(([e, n]) => EN(e, n))));
@@ -190,7 +190,8 @@ function drawEgpd(){
       }
     }
     for (const [rw, m0] of [[R.lo, R.thr[R.lo] + 60], [R.hi, R.thr[R.hi] - 60]]) drawRwyDesignator(...P2(R.rm(m0, 0)), rw, crsOf(rw), Math.max(9, 16*mpx));
-    // (no lead-on or lead-off lines on the runways: Aberdeen's charts end every taxi line at its holding position)
+    // the lines from the holding positions onto the runways (surveyed; the aerodrome chart leaves them out)
+    if (typeof __heli !== 'undefined') __heli.paintLeads(lw(0.35));
     // taxiway centrelines, ending at the holding positions; the charted dashed ones dashed
     paintEdgeLines(lw(0.35));
     drawHoldBars();
@@ -377,7 +378,7 @@ const HELI_CFG = (() => {
   const looks = { BHL: ['#f3f5f7', '#1b3f8b', '#c8102e'], HKS: ['#ffffff', '#c8102e', '#1f2a44'], ULR: ['#f4d21f', '#1d2b3a', '#ffffff'], NHZ: ['#f5f6f7', '#e4002b', '#8f99a3'], HLE: ['#ffd400', '#0a7d3c', '#0a7d3c'] };
   return {
     unit: unit(EGPD.UNITS.heli), net: { ...N, spots }, xy: EN, main: '1634', mainId: '1634', squawks: [4250, 4267],
-    aim: ['23', 'E6', 0.356], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
+    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
     lineEnds: ['M1', 'M5', 'M7', 'M9', 'E2', 'E3', 'E4', 'E6', 'E9', 'D2', 'A4', 'C3'],
     ends: {
       // 05, 14 and 36 are for departures, 23 and 32 for landing (AD 2.13: no landing or take-off distance published the other way),
