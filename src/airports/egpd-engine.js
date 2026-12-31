@@ -158,7 +158,7 @@ function drawEgpd(){
     cx.fillStyle = C.asphalt;
     for (const t of TWYPAVE) { cx.beginPath(); for (const ring of [t.out, ...t.holes]) ring.forEach(([m, o], i) => cx[i ? 'lineTo' : 'moveTo'](...P2(rm(m, o)))); cx.fill('evenodd'); }
     cx.strokeStyle = C.asphalt;
-    for (const e of GE) { if (e.tw === 'APRON') continue; cx.lineWidth = lw(paveWidth(e.tw)); pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
+    for (const e of GE) { if (e.tw === 'APRON' && !apronLink(e)) continue; cx.lineWidth = lw(paveWidth(e.tw)); pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     for (const k in FIL) { pathP((FIL[k].W.length ? FIL[k].W : FIL[k].E).map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }
   } else {
     const lines = GE.filter(e => e.tw !== 'APRON').map(e => ({ pts: [P2(GN[e.a].p), P2(GN[e.b].p)], w: paveWidth(e.tw) }));

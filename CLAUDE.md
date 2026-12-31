@@ -31,3 +31,13 @@ Rules from the owner that apply to every airport, existing and future.
 - An airport with helicopter operations uses the shared engine `src/heli.js`: add `fx=['heli.js']` in `build.py` and a `heli` block in the
   airport's `APT` (its options are listed at the top of `heli.js`). Aberdeen is the worked example.
 - Paint helicopter runways as charted: their real width, a threshold bar, the number with an "H" beyond it, no centreline unless one is shown.
+
+## Line-up and exit lines: one continuous line
+- The line onto or off a runway is painted whole, from the taxiway's own centreline through the holding position to the runway centreline (tangent to it, then 60 m on beside it). Where there is a mapped or charted curve, paint that curve; never a made-up one that stops short of the taxiway line.
+- No gaps, loose ends, stubs or doubled lines: a link painted this way is not painted again as a taxiway edge (Geneva: `LEADS`, `e.lead`).
+
+## Taxiway pavement has no gaps
+- A short piece mapped as apron that joins two named taxiways is paved as taxiway (`apronLinks`, ui.js, every airport). Check the junctions of a new airport for pavement that stops and starts again.
+
+## Taxiway holding points come from the charts
+- Only the intermediate holding points a chart shows, or that are painted and mapped, go in `ihps`; never invented ones. The bar is square across the taxiway, clear of a junction.

@@ -6228,7 +6228,7 @@ function drawEgll(){
     for (const e of GE) { if (e.tw !== 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     cx.lineWidth = lw(44); for (const s of STANDS) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); }
     cx.strokeStyle = C.asphalt; cx.lineWidth = lw(23);
-    for (const e of GE) { if (e.tw === 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
+    for (const e of GE) { if (e.tw === 'APRON' && !apronLink(e)) continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     for (const k in FIL) { const R = rwyById(HOLDS[k].on); pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }
   } else {
     const lines = GE.filter(e => e.tw !== 'APRON').map(e => ({ pts: [P2(GN[e.a].p), P2(GN[e.b].p)], w: paveWidth(e.tw) }));
@@ -7080,13 +7080,13 @@ const IHPS = {};
 for (const h of APT.ihps || []) {
   const node = h.node || splitAt('IHP_' + h.id, h.at, h.tw); if (!node || !GN[node]) continue;
   const tw = h.tw || (GN[node].adj[0] && GN[node].adj[0][1].tw);
-  // the line runs across the straightest way through the node: a spur joining there (Heathrow's A4 at PLUTO) would skew it
-  let nb = h.tw ? null : (() => { const adj = GN[node].adj; let best = null;
-    for (let i = 0; i < adj.length; i++) for (let j = i + 1; j < adj.length; j++) { const d = Math.abs(angDiff(brg(...GN[node].p, ...GN[adj[i][0]].p), brg(...GN[node].p, ...GN[adj[j][0]].p)));
-      if (d > 150 && (!best || d > best.d)) best = { d, nb: [GN[adj[i][0]].p, GN[adj[j][0]].p] }; }
-    return best && best.nb; })();
-  nb ||= GN[node].adj.filter(([, e]) => e.tw === tw).map(([v]) => GN[v].p);
-  const dir = nb.length > 1 ? brg(...nb[0], ...nb[1]) : nb.length ? brg(...GN[node].p, ...nb[0]) : 0;
+  // the line runs square across the straightest way through the node (a spur joining there, Heathrow's A4 at PLUTO, would skew it), each way
+  // taken from the lane 15 m out, not the metre or two of it next to the node
+  const out15 = ([v, e]) => { let u = node, L = e.len, k = 0; while (L < 15/1852 && k++ < 12) { const a = brg(...GN[u].p, ...GN[v].p), nx = GN[v].adj.filter(([w]) => w !== u).map(([w, x]) => ({ w, x, d: Math.abs(angDiff(a, brg(...GN[v].p, ...GN[w].p))) })).sort((p, q) => p.d - q.d)[0]; if (!nx || nx.d > 60) break; u = v; v = nx.w; L += nx.x.len; } return GN[v].p; };
+  const P0 = GN[node].p, ways = GN[node].adj.map(a => ({ tw: a[1].tw, b: brg(...P0, ...out15(a)) })); let best = null;
+  for (let i = 0; i < ways.length; i++) for (let j = i + 1; j < ways.length; j++) { const d = Math.abs(angDiff(ways[i].b, ways[j].b)); if (h.tw && (ways[i].tw !== h.tw || ways[j].tw !== h.tw)) continue; if (!best || d > best.d) best = { d, i: ways[i].b, j: ways[j].b }; }
+  const own = GN[node].adj.filter(([, e]) => e.tw === tw).map(([v]) => GN[v].p);   // where the lanes only fork, the taxiway's own line
+  const dir = best && best.d > 140 ? norm(best.i + angDiff(best.i, norm(best.j + 180))/2) : own.length > 1 ? brg(...own[0], ...own[1]) : own.length ? brg(...P0, ...own[0]) : 0;
   IHPS[h.id] = { id: h.id, node, tw, dir, quiet: !!h.quiet };   // quiet: no line or sign of its own (Dublin's CAT II/III ladders)
 }
 // other spellings an airport accepts for one (Dublin's FINNER-1 for FINNER1): hidden aliases
@@ -9583,8 +9583,7 @@ function viaAlt(ac){
   return ceil === Infinity ? null : Math.max(floor === -Infinity ? 0 : Math.min(floor, ac.alt), ceil);
 }
 
-let TAXI_LOOK = window.__TO ?? 0.28;
-let TAXI_ALPHA = window.__TA ?? 20, TAXI_K = window.__TK ?? 8, TAXI_LEAD = window.__TL ?? 0.3;
+let TAXI_LOOK = window.__TO ?? 1.2, TAXI_ALPHA = window.__TA ?? 30;   // seconds looked ahead along the line; deg/s per second
 function step(dt){
   S.t += dt;
   if (typeof recStep === 'function') recStep();
@@ -10121,6 +10120,8 @@ function stepGround(ac, dt){
     const cap = ac.path.reverse || ac.path.tug || ac.state === 'TOW' || ac.onRwy ? ac.path.spd : taxiCruise(ac);
     let spd = ac.path.reverse ? ac.path.spd : Math.min(cap, taxiLimit(ac, cap), ac.onRwy ? Infinity : taxiWxLimit());
     if (ac.state === 'VACATING' && ac.onRwy) spd = Math.min(vacSpeed(ac, dt), spd < cap ? spd : Infinity);
+    // in a tight turn it slows until the sideways pull is comfortable (1 m/s2; 1.5 turning off the runway)
+    if (ac.tw && !ac.path.reverse) spd = Math.min(spd, Math.max(5, (ac.state === 'VACATING' ? 1.5 : 1)/(Math.abs(ac.tw)*D2R)/0.5144));
     if (ac.held) spd = 0;
     if (typeof fxTaxiSpd === 'function') spd = fxTaxiSpd(ac, spd);   // jet blast ahead, a slippery surface (fieldfx.js)
     // a runway in use ahead: stop at its holding position until cleared to cross (CROSS)
@@ -10216,22 +10217,22 @@ function stepGround(ac, dt){
       // (one that has missed its stand line, pointing well away from it close in, comes round as tight as it can instead of circling)
       const missed = ac.path.inR && ac.path.pts.length === 1 && d < 0.04 && Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 70;
       const R = missed ? 8 : ac.path.inR && ac.path.pts.length <= 2 ? Math.min(taxiR(ac), ac.path.inR) : tgt.tight || (ac.path.pts[1] && ac.path.pts[1].tight && d < 0.008) ? clamp(v*1.4, 12, taxiR(ac)) : taxiR(ac), want = brg(ac.x, ac.y, ...tgt);
-      // steer for a point a little way ahead along the route (about two thirds of a turn radius), not the next point
-      // itself: on a curve drawn as many short legs it then follows the curve instead of weaving across it
-      // past the end it looks on along the last leg, so the aircraft finishes lined up with it
-      const aim = (() => { let rem = Math.max(4, R*TAXI_LOOK)/1852, from = [ac.x, ac.y], back = ac.path.prev || from;
-        for (const p of ac.path.pts) { const sg = dist(...from, ...p); if (sg >= rem) return [from[0] + (p[0]-from[0])*rem/sg, from[1] + (p[1]-from[1])*rem/sg]; rem -= sg; from = p; }
-        const P = ac.path.pts, a = P.length > 1 ? P[P.length-2] : back, L = dist(...a, ...from);
+      // it follows the painted line: from the point on this leg abeam it, it steers for one a second or so further on (never less than
+      // half its wheelbase and a bit), on the arc that ends there, no tighter than its nose wheel can turn. Where it leaves a leg early to round a
+      // corner (path.cut), that is the point as far beyond the corner as it was short of it, which is the arc between the two lines.
+      const PA = ac.path, A = PA.prev || (PA.from ||= [ac.x, ac.y]), lx0 = tgt[0] - A[0], ly0 = tgt[1] - A[1], L0 = Math.hypot(lx0, ly0);
+      const s0 = L0 > 1e-6 ? ((ac.x - A[0])*lx0 + (ac.y - A[1])*ly0)/L0 : L0;   // how far along this leg
+      const Rn = Math.min(R, Math.max(8, wheelBase(ac.perf)/Math.sin(60*D2R)));
+      const look = Math.max(6, Rn*0.5, v*0.5144*TAXI_LOOK)/1852;
+      const aim = (() => { let rem = Math.max(clamp(s0, 0, L0) + look, PA.cut || 0), from = A;
+        for (const p of PA.pts) { const sg = dist(...from, ...p); if (sg >= rem) return [from[0] + (p[0]-from[0])*rem/sg, from[1] + (p[1]-from[1])*rem/sg]; rem -= sg; from = p; }
+        const P = PA.pts, a = P.length > 1 ? P[P.length-2] : A, L = dist(...a, ...from);   // past the end it looks on along the last leg, so it finishes lined up
         return L > 1e-6 ? [from[0] + (from[0]-a[0])/L*rem, from[1] + (from[1]-a[1])/L*rem] : from; })();
-      const err = angDiff(ac.hdg, d > 0.0005 ? brg(ac.x, ac.y, ...aim) : want), errT = angDiff(ac.hdg, want);
-      const rate = Math.max(v*0.5144/R*R2D, 4);
-      // the nose wheel is steered smoothly: the heading rate builds up and eases off (TAXI_ALPHA deg/s per second) instead of
-      // switching between zero and the full rate, so the aircraft swings into and out of a turn
-      if (TAXI_ALPHA > 0) {
-        const wd = clamp(err*TAXI_K, -rate, rate), w = ac.tw || 0, nw = w + clamp(wd - w, -TAXI_ALPHA*dt, TAXI_ALPHA*dt);
-        let dh = nw*dt; if (Math.abs(dh) > Math.abs(err) && dh*err > 0) dh = err;
-        ac.tw = nw; ac.hdg = norm(ac.hdg + dh);
-      } else ac.hdg = norm(ac.hdg + clamp(err, -rate*dt, rate*dt));
+      const err = angDiff(ac.hdg, d > 0.0005 || !PA.prev ? brg(ac.x, ac.y, ...aim) : want), errT = angDiff(ac.hdg, want);
+      const cap2 = Math.max(v*0.5144/Rn*R2D, 4), chord = Math.max(dist(ac.x, ac.y, ...aim)*1852, 3);
+      // the heading rate builds up and eases off (TAXI_ALPHA deg/s per second), so it swings into and out of a turn
+      const wd = clamp(Math.abs(err) > 90 ? Math.sign(err)*cap2 : 2*v*0.5144*Math.sin(err*D2R)/chord*R2D, -cap2, cap2), w = ac.tw || 0, nw = w + clamp(wd - w, -TAXI_ALPHA*dt, TAXI_ALPHA*dt);
+      ac.tw = nw; ac.hdg = norm(ac.hdg + nw*dt);
       const last = ac.path.pts.length === 1;
       if (last && d <= mv) { ac.x = tgt[0]; ac.y = tgt[1]; done(); }
       else {
@@ -10240,10 +10241,10 @@ function stepGround(ac, dt){
         if (last) { if (d2 < (ac.path.fine || ac.path.thru ? mv : 0.0015) || (Math.abs(errT) > 90 && d2 < 0.01)) { ac.x = tgt[0]; ac.y = tgt[1]; done(); } }
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
-          const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
-          // alongside the next leg already (a corner cut on the inside, two bends close together): on to it, not back round for the point
-          const lx = nxt[0] - tgt[0], ly = nxt[1] - tgt[1], pv = ac.path.prev, by = d2 < R/1852 && pv && dist(...pv, ...tgt) > 0.0005 && Math.abs(angDiff(brg(...pv, ...tgt), brg(...tgt, ...nxt))) <= 95 && ((ac.x - tgt[0])*lx + (ac.y - tgt[1])*ly) > 0;
-          if (by || d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
+          // a corner is rounded from as far short of it as there is room for (a curve drawn as short legs is simply followed)
+          const lead = th < 12 ? 0 : Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2), dist(...tgt, ...nxt)*(PA.pts.length > 2 ? 0.5 : 0.9), L0*0.6);
+          const s1 = L0 > 1e-6 ? ((ac.x - A[0])*lx0 + (ac.y - A[1])*ly0)/L0 : L0;
+          if (d2 <= Math.max(lead, mv, 0.0008) || (s1 >= L0 - 1e-7 && d2 < 2*R/1852) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) { done(); if (PA === ac.path) PA.cut = lead > 0 ? Math.min(d2, lead) : 0; }   // reached, or already passed
         }
       }
     }
@@ -10716,7 +10717,22 @@ function paintStandLeads(w){ cx.save(); cx.lineCap = 'butt';
   for (const d of [false, true]) { const L = STANDS.filter(s => !s.noLead && !!s.dashed === d); if (!L.length) continue; cx.setLineDash(d ? chartDash() : []);
     groundLines(w, () => { for (const s of L) { cx.beginPath(); (s.line || [s.lp, s.p]).forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } }); }
   cx.restore(); }
+// The short pieces mapped as apron that join one taxiway to another (Geneva: Link 5 round onto Inner) are taxiway pavement too, or the
+// taxiway stops and starts again either side of them: up to 110 m between two named taxiways
+let APRON_LINKS = null;
+function apronLinks(){
+  if (APRON_LINKS) return APRON_LINKS;
+  const named = n => GN[n].adj.some(([, x]) => x.tw && x.tw !== 'APRON'), use = new Set(), MAX = 110*M2NM;
+  for (const id in GN) { if (!named(id) || !GN[id].adj.some(([, x]) => x.tw === 'APRON')) continue;
+    const D = { [id]: 0 }, via = {}, q = [id];                    // shortest ways out over apron pieces, stopping at the next named taxiway
+    while (q.length) { q.sort((a, b) => D[a] - D[b]); const n = q.shift();
+      if (n !== id && named(n)) { for (let k = n; via[k]; k = via[k][0]) use.add(via[k][1]); continue; }
+      for (const [m, x] of GN[n].adj) { if (x.tw !== 'APRON') continue; const d = D[n] + x.len; if (d > MAX || d >= (D[m] ?? Infinity)) continue; D[m] = d; via[m] = [n, x]; if (!q.includes(m)) q.push(m); } } }
+  APRON_LINKS = [...use].map(e => [GN[e.a].p, GN[e.b].p]); APRON_LINKS.set = use; return APRON_LINKS;
+}
+const apronLink = e => { apronLinks(); return APRON_LINKS.set.has(e); };
 function drawPavement(lines, blds, mpx){
+  lines = [...lines, ...apronLinks().map(l => ({ pts: l.map(p => [sx(p[0]), sy(p[1])]), w: (AD.pave && AD.pave.w) || 23 }))];
   const P = AD.pave || {}, byW = new Map();
   // one opaque path per width, so where stretches overlap at a junction the shading never shows a darker patch
   for (const l of lines) if (l.w > 0 && l.pts.length > 1) { if (!byW.has(l.w)) byW.set(l.w, []); byW.get(l.w).push(l); }
