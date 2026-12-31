@@ -456,7 +456,7 @@ const setCtxState = (c, o) => { c.setTransform(o.m); c.setLineDash(o.dash); for 
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { GLAYER.key = ''; });
 function groundLayer(fn){
   if (cv.id !== 'scope' || V.scale <= 70) return fn();
-  const key = [V.cx, V.cy, V.scale, cv.width, cv.height, DPR, C.name, mapImagery(), GE.length, STANDS.length].join();
+  const key = [V.cx, V.cy, V.scale, cv.width, cv.height, DPR, C.name, mapImagery(), GE.length, STANDS.length, typeof surfaceKey === 'function' ? surfaceKey() : 0].join();
   if (!GLAYER.cv) { GLAYER.cv = document.createElement('canvas'); GLAYER.cx = GLAYER.cv.getContext('2d'); }
   const L = GLAYER.cv, lx = GLAYER.cx;
   if (key !== GLAYER.key) {
