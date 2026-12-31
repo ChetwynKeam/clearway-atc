@@ -142,8 +142,11 @@ function routePts(ids, v){
       if (!k) { sp = pts[0].slice(); at = 0; }
       else { const a = pts[k-1], b = pts[k], fa = off(a), t = (fa - HOLD_OFF)/(fa - off(b)); sp = [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t]; at = k; }
     }
+    // sent somewhere else while already crossing this runway: it carries on over, it doesn't stop on it to ask again
+    if (at === 0 && v && v.onRwy === R.id && !(S.rc && S.rc.v === v)) X.ok = true;
     sp.stop = X; pts.splice(at, 0, sp);
   }
+  if (v && v.onRwy && !(S.rc && S.rc.v === v) && !pts.some(p => p.stop && p.stop.k === 'rwy' && p.stop.ok)) v.onRwy = null;   // back the way it came
   return pts;
 }
 // what a vehicle does on reaching a point of its route (p.cb: a list of [name, arg], so a saved stint keeps it): clear of
@@ -330,7 +333,7 @@ function newVeh(type, at, hdg, o = {}){
 function driveTo(v, p, h, urgent){
   const a = vgNear([v.x, v.y], 400), b = vgNear(p, 350, N => N.road) || vgNear(p, 600);
   let pts = [];
-  v.req = null; if (v.onRwy && !(S.rc && S.rc.v === v)) v.onRwy = null;
+  v.req = null; if (v.onRwy && !(a && b) && !(S.rc && S.rc.v === v)) v.onRwy = null;
   if (a && b) { const r = vroute(a, b, urgent); if (r) pts = routePts(r, v); if (pts.length && dist(v.x, v.y, ...pts[0]) < 4*VM && !pts[0].stop) pts.shift(); }
   // the last bit, across the apron: lined up a few lengths out so it noses in square to its slot
   if (h != null) { const back = v.T.len*1.6 + 8; pts.push([p[0] - Math.sin(h*D2R)*back*VM, p[1] - Math.cos(h*D2R)*back*VM]); }

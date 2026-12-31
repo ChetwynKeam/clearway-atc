@@ -313,7 +313,8 @@ function pickRoute(cands, F){
       for (const [w, e] of GN[u].adj) if (w === v && F.blockE.has(e) && i > 1 && i < r.nodes.length - 1) c += 0.3; }
     r.cost = c; r.head = head; }
   if (!ok.length) return null;
-  const short = ok.reduce((a, b) => b.L < a.L ? b : a), best = ok.reduce((a, b) => b.cost < a.cost ? b : a);
+  const short = ok.reduce((a, b) => b.L < a.L ? b : a);
+  const best = (APT.keepSide ? ok.filter(r => rwyEdges(r) <= rwyEdges(short)) : ok).reduce((a, b) => b.cost < a.cost ? b : a);   // keepSide: never over the runway and back just to pass someone
   if (best === short || best.L > short.L*1.8 || best.cost > short.cost - 0.05 || best.nodes.join() === short.nodes.join()) return null;
   return best;
 }

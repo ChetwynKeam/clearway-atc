@@ -19,7 +19,7 @@ function rwyFrame(r){
   // no turning pads: departures enter at the runway ends (Golf for 04, on the pavement before the displaced threshold; Alfa for 22) and line up straight
   const TURN_W = [[30, 0]], TURN_E = [[len - 30, 0]];
   return { id: r.id, lo: r.lo, hi: r.hi, len, thr: r.thr, elev: r.elev, rm, mOf, offOf, RU, TURN_W, TURN_E, TURN_END: { W: 30, E: len - 30 },
-    roll: [70, len - 70], ends: true, width: 60 };
+    roll: [70, len - 70], ends: true, width: 50 };
 }
 const RWY_LIST = [rwyFrame(G.runways[0])];
 const R0 = RWY_LIST[0];
@@ -43,6 +43,10 @@ const inF0 = (e, n) => { const p = EN(e, n); return [mOf(p), offOf(p)]; };
 for (const [id, e, n] of G.nodes) gn(id, ...inF0(e, n));
 for (const [id, e, n] of G.rnodes) gn(id, ...inF0(e, n));
 for (const [a, b, tw, mid] of G.edges) chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw);
+// published wingspan limits (aerodrome chart): Inner between Link 0 and Link 4 and Links 0 to 3 48 m, Links A and D 36 m
+for (const e of GE) { const m = Math.max(mOf(GN[e.a].p), mOf(GN[e.b].p));
+  const lim = /^LINK[AD]$/.test(e.tw) ? 36 : /^LINK[0-3]$/.test(e.tw) || (e.tw === 'INNER' && m < 1560) ? 48 : 0; if (lim) e.lim = lim; }
+for (const e of GE) if (Math.min(Math.abs(offOf(GN[e.a].p)), Math.abs(offOf(GN[e.b].p))) < 5) e.xk = 30;   // onto and off the centreline: the two halves of a crossing
 const HOLDS = {}, FIL = {};
 for (const [k, [node, rwy, on, m, off, dirs, end, tw]] of Object.entries(G.holds)) {
   HOLDS[k] = { node, rwy, on, m, off, dirs: dirs.split(','), end: end || null, ref: k.replace(/~\d+$/, ''), tw };
@@ -123,7 +127,7 @@ const CL = (() => {
   // not inside the runway (the lead lines are the markings there), and where two lanes cross without a junction the lesser one gives
   // way for 14 m either side, so a lane turning in is one curve and never an X through another
   const rank = e => e.tw === 'APRON' ? 4 : /^(LINK|INNER|OUTER)/.test(e.tw) ? 3 : 1;
-  for (let i = kept.length - 1; i >= 0; i--) { const o = Math.abs(R0.offOf(kept[i].c.map(v => v/M))), m = R0.mOf(kept[i].c.map(v => v/M)); if (o < 31 && m > -5 && m < R0.len + 5) kept.splice(i, 1); }
+  for (let i = kept.length - 1; i >= 0; i--) { const o = Math.abs(R0.offOf(kept[i].c.map(v => v/M))), m = R0.mOf(kept[i].c.map(v => v/M)); if (o < 26 && m > -5 && m < R0.len + 5) kept.splice(i, 1); }
   const cut = new Set(), all = kept.slice();   // all: the pieces before the runway is cleared, for the pavement
   if (false) for (let i = 0; i < kept.length; i++) for (let j = i + 1; j < kept.length; j++) {
     const s1 = kept[i], t = kept[j]; if (s1.e === t.e || Math.abs(s1.c[0] - t.c[0]) > 8 || Math.abs(s1.c[1] - t.c[1]) > 8) continue;
@@ -201,7 +205,26 @@ STANDS.forEach(s => { if (s.out) s.dash = null; });         // the satellite sta
   for (const [t, p] of at) { t.p = p; t.m = mOf(p); t.off = offOf(p); } }
 // shared graph repairs (core): lanes that stop just short of each other joined, junction fillets the paint has but the
 // centreline lacks, corner links past kinks, and slightly-too-sharp corners chamfered
+// the North Apron (chart 10-1P1: aircraft up to 21.5 m span). Rows E, F and G stand between its three lanes, 46 to 49 m apart, and row L
+// along the grass: each aircraft stops midway between the lanes, nose to the south-east, so the lanes either side stay open.
+// Their size and stop points are set here and kept (s.fixed). Row G is entered from its lane, nose to the grass.
+{ const ROW = { E: 380.5, F: 428, G: 470, L: 327 }, SPAN = 20.5;
+  for (const t of STANDS) { if (t.term !== 'N') continue; t.maxSpan = SPAN; t.fixed = true;
+    const off = ROW[t.id[0]]; if (off == null) continue;
+    if (t.id[0] === 'G') { t.hdg = t.h0 = norm(CRS['04'] - 90); t.line = null; }
+    t.p = rm(mOf(t.p), off); t.m = mOf(t.p); t.off = off; } }
+// a stand reached only along a lane with a wingspan limit takes nothing wider than that (st.wayMax, sim.js): the wide-bodies go to 14 to
+// 19, 33, 43, 44, 58, 69 and 125. (14 is next to Link 4, where the limit on Inner begins)
+for (const s of STANDS) { const L = GN[s.node] && s.id !== '14' ? GN[s.node].adj.map(([, e]) => e.lim || 0) : []; if (L.length && L.every(Boolean)) s.wayMax = Math.max(...L); }
 joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
+// the way round: with 22 in use the departures run north-east along Outer to A and the arrivals from D come back south-west along
+// Inner; with 04 in use both run south-west to F and G. A preference (e.pf, core.js): a short hop the other way is still open
+{ const flow = tw => () => typeof S === 'undefined' ? 0 : S.rwy === RW_HI ? (tw === 'OUTER' ? 1 : -1) : -1;
+  const fwd = { OUTER: flow('OUTER'), INNER: flow('INNER') };
+  for (const e of GE) { const f = fwd[e.tw]; if (!f) continue; const a = mOf(GN[e.a].p), b = mOf(GN[e.b].p);
+    if (Math.min(a, b) < 695 || Math.max(a, b) > 1965) continue;
+    const up = b > a ? 1 : -1; e.pf = () => f()*up; }
+  taxiFlowKey = () => '|' + (typeof S === 'undefined' ? '' : S.rwy); }
 const APRONS = G.aprons.map(r => r.map(([e, n]) => inF0(e, n)));
 R0.side = -1;                                              // the terminal, the aprons and the main exits are south-east of the runway
 const TERM_NAME = { T: 'Terminal', S: 'Satellites', E: 'East Apron', W: 'West Apron', N: 'North Apron' };
@@ -220,9 +243,10 @@ PHON.APRON = 'the apron';
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
 const routeLen = (from, to) => { const r = route(from, to); return r ? pathLen(r.nodes) : Infinity; };
 // (27: AX or BX by the 27 end; 09: GX at the end of taxiway G), by taxi route (one multi-target search, routesFrom)
-// intersection departures (vACC GND chart: 04 TORA 3,200 m from F, 2,750 m from Q; 22 TORA 2,000 m from P/C). Aircraft
+// intersection departures (vACC GND chart 01, 11 JUN 26: 04 TORA 3,200 m from F, 2,750 m from Q, 2,600 m from E; 22 TORA 2,600 m from B,
+// 2,000 m from P/C). Aircraft
 // from the North Apron line up at Q1 (04) or P1 (22) on their own side instead of crossing to the far end
-const INTX = { '04': ['F', 'Q1'], '22': ['C', 'P1'] }, NORTH_DEP = { '04': 'Q1', '22': 'P1' };
+const INTX = { '04': ['F', 'E', 'Q1'], '22': ['B', 'C', 'P1'] }, NORTH_DEP = { '04': 'Q1', '22': 'P1' };
 const northSide = ac => ac.stand && !ac.leftStand ? ac.stand.term === 'N' : Math.sign(R0.offOf([ac.x, ac.y])) === -R0.side;
 function depHold(ac){
   if (northSide(ac) && HOLDS[NORTH_DEP[depRw()]]) return NORTH_DEP[depRw()];
@@ -241,7 +265,18 @@ function exitsFor(rw){
   const ks = Object.keys(HOLDS).filter(k => { const H = HOLDS[k]; return H.dirs.includes(rw) && (up ? H.m > thr + 800 : H.m < thr - 800); });
   const near = ks.filter(k => Math.sign(HOLDS[k].off) === R.side), far = ks.filter(k => Math.sign(HOLDS[k].off) !== R.side);
   const order = a => a.sort((x, y) => (HOLDS[x].m - HOLDS[y].m)*(up ? 1 : -1));
-  return [...order(near), ...order(far)];
+  // landing on 22, Charlie is left at the controller's instruction only (AD 2 LSGG): the crew plans Delta, then Echo
+  const last = up ? [] : near.filter(k => HOLDS[k].tw === 'C');
+  return [...order(near.filter(k => !last.includes(k))), ...last, ...order(far)];
+}
+// Delta and Charlie each have more than one line off the runway, to different turns onto Outer: of the lines at one taxiway, the one
+// with the shorter way on to the stand first (so an arrival for the south-west end isn't sent north-east and round)
+function byStand(ks, st){
+  if (!st || !st.node) return ks;
+  const way = k => { const r = route(HOLDS[k].node, st.node, undefined, vacFace(k)); return r ? pathLen(r.nodes) : Infinity; };
+  const L = new Map(ks.map(k => [k, way(k)])), out = [];
+  for (const k of ks) { if (out.includes(k)) continue; out.push(...ks.filter(x => HOLDS[x].tw === HOLDS[k].tw).sort((a, b) => L.get(a) - L.get(b))); }
+  return out;
 }
 // a name the controller says ("VAC D") to the exit of that taxiway, ahead of the aircraft
 function exitFor(ac, name){
@@ -288,7 +323,7 @@ function drawLsgg(){
     const hw = R.width/2 - 1.5, quad = (m1, o1, m2, o2) => { pathP([R.rm(m1, o1), R.rm(m2, o1), R.rm(m2, o2), R.rm(m1, o2)]); cx.fill(); };
     cx.lineWidth = lw(0.9); pathP([R.rm(0, hw), R.rm(R.len, hw)], false); cx.stroke(); pathP([R.rm(0, -hw), R.rm(R.len, -hw)], false); cx.stroke();
     cx.setLineDash([30*mpx, 20*mpx]); pathP([R.rm(R.thr[R.lo] + 100, 0), R.rm(R.thr[R.hi] - 100, 0)], false); cx.stroke(); cx.setLineDash([]);
-    // ICAO Annex 14 / CAP 168: threshold stripes (16 on a 60 m runway), aiming point at 400 m, touchdown zone bars in
+    // ICAO Annex 14 / CAP 168: threshold stripes (12 on a 50 m runway), aiming point at 400 m, touchdown zone bars in
     // threes, twos and ones to 900 m, arrows and a transverse bar before the displaced 04 threshold
     for (const [m0, dir] of [[R.thr[R.lo], 1], [R.thr[R.hi], -1]]) {
       quad(m0, -hw, m0 + dir*3, hw);
@@ -379,9 +414,8 @@ function drawLsggTop(){
 // ═════════════════════════ fixes, STARs, SIDs ═════════════════════════
 const STAR_FIXES = new Set(Object.values(LSGG.STARS).flatMap(s => s.pts.map(p => p[0])));
 for (const [id, p] of Object.entries(LSGG.FIX)) wp(id, p[0], p[1], STAR_FIXES.has(id) || /^(INDIS|BELKA|GG808|GG852|GG803)$/.test(id) ? {} : { minor: true });
-// the SIDs' turn points: straight ahead along the runway track, 5 NM past the far end, hidden
-WP.T04 = { id: 'T04', p: add(THR['22'], CRS['04'], 5), hide: true, note: 'SID turn point' };
-WP.T22 = { id: 'T22', p: add(THR['04'], CRS['22'], 5), hide: true, note: 'SID turn point' };
+// the ILS 22 missed approach: straight ahead to GG803, then a left turn round to SAPRE (a point abeam, hidden)
+WP.M22 = { id: 'M22', p: add(add(WP.GG803.p, CRS['22'], 1), CRS['22'] - 90, 4), hide: true, note: 'missed approach turn' };
 const RADAR_REF = ARP;
 const GATES = Object.keys(LSGG.DIR);
 const STAR_OF = (g, rw) => LSGG.STARS[LSGG.DIR[g].star[rw || '22']];
@@ -390,8 +424,8 @@ const starFrom = (g, rw) => STAR_OF(g, rw).pts.map(p => p[0]);
 for (const [id, h] of Object.entries(LSGG.HOLDS_AIR)) WP[id].hold = { inb: Math.round(h.inb), min: h.min, left: h.turn === 'L' };
 const ENTRY = Object.fromEntries(GATES.map(g => [g, WP[LSGG.DIR[g].entry['22']].p]));
 // the level an arrival is picked up at (Swiss Radar has brought it down) and its level before that
-const ENTRY_ALT = { NE: 15000, N: 15000, E: 15000, SE: 14000, S: 14000, SW: 14000 };
-const PRE_ALT = { NE: 24000, N: 24000, E: 24000, SE: 23000, S: 23000, SW: 23000 };
+const ENTRY_ALT = { NNW: 16000, NW: 18000, W: 20000, NE: 15000, N: 13000, E: 15000, SE: 20000, S: 20000, SW: 18000 };
+const PRE_ALT = { NNW: 25000, NW: 26000, W: 27000, NE: 24000, N: 19000, E: 24000, SE: 27000, S: 27000, SW: 26000 };
 
 // ── ILS approaches: the localiser from 3 NM outside the intermediate fix, the 3° glidepath from it. The approach
 // controller's "four miles" check: an arrival not visual (below the CAT I minima) goes around there.
@@ -401,7 +435,7 @@ for (const [rw, I] of Object.entries(LSGG.ILS)) {
   const low = Math.round((elev + 4*318 - 250)/10)*10;
   const F = { pts: [add(thr, out, dIF + 3), add(thr, out, dIF), thr], alts: [I.ifAlt, I.ifAlt, elev + 50], elev, entry: I.ifx, entryName: I.ifx, name: 'ILS ' + rw, alt: I.ifAlt,
     decName: 'four miles', decNM: 4, decMin: 2.6, minAlt: low, minText: `${low.toLocaleString('en-GB')} ft`,
-    mins: { vis: 550, ceil: 200 }, minRate: 300, missed: [I.missed[0]], missAlt: I.missed[1],
+    mins: { vis: 550, ceil: 200 }, minRate: 300, missed: I.missed.slice(0, -1), missAlt: I.missed[I.missed.length - 1],
     phrase: r => `cleared ILS approach runway ${r}`, read: r => `cleared ILS ${r}`,
     decCall: r => `${APT.tower[0]}, four miles, ILS runway ${r}`, decNeed: 'Four miles, needs landing clearance', decFail: 'not visual at the decision altitude' };
   F.cum = new Array(F.pts.length).fill(0); for (let i = F.pts.length - 2; i >= 0; i--) F.cum[i] = F.cum[i+1] + dist(...F.pts[i], ...F.pts[i+1]);
@@ -413,11 +447,12 @@ for (const [rw, I] of Object.entries(LSGG.ILS)) {
 // ── arrival routes: the STAR for the runway in use, then the intermediate fix (the ILS 22 STARs already end at SAPRE; the
 // ILS 04 ones at GG502/GG503, a 312° leg from INDIS)
 const FEED_ALT = {};
+const ARR_ALT = Object.fromEntries(['04', '22'].map(rw => [rw, arrAltOf(Object.values(LSGG.STARS).filter(s => s.rwy === rw))]));   // the charts' levels differ between the runways
 const ARR_ROUTE = Object.fromEntries(GATES.map(g => [g, Object.fromEntries(['04', '22'].map(rw => {
   const star = starFrom(g, rw), ifx = LSGG.ILS[rw].ifx;
   return [rw, star[star.length - 1] === ifx ? star : [...star, ifx]];
 }))]));
-const HOLD_AT = Object.fromEntries(GATES.map(g => [g, 'SAPRE']));
+const HOLD_AT = Object.fromEntries(GATES.map(g => [g, /W$/.test(g) && g !== 'SW' ? 'DINIG' : 'SAPRE']));   // DINIG: on the AKITO, Dijon and LUSAR arrivals
 
 // ── departures: RNAV SIDs: straight ahead to the turn point, then the route
 const sidName = (gate, rwy) => LSGG.DIR[gate].sid[rwy] || LSGG.DIR[gate].sid['22'];
@@ -454,16 +489,17 @@ const sraMinsOk = w => minsOk(w, '22');
 // ═════════════════════════ engine hooks ═════════════════════════
 // the area an airline uses (Swiss and the network carriers on the satellites, easyJet on the west apron, business aircraft on
 // the north apron); if it is full, the terminal stands, then the others
-const termOf = ac => LSGG.APRON_OF[ac.cs.slice(0, 3)] || (isBiz(ac) ? 'N' : 'T');
+// (the North Apron takes 21.5 m of wingspan: a long-range business jet goes to the West Apron)
+const termOf = ac => isBiz(ac) && spanOf(ac) > 21.5 ? 'W' : LSGG.APRON_OF[ac.cs.slice(0, 3)] || (isBiz(ac) ? 'N' : 'T');
 const driveOutNow = ac => typeof driveOut === 'function' && !!driveOut(ac);
 const APT = {
   toVis: 125,   // departures continue in low visibility procedures (RVR 125 m)
   // STAR levels, then the ILS intermediate fixes
-  arrAlt: { ...arrAltOf(Object.values(LSGG.STARS)), ...FEED_ALT },
+  get arrAlt(){ return ARR_ALT[S.rwy] || ARR_ALT['22']; },
   icao: 'LSGG', name: 'Geneva', coordName: 'Geneva', radarName: 'GVA', utcOff: 1, tz: 'Europe/Zurich',
   radar: [LSGG.UNITS.app.name, LSGG.UNITS.app.freq], depRadar: [LSGG.UNITS.dep.name, LSGG.UNITS.dep.freq],   // departures go to Geneva Departure, then Swiss Radar
   tower: [LSGG.UNITS.twr.name, LSGG.UNITS.twr.freq], gnd: [LSGG.UNITS.gnd.name, LSGG.UNITS.gnd.freq],
-  runways: RWY_LIST, bigGround: true, rwyHalfWidth: 30,
+  runways: RWY_LIST, bigGround: true, rwyHalfWidth: 25,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: LSGG.TA, initClimb: 7000, gaAlt: 7000, appAlt: 7000, handoffNM: 14, climbFL: 190, divertAlt: 9000,
   area: { dep: 45, arr: 80, div: 45 }, roll: [70, RWY_M - 70], defRwy: '22', defWx: 'west',
@@ -487,21 +523,22 @@ const APT = {
   prefArea: ac => { const t = termOf(ac); return { key: t, name: TERM_NAME[t], has: s => s.term === t }; },
   standFor: ac => { const t = termOf(ac); return standAt(ac, t) || (t !== 'T' && standAt(ac, 'T')) || ['E', 'W', 'S', 'N'].filter(x => x !== t).map(x => standAt(ac, x)).find(Boolean) || null; },
   inboundAlt: gate => 7000,
-  divertTo: ac => ['NE', 'N', 'E'].includes(ac.gate) ? ['Zurich', 'FRIBU'] : ['Lyon', 'CBY'],
+  divertTo: ac => ['NE', 'N', 'E', 'NNW'].includes(ac.gate) ? ['Zurich', 'FRIBU'] : ['Lyon', 'CBY'],
   firstAlt: g => ENTRY_ALT[g] - 2000,
   rolledCall: 'request taxi',
   // exits on the side of its stand: Q or P for the North Apron, the south-east exits for everyone else
   vacExits: ac => { const R = R0, rw = ac.app || S.rwy, m = R.mOf([ac.x, ac.y]), dir = rw === R.lo ? 1 : -1, side = ac.stand && ac.stand.term === 'N' ? -R.side : R.side;
-    const ks = exitsFor(rw).filter(k => (HOLDS[k].m - m)*dir > 30);
+    const ks = byStand(exitsFor(rw).filter(k => (HOLDS[k].m - m)*dir > 30), ac.stand);
     return (ks.some(k => Math.sign(HOLDS[k].off) === side) ? ks.filter(k => Math.sign(HOLDS[k].off) === side) : ks.filter(k => Math.sign(HOLDS[k].off) === R.side)).slice(0, 4); },
-  vacPrefs: (st, ac) => { const L = exitsFor(ac && ac.app || S.rwy); return st && st.term === 'N' ? [...L.filter(k => Math.sign(HOLDS[k].off) !== R0.side), ...L.filter(k => Math.sign(HOLDS[k].off) === R0.side)] : L; },
+  vacPrefs: (st, ac) => { const rw = ac && ac.app || S.rwy, L = byStand(exitsFor(rw).filter(k => !(rw === R0.lo && ac && ac.perf && heavy(ac) && HOLDS[k].tw === 'D')), st);   // (a heavy on 04 rolls on to Charlie or Bravo)
+    return st && st.term === 'N' ? [...L.filter(k => Math.sign(HOLDS[k].off) !== R0.side), ...L.filter(k => Math.sign(HOLDS[k].off) === R0.side)] : L; },
   exitFor,
   lineUpWords: hp => 'line up and wait',
   terrain: null,
   restricted: null,
   drawAirport: drawLsgg, drawAirportTop: drawLsggTop,
   gaEarly(ac, rw){},
-  // missed approach: climb straight ahead, then the route to the SAPRE hold
+  // missed approach: climb straight ahead, then the route to the SAPRE hold (22: GG803, then left)
   gaTurn(ac){ const rw = ac.gaRwy, F = FINAL[rw] || FINAL['22']; if (ac.alt > THR_ELEV[rw] + 1500 || dist(ac.x, ac.y, ...THR[rw]) > 4) { ac.gaTurn = true; ac.mode = 'NAV'; ac.route = F.missed.slice(); ac.turnDir = LSGG.ILS[rw].turn; } },
   // SIDs: straight ahead on the runway track, then the route
   liftoff(ac){ ac.tgtHdg = Math.round(crsOf(ac.depRwy)); ac.turnDir = 0; },
@@ -514,12 +551,18 @@ const APT = {
   faceHdg: (st, f) => norm(laneDir(st, f) + 180),
   // the departure-end holding points nearest the aircraft
   taxiHolds: (south, ac) => { const ks = endHolds(depRw()), p = ac ? (ac.stand && !ac.leftStand ? ac.stand.lp : [ac.x, ac.y]) : ARP;
-    const rec = ac && depHold(ac), ix = (INTX[depRw()] || []).filter(k => HOLDS[k]);
-    return [...new Set([rec, ...ks.sort((a, b) => dist(...p, ...GN[HOLDS[a].node].p) - dist(...p, ...GN[HOLDS[b].node].p)).slice(0, 2), ...ix].filter(Boolean))].slice(0, 4); },
-  taxiHint: rw => rw === '22' ? 'Runway 22 departures taxi north-east along taxiway Alfa to holding point A at the end of the runway (holding bay A); Charlie is the intersection (2,000 m). North Apron traffic lines up at P1.' : 'Runway 04 departures taxi south-west along Outer to holding point G (holding bay G), on the pavement before the displaced 04 threshold; Foxtrot is the intersection (3,200 m). North Apron traffic lines up at Q1 (2,750 m).',
+    const rec = ac && depHold(ac), ix = (INTX[depRw()] || []).filter(k => HOLDS[k] && !(k === 'F' && ac && ac.perf && heavy(ac)));   // Foxtrot: not for heavies
+    return [...new Set([rec, ...ks.sort((a, b) => dist(...p, ...GN[HOLDS[a].node].p) - dist(...p, ...GN[HOLDS[b].node].p)).slice(0, 2), ...ix].filter(Boolean))].slice(0, 6); },
+  // off at Delta towards the north-east: stop on Outer short of Link 5 (its turn leaves Outer 1,921 m along the runway), the
+  // last way round to the terminal and satellites if the stand is changed
+  vacShort: (n, ex) => HOLDS[ex].tw === 'D' && R0.mOf(n.p) > 1915 && R0.offOf(n.p) < -170 && R0.offOf(n.p) > -190,
+  keepSide: true,   // a way round other traffic never crosses the runway and back
+  occPad: 25,   // a landing rolls about 1.8 km to Delta: a little more room behind it, or the next one goes around
+  luMax: 1,   // one runway, arrivals and departures mixed: one line-up at a time (the two entries at the 22 end are 63 m apart)
+  taxiHint: rw => rw === '22' ? 'Runway 22 departures taxi north-east along taxiway Alfa to holding point A at the end of the runway (holding bay A); the intersections are Bravo (2,600 m) and Charlie (2,000 m). North Apron traffic lines up at P1.' : 'Runway 04 departures taxi south-west along Outer to holding point G (holding bay G), on the pavement before the displaced 04 threshold; the intersections are Foxtrot (3,200 m) and Echo (2,600 m). North Apron traffic lines up at Q1 (2,750 m).',
   lvpNote: 'CAT II/III holding positions protected',
   // the three satellites' stands are taxi-in, taxi-out: no push back, Ground gives start-up and the aircraft taxis out forward
-  diverts: [{ cs: 'BAW706', t: 'A320', o: 'EGLL', gate: 'NE', to: 'Zurich' }, { cs: 'KLM1923', t: 'E190', o: 'EHAM', gate: 'NE', to: 'Zurich' },
+  diverts: [{ cs: 'BAW706', t: 'A320', o: 'EGLL', gate: 'NW', to: 'Zurich' }, { cs: 'KLM1923', t: 'E190', o: 'EHAM', gate: 'NNW', to: 'Zurich' },
     { cs: 'IBE3416', t: 'A320', o: 'LEMD', gate: 'SW', to: 'Lyon' }, { cs: 'ITY626', t: 'A319', o: 'LIRF', gate: 'SE', to: 'Milan' }],
   airports: LSGG.AIRPORTS, via: {},
   airlineIcao: LSGG.AIRLINE_ICAO, airlineType: LSGG.AIRLINE_TYPE, defType: 'A320',
@@ -561,7 +604,7 @@ const APT = {
       const fin = add(THR['22'], CRS['04'], 2.6), out = add(THR['22'], CRS['22'], 4 + RWY_M*M2NM), inb = add(WP.SAPRE.p, 45, 8);
       const hp = GN[HOLDS[endHolds('22')[0]].node].p;
       return [
-        mk('SWR123', 'A320', 'DEP', park('31', { need: null, reqAt: 99999 })), mk('BAW729', 'A320', 'DEP', park('41', { need: null, reqAt: 99999 })),
+        mk('SWR123', 'A320', 'DEP', park('31', { need: null, reqAt: 99999 })), mk('BAW729', 'A320', 'DEP', park('43', { need: null, reqAt: 99999 })),
         mk('KLM1922', 'E190', 'DEP', park('3', { need: null, reqAt: 99999 })), mk('EZS1711', 'A320', 'DEP', park('85', { need: null, reqAt: 99999 })),
         mk('EZY8822', 'A319', 'DEP', { ground: true, state: 'HOLDPT', hp: endHolds('22')[0], x: hp[0], y: hp[1], hdg: CRS['22'], gs: 0 }),
         mk('AFR2305', 'A320', 'ARR', { state: 'FINAL', mode: 'FINAL', app: '22', freq: 'TWR', x: fin[0], y: fin[1], hdg: CRS['22'], alt: 2650, gs: 145, vs: -750, o: 'LFPG' }),
