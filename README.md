@@ -41,10 +41,11 @@ With `python3 build.py` done and the same server running:
 
 ## Real ground surfaces
 
-An airport with `surface=True` in `build.py` (Zurich and Geneva so far) shows its own concrete, asphalt, repairs, rubber and grass from
+An airport with `surface=True` in `build.py` (Zurich, Geneva, Paris, Amsterdam and Madrid so far) shows its own concrete, asphalt, repairs, rubber and grass from
 aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps, driven by one file per airport
 (`tools/surface/lszh.json`):
 
+    python3 tools/surface/setup.py lfpg source.json tools/surface/lfpg.json   # a new airport: its config, from its own ground data
     python3 tools/surface/fetch.py tools/surface/lszh.json /tmp/src
     python3 tools/surface/clean.py tools/surface/lszh.json /tmp/src /tmp/out
     python3 tools/surface/wide.py tools/surface/lszh.json /tmp/out
