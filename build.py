@@ -74,7 +74,7 @@ AIRPORTS = {
                  geo='airports/eggd.geo.json', profile=['airports/eggd.js', 'airports/eggd-ground.js', 'airports/eggd-engine.js'], site=['airports/eggd-site.js'], artifact='bristol-atc.html', page='eggd/index.html',
                  data=('EGGD', 'airports/eggd.js')),
     'LSGG': dict(title='Geneva · Clearway ATC Simulator', desc='Clearway: air traffic control at Geneva (LSGG), between the Jura and the Alps: one runway, 04/22, three round satellites with taxi-in, taxi-out stands and apron buses, RNAV SIDs, ILS approaches and live traffic.',
-                 geo='airports/lsgg.geo.json', profile=['airports/lsgg.js', 'airports/lsgg-ground.js', 'airports/lsgg-engine.js'], site=['airports/lsgg-site.js'], artifact='geneva-atc.html', page='lsgg/index.html',
+                 geo='airports/lsgg.geo.json', profile=['airports/lsgg.js', 'airports/lsgg-ground.js', 'airports/lsgg-surface.js', 'airports/lsgg-engine.js'], surface=True, site=['airports/lsgg-site.js'], artifact='geneva-atc.html', page='lsgg/index.html',
                  data=('LSGG', 'airports/lsgg.js')),
     'EGNT': dict(title='Newcastle · Clearway ATC Simulator', desc='Clearway: air traffic control at Newcastle (EGNT): one runway, 07/25, with taxiway Delta the length of it, GIRLI SIDs and omni-directional departures, the POL and RIMTO STARs to the ETSES hold, ILS and RNP approaches, every stand and holding point off the AIP charts and a real day of Jet2, easyJet, Ryanair and KLM traffic.',
                  geo='airports/egnt.geo.json', profile=['airports/egnt.js', 'airports/egnt-ground.js', 'airports/egnt-engine.js'], site=['airports/egnt-site.js'], artifact='newcastle-atc.html', page='egnt/index.html',

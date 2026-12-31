@@ -41,7 +41,7 @@ With `python3 build.py` done and the same server running:
 
 ## Real ground surfaces
 
-An airport with `surface=True` in `build.py` (Zurich so far) shows its own concrete, asphalt, repairs, rubber and grass from
+An airport with `surface=True` in `build.py` (Zurich and Geneva so far) shows its own concrete, asphalt, repairs, rubber and grass from
 aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps, driven by one file per airport
 (`tools/surface/lszh.json`):
 
@@ -51,6 +51,7 @@ aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps
     python3 tools/surface/tiles.py tools/surface/lszh.json /tmp/src /tmp/out lszh/surface > src/airports/lszh-surface.js
 
 `clean.py` (numpy, opencv-python-headless) compares surveys from several years to take out parked aircraft, vehicles and paint.
-Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
+Where the main source stops at a border, `fill` names a second one
+(Geneva: IGN for the French side), matched to the first one's colours. Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
 The photo reaches 10 km each way, and the view is either all photo or, zoomed out past it, all street map: never both.
 The airport's engine calls `drawSurface()` first and paints plain pavement only when it returns false.
