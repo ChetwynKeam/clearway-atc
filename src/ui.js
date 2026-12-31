@@ -840,7 +840,7 @@ function drawAc(ac){
     else if (towOn(ac)) l3 = 'TOW › ' + (ac.path && ac.towTgt ? ac.towTgt + ' › ' : '') + ac.tow.to.id; else if (ac.waiting) l3 = `GIVING WAY ${ac.waiting}`; }
   else {
     const a = String(Math.max(0, Math.round(ac.alt/100))).padStart(3,'0'), tr = ac.vs > 300 ? '↑' : ac.vs < -300 ? '↓' : ' ';
-    const cl = ac.mode === 'FINAL' ? (ac.appId ? 'RNP' : APT.appShort) : ac.tgtAlt != null ? String(Math.round(ac.tgtAlt/100)).padStart(3,'0') : '';
+    const cl = ac.mode === 'FINAL' ? (ac.appId ? finOf(ac).rnp ? 'RNP' : finOf(ac).short : APT.appShort) : ac.tgtAlt != null ? String(Math.round(ac.tgtAlt/100)).padStart(3,'0') : '';
     l2 = `${a}${tr}${cl} ${String(Math.round(ac.gs/10)).padStart(2,'0')}`;
     l3 = ac.state === 'PRE' ? `${ac.t} ${ac.o} PENDING` : `${ac.t} ${ac.kind === 'ARR' ? (ac.state === 'DIVERTING' ? 'DIV ' + ((divDest(ac) || {}).icao || ac.diverting || '') : ac.app ? 'R'+ac.app : ac.o) : ac.d}${outOfCtl(ac) ? ' XFR' : ac.freq === 'TWR' ? ' T' : ''}`;
   }

@@ -229,6 +229,9 @@ const NOISE_RULES = {
   // the SIDs and the omnidirectional departures, until 4,000 ft unless ATC authorise otherwise.
   EGNT: { name: 'Newcastle', night: [23*60, 7*60], quotas: [],
     npr: ac => isProp(ac) && mtomOf(ac) <= 5700 ? 0 : 4000 },
+  // Nice (AD 2 LFMN 2.21): no quota count; the noisiest Chapter 3 aircraft (cumulative margin under 13 EPNdB) may not be on
+  // the apron from landing between 23:30 and 06:15 or leave it between 23:15 and 06:00 local, and both the departures and the visual arrivals keep over the sea by their published tracks
+  LFMN: { name: 'Nice', night: [23*60 + 15, 6*60 + 15], quotas: [], npr: ac => 3000 },
   // Aberdeen. No quota count and no noise preferential routes are published in EGPD AD 2; the preferred departures (AD 2.22) go
   // straight ahead to about 1,000 ft above the aerodrome before they turn
   EGPD: { name: 'Aberdeen', night: [23*60, 7*60], quotas: [], npr: ac => 1000 },

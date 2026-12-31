@@ -189,7 +189,7 @@ for rid, R in FR.items():
             elif hairpin(Pp): dirs = []                  # it doubles back between the runway and the hold: no way off (or on) there
             if h in EXIT_ONLY: dirs = [lo] if d > 0 else [hi]; endr = ''
             if ref == 'EY' and rid == '04R22L': dirs = [lo] if d > 0 else [hi]
-            if rid == '04L22R' and ref in ('A2', 'B2', 'C2', 'G2', 'V', 'EB', 'EF', 'EY') : dirs = [k for k in dirs if ref == 'V'] if False else []   # over this runway only: no turning off it (AD 2.20)
+            if rid == '04L22R' and ref in ('A2', 'B2', 'C2', 'G2', 'V', 'EB', 'EF', 'EY') : dirs = []   # over this runway only: no turning off it (AD 2.20)
             cnt[ref] += 1; key = ref if cnt[ref] == 1 else '%s~%d' % (ref, cnt[ref])
             rn = 'R%d' % len(rnodes); fe, fn = (a[0] + U[0]*f[-1][0] + N[0]*f[-1][1], a[1] + U[1]*f[-1][0] + N[1]*f[-1][1])
             rnodes.append([rn, r1(fe), r1(fn)])
@@ -198,7 +198,7 @@ for rid, R in FR.items():
             holds[key] = [NID(h), rn, rid, r1(hp[0]), r1(hp[1]), ','.join(dirs), endr, [[r1(m), r1(o)] for m, o in rest], tw]
             fil[key] = [[r1(m), r1(o)] for m, o in f]
             paths.append((h, f[0], key, rid))
-# a holding point short of a junction (ZW2/ZW3: the parallel taxiway and W1 meet between the holds and runway 18R/36L):
+# a holding point short of a junction between the hold and the runway:
 # the way on to the last junction that leads anywhere else stays a taxiway, so the taxiways there stay joined up; only
 # the rest is the runway link
 def on_rwy(t): return any(onAny(NODE[q]) for q in [t[0], t[1]] + t[3])
@@ -369,6 +369,7 @@ def spur(sid, p, hd, names):
     for w_, sg in (('a', -1), ('b', 1)):
         h2, _ = off(hit, sg*R)
         if h2[0] < 2: splits.append((sid + '>' + w_, h2)); spurs[-1] += ((sid + '>' + w_, arc(q, hit[4], h2[4])),)
+    if len(spurs[-1]) == 4: splits.append((sid + '>', (0, *hit[1:]))); spurs[-1] += ((sid + '>', []),)      # by a junction: straight onto the lane
 for sid, (k, q, ins) in sorted(stands.items(), key=lambda kv: (num(kv[0]), kv[0])):
     if k == 'J':
         # start near Uniform, nose towards Kilo, away along the painted curve

@@ -304,7 +304,7 @@ const liveLevel = a => { const alt = Math.round((a.alt || 0)/100)*100; return (a
 function liveFinal(p, a){
   let best = null;
   for (const [key, F] of Object.entries(FINAL)) {
-    const rw = F.rnp ? F.rwy : key; if (!F || !F.pts || !RW_ENDS.includes(rw)) continue;
+    const rw = F && F.rwy || key; if (!F || !F.pts || !RW_ENDS.includes(rw)) continue;
     const q = onFinal({ x: p[0], y: p[1] }, F); if (!q || q.togo < -0.3 || q.togo > 16) continue;
     if (Math.abs(q.xte) > 0.5 + q.togo*0.05 || Math.abs(angDiff(a.trk || 0, q.crs)) > 30 || a.alt > gpAlt(Math.max(0, q.togo), key) + 1500) continue;
     if (!best || Math.abs(q.xte) < Math.abs(best.q.xte) || (F.rnp && !best.F.rnp && Math.abs(q.xte) < 0.3)) best = { key, rw, F, q };
@@ -313,7 +313,7 @@ function liveFinal(p, a){
 }
 function adoptFinal(a, p, row, fin){
   const ac = liveAc(a, p, row, 'ARR', nearGate(p)), F = fin.F, togo = fin.q.togo;
-  Object.assign(ac, { app: fin.rw, appId: F.rnp ? fin.key : null, mode: 'FINAL', state: 'FINAL', route: [], via: false, finI: null, freq: 'RAD' });
+  Object.assign(ac, { app: fin.rw, appId: F.rwy ? fin.key : null, mode: 'FINAL', state: 'FINAL', route: [], via: false, finI: null, freq: 'RAD' });
   ac.tgtAlt = ac.cleared = F.alt || APT.appAlt || 3000;
   ac.warned15 = ac.warned10 = true; ac.gatesDone = {}; for (const g of F.gates || []) if (togo < g.togo) ac.gatesDone[g.at] = true;   // gates it passed before it was yours
   if (togo < (F.decNM || 3.05)) {   // past the point where it reports visual: with Tower, and cleared to land if it is close in

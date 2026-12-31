@@ -19,6 +19,7 @@ const AIRPORTS = [
   { k: 'egll', twr: 1.9, gnd: 1.3, file: 'london-heathrow-atc.html', mins: 40, hour: '12' },
   { k: 'eggd', twr: 1.6, gnd: 1.8, file: 'bristol-atc.html', mins: 40, hour: '12' },
   { k: 'egnt', twr: 1.5, gnd: 1.8, file: 'newcastle-atc.html', mins: 40, hour: '12' },
+  { k: 'lfmn', twr: 1.4, gnd: 1.5, file: 'nice-atc.html', mins: 40, hour: '10', ai: true, spot: { name: 'heliport', at: [-215, -1645], w: 520 } },
   { k: 'egpd', twr: 1.4, gnd: 1.5, file: 'aberdeen-atc.html', mins: 40, hour: '12', ai: true },   // helicopters and aeroplanes: the AI works every seat
   { k: 'egaa', twr: 1.4, gnd: 1.6, file: 'belfast-atc.html', mins: 40, hour: '12' },
   { k: 'yssy', twr: 1.2, gnd: 1.5, file: 'sydney-atc.html', mins: 40, hour: '00' },
@@ -108,6 +109,10 @@ async function view(pg, k, zoom = 1, theme = 'light', pick){
     await pg.addStyleTag({ content: '.scopewrap .toolbar,#score{display:none!important}' });
     console.log(' tower', JSON.stringify(await view(pg, 'twr', A.twr, 'light')));
     await scope.screenshot(jpg(`${A.k}-tower.jpg`));
+    if (A.spot) {   // a close-up of its own (metres from the reference point, picture width in metres)
+      await pg.evaluate(A => { select(null); V.cx = A.at[0]/1852; V.cy = A.at[1]/1852; V.scale = cv.clientWidth/(A.w/1852); }, A.spot);
+      console.log(` ${A.spot.name}`, JSON.stringify(await tiles(pg))); await scope.screenshot(jpg(`${A.k}-${A.spot.name}.jpg`));
+    }
     console.log(' runway', JSON.stringify(await view(pg, 'twr', A.twr*2.2, 'light')));
     await scope.screenshot(jpg(`${A.k}-runway.jpg`));
     console.log(' ground', JSON.stringify(await view(pg, 'gnd', A.gnd || 1, 'light', 'gnd')));

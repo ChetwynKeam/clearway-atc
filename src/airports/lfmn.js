@@ -85,9 +85,9 @@ const LFMN = (() => {
   // VPT A and VPT D along the coast; below that the ILS Z, and for 22R the RNP Z (AR), a curved final. `via`: from each initial fix.
   // The minima are category C's; the ceiling and visibility for the visual ones are the charts'
   const APPS = {
-    'VPTA04L': { rwy: '04L', name: 'RNP A, visual 04L', short: 'RNP A', say: 'RNP Alfa approach, then visual Alfa runway 04 left', entry: 'BISBO', entryAlt: 3000, kind: 'A', mins: { vis: 10000, ceil: 2500 },
+    'VPTA04L': { rwy: '04L', name: 'RNP A, visual 04L', short: 'RNP A', say: 'RNP Alfa approach, then visual Alfa runway 04 left', entry: 'BISBO', entryAlt: 3000, kind: 'A', mins: { vis: 9999, ceil: 2500 },
       via: { MUS: [['MN141', 7000], ['MN140', 4000]], NERAS: [['MN151', 4000], ['MN150', 4000]] }, missed: ['MN504', 'MN512', 'NERAS'], missAlt: 3000 },
-    'VPTA04R': { rwy: '04R', name: 'RNP A, visual 04R', short: 'RNP A', say: 'RNP Alfa approach, then visual Alfa runway 04 right', entry: 'BISBO', entryAlt: 3000, kind: 'A', mins: { vis: 10000, ceil: 2500 },
+    'VPTA04R': { rwy: '04R', name: 'RNP A, visual 04R', short: 'RNP A', say: 'RNP Alfa approach, then visual Alfa runway 04 right', entry: 'BISBO', entryAlt: 3000, kind: 'A', mins: { vis: 9999, ceil: 2500 },
       via: { MUS: [['MN141', 7000], ['MN140', 4000]], NERAS: [['MN151', 4000], ['MN150', 4000]] }, missed: ['MN504', 'MN512', 'NERAS'], missAlt: 3000 },
     'ILS04L': { rwy: '04L', name: 'ILS Z 04L', short: 'ILS', say: 'ILS Zulu approach runway 04 left', loc: 'NI', freq: '109.95', entry: 'LEMPU', entryAlt: 4000, kind: 'ILS', faf: 'F04LZ', mins: { vis: 1500, ceil: 380 },
       via: { MUS: [['MN440', 5000]], NERAS: [['MN452', 4000], ['MN451', 4000], ['MN450', 4000]] }, missed: ['MN614', 'NERAS'], missAlt: 3000 },
@@ -98,6 +98,8 @@ const LFMN = (() => {
     'VPTD22L': { rwy: '22L', name: 'RNP D, visual 22L', short: 'RNP D', say: 'RNP Delta approach, then visual Delta runway 22 left', entry: 'NANAX', entryAlt: 3000, kind: 'D', mins: { vis: 5000, ceil: 1260 },
       via: { MUS: [['MN261', 8000], ['MN260', 7000], ['SOTOX', 5000]], NERAS: [['MN271', 4000], ['MN270', 4000], ['SOTOX', 4000]] }, missed: ['MN412', 'MN404', 'MN414', 'NERAS'], missAlt: 3000 },
     'RNPZ22R': { rwy: '22R', name: 'RNP Z 22R', short: 'RNP Z', say: 'RNP Zulu approach runway 22 right', entry: 'NANAX', entryAlt: 3000, kind: 'Z', mins: { vis: 1700, ceil: 370 },
+      via: { MUS: [['MN261', 8000], ['MN260', 7000], ['SOTOX', 5000]], NERAS: [['MN271', 4000], ['MN270', 4000], ['SOTOX', 4000]] }, missed: ['MN412', 'MN404', 'MN414', 'NERAS'], missAlt: 3000 },
+    'RNPZ22L': { rwy: '22L', name: 'RNP Z 22L', short: 'RNP Z', say: 'RNP Zulu approach runway 22 left', entry: 'NANAX', entryAlt: 3000, kind: 'Z', mins: { vis: 1700, ceil: 370 },
       via: { MUS: [['MN261', 8000], ['MN260', 7000], ['SOTOX', 5000]], NERAS: [['MN271', 4000], ['MN270', 4000], ['SOTOX', 4000]] }, missed: ['MN412', 'MN404', 'MN414', 'NERAS'], missAlt: 3000 }
   };
 

@@ -15,11 +15,31 @@ def grade(im, m=None):
     return cv2.cvtColor(l, cv2.COLOR_Lab2BGR)
 raw = np.vstack([np.hstack([cv2.imread(f"{SRC}/{cfg['years'][0]}_{i}_{j}.jpg") for i in range(W//B)]) for j in range(H//B)])
 m = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([[(e-E0)/R, (N1-n)/R] for e, n in cfg['boundary']])], 255)
+if cfg.get('sea'):
+    # the survey stops a little way offshore: the white beyond its edge becomes sea, carried on from the colour of the water at the edge
+    def gap(im, r): w = cv2.resize(im, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); b = cv2.morphologyEx((w.min(-1) >= 252).astype(np.uint8), cv2.MORPH_OPEN, np.ones((max(5, int(28/r)),)*2, np.uint8)); return cv2.dilate(b, np.ones((9, 9), np.uint8))
+    r4, e4, n4, w4_ = cfg['wide'][-1]; W4 = cv2.imread(f'{WORK}/wide{r4}.png'); lo = cv2.resize(W4, (640, 640), interpolation=cv2.INTER_AREA).astype(np.float32)
+    wet = ((lo[..., 0] > lo[..., 2] + 18) & (lo.max(-1) < 130)).astype(np.float32); wet = cv2.erode(wet, np.ones((3, 3), np.uint8)); num, den = np.zeros_like(lo), np.zeros(lo.shape[:2], np.float32)
+    for sg, k in ((6, 1), (20, 1e-2), (70, 1e-4), (200, 1e-6)): num += cv2.GaussianBlur(lo*wet[..., None], (0, 0), sg)*k; den += cv2.GaussianBlur(wet, (0, 0), sg)*k
+    SEA = num/np.maximum(den, 1e-12)[..., None]
+    def sea(im, r, e0, n1):
+        g = gap(im, r)
+        if not g.any(): return im
+        H_, W_ = im.shape[:2]; q = cv2.GaussianBlur(cv2.dilate(g, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 3); px = r4*W4.shape[0]/640
+        for y in range(0, H_, 512):
+            for x in range(0, W_, 512):
+                h, w = min(512, H_ - y), min(512, W_ - x); k = cv2.resize(np.maximum(q, g)[y//4:-(-(y+h)//4), x//4:-(-(x+w)//4)], (w, h), interpolation=cv2.INTER_LINEAR)
+                if not k.any(): continue
+                X, Y = np.meshgrid(((e0 - e4) + (x + np.arange(w))*r)/px - .5, ((n4 - n1) + (y + np.arange(h))*r)/px - .5); c = cv2.remap(SEA, X.astype(np.float32), Y.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                im[y:y+h, x:x+w] = c*k[..., None] + im[y:y+h, x:x+w]*(1 - k[..., None])
+        return im
+else: sea = lambda im, *a: im
+raw = sea(raw, R, E0, N1)
 near = cv2.dilate(cv2.resize(m, None, fx=1/16, fy=1/16, interpolation=cv2.INTER_AREA), np.ones((25, 25), np.uint8))
 m = cv2.resize(cv2.GaussianBlur(cv2.resize(m, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 6), (m.shape[1], m.shape[0])).astype(np.float32)/255
 clean = cv2.imread(f'{WORK}/clean.png'); a = m[..., None]
 for y in range(0, raw.shape[0], 1024): raw[y:y+1024] = clean[y:y+1024]*a[y:y+1024] + raw[y:y+1024]*(1 - a[y:y+1024])
-box = grade(raw, m); one = half(box); w2, w4 = [grade(cv2.imread(f'{WORK}/wide{w[0]}.png')) for w in cfg['wide']]
+box = grade(raw, m); one = half(box); w2, w4 = [grade(sea(cv2.imread(f'{WORK}/wide{w[0]}.png'), *w[:3])) for w in cfg['wide']]
 def lay(big, b, small, s): x, y = round((s[0]-b[1])/b[0]), round((b[2]-s[1])/b[0]); big[y:y+small.shape[0], x:x+small.shape[1]] = small
 b2, b4 = cfg['wide']; lay(w2, b2, half(one), (E0, N1)); lay(w4, b4, half(w2), (b2[1], b2[2]))
 LV = [(R, E0, N1, box), (R*2, E0, N1, one), (2, b2[1], b2[2], w2), (4, b4[1], b4[2], w4), (8, b4[1], b4[2], half(w4))]
