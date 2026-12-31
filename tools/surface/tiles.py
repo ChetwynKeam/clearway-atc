@@ -9,6 +9,7 @@ for f in os.listdir(OUT):
 half = lambda a: cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
 def grade(im, m=None):
     """light and colour everywhere; inside the airfield wear a little stronger too (local contrast over about 10 m)"""
+    if 'balance' in cfg: im = cv2.merge([cv2.LUT(c, np.uint8(np.clip(np.arange(256)*k, 0, 255))) for c, k in zip(cv2.split(im), cfg['balance'])])      # a survey with a colour cast: blue, green, red
     l = cv2.cvtColor(im, cv2.COLOR_BGR2Lab); L = l[..., 0].astype(np.float32)
     if m is not None:
         s = cv2.resize(cv2.GaussianBlur(cv2.resize(L, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 6), (L.shape[1], L.shape[0])); L += (L - s)*cfg.get('wear', .35)*m
@@ -32,7 +33,7 @@ for z, (r, e0, n1, im) in enumerate(LV):
             if z == 0 and not near[j*T//16:(j+1)*T//16, i*T//16:(i+1)*T//16].any(): continue   # full detail only round the airfield
             t = im[j*T:(j+1)*T, i*T:(i+1)*T]
             if t.shape[:2] != (T, T): p = np.zeros((T, T, 4), np.uint8); p[:t.shape[0], :t.shape[1], :3] = t; p[:t.shape[0], :t.shape[1], 3] = 255; t = p
-            cv2.imwrite(f'{OUT}/{z}_{i}_{j}.webp', t, [cv2.IMWRITE_WEBP_QUALITY, 70 if z < 2 else 62]); have.append(f'{i}_{j}'); n += 1
+            cv2.imwrite(f'{OUT}/{z}_{i}_{j}.webp', t, [cv2.IMWRITE_WEBP_QUALITY, cfg.get('quality', 70) - (0 if z < 2 else 8)]); have.append(f'{i}_{j}'); n += 1
     out.append(dict(res=r, e0=e0, n1=n1, w=im.shape[1]*r, h=im.shape[0]*r, tiles=' '.join(have)))
 print(f"// {cfg['name']}'s real ground (src/surface.js): made by tools/surface/ from {sys.argv[1]}\nconst SURFACE = " + json.dumps(dict(size=T, credit=cfg['credit'], levels=out)) + ';')
 print(n, 'tiles', sum(os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT))//1024, 'KB', file=sys.stderr)
