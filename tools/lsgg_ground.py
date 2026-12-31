@@ -65,6 +65,46 @@ def tname(r):
     return r
 taxi = [w for w in ways if tagged(w, 'taxiway', 'taxilane') and 'geometry' in w]
 taxi = [w for w in taxi if w.get('tags', {}).get('access') != 'no']
+# ── repairs to the mapped lanes, before anything is built from them (each checked against the aerodrome charts)
+_FR = FR['0422']; _mo = _FR['mo']
+def _at(m, o): a, U, N = _FR['a'], _FR['U'], _FR['N']; return (a[0] + U[0]*m + N[0]*o, a[1] + U[1]*m + N[1]*o)
+_new = [-1]
+def _node(p): _new[0] -= 1; NODE[_new[0]] = p; return _new[0]
+def _insert(w, i, n): w['nodes'] = w['nodes'][:i+1] + [n] + w['nodes'][i+1:]
+# North Apron: the chart has the lanes round rows E and F joined at both ends; OpenStreetMap leaves their south-west ends
+# open, so aircraft could only get at rows E, F and G from one side. Joined 15 m beyond the last stands (E7, F7, G4).
+def _end(m, o): return min((n for w in taxi for n in (w['nodes'][0], w['nodes'][-1])), key=lambda n: math.dist(_mo(NODE[n]), (m, o)))
+_f, _g = _end(1298, 405), _end(1298, 451)
+_nw = next(w for w in taxi if w.get('tags', {}).get('ref') == 'N' and any(math.dist(_mo(NODE[n]), (1276, 356)) < 3 for n in w['nodes']))
+_i = max(i for i, n in enumerate(_nw['nodes']) if _mo(NODE[n])[0] < 1270)
+_j = _node(_at(1268, 356)); _insert(_nw, _i, _j)
+_m = _node(_at(1283, 393))
+taxi += [{'type': 'way', 'id': -101, 'tags': {}, 'nodes': [_g, _node(_at(1290, 449)), _node(_at(1284, 442)), _node(_at(1283, 434)), _node(_at(1283, 415)), _m]},
+         {'type': 'way', 'id': -102, 'tags': {}, 'nodes': [_f, _node(_at(1291, 403.5)), _node(_at(1285, 399.5)), _m]},
+         {'type': 'way', 'id': -103, 'tags': {}, 'nodes': [_m, _node(_at(1283, 376)), _node(_at(1280, 365)), _node(_at(1275, 359)), _j]}]
+# lanes that cross on the ground but share no node: joined where they cross (Outer and E, Outer and D, A and B ...), clear of
+# the runway strip, whose lead-on and lead-off lines do cross
+def _crossing():
+    S = [(w, i, NODE[w['nodes'][i]], NODE[w['nodes'][i+1]]) for w in taxi for i in range(len(w['nodes']) - 1)]
+    c = lambda o, p, q: (p[0]-o[0])*(q[1]-o[1]) - (p[1]-o[1])*(q[0]-o[0])
+    for k, (w, i, a, b) in enumerate(S):
+        for v, j, d, e in S[k+1:]:
+            if abs(a[0]-d[0]) > 700 or {w['nodes'][i], w['nodes'][i+1]} & {v['nodes'][j], v['nodes'][j+1]}: continue
+            if not (c(a, b, d)*c(a, b, e) < 0 and c(d, e, a)*c(d, e, b) < 0): continue
+            t = c(d, e, a)/(c(d, e, a) - c(d, e, b)); q = (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
+            if abs(_mo(q)[1]) < 100: continue
+            return w, i, v, j, q
+_nx = 0
+while True:
+    X = _crossing()
+    if not X: break
+    w, i, v, j, q = X; _nx += 1
+    # an existing node within 3 m of the crossing is used for both
+    near = min([(math.dist(NODE[n], q), n) for n in (w['nodes'][i], w['nodes'][i+1], v['nodes'][j], v['nodes'][j+1])])
+    n = near[1] if near[0] < 3 else _node(q)
+    for y, k in ((w, i), (v, j)):
+        if n not in y['nodes'][k:k+2]: _insert(y, k, n)
+print('crossings joined', _nx)
 # holding positions by OpenStreetMap type, checked against the vACC Switzerland ground charts (GND 01/02, 11 JUN 26):
 #  runway: the runway-holding positions (pattern A, solid red on the chart): G, F, E, Q1, Q2, D, C, P1, B and A
 #  ILS: the CAT II/III holding positions further back (pattern B, dashed red on the chart). Drawn; the one with a name of
@@ -258,6 +298,16 @@ for n0 in list(g):
 big = max(comps, key=len); print('components', sorted(len(c) for c in comps)[-6:])
 edges = [e for e in edges if e[0] in big]
 inv = {v: k for k, v in nid.items()}
+# short unnamed apron stubs that lead to no stand (service lanes, the ends of closed lanes): nothing can use them
+_isstand = lambda n: any(math.dist(NODE[inv[n]], q) < 25 for q in _STANDPTS) if n in inv else True
+_STANDPTS = [NODE[n] for w in ways if tagged(w, 'parking_position') and 'geometry' in w for n in (w['nodes'][0], w['nodes'][-1])]
+_hn = {h[0] for h in holds.values()}; _np = 0
+while True:
+    dg = collections.Counter(n for e in edges for n in e[:2])
+    cut = [e for e in edges if e[2] == 'APRON' and any(dg[n] == 1 and n not in _hn and not _isstand(n) for n in e[:2])]
+    if not cut: break
+    _np += len(cut); edges = [e for e in edges if e not in cut]
+print('stubs dropped', _np)
 for x, p in XN.items(): inv[x] = x; NODE[x] = p
 holds = {k: h for k, h in holds.items() if h[0] in big}
 nodes = [[k, r1(NODE[inv[k]][0]), r1(NODE[inv[k]][1])] for k in sorted({x for e in edges for x in e[:2]} | {h[0] for h in holds.values()}, key=lambda s: (s[0], int(s[1:])))]
@@ -566,6 +616,8 @@ for h in holds.values():
 print('Link 0 edges', sum(e[2] == 'LINK0' for e in edges))
 # ── aprons, buildings, hangars
 def ring(pts): return [[r1(x) for x in p] for p in pts]
+# the ground in front of the Aile Est (stands 14 to 19): OpenStreetMap's apron outline is from before the East Wing was built
+aprons.append([_at(m, o) for m, o in ((1470, -452), (1981, -452), (1996, -444), (1996, -365), (1538, -365), (1485, -397), (1470, -437))])
 aprons_out = [ring(p) for p in aprons]
 blds = []
 for w in ways:

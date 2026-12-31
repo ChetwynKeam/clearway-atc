@@ -56,7 +56,13 @@ let ROUTE_HALF = 0;
 const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
-const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
+// e.pf: the airport's own preferred direction for the runway in use (a function giving 1, -1 or 0: Geneva's Outer and Inner);
+// against it a stretch counts as three times as long, so traffic circulates but short hops the other way are still open.
+// e.xk: a cost multiplier on a stretch over the runway, so no route crosses it and back only to keep with that direction.
+// taxiFlowKey: what that direction depends on, so remembered routes aren't used after it changes
+let taxiFlowKey = () => '';
+const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 3 : e.xk || 1; };
+const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf ? ((e.a === u) !== (e.uf > 0) ? 20 : 1) : pfK(e, u);
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
 // then starts within 100 degrees of that heading and never doubles back on itself at a node further on
@@ -64,7 +70,7 @@ const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e
 function route(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
   if (face != null) return routeFacing(from, to, pen, face, outB);
-  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   const dd = new Map([[from, 0]]), prev = new Map(), done = new Set(), h = [[0, from]];
   let found = false;
@@ -109,7 +115,7 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
 }
 function routeFacing(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   // states are (node, the node it came from, the one before that); the seed comes from nowhere, pointing `face`
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), prev = new Map(), done = new Set(), h = [[0, k0]];
@@ -153,7 +159,7 @@ function headsOut(from, face){
 function routesFrom(from, targets, face){
   if (typeof refreshShut === 'function') refreshShut();
   const out = new Map(), want = new Set(), facing = face != null;
-  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   for (const t of targets) { if (t === from || out.has(t)) continue; const k = ck(t);
     if (TAXI_MEMO.has(k)) { const r = TAXI_MEMO.get(k); out.set(t, r && { nodes: r.nodes.slice(), tws: r.tws.slice() }); } else want.add(t); }
   if (!want.size) return out;
@@ -190,6 +196,8 @@ function splitAt(id, p, tw){
   GN[e.a].adj = GN[e.a].adj.filter(([v, x]) => x !== e); GN[e.b].adj = GN[e.b].adj.filter(([v, x]) => x !== e);
   ge(e.a, id, tw); ge(id, e.b, tw);
   if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;
+  if (e.xk) GE[GE.length - 1].xk = GE[GE.length - 2].xk = e.xk;
+  if (e.pf) GE[GE.length - 1].pf = GE[GE.length - 2].pf = e.pf;
   if (e.uf) GE[GE.length - 1].uf = GE[GE.length - 2].uf = e.uf;
   if (e.shut) GE[GE.length - 1].shut = GE[GE.length - 2].shut = true;   // (the halves keep a fixed one-way direction)
   return id;

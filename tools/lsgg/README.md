@@ -10,7 +10,37 @@
 - `make_profile.py` + `lsgg.template.js` write `src/airports/lsgg.js`; `make_geo.py` writes `lsgg.geo.json` (Lake Geneva is a hand outline: the OSM relation download returned nothing);
   `../lsgg_ground.py` writes `lsgg-ground.js`; `../vehicles_osm.py LSGG` writes `lsgg-veh.js`.
 - Satellite stands (31-34, 42-44, 121-127) are drive-through (`out` in the ground data, no push back). Their buses: `APT.shuttle` in `lsgg-engine.js`, `satBay`/`shuttleOut`/`termBay` in `src/vehicles.js`.
-- Known simplifications: fix positions are read off charts (about 1 NM accuracy; the chart-derived CBY is nearer than the real one), SIDs are simplified routings, the timetable is a generated representative day.
+- `make_profile.py` replaces the chart-read positions with published coordinates where they are known (`PUBLISHED`); the few left are
+  still measured off the charts (up to about 1 NM out). SIDs are simplified routings.
+
+## Traffic
+- `boards-2026-12-18.json`: every scheduled arrival and departure of Friday 18 December 2026 (local times). `make_timetable.py` pairs them
+  into turnarounds, gives them types (the airlines' usual ones: the boards don't say) and writes `timetable.json`, which `make_profile.py`
+  reads. The eight NJE visits are representative. `places.json`: board place names to ICAO codes.
+
+## Rebuilding
+    python3 tools/lsgg_ground.py <OpenStreetMap aerodrome.json> src/airports/lsgg-ground.js
+    python3 tools/lsgg/make_timetable.py
+    python3 tools/lsgg/make_profile.py <bris.json> > src/airports/lsgg.js
+
+## December 2026 review
+Checked against the vACC Switzerland charts in force (www.vacc.ch: GND 01 and 02 of 11 JUN 26, STAR 01 to 05 of OCT 24 and NOV 26, the SID
+charts of OCT 24, ILS and RNP charts of SEP 26). The taxi restrictions (wingspans, Foxtrot) are from the 2020 Jeppesen airport briefing,
+the newest one to hand: the vACC charts don't print them.
+- Arrivals: the AKITO, DJL and LUSAR STARs over the Jura were missing (gates NNW, NW and W); everything from the UK, France and
+  America came in by BENOT. FRIBU, KINES and BENOT routings corrected. DINIG, NEMOS, ROMOM, GOLEB and CBY holds added, GEVEA's inbound
+  track is 205 degrees magnetic. The published levels differ between the runways (`LEVELS_RW`).
+- BELUS 4N is shortened (CBY straight to GG502); the published one goes 47 NM round over the field.
+- Departures: the charted fixes from the first turn (PAS, GG608, PETAL), DIPIR, DEPUL, ROCCA and SAPRE added, initial climb FL090.
+  The CBY SIDs exist but no traffic uses them (chart note: only for Chambery and Annecy).
+- Missed approach 22: straight ahead to GG803, then left to SAPRE; 04: straight ahead by GG852 to SAPRE.
+- The North Apron's rows E, F, G and L have their published size (21.5 m) and stop points midway between the lanes (`fixed` stands,
+  `lsgg-engine.js`); 19 of them used to be closed. Larger business jets go to the West Apron.
+- The runway is 50 m wide (it was 60). Landing on 22 the crew plans Delta, then Echo; Charlie only when told. Heavies on 04 skip Delta.
+- Outer and Inner have a preferred direction for the runway in use (`e.pf` in `core.js`), a runway crossing costs extra (`e.xk`), and of the
+  lines off at one exit the one with the shorter way to the stand is taken.
+- Wingspan limits: Inner (Link 0 to 4) and Links 0 to 3 48 m, Links A and D 36 m; the stands on them take nothing wider (`wayMax`).
+  No heavies from the Foxtrot intersection. One line-up at a time (`luMax`).
 
 ## Checked against the vACC Switzerland GND charts (GND 01 aerodrome/taxi and GND 02 parking, 11 JUN 26)
 - `../lsgg_ground.py` fits a similarity from the parking chart (600 dpi pixels) to the game frame on the three satellite
@@ -23,5 +53,5 @@
   The charts publish no intermediate holding points: IHP1-IHP13 are the painted ones OpenStreetMap has plus four added at
   the busy south-side junctions (Outer at Link 0/1, before D, before Link 5, and A short of C).
 - Taxiway names: holding-bay lanes are P and Q (P2/Q2 are holding points, not taxiways); the Outer-Inner connector at F is Link 0.
-- Line-ups: A/G at the ends, F (04, 3,200 m) and C (22, 2,000 m) intersections; North Apron traffic uses Q1 (04) or P1 (22)
+- Line-ups: A/G at the ends, F and E (04, 3,200 and 2,600 m) and B and C (22, 2,600 and 2,000 m) intersections; North Apron traffic uses Q1 (04) or P1 (22)
   and vacates at Q or P. Runway crossings go straight across between the two holds.

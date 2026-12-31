@@ -21,7 +21,7 @@ const LSGG = (() => {
   const RWY = {
     lo: '04', hi: '22', magHdg: { '04': 43, '22': 223 }, var: 3,
     thr: { '04': @@THR04@@, '22': @@THR22@@ },
-    elev: { '04': 1411, '22': 1365 }, length: 3919, width: 60
+    elev: { '04': 1411, '22': 1365 }, length: 3919, width: 50
   };
 
   // ── STARs. Runway 22 (ILS from the north-east) ends at SAPRE, the ILS 22 intermediate fix; runway 04 ends at GG502 or GG503
@@ -35,14 +35,15 @@ const LSGG = (() => {
   };
 
   // ── ILS/DME approaches: 3° glidepath. 04: INE 110.90, intermediate fix INDIS D17.6 at 7,000 ft, final approach fix BELKA D14.4.
-  // 22: ISW 108.70, intermediate SAPRE, final approach fix GG808 D8.3 at 4,000 ft. Both missed approaches climb to 7,000 ft and go to SAPRE.
+  // 22: ISW 108.70, intermediate SAPRE, final approach fix GG808 D8.3 at 4,000 ft. Both missed approaches
+  // climb to 7,000 ft for SAPRE: 04 straight ahead, 22 straight ahead to GG803 and then left.
   const ILS = {
-    '04': { loc: 'INE', freq: '110.90', ifx: 'INDIS', faf: 'BELKA', ifAlt: 7000, fafAlt: 7000, missed: ['SAPRE', 7000], turn: 1 },
-    '22': { loc: 'ISW', freq: '108.70', ifx: 'SAPRE', faf: 'GG808', ifAlt: 7000, fafAlt: 4000, missed: ['SAPRE', 7000], turn: -1 }
+    '04': { loc: 'INE', freq: '110.90', ifx: 'INDIS', faf: 'BELKA', ifAlt: 7000, fafAlt: 7000, missed: ['GG852', 'SAPRE', 7000], turn: 0 },
+    '22': { loc: 'ISW', freq: '108.70', ifx: 'SAPRE', faf: 'GG808', ifAlt: 7000, fafAlt: 4000, missed: ['GG803', 'M22', 'SAPRE', 7000], turn: 0 }
   };
 
-  // ── SIDs: straight ahead to the turn point T04 / T22 (5 NM from the far end of the runway), then the route; every SID stops at
-  // the level shown on its last fix (Geneva Departure then hands it to Swiss Radar).
+  // ── SIDs: straight ahead to the first fix, on the extended centreline, then the route; every SID stops at
+  // the initial climb level shown on its last fix (Geneva Departure then hands it to Swiss Radar).
   const SIDS = {
 @@SIDS@@
   };
@@ -66,7 +67,8 @@ const LSGG = (() => {
   const TA = 7000, TZ = 'Europe/Zurich';
   const ALTERNATES = [['Zurich', 'LSZH', 'FRIBU'], ['Lyon', 'LFLL', 'CBY'], ['Milan', 'LIMC', 'BANKO']];
 
-  // ── traffic: a representative day (the live boards are not reachable from here): times UTC, rotations of 40-80 minutes.
+  // ── traffic: Friday 18 December 2026, from the airport's real boards (tools/lsgg/make_timetable.py), times UTC. The aircraft types are
+  // the airlines' usual ones (the boards don't give them); the eight NJE visits are representative business aviation.
   // [arrival, from, arrival UTC, departure, to, departure UTC, type, days, stand]
   const TIMETABLE = [
 @@TIMETABLE@@
@@ -81,7 +83,7 @@ const LSGG = (() => {
   ];
   const EXERCISES = {
     dep: { name: 'Geneva 1 · Taxi out from satellite stand 31', wx: 'west', rwy: '22', sched: [{ cs: 'SWR123', t: 'A320', k: 'DEP', d: 'LEBL', m: 0, stand: '31' }] },
-    arr: { name: 'Geneva 2 · From BENOT to the ILS 22', wx: 'west', rwy: '22', sched: [{ cs: 'EZY8821', t: 'A319', k: 'ARR', o: 'EGLL', m: 0 }] },
+    arr: { name: 'Geneva 2 · From Dijon to the ILS 22', wx: 'west', rwy: '22', sched: [{ cs: 'EZY8821', t: 'A319', k: 'ARR', o: 'EGLL', m: 0 }] },
     mix: { name: 'Geneva 3 · One runway, both ways', wx: 'west', rwy: '22', sched: [{ cs: 'AFR2305', t: 'A320', k: 'ARR', o: 'LFPG', m: 0 },
       { cs: 'BAW729', t: 'A320', k: 'DEP', d: 'EGLL', m: 0, stand: '42' }, { cs: 'EZS1711', t: 'A320', k: 'DEP', d: 'EGKK', m: 0, stand: '2' }] }
   };
@@ -95,17 +97,33 @@ const LSGG = (() => {
   };
 
   const TEL = { SWR: 'Swiss', EZY: 'Easy', EZS: 'Topswiss', AFR: 'Airfrans', BAW: 'Speedbird', DLH: 'Lufthansa', KLM: 'KLM', IBE: 'Iberia', VLG: 'Vueling',
-    RYR: 'Ryanair', TAP: 'Air Portugal', EDW: 'Edelweiss', TVF: 'France Soleil', ITY: 'Itarrow', TUI: 'Tui', NJE: 'Fraction', VJT: 'Vista', EJU: 'Alpine' };
-  const AIRLINE_ICAO = { LX: 'SWR', U2: 'EZY', DS: 'EZS', AF: 'AFR', BA: 'BAW', LH: 'DLH', KL: 'KLM', IB: 'IBE', VY: 'VLG', FR: 'RYR', TP: 'TAP', WK: 'EDW', TO: 'TVF', AZ: 'ITY', EC: 'EJU' };
+    RYR: 'Ryanair', TAP: 'Air Portugal', EDW: 'Edelweiss', TVF: 'France Soleil', ITY: 'Itarrow', TUI: 'Tui', NJE: 'Fraction', VJT: 'Vista', EJU: 'Alpine',
+    ACA: 'Air Canada', AEA: 'Europa', AEE: 'Aegean', ANE: 'Air Nostrum', ASL: 'Air Serbia', AUA: 'Austrian', BCS: 'Eurotrans', BEL: 'Beeline', CCA: 'Air China', CES: 'China Eastern', CFE: 'Flyer', DAH: 'Air Algerie', DLA: 'Dolomiti', EFW: 'Griffin', EIN: 'Shamrock', ELY: 'El Al', ETD: 'Etihad', ETH: 'Ethiopian', FIN: 'Finnair', KAC: 'Kuwaiti', LGL: 'Luxair', LOT: 'Lot', MAU: 'Air Mauritius', MEA: 'Cedar Jet', MSR: 'Egyptair', PGT: 'Sunturk', QTR: 'Qatari', RAM: 'Royalair Maroc', SAS: 'Scandinavian', SRN: 'Sprintair', SVA: 'Saudia', SXS: 'Sunexpress', TAR: 'Tunair', THY: 'Turkish', UAE: 'Emirates', UAL: 'United' };
+  const AIRLINE_ICAO = { LX: 'SWR', U2: 'EZY', DS: 'EZS', AF: 'AFR', BA: 'BAW', LH: 'DLH', KL: 'KLM', IB: 'IBE', VY: 'VLG', FR: 'RYR', TP: 'TAP', WK: 'EDW', TO: 'TVF', AZ: 'ITY', EC: 'EJU',
+    A0: 'EFW', CJ: 'CFE', EN: 'DLA', YW: 'ANE', SK: 'SAS', OS: 'AUA', SN: 'BEL', TK: 'THY', PC: 'PGT', UA: 'UAL', ET: 'ETH', LG: 'LGL', AY: 'FIN', SV: 'SVA', UX: 'AEA', EI: 'EIN', LO: 'LOT', AT: 'RAM', EK: 'UAE', KU: 'KAC', TU: 'TAR', AC: 'ACA', MU: 'CES', QR: 'QTR', EY: 'ETD', CA: 'CCA', XQ: 'SXS', JU: 'ASL', LY: 'ELY', ME: 'MEA', MK: 'MAU', QY: 'BCS', P8: 'SRN', IV: 'GPX', MS: 'MSR', AH: 'DAH', A3: 'AEE' };
   const AIRLINE_TYPE = { SWR: 'A320', EZY: 'A320', EZS: 'A320', AFR: 'A320', BAW: 'A320', DLH: 'A320', KLM: 'E190', IBE: 'A320', VLG: 'A320', RYR: 'B738', TAP: 'A320',
-    EDW: 'A320', TVF: 'B738', ITY: 'A319', TUI: 'B738', NJE: 'C56X', VJT: 'GLF6', EJU: 'A320' };
+    EDW: 'A320', TVF: 'B738', ITY: 'A319', TUI: 'B738', NJE: 'C56X', VJT: 'GLF6', EJU: 'A320',
+    EFW: 'A320', CFE: 'E190', DLA: 'E195', ANE: 'CRJ9', SAS: 'A20N', AUA: 'A320', BEL: 'A320', THY: 'A21N', PGT: 'A20N', UAL: 'B763', ETH: 'A359', LGL: 'B738', FIN: 'A320', SVA: 'B789', AEA: 'B738', EIN: 'A320', LOT: 'B38M', RAM: 'B738', UAE: 'B77W', KAC: 'A339', TAR: 'A320', ACA: 'A333', CES: 'A359', QTR: 'A359', ETD: 'B789', CCA: 'A359', SXS: 'B738', ASL: 'A319', ELY: 'B738', MEA: 'A21N', MAU: 'A359', BCS: 'B752', SRN: 'AT76', GPX: 'A320', MSR: 'B738', DAH: 'B738', AEE: 'A20N' };
   // the area each airline normally uses: Swiss and its partners and the big network carriers on the satellites (taxi-in, taxi-out
   // stands, bussed passengers), easyJet on the east and west aprons, business aviation on the north apron
-  const APRON_OF = { SWR: 'S', AFR: 'S', BAW: 'S', DLH: 'S', KLM: 'S', IBE: 'T', TAP: 'T', ITY: 'T', EDW: 'T', EZY: 'W', EZS: 'W', EJU: 'W', VLG: 'E', RYR: 'E', TVF: 'E', TUI: 'E', NJE: 'N', VJT: 'N' };
+  const APRON_OF = { SWR: 'S', AFR: 'S', BAW: 'S', DLH: 'S', KLM: 'S', IBE: 'T', TAP: 'T', ITY: 'T', EDW: 'T', EZY: 'W', EZS: 'W', EJU: 'W', VLG: 'E', RYR: 'E', TVF: 'E', TUI: 'E', NJE: 'N', VJT: 'N',
+    CFE: 'S', EFW: 'S', DLA: 'S', BEL: 'S', AUA: 'S', SAS: 'S', LGL: 'S', AEA: 'T', EIN: 'T', LOT: 'T', FIN: 'T', THY: 'T', PGT: 'T', RAM: 'T', DAH: 'T', TAR: 'T', MSR: 'T', ELY: 'T', MEA: 'T', ASL: 'T', SXS: 'T', AEE: 'T', GPX: 'T', ANE: 'T', UAL: 'T', ACA: 'T', ETH: 'T', QTR: 'T', ETD: 'T', UAE: 'T', SVA: 'T', KAC: 'T', CES: 'T', CCA: 'T', MAU: 'T', BCS: 'W', SRN: 'W' };
   const TYPES = {
     B38M: { name: '737 MAX 8',     wake: 'M', vapp: 145, vr: 150, climb: 2400, desc: 2100, cruise: 290, span: 35.9, len: 39.5, shape: 'jet' },
     E190: { name: 'Embraer 190',   wake: 'M', vapp: 128, vr: 135, climb: 2500, desc: 2000, cruise: 280, span: 28.7, len: 36.2, shape: 'jet' },
     BCS3: { name: 'A220-300',      wake: 'M', vapp: 133, vr: 138, climb: 2700, desc: 2100, cruise: 290, span: 35.1, len: 38.7, shape: 'jet' },
+    BCS1: { name: 'A220-100', wake: 'M', vapp: 128, vr: 135, climb: 2700, desc: 2000, cruise: 290, span: 35.1, len: 35, shape: 'jet' },
+    A321: { name: 'A321', wake: 'M', vapp: 140, vr: 150, climb: 2100, desc: 2000, cruise: 290, span: 34.1, len: 44.5, shape: 'jet' },
+    E195: { name: 'Embraer 195', wake: 'M', vapp: 130, vr: 138, climb: 2400, desc: 2000, cruise: 280, span: 28.7, len: 38.7, shape: 'jet' },
+    E295: { name: 'Embraer 195-E2', wake: 'M', vapp: 127, vr: 138, climb: 2400, desc: 2000, cruise: 280, span: 35.1, len: 41.5, shape: 'jet' },
+    CRJ9: { name: 'CRJ900', wake: 'M', vapp: 135, vr: 140, climb: 2500, desc: 2000, cruise: 280, span: 24.9, len: 36.2, shape: 'jet' },
+    B752: { name: '757-200F', wake: 'M', vapp: 135, vr: 145, climb: 2600, desc: 2000, cruise: 290, span: 38.1, len: 47.3, shape: 'jet' },
+    B763: { name: '767-300ER', wake: 'H', vapp: 140, vr: 150, climb: 2200, desc: 2000, cruise: 300, span: 47.6, len: 54.9, shape: 'jet' },
+    B788: { name: '787-8', wake: 'H', vapp: 145, vr: 155, climb: 2100, desc: 2000, cruise: 300, span: 60.1, len: 57, shape: 'jet' },
+    B789: { name: '787-9', wake: 'H', vapp: 145, vr: 155, climb: 2100, desc: 2000, cruise: 300, span: 60.1, len: 62.8, shape: 'jet' },
+    B77W: { name: '777-300ER', wake: 'H', vapp: 149, vr: 160, climb: 1800, desc: 2000, cruise: 300, span: 64.8, len: 73.9, shape: 'jet' },
+    A339: { name: 'A330-900neo', wake: 'H', vapp: 138, vr: 150, climb: 2000, desc: 2000, cruise: 300, span: 64, len: 63.7, shape: 'jet' },
+    A359: { name: 'A350-900', wake: 'H', vapp: 140, vr: 150, climb: 2100, desc: 2000, cruise: 300, span: 64.8, len: 66.8, shape: 'jet' },
     A333: { name: 'A330-300',      wake: 'H', vapp: 140, vr: 155, climb: 1900, desc: 2000, cruise: 300, span: 60.3, len: 63.7, shape: 'jet' }
   };
   const PLACES = { @@PLACES@@ };
