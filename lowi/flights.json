@@ -1,58 +1,73 @@
 {
- "updated": "2026-12-30T23:14:37Z",
+ "updated": "2026-12-31T01:56:35Z",
  "source": "avionio.com",
  "days": {
   "2026-12-31": {
    "utcOffsetMin": 60,
    "arr": [
     {
+     "place": "Rotterdam",
+     "flight": "HV6833",
+     "sched": "08:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Amsterdam",
      "flight": "HV6609",
      "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Eindhoven",
+     "flight": "HV6685",
+     "sched": "08:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "U28693",
+     "sched": "10:00",
      "status": "Scheduled",
      "expected": ""
     }
    ],
    "dep": []
   },
-  "2026-12-30": {
+  "2027-01-01": {
    "utcOffsetMin": 60,
-   "arr": [],
+   "arr": [
+    {
+     "place": "Vienna",
+     "flight": "OS105",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS107",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
    "dep": [
     {
-     "place": "London",
-     "flight": "U28696",
-     "sched": "16:00",
-     "status": "Departed",
-     "expected": "16:02"
-    },
-    {
-     "place": "Oxford",
-     "flight": "H5357",
-     "sched": "17:00",
-     "status": "Estimated",
-     "expected": "17:10"
-    },
-    {
-     "place": "London",
-     "flight": "H5357",
-     "sched": "18:15",
-     "status": "Departed",
-     "expected": "18:28"
+     "place": "Vienna",
+     "flight": "OS106",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Vienna",
      "flight": "OS108",
      "sched": "18:50",
-     "status": "Departed",
-     "expected": "19:04"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "HV6610",
-     "sched": "18:50",
-     "status": "Departed",
-     "expected": "18:47"
+     "status": "Scheduled",
+     "expected": ""
     }
    ]
   }

@@ -1,43 +1,29 @@
 {
- "updated": "2026-12-30T23:18:39Z",
+ "updated": "2026-12-31T02:00:32Z",
  "source": "avionio.com",
  "days": {
   "2026-12-31": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Paris",
-     "flight": "FR7981",
-     "sched": "00:40",
-     "status": "Estimated",
-     "expected": "00:21"
-    },
-    {
-     "place": "Istanbul",
-     "flight": "TK6555",
-     "sched": "02:30",
-     "status": "Estimated",
-     "expected": "02:21"
-    },
-    {
      "place": "Istanbul",
      "flight": "TK6511",
      "sched": "03:50",
-     "status": "Estimated",
+     "status": "Unknown",
      "expected": ""
     },
     {
      "place": "Paris",
      "flight": "3V4215",
      "sched": "05:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Paris",
      "flight": "5O4215",
      "sched": "05:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -45,35 +31,35 @@
      "flight": "SK980",
      "sched": "05:35",
      "status": "Estimated",
-     "expected": "05:03"
+     "expected": "05:12"
     },
     {
      "place": "Ho Chi Minh City",
      "flight": "VN39",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "05:46"
+     "expected": "06:02"
     },
     {
      "place": "Bangkok",
      "flight": "TG950",
      "sched": "06:20",
      "status": "Estimated",
-     "expected": "06:13"
+     "expected": "06:21"
     },
     {
      "place": "Beijing",
      "flight": "CA807",
      "sched": "06:30",
      "status": "Estimated",
-     "expected": "06:21"
+     "expected": "06:20"
     },
     {
      "place": "Abu Dhabi",
      "flight": "EY177",
      "sched": "06:50",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:52"
     },
     {
      "place": "Kaunas",
@@ -108,7 +94,7 @@
      "flight": "SK928",
      "sched": "06:55",
      "status": "Estimated",
-     "expected": "00:01"
+     "expected": "06:30"
     },
     {
      "place": "Billund",
@@ -143,7 +129,7 @@
      "flight": "SK950",
      "sched": "07:00",
      "status": "Estimated",
-     "expected": "04:55"
+     "expected": "06:42"
     },
     {
      "place": "Helsinki",
@@ -164,14 +150,14 @@
      "flight": "SK910",
      "sched": "07:10",
      "status": "Estimated",
-     "expected": "23:58"
+     "expected": "06:49"
     },
     {
      "place": "Singapore",
      "flight": "SQ352",
      "sched": "07:10",
      "status": "Estimated",
-     "expected": "06:26"
+     "expected": "06:51"
     },
     {
      "place": "Stockholm",
@@ -286,6 +272,13 @@
      "expected": ""
     },
     {
+     "place": "Oslo",
+     "flight": "DY932",
+     "sched": "08:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Belgrade",
      "flight": "JU370",
      "sched": "08:50",
@@ -300,9 +293,44 @@
      "expected": ""
     },
     {
+     "place": "Amsterdam",
+     "flight": "KL1267",
+     "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1266",
+     "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS991",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "A51750",
+     "sched": "09:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Frankfurt",
      "flight": "LH822",
      "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Aalborg",
+     "flight": "D83083",
+     "sched": "09:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -314,6 +342,20 @@
      "expected": ""
     },
     {
+     "place": "London",
+     "flight": "SK500",
+     "sched": "09:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA806",
+     "sched": "09:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Istanbul",
      "flight": "TK1783",
      "sched": "09:40",
@@ -321,9 +363,37 @@
      "expected": ""
     },
     {
+     "place": "London",
+     "flight": "U28719",
+     "sched": "09:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "FR2618",
+     "sched": "10:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "FR80",
+     "sched": "10:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Chicago",
      "flight": "SK944",
      "sched": "10:25",
+     "status": "Estimated",
+     "expected": "06:16"
+    },
+    {
+     "place": "Istanbul",
+     "flight": "PC1071",
+     "sched": "10:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -331,13 +401,55 @@
      "place": "Atlanta",
      "flight": "SK930",
      "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "06:05"
     },
     {
      "place": "Washington",
      "flight": "SK926",
      "sched": "10:35",
+     "status": "Estimated",
+     "expected": "06:11"
+    },
+    {
+     "place": "Bristol",
+     "flight": "U22931",
+     "sched": "10:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zagreb",
+     "flight": "OU480",
+     "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "A3750",
+     "sched": "10:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA808",
+     "sched": "10:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "D85510",
+     "sched": "10:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "FI204",
+     "sched": "11:45",
      "status": "Scheduled",
      "expected": ""
     },
@@ -345,8 +457,8 @@
      "place": "San Francisco",
      "flight": "SK936",
      "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "02:25"
     },
     {
      "place": "Munich",
@@ -387,8 +499,8 @@
      "place": "Tokyo",
      "flight": "SK984",
      "sched": "15:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:45"
     },
     {
      "place": "Los Angeles",
@@ -422,6 +534,13 @@
      "place": "Frankfurt",
      "flight": "LH828",
      "sched": "18:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "EK9964",
+     "sched": "18:50",
      "status": "Scheduled",
      "expected": ""
     },
@@ -589,6 +708,13 @@
      "expected": ""
     },
     {
+     "place": "London",
+     "flight": "D83510",
+     "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Frankfurt",
      "flight": "LH831",
      "sched": "07:15",
@@ -596,9 +722,387 @@
      "expected": ""
     },
     {
+     "place": "Kaunas",
+     "flight": "FR7620",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "DK1164",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR2725",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "SK1706",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hurghada",
+     "flight": "JP273",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "SK1693",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "SK1735",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "SK601",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "SK661",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "SK779",
+     "sched": "07:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "D83670",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "SK1416",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Tallinn",
+     "flight": "SK1786",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Trondheim",
+     "flight": "SK2882",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "SK593",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "SK1462",
+     "sched": "08:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bergen",
+     "flight": "SK2862",
+     "sched": "08:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "SK501",
+     "sched": "08:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riga",
+     "flight": "SK1608",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "SK1629",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "SK2551",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stuttgart",
+     "flight": "SK657",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vilnius",
+     "flight": "SK744",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gdansk",
+     "flight": "FR6845",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Luxembourg",
+     "flight": "SK2581",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "SK595",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "SK639",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Warsaw",
+     "flight": "SK751",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Riga",
+     "flight": "BT132",
+     "sched": "08:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamburg",
+     "flight": "SK1641",
+     "sched": "08:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Milan",
+     "flight": "SK1685",
+     "sched": "08:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "SK565",
+     "sched": "08:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "SK1673",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manchester",
+     "flight": "SK539",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Prague",
+     "flight": "SK767",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chisinau",
+     "flight": "W43994",
+     "sched": "08:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Aarhus",
+     "flight": "SK1243",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Milan",
      "flight": "SK1685",
      "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Goteborg",
+     "flight": "SK434",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rome",
+     "flight": "SK681",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gdansk",
+     "flight": "SK755",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stavanger",
+     "flight": "SK1870",
+     "sched": "08:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Venice",
+     "flight": "SK2691",
+     "sched": "08:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hannover",
+     "flight": "SK669",
+     "sched": "08:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "D84152",
+     "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wroclaw",
+     "flight": "SK763",
+     "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Reykjavik",
+     "flight": "CA807",
+     "sched": "08:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Turin",
+     "flight": "FR5088",
+     "sched": "08:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nowy Dwor Mazowiecki",
+     "flight": "FR8804",
+     "sched": "08:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY954",
+     "sched": "08:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "D83704",
+     "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Duesseldorf",
+     "flight": "EW9243",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kiruna",
+     "flight": "SK2898",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "SK777",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Budapest",
+     "flight": "W62252",
+     "sched": "09:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -683,6 +1187,188 @@
      "place": "Frankfurt",
      "flight": "LH829",
      "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2027-01-01": {
+   "utcOffsetMin": 60,
+   "arr": [
+    {
+     "place": "Zurich",
+     "flight": "LX1266",
+     "sched": "09:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS991",
+     "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH822",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "LX1260",
+     "sched": "09:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH826",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1270",
+     "sched": "14:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS995",
+     "sched": "16:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH828",
+     "sched": "18:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1272",
+     "sched": "19:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS997",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS989",
+     "sched": "22:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1278",
+     "sched": "23:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH830",
+     "sched": "23:45",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Zurich",
+     "flight": "LX1279",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH831",
+     "sched": "07:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1267",
+     "sched": "09:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS992",
+     "sched": "09:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH823",
+     "sched": "10:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "LX1261",
+     "sched": "10:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH827",
+     "sched": "14:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1271",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS996",
+     "sched": "17:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH829",
+     "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX1273",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Vienna",
+     "flight": "OS998",
+     "sched": "20:05",
      "status": "Scheduled",
      "expected": ""
     }
