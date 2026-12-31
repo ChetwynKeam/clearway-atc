@@ -585,6 +585,7 @@ for e in edges:
             sid = lst[k][1]
             if mids == [] and prev in POS and math.dist(POS[prev], q) < 4: gnode[sid] = prev; k += 1; continue
             if mids == [] and prev not in POS and math.dist(NODE[inv[prev]], q) < 3: gnode[sid] = prev; k += 1; continue
+            if idx == len(pl) - 2 and math.dist(q, q1) < 3: gnode[sid] = e[1]; k += 1; continue   # at the end of the lane: its own node
             nn = 's' + sid
             nodes.append([nn, r1(q[0]), r1(q[1])]); POS[nn] = q
             newedges.append([prev, nn, e[2], [[r1(x) for x in m] for m in mids]] + e[4:]); prev, mids = nn, []; gnode[sid] = nn; k += 1

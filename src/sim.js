@@ -1771,7 +1771,9 @@ function atHoldIn(ac, hold, quiet){
 // first real turn on its path: the turn-off, or the turning circle
 function vacSpeed(ac, dt){
   const P = ac.path.pts, cur = ac.gs || 0, dec = ac.vacDec || VAC_DEC;   // vacDec: braking planned for a given exit
-  let v = cur > VAC_RWY ? Math.max(VAC_RWY, cur - (ac.vacDec ? Math.min(4.2, ac.vacDec) : 4.2)*dt) : Math.min(VAC_RWY, cur + 2*dt);
+  // (APT.rollKt: with a long way to the exit it keeps some speed on, rather than slowing early and holding the runway)
+  const roll = APT.rollKt && !ac.backtrack ? Math.max(VAC_RWY, Math.min(cur, APT.rollKt)) : VAC_RWY;
+  let v = cur > roll ? Math.max(roll, cur - (ac.vacDec ? Math.min(4.2, ac.vacDec) : 4.2)*dt) : cur > VAC_RWY ? cur : Math.min(VAC_RWY, cur + 2*dt);
   let d = 0, from = [ac.x, ac.y];
   let turnV = VAC_TURN, dBend = null;
   for (const p of P) {
@@ -2265,7 +2267,7 @@ function commandRun(str){
       ac.sid = sidName(ac.gate, depRw(ac), ac); if (alt != null) ac.clrAlt = alt; if (sqk) ac.sqk = sqk;
       ac.clrd = true; ac.need = null; ac.reqAt = S.t + rnd(20, 50);
       const dn = AP[ac.d] ? AP[ac.d][2] : ac.d, up = sidTop(ac), amd = alt != null || sqk ? 'amended, ' : '';
-      said.push(`${amd}cleared to ${dn} via ${sidSpoken(ac.sid)} departure, runway ${depRw(ac)}, climb ${altWords(up)}, squawk ${ac.sqk}, contact ${(APT.gnd || APT.tower)[0]} when ready for start-up`);
+      said.push(`${amd}cleared to ${dn} via ${sidSpoken(ac.sid)} departure, runway ${depRw(ac)}, climb ${altWords(up)}, squawk ${ac.sqk}, contact ${(gndUnit(ac) || APT.tower)[0]} when ready for start-up`);
       reads.push(`cleared ${dn}, ${sidSpoken(ac.sid)}, runway ${depRw(ac)}, ${altShort(up)}, squawk ${ac.sqk}`);
     } else if (t === 'RC' || t === 'RADIOCHECK') {
       // radio check: "read you five by five" (readability and signal strength, 1 to 5; weaker the further and lower it is)

@@ -498,7 +498,10 @@ const APT = {
   get arrAlt(){ return ARR_ALT[S.rwy] || ARR_ALT['22']; },
   icao: 'LSGG', name: 'Geneva', coordName: 'Geneva', radarName: 'GVA', utcOff: 1, tz: 'Europe/Zurich',
   radar: [LSGG.UNITS.app.name, LSGG.UNITS.app.freq], depRadar: [LSGG.UNITS.dep.name, LSGG.UNITS.dep.freq],   // departures go to Geneva Departure, then Swiss Radar
-  tower: [LSGG.UNITS.twr.name, LSGG.UNITS.twr.freq], gnd: [LSGG.UNITS.gnd.name, LSGG.UNITS.gnd.freq],
+  tower: [LSGG.UNITS.twr.name, LSGG.UNITS.twr.freq], gnd: [LSGG.UNITS.apron.name, LSGG.UNITS.apron.freq],
+  // Geneva Apron works everything south of the runway, Geneva Ground the north side (GND charts, 11 JUN 26)
+  gndUnits: [[LSGG.UNITS.apron.name, LSGG.UNITS.apron.freq], [LSGG.UNITS.gnd.name, LSGG.UNITS.gnd.freq]],
+  gndFor: ac => { const u = northSide(ac) ? LSGG.UNITS.gnd : LSGG.UNITS.apron; return [u.name, u.freq]; },
   runways: RWY_LIST, bigGround: true, rwyHalfWidth: 25,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: LSGG.TA, initClimb: 7000, gaAlt: 7000, appAlt: 7000, handoffNM: 14, climbFL: 190, divertAlt: 9000,
@@ -557,6 +560,8 @@ const APT = {
   // last way round to the terminal and satellites if the stand is changed
   vacShort: (n, ex) => HOLDS[ex].tw === 'D' && R0.mOf(n.p) > 1915 && R0.offOf(n.p) < -170 && R0.offOf(n.p) > -190,
   keepSide: true,   // a way round other traffic never crosses the runway and back
+  seqCare: true,   // Approach slows a PAN that would catch the one ahead up, and takes back approaches to the old runway after a change
+  rollKt: 55,   // kept on the way to Delta, 1.8 km from the 22 threshold
   occPad: 25,   // a landing rolls about 1.8 km to Delta: a little more room behind it, or the next one goes around
   luMax: 1,   // one runway, arrivals and departures mixed: one line-up at a time (the two entries at the 22 end are 63 m apart)
   taxiHint: rw => rw === '22' ? 'Runway 22 departures taxi north-east along taxiway Alfa to holding point A at the end of the runway (holding bay A); the intersections are Bravo (2,600 m) and Charlie (2,000 m). North Apron traffic lines up at P1.' : 'Runway 04 departures taxi south-west along Outer to holding point G (holding bay G), on the pavement before the displaced 04 threshold; the intersections are Foxtrot (3,200 m) and Echo (2,600 m). North Apron traffic lines up at Q1 (2,750 m).',
@@ -571,7 +576,8 @@ const APT = {
     push: (ac, dn, face) => { const top = sidTopOf(ac.sid), np = driveOutNow(ac);
       return [`cleared to ${dn} via ${sidSpoken(ac.sid)} departure, climb ${altWords(top)}, squawk ${ac.sqk}, start-up approved${np ? ', expect to taxi forward' : ', push back approved, facing ' + faceSay(ac, face)}, QNH ${S.wx.qnh}`,
         `cleared ${dn}, ${sidSpoken(ac.sid)}, altitude ${altShort(top)}, squawk ${ac.sqk}, start-up approved${np ? '' : ', push approved facing ' + faceSay(ac, face)}, QNH ${S.wx.qnh}`]; },
-    startReq: ac => `${LSGG.UNITS.gnd.name}, stand ${ac.stand.id}, ${ac.perf.name} to ${AP[ac.d] ? AP[ac.d][2] : ac.d}, information ${phonetic(S.atis)}, request start-up${driveOutNow(ac) ? '' : ' and push back'}`
+    vacated: ac => `${APT.gndFor(ac)[0]}, runway vacated via ${PHON[ac.exit] || ac.exit.replace(/~\d+$/, '')}, request taxi${ac.stand ? ' to stand ' + ac.stand.id : ''}`,
+    startReq: ac => `${APT.gndFor(ac)[0]}, stand ${ac.stand.id}, ${ac.perf.name} to ${AP[ac.d] ? AP[ac.d][2] : ac.d}, information ${phonetic(S.atis)}, request start-up${driveOutNow(ac) ? '' : ' and push back'}`
   },
   atisPanel(w){
     const c = windComp(w, crsOf(S.rwy)), bad = !minsOk(w, S.rwy);

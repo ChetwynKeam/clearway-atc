@@ -3151,7 +3151,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
     <div class="positions">
       <div class="pos"><div class="shot"><img loading="lazy" src="shots/lsgg-radar.jpg" width="1216" height="772" alt="Geneva approach radar in the simulator"></div><div class="body"><div class="freq">GENEVA ARRIVAL · 136.255 · APPROACH 120.305</div><h3>Approach</h3><p>Bring the six STARs down to 7,000 ft, sequence them onto the ILS 22 from SAPRE or the ILS 04 from INDIS, and leave room on the one runway for the departures.</p></div></div>
       <div class="pos"><div class="shot"><img loading="lazy" src="shots/lsgg-runway.jpg" width="1216" height="772" alt="Geneva runway in the simulator"></div><div class="body"><div class="freq">GENEVA TOWER · 118.705</div><h3>Tower</h3><p>Land and launch on 04/22. Departures line up at A or G at the ends, at the F and C intersections, or at Q1 and P1 for the North Apron; arrivals vacate at D, C or E.</p></div></div>
-      <div class="pos"><div class="shot"><img loading="lazy" src="shots/lsgg-ground.jpg" width="1216" height="772" alt="Geneva aprons and the three satellites in the simulator"></div><div class="body"><div class="freq">GENEVA GROUND · 121.680 · APRON 121.855</div><h3>Ground</h3><p>Taxi along Outer and Inner and the Links between the satellites, hold traffic at the intermediate holding points, push the terminal stands and send the satellite stands out forwards.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/lsgg-ground.jpg" width="1216" height="772" alt="Geneva aprons and the three satellites in the simulator"></div><div class="body"><div class="freq">GENEVA APRON · 121.855 · GROUND 121.680</div><h3>Ground</h3><p>Taxi along Outer and Inner and the Links between the satellites, hold traffic at the intermediate holding points, push the terminal stands and send the satellite stands out forwards.</p></div></div>
     </div>
   </div></div>
 
@@ -8972,7 +8972,9 @@ function atHoldIn(ac, hold, quiet){
 // first real turn on its path: the turn-off, or the turning circle
 function vacSpeed(ac, dt){
   const P = ac.path.pts, cur = ac.gs || 0, dec = ac.vacDec || VAC_DEC;   // vacDec: braking planned for a given exit
-  let v = cur > VAC_RWY ? Math.max(VAC_RWY, cur - (ac.vacDec ? Math.min(4.2, ac.vacDec) : 4.2)*dt) : Math.min(VAC_RWY, cur + 2*dt);
+  // (APT.rollKt: with a long way to the exit it keeps some speed on, rather than slowing early and holding the runway)
+  const roll = APT.rollKt && !ac.backtrack ? Math.max(VAC_RWY, Math.min(cur, APT.rollKt)) : VAC_RWY;
+  let v = cur > roll ? Math.max(roll, cur - (ac.vacDec ? Math.min(4.2, ac.vacDec) : 4.2)*dt) : cur > VAC_RWY ? cur : Math.min(VAC_RWY, cur + 2*dt);
   let d = 0, from = [ac.x, ac.y];
   let turnV = VAC_TURN, dBend = null;
   for (const p of P) {
@@ -9466,7 +9468,7 @@ function commandRun(str){
       ac.sid = sidName(ac.gate, depRw(ac), ac); if (alt != null) ac.clrAlt = alt; if (sqk) ac.sqk = sqk;
       ac.clrd = true; ac.need = null; ac.reqAt = S.t + rnd(20, 50);
       const dn = AP[ac.d] ? AP[ac.d][2] : ac.d, up = sidTop(ac), amd = alt != null || sqk ? 'amended, ' : '';
-      said.push(`${amd}cleared to ${dn} via ${sidSpoken(ac.sid)} departure, runway ${depRw(ac)}, climb ${altWords(up)}, squawk ${ac.sqk}, contact ${(APT.gnd || APT.tower)[0]} when ready for start-up`);
+      said.push(`${amd}cleared to ${dn} via ${sidSpoken(ac.sid)} departure, runway ${depRw(ac)}, climb ${altWords(up)}, squawk ${ac.sqk}, contact ${(gndUnit(ac) || APT.tower)[0]} when ready for start-up`);
       reads.push(`cleared ${dn}, ${sidSpoken(ac.sid)}, runway ${depRw(ac)}, ${altShort(up)}, squawk ${ac.sqk}`);
     } else if (t === 'RC' || t === 'RADIOCHECK') {
       // radio check: "read you five by five" (readability and signal strength, 1 to 5; weaker the further and lower it is)
@@ -16637,9 +16639,11 @@ try { S.aiHear = localStorage.getItem('cw-ai-hear') === '1'; } catch(e) { S.aiHe
 S.aiScore = { landed: 0, departed: 0, ga: 0, div: 0, los: 0, infr: 0, incidents: 0, pts: 0 };
 
 // the unit names each seat answers to at this airport
-function seatUnit(k){
+// the ground unit a flight talks to: APT.gndFor where the apron or a side of the field has its own (Geneva), else APT.gnd
+function gndUnit(ac){ return ac && APT.gndFor ? APT.gndFor(ac) : APT.gnd; }
+function seatUnit(k, ac){
   const dep = APT.depRadar && APT.depRadar[0] !== APT.radar[0] ? APT.depRadar[0] : APT.radar[0];
-  return { GND: APT.gnd ? APT.gnd[0] : APT.tower[0].replace(/Tower$/, 'Ground'), TWR: APT.tower[0], APP: APT.radar[0], DEP: dep }[k];
+  return { GND: APT.gnd ? gndUnit(ac)[0] : APT.tower[0].replace(/Tower$/, 'Ground'), TWR: APT.tower[0], APP: APT.radar[0], DEP: dep }[k];
 }
 // which seat a flight belongs to right now (null: pending, or transferred to the next unit)
 function seatOf(ac){
@@ -17738,13 +17742,18 @@ function aiApproach(ac){
     if ((ac.mode !== 'FINAL' || finalDist(ac) > 5.5) && toParallel(ac, 'APP')) return true;
     const M = mayAfter(ac), shut = rwyShut(ac.app) || (M ? mayWhy(M) : null);
     if (shut && !ac.emerg && (ac.mode !== 'FINAL' || (M && finalDist(ac) > 8)) && !shutOpenFor(ac) && aiDue(ac, 'shut' + (M ? M.m.cs : ''), 2, 5)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = M ? `holding: ${shut}` : `holding, runway closed (${shut})`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
+    // (APT.seqCare: the runway has changed for the wind and it is still cleared to the old end, not yet on final: into the
+    // hold for the new one now, rather than on to a go-around for the tailwind)
+    if (APT.seqCare && !ac.emerg && ac.mode !== 'FINAL' && ac.app !== S.rwy && windLimit(ac, ac.app) && aiDue(ac, 'oldrw' + ac.app + S.rwy, 2, 6)) {
+      const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `runway ${S.rwy} now in use`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
     // keep the gap to the one ahead: slow down while it closes up, back to the hold if it can't be made up
     const L = appLeader(ac), R = rwyOf(landRw(ac)), gap = L ? eta(ac) - eta(L) : 1e9, need = L ? landGapS(L, ac, R) : 0, togo = estToGo(ac, finOf(ac));
-    if (L && !ac.emerg) {
+    // (APT.seqCare: a PAN is slowed for the last 25 NM as well when it would otherwise catch the one ahead up and go around)
+    if (L && (!ac.emerg || (APT.seqCare && ac.emerg.k === 'PAN' && togo < 25))) {
       const slow = AMAN_ON ? Math.max(150, (ac.perf.vapp || 135) + 10) : Math.max(160, (ac.perf.vapp || 135) + 15);
       // (only if slowing right down can't make the gap up before the approach speed at 4 miles)
       const absorb = Math.max(0, togo - 4)*3600*(1/slow - 1/(ac.spdAssigned && ac.tgtSpd ? ac.tgtSpd : 220));
-      if (gap < need*0.6 && need - gap > absorb && ac.mode !== 'FINAL' && togo > 15 && aiDue(ac, 'rehold', 2, 4)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `too close behind ${L.cs}: back to the hold`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
+      if (!ac.emerg && gap < need*0.6 && need - gap > absorb && ac.mode !== 'FINAL' && togo > 15 && aiDue(ac, 'rehold', 2, 4)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `too close behind ${L.cs}: back to the hold`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
       // just enough to make the gap up before the slow-down to the approach speed at 4 miles (a little at a time,
       // not straight back to the slowest), and back to normal speed once it has more than it needs
       if (gap < need*1.05 && togo > 5 && aiDue(ac, 'slow' + L.cs, 2, 4)) {
@@ -21016,7 +21025,7 @@ const vcBase = ids => { const b = ids.find(x => !/[~@]/.test(x)) || ids[0], n = 
 function vcFreq(f, ac){
   try {
     const u = ac.kind === 'DEP' ? (ac.freq === 'TWR' ? APT.depRadar || APT.radar : NEXT_UNIT[ac.gate]) : APT.tower, want = u[1]; if (+f === +want) return want;
-    const known = [APT.tower, APT.radar, APT.gnd, APT.depRadar, ...Object.values(NEXT_UNIT)].filter(Boolean).some(x => +x[1] === +f); if (known) return f;
+    const known = [APT.tower, APT.radar, ...(APT.gndUnits || [APT.gnd]), APT.depRadar, ...Object.values(NEXT_UNIT)].filter(Boolean).some(x => +x[1] === +f); if (known) return f;
     const a = f.replace('.', '').padEnd(6, '0'), b = want.replace('.', '').padEnd(6, '0'); let bad = 0; for (let i = 0; i < 6; i++) if (a[i] !== b[i]) bad++;
     return bad <= 1 || b.startsWith(f.replace('.', '')) ? want : null;
   } catch (e) { return f; }
@@ -22520,12 +22529,12 @@ function plSetAp(on, msg){
 // them, and nothing happens until you send them on the right frequency (on the wrong one: no reply). Ground hands you
 // to Tower at the holding point and back after landing; in the air the controllers hand you on as they always do.
 // Off the frequency you should be on, ATC tries to raise you, and the silence costs points.
-const plSeatUnit = k => k === 'GND' ? (APT.gnd || APT.tower) : k === 'TWR' ? APT.tower : k === 'APP' ? APT.radar : k === 'DEP' ? (APT.depRadar || APT.radar) : null;
+const plSeatUnit = (k, ac = PL.ac) => k === 'GND' ? (gndUnit(ac) || APT.tower) : k === 'TWR' ? APT.tower : k === 'APP' ? APT.radar : k === 'DEP' ? (APT.depRadar || APT.radar) : null;
 // the unit you should be talking to now: [name, frequency]
 function plExpected(ac){
   if (!ac) return null;
   if (ac.state === 'PRE') return APT.radar;
-  const k = seatOf(ac); if (k) return plSeatUnit(k);
+  const k = seatOf(ac); if (k) return plSeatUnit(k, ac);
   if (ac.handed && ac.kind === 'DEP' && typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) return NEXT_UNIT[ac.gate];
   return null;
 }
@@ -22536,7 +22545,7 @@ function plFreqList(){
   const L = [], add = (n, f, k) => { if (f && !L.some(x => plSameF(x[1], f))) L.push([n, String(f), k]); };
   add(APT.atisName || (APT.tower[0].replace(/ Tower$/, '') + ' Information'), APT.atisFreq, 'ATIS');
   if (APT.del) add(APT.del[0], APT.del[1], 'DEL');
-  if (APT.gnd) add(APT.gnd[0], APT.gnd[1], 'GND');
+  for (const u of APT.gndUnits || (APT.gnd ? [APT.gnd] : [])) add(u[0], u[1], 'GND');
   add(APT.tower[0], APT.tower[1], 'TWR'); add(APT.radar[0], APT.radar[1], 'APP');
   if (APT.depRadar) add(APT.depRadar[0], APT.depRadar[1], 'DEP');
   if (typeof NEXT_UNIT !== 'undefined') for (const k in NEXT_UNIT) { const u = NEXT_UNIT[k]; if (u) add(u[0], u[1], 'CTR'); }
@@ -22544,7 +22553,7 @@ function plFreqList(){
 }
 const plFreqName = f => { const u = plFreqList().find(x => plSameF(x[1], f)); return u ? u[0] : ''; };
 function plComInit(ac){
-  const e = plExpected(ac) || APT.tower, nx = ac.ground ? (ac.kind === 'DEP' ? APT.tower : (APT.gnd || APT.tower)) : ac.kind === 'DEP' ? (typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) || APT.radar : APT.tower;
+  const e = plExpected(ac) || APT.tower, nx = ac.ground ? (ac.kind === 'DEP' ? APT.tower : (gndUnit(ac) || APT.tower)) : ac.kind === 'DEP' ? (typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) || APT.radar : APT.tower;
   PL.com = { act: String(e[1]), stby: String((nx && !plSameF(nx[1], e[1]) ? nx : APT.tower)[1]) };
   PL.calls = []; PL.lastSeat = seatOf(ac); PL.offSince = null; PL.offWarn = 0; PL.noReply = null; PL.missT = -1e9; PL.atisHeard = null;
 }
@@ -22646,7 +22655,7 @@ function plScore(pts, why){
 }
 function plHear(who, text){
   const ac = PL.ac; if (!ac) return;
-  const unit = who === 'atc' ? (aiCtx ? seatUnit(aiCtx.seat) : ac.unit()) : ac.cs;
+  const unit = who === 'atc' ? (aiCtx ? seatUnit(aiCtx.seat, ac) : ac.unit()) : ac.cs;
   PL.radio.push({ who, unit, text, t: S.t }); if (PL.radio.length > 30) PL.radio.shift();
   if (who === 'atc') { plSpeak(`${spoken(ac.cs)}, ${text}`, 'atc'); PL.newAtc = performance.now(); }
   plRenderRadio();
@@ -23235,7 +23244,7 @@ function plRender(force){
     if (ac.app && C.mode !== 'FINAL') parts.push(['APP', 'Cleared ' + (APT.appName || 'approach') + ' ' + ac.app]);
     if (ac.ctl) parts.push(['LAND', 'Cleared to land ' + (ac.app || '')]);
   }
-  const unit = PL.rmode && PL.com ? (plFreqName(PL.com.act) || PL.com.act) : seatOf(ac) ? seatUnit(seatOf(ac)) : ac.handed ? 'Next unit' : ac.unit();
+  const unit = PL.rmode && PL.com ? (plFreqName(PL.com.act) || PL.com.act) : seatOf(ac) ? seatUnit(seatOf(ac), ac) : ac.handed ? 'Next unit' : ac.unit();
   const clrH = `<div class="pl-ch2"><span>ATC</span><b>${plEsc(unit)}</b></div><div class="pl-cl">${parts.map(([k, v]) => `<span><i>${k}</i>${plEsc(v)}</span>`).join('') || '<span class="dim">No instructions yet</span>'}</div>`;
   // what you can do now
   let act = '';

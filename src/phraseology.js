@@ -572,7 +572,7 @@ const vcBase = ids => { const b = ids.find(x => !/[~@]/.test(x)) || ids[0], n = 
 function vcFreq(f, ac){
   try {
     const u = ac.kind === 'DEP' ? (ac.freq === 'TWR' ? APT.depRadar || APT.radar : NEXT_UNIT[ac.gate]) : APT.tower, want = u[1]; if (+f === +want) return want;
-    const known = [APT.tower, APT.radar, APT.gnd, APT.depRadar, ...Object.values(NEXT_UNIT)].filter(Boolean).some(x => +x[1] === +f); if (known) return f;
+    const known = [APT.tower, APT.radar, ...(APT.gndUnits || [APT.gnd]), APT.depRadar, ...Object.values(NEXT_UNIT)].filter(Boolean).some(x => +x[1] === +f); if (known) return f;
     const a = f.replace('.', '').padEnd(6, '0'), b = want.replace('.', '').padEnd(6, '0'); let bad = 0; for (let i = 0; i < 6; i++) if (a[i] !== b[i]) bad++;
     return bad <= 1 || b.startsWith(f.replace('.', '')) ? want : null;
   } catch (e) { return f; }

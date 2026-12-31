@@ -16,9 +16,11 @@ try { S.aiHear = localStorage.getItem('cw-ai-hear') === '1'; } catch(e) { S.aiHe
 S.aiScore = { landed: 0, departed: 0, ga: 0, div: 0, los: 0, infr: 0, incidents: 0, pts: 0 };
 
 // the unit names each seat answers to at this airport
-function seatUnit(k){
+// the ground unit a flight talks to: APT.gndFor where the apron or a side of the field has its own (Geneva), else APT.gnd
+function gndUnit(ac){ return ac && APT.gndFor ? APT.gndFor(ac) : APT.gnd; }
+function seatUnit(k, ac){
   const dep = APT.depRadar && APT.depRadar[0] !== APT.radar[0] ? APT.depRadar[0] : APT.radar[0];
-  return { GND: APT.gnd ? APT.gnd[0] : APT.tower[0].replace(/Tower$/, 'Ground'), TWR: APT.tower[0], APP: APT.radar[0], DEP: dep }[k];
+  return { GND: APT.gnd ? gndUnit(ac)[0] : APT.tower[0].replace(/Tower$/, 'Ground'), TWR: APT.tower[0], APP: APT.radar[0], DEP: dep }[k];
 }
 // which seat a flight belongs to right now (null: pending, or transferred to the next unit)
 function seatOf(ac){
@@ -1117,13 +1119,18 @@ function aiApproach(ac){
     if ((ac.mode !== 'FINAL' || finalDist(ac) > 5.5) && toParallel(ac, 'APP')) return true;
     const M = mayAfter(ac), shut = rwyShut(ac.app) || (M ? mayWhy(M) : null);
     if (shut && !ac.emerg && (ac.mode !== 'FINAL' || (M && finalDist(ac) > 8)) && !shutOpenFor(ac) && aiDue(ac, 'shut' + (M ? M.m.cs : ''), 2, 5)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = M ? `holding: ${shut}` : `holding, runway closed (${shut})`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
+    // (APT.seqCare: the runway has changed for the wind and it is still cleared to the old end, not yet on final: into the
+    // hold for the new one now, rather than on to a go-around for the tailwind)
+    if (APT.seqCare && !ac.emerg && ac.mode !== 'FINAL' && ac.app !== S.rwy && windLimit(ac, ac.app) && aiDue(ac, 'oldrw' + ac.app + S.rwy, 2, 6)) {
+      const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `runway ${S.rwy} now in use`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
     // keep the gap to the one ahead: slow down while it closes up, back to the hold if it can't be made up
     const L = appLeader(ac), R = rwyOf(landRw(ac)), gap = L ? eta(ac) - eta(L) : 1e9, need = L ? landGapS(L, ac, R) : 0, togo = estToGo(ac, finOf(ac));
-    if (L && !ac.emerg) {
+    // (APT.seqCare: a PAN is slowed for the last 25 NM as well when it would otherwise catch the one ahead up and go around)
+    if (L && (!ac.emerg || (APT.seqCare && ac.emerg.k === 'PAN' && togo < 25))) {
       const slow = AMAN_ON ? Math.max(150, (ac.perf.vapp || 135) + 10) : Math.max(160, (ac.perf.vapp || 135) + 15);
       // (only if slowing right down can't make the gap up before the approach speed at 4 miles)
       const absorb = Math.max(0, togo - 4)*3600*(1/slow - 1/(ac.spdAssigned && ac.tgtSpd ? ac.tgtSpd : 220));
-      if (gap < need*0.6 && need - gap > absorb && ac.mode !== 'FINAL' && togo > 15 && aiDue(ac, 'rehold', 2, 4)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `too close behind ${L.cs}: back to the hold`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
+      if (!ac.emerg && gap < need*0.6 && need - gap > absorb && ac.mode !== 'FINAL' && togo > 15 && aiDue(ac, 'rehold', 2, 4)) { const hf = holdFixFor(ac); if (hf) { ac.aiWhy = `too close behind ${L.cs}: back to the hold`; aiDo('APP', ac, holdCmd(ac, hf)); return true; } }
       // just enough to make the gap up before the slow-down to the approach speed at 4 miles (a little at a time,
       // not straight back to the slowest), and back to normal speed once it has more than it needs
       if (gap < need*1.05 && togo > 5 && aiDue(ac, 'slow' + L.cs, 2, 4)) {

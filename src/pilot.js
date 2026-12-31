@@ -555,12 +555,12 @@ function plSetAp(on, msg){
 // them, and nothing happens until you send them on the right frequency (on the wrong one: no reply). Ground hands you
 // to Tower at the holding point and back after landing; in the air the controllers hand you on as they always do.
 // Off the frequency you should be on, ATC tries to raise you, and the silence costs points.
-const plSeatUnit = k => k === 'GND' ? (APT.gnd || APT.tower) : k === 'TWR' ? APT.tower : k === 'APP' ? APT.radar : k === 'DEP' ? (APT.depRadar || APT.radar) : null;
+const plSeatUnit = (k, ac = PL.ac) => k === 'GND' ? (gndUnit(ac) || APT.tower) : k === 'TWR' ? APT.tower : k === 'APP' ? APT.radar : k === 'DEP' ? (APT.depRadar || APT.radar) : null;
 // the unit you should be talking to now: [name, frequency]
 function plExpected(ac){
   if (!ac) return null;
   if (ac.state === 'PRE') return APT.radar;
-  const k = seatOf(ac); if (k) return plSeatUnit(k);
+  const k = seatOf(ac); if (k) return plSeatUnit(k, ac);
   if (ac.handed && ac.kind === 'DEP' && typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) return NEXT_UNIT[ac.gate];
   return null;
 }
@@ -571,7 +571,7 @@ function plFreqList(){
   const L = [], add = (n, f, k) => { if (f && !L.some(x => plSameF(x[1], f))) L.push([n, String(f), k]); };
   add(APT.atisName || (APT.tower[0].replace(/ Tower$/, '') + ' Information'), APT.atisFreq, 'ATIS');
   if (APT.del) add(APT.del[0], APT.del[1], 'DEL');
-  if (APT.gnd) add(APT.gnd[0], APT.gnd[1], 'GND');
+  for (const u of APT.gndUnits || (APT.gnd ? [APT.gnd] : [])) add(u[0], u[1], 'GND');
   add(APT.tower[0], APT.tower[1], 'TWR'); add(APT.radar[0], APT.radar[1], 'APP');
   if (APT.depRadar) add(APT.depRadar[0], APT.depRadar[1], 'DEP');
   if (typeof NEXT_UNIT !== 'undefined') for (const k in NEXT_UNIT) { const u = NEXT_UNIT[k]; if (u) add(u[0], u[1], 'CTR'); }
@@ -579,7 +579,7 @@ function plFreqList(){
 }
 const plFreqName = f => { const u = plFreqList().find(x => plSameF(x[1], f)); return u ? u[0] : ''; };
 function plComInit(ac){
-  const e = plExpected(ac) || APT.tower, nx = ac.ground ? (ac.kind === 'DEP' ? APT.tower : (APT.gnd || APT.tower)) : ac.kind === 'DEP' ? (typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) || APT.radar : APT.tower;
+  const e = plExpected(ac) || APT.tower, nx = ac.ground ? (ac.kind === 'DEP' ? APT.tower : (gndUnit(ac) || APT.tower)) : ac.kind === 'DEP' ? (typeof NEXT_UNIT !== 'undefined' && NEXT_UNIT[ac.gate]) || APT.radar : APT.tower;
   PL.com = { act: String(e[1]), stby: String((nx && !plSameF(nx[1], e[1]) ? nx : APT.tower)[1]) };
   PL.calls = []; PL.lastSeat = seatOf(ac); PL.offSince = null; PL.offWarn = 0; PL.noReply = null; PL.missT = -1e9; PL.atisHeard = null;
 }
@@ -681,7 +681,7 @@ function plScore(pts, why){
 }
 function plHear(who, text){
   const ac = PL.ac; if (!ac) return;
-  const unit = who === 'atc' ? (aiCtx ? seatUnit(aiCtx.seat) : ac.unit()) : ac.cs;
+  const unit = who === 'atc' ? (aiCtx ? seatUnit(aiCtx.seat, ac) : ac.unit()) : ac.cs;
   PL.radio.push({ who, unit, text, t: S.t }); if (PL.radio.length > 30) PL.radio.shift();
   if (who === 'atc') { plSpeak(`${spoken(ac.cs)}, ${text}`, 'atc'); PL.newAtc = performance.now(); }
   plRenderRadio();
@@ -1270,7 +1270,7 @@ function plRender(force){
     if (ac.app && C.mode !== 'FINAL') parts.push(['APP', 'Cleared ' + (APT.appName || 'approach') + ' ' + ac.app]);
     if (ac.ctl) parts.push(['LAND', 'Cleared to land ' + (ac.app || '')]);
   }
-  const unit = PL.rmode && PL.com ? (plFreqName(PL.com.act) || PL.com.act) : seatOf(ac) ? seatUnit(seatOf(ac)) : ac.handed ? 'Next unit' : ac.unit();
+  const unit = PL.rmode && PL.com ? (plFreqName(PL.com.act) || PL.com.act) : seatOf(ac) ? seatUnit(seatOf(ac), ac) : ac.handed ? 'Next unit' : ac.unit();
   const clrH = `<div class="pl-ch2"><span>ATC</span><b>${plEsc(unit)}</b></div><div class="pl-cl">${parts.map(([k, v]) => `<span><i>${k}</i>${plEsc(v)}</span>`).join('') || '<span class="dim">No instructions yet</span>'}</div>`;
   // what you can do now
   let act = '';

@@ -127,7 +127,7 @@ const LSGG = (() => {
     'DJL 2N': { rwy: '04', from: 'NW', pts: [['DJL'], ['GG517'], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
     'LUSAR 2N': { rwy: '04', from: 'W', pts: [['LUSAR', 20000], ['SAUNI', 16000], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
     'BANKO 3N': { rwy: '04', from: 'SE', pts: [['BANKO'], ['GG520', 18000], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
-    'BELUS 4N': { rwy: '04', from: 'SW', pts: [['BELUS', 16000], ['RILTI'], ['CBY', 10000], ['GG502', 7000]] },
+    'BELUS 4N': { rwy: '04', from: 'SW', pts: [['BELUS', 16000], ['RILTI'], ['CBY', 10000], ['INDIS', 7000], ['GEVEA'], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
     'KINES 2N': { rwy: '04', from: 'S', pts: [['KINES'], ['GG519'], ['ROCCA'], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
     'BENOT 1N': { rwy: '04', from: 'NE', pts: [['BENOT'], ['NEMOS'], ['GG514'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
     'FRIBU 2P': { rwy: '04', from: 'N', pts: [['FRIBU'], ['ROMOM'], ['GG512'], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
