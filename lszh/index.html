@@ -6160,7 +6160,7 @@ const LSZH_GROUND = {"runways":[{"id":"1634","lo":"16","hi":"34","a":[-906.3,196
 if (typeof module !== 'undefined') module.exports = LSZH_GROUND;
 
 // Zurich's real ground (src/surface.js): made by tools/surface/ from tools/surface/lszh.json
-const SURFACE = {"e0": -1536, "n1": 3008, "res": 0.5, "size": 1024, "levels": ["0_0 1_0 2_0 1_1 2_1 3_1 0_2 1_2 2_2 3_2 1_3 2_3 3_3 4_3 1_4 2_4 3_4 4_4 5_4 0_5 1_5 2_5 3_5 4_5 5_5 6_5 7_5 1_6 2_6 3_6 4_6 5_6 6_6 7_6 2_7 3_7 4_7 5_7 2_8 3_8 4_8 5_8 6_8 4_9 5_9 6_9", "0_0 1_0 0_1 1_1 2_1 0_2 1_2 2_2 3_2 0_3 1_3 2_3 3_3 1_4 2_4 3_4", "0_0 1_0 0_1 1_1 0_2 1_2", "0_0 0_1"], "credit": "Aerial photos \u00a9 swisstopo"};
+const SURFACE = {"size": 1024, "credit": "Aerial photos \u00a9 swisstopo", "levels": [{"res": 0.5, "e0": -1536, "n1": 3008, "w": 3840.0, "h": 5120.0, "tiles": "0_0 1_0 2_0 0_1 1_1 2_1 3_1 0_2 1_2 2_2 3_2 4_2 1_3 2_3 3_3 4_3 5_3 1_4 2_4 3_4 4_4 5_4 6_4 0_5 1_5 2_5 3_5 4_5 5_5 6_5 7_5 0_6 1_6 2_6 3_6 4_6 5_6 6_6 7_6 2_7 3_7 4_7 5_7 6_7 2_8 3_8 4_8 5_8 6_8 4_9 5_9 6_9"}, {"res": 1.0, "e0": -1536, "n1": 3008, "w": 3840.0, "h": 5120.0, "tiles": "0_0 1_0 2_0 3_0 0_1 1_1 2_1 3_1 0_2 1_2 2_2 3_2 0_3 1_3 2_3 3_3 0_4 1_4 2_4 3_4"}, {"res": 2, "e0": -4720, "n1": 5570, "w": 10240, "h": 10240, "tiles": "0_0 1_0 2_0 3_0 4_0 0_1 1_1 2_1 3_1 4_1 0_2 1_2 2_2 3_2 4_2 0_3 1_3 2_3 3_3 4_3 0_4 1_4 2_4 3_4 4_4"}, {"res": 4, "e0": -9840, "n1": 10690, "w": 20480, "h": 20480, "tiles": "0_0 1_0 2_0 3_0 4_0 0_1 1_1 2_1 3_1 4_1 0_2 1_2 2_2 3_2 4_2 0_3 1_3 2_3 3_3 4_3 0_4 1_4 2_4 3_4 4_4"}, {"res": 8, "e0": -9840, "n1": 10690, "w": 20480, "h": 20480, "tiles": "0_0 1_0 2_0 0_1 1_1 2_1 0_2 1_2 2_2"}]};
 
 // ═════════════════════════ Zurich (LSZH) airport profile for the engine ═════════════════════════
 // Builds every global the engine reads from the chart data in lszh.js (LSZH) and the aerodrome in lszh-ground.js (metres
@@ -15204,12 +15204,14 @@ function tilesForPreviews(){ clearTimeout(tilePrevT); tilePrevT = setTimeout(() 
 
 // ═════════════════════════ the real ground: surfaces from aerial photos (Zurich first) ═════════════════════════
 // An airport with a SURFACE block (made by tools/surface/) shows its own concrete, asphalt, repairs, rubber, stains and
-// mown grass, taken from aerial surveys with the aircraft, vehicles and paint cleaned off; the game paints its own lines
-// on top. Tiles of 1024 px at 0.5, 1, 2 and 4 m a pixel, e0/n1: the north-west corner in metres from the map origin.
-// Until they load, or where they cannot, the airport paints its plain pavement as before.
+// grass, taken from aerial surveys with the aircraft, vehicles and paint cleaned off, and the country round it as
+// photographed; the game paints its own lines on top. The photo and the street map are never on screen together: while the
+// whole view lies inside the photo it is all photo, and zoomed or panned out past it, it is all street map.
+// SURFACE.levels, finest first: res metres a pixel, e0/n1 the north-west corner and w/h the size in metres, tiles 'i_j ...'.
 const SURF = { t: new Map(), n: 0, grain: null };
-const SURF_URL = typeof SURFACE !== 'undefined' ? (/clearway-atc|localhost|127\.0\.0\.1/.test(location.hostname) ? 'surface/' : `https://www.clearway-atc.co.uk/${AIRPORT.toLowerCase()}/surface/`) : '';
-const SURF_HAS = typeof SURFACE !== 'undefined' ? SURFACE.levels.map(l => new Set(l.split(' '))) : [];
+const SURF_LV = typeof SURFACE !== 'undefined' ? SURFACE.levels.map(l => ({ ...l, has: new Set(l.tiles.split(' ')) })) : [];
+const SURF_URL = SURF_LV.length ? (/clearway-atc|localhost|127\.0\.0\.1/.test(location.hostname) ? 'surface/' : `https://www.clearway-atc.co.uk/${AIRPORT.toLowerCase()}/surface/`) : '';
+const SURF_LAST = SURF_LV.length - 1;
 function surfTile(z, i, j){
   const k = `${z}_${i}_${j}`; let t = SURF.t.get(k);
   if (!t) { t = { ok: false, img: new Image() }; SURF.t.set(k, t);
@@ -15218,42 +15220,47 @@ function surfTile(z, i, j){
   t.use = ++TILE.use; return t;
 }
 // the most detailed tiles are let go when many have been seen, so a phone's memory is not filled by panning about
-function surfTrim(){ const big = [...SURF.t.entries()].filter(([k, t]) => t.ok && +k[0] < 3); if (big.length <= 40) return;
-  big.sort((a, b) => a[1].use - b[1].use).slice(0, big.length - 30).forEach(([k]) => SURF.t.delete(k)); }
-// changes whenever a tile arrives, so the cached ground layer is painted again with it
-const surfaceKey = () => SURF.n;
-const surfaceReady = () => { if (!SURF_HAS.length || !mapImagery()) return false; let ok = true; for (const k of SURF_HAS[3]) if (!surfTile(3, ...k.split('_')).ok) ok = false; return ok; };
-// paints the ground; false when there is none to show (the caller then paints plain pavement)
+function surfTrim(){ const big = [...SURF.t.entries()].filter(([k, t]) => t.ok && +k[0] < SURF_LAST); if (big.length <= 48) return;
+  big.sort((a, b) => a[1].use - b[1].use).slice(0, big.length - 36).forEach(([k]) => SURF.t.delete(k)); }
+const surfX = e => sx(e*M2NM), surfY = n => sy(n*M2NM);
+const surfHolds = l => surfX(l.e0) <= 0 && surfY(l.n1) <= 0 && surfX(l.e0 + l.w) >= W && surfY(l.n1 - l.h) >= H;
+// true while the whole view is inside the photo and its coarsest level has loaded
+function surfaceOn(){
+  if (!SURF_LV.length || V.scale <= 70 || !mapImagery() || !surfHolds(SURF_LV[SURF_LAST])) return false;
+  let ok = true; for (const k of SURF_LV[SURF_LAST].has) if (!surfTile(SURF_LAST, ...k.split('_')).ok) ok = false; return ok;
+}
+const surfaceKey = () => surfaceOn() + '/' + SURF.n;   // changes as tiles arrive, so the cached ground layer is painted again
+// paints the ground; false when there is none to show (the caller then paints plain pavement on the street map)
 function drawSurface(){
-  if (!surfaceReady()) return false;
-  const mpx = V.scale/1852, want = 1/(mpx*DPR), S0 = SURFACE, T = S0.size;
-  const z = clamp(Math.round(Math.log2(want/S0.res) - 0.2), 0, 3);
-  const at = (e, n) => [sx(e*M2NM), sy(n*M2NM)], [ox, oy] = at(S0.e0, S0.n1);
-  cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
-  const level = q => { const s = S0.res*2**q*T*mpx, out = [];
-    for (let i = Math.max(0, Math.floor(-ox/s)); i*s + ox < W; i++) { if (i > 32) break;
-      for (let j = Math.max(0, Math.floor(-oy/s)); j*s + oy < H; j++) { if (j > 32) break; if (SURF_HAS[q].has(`${i}_${j}`)) out.push([i, j, s]); } }
-    return out; };
-  // coarse first; the finer level covers it as its tiles arrive. Tiles meet on whole device pixels: no seams
-  const snap = v => Math.round(v*DPR)/DPR;
-  const paint = (q, i, j, s) => { const t = surfTile(q, i, j); if (!t.ok) return;
-    const x = snap(ox + i*s), y = snap(oy + j*s), x1 = snap(ox + (i+1)*s), y1 = snap(oy + (j+1)*s); cx.drawImage(t.img, x, y, x1 - x, y1 - y); };
-  const fine = level(z), full = fine.every(([i, j]) => surfTile(z, i, j).ok);
-  if (z < 3 && !full) for (const [i, j, s] of level(3)) paint(3, i, j, s);
-  for (const [i, j, s] of fine) paint(z, i, j, s);
-  if (cx === GLAYER.cx) {   // on its own layer: these touch only the ground just painted
-    cx.globalCompositeOperation = 'source-atop';
-    if (mpx > 1.2) {        // closer than the photo's own detail: the grain of the surface
-      if (!SURF.grain) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256);
-        for (let k = 0; k < d.data.length; k += 4) { const v = Math.random() - 0.5; d.data[k] = d.data[k+1] = d.data[k+2] = v > 0 ? 255 : 0; d.data[k+3] = Math.abs(v)*70; } g.putImageData(d, 0, 0); SURF.grain = c; }
-      const p = cx.createPattern(SURF.grain, 'repeat'), o = at(0, 0); p.setTransform(new DOMMatrix().translate(o[0], o[1]).scale(0.18*mpx));
-      cx.globalAlpha = clamp((mpx - 1.2)/1.5, 0, 1); cx.fillStyle = p; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1; }
-    if (C.name === 'dark') { cx.fillStyle = 'rgba(5,13,20,.66)'; cx.fillRect(0, 0, W, H); }
+  if (!surfaceOn()) return false;
+  const mpx = V.scale/1852, want = 1/(mpx*DPR), T = SURFACE.size, snap = v => Math.round(v*DPR)/DPR;
+  let z = 0; while (z < SURF_LAST && SURF_LV[z + 1].res <= want*1.15) z++;
+  // from the level wanted to coarser ones until the view is covered, then painted coarsest first; tiles meet on whole
+  // device pixels, so there are no seams
+  const jobs = [];
+  for (let q = z; q <= SURF_LAST; q++) {
+    const l = SURF_LV[q], s = l.res*T*mpx, ox = surfX(l.e0), oy = surfY(l.n1), here = []; let full = surfHolds(l);
+    for (let i = Math.max(0, Math.floor(-ox/s)); i*s + ox < W && i*T*l.res < l.w; i++) for (let j = Math.max(0, Math.floor(-oy/s)); j*s + oy < H && j*T*l.res < l.h; j++) {
+      const t = l.has.has(`${i}_${j}`) && surfTile(q, i, j); if (!t || !t.ok) { full = false; continue; }
+      const x = snap(ox + i*s), y = snap(oy + j*s); here.push([t.img, x, y, snap(ox + (i+1)*s) - x, snap(oy + (j+1)*s) - y]); }
+    jobs.unshift(here); if (full) break;
   }
+  cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+  for (const here of jobs) for (const a of here) cx.drawImage(...a);
+  if (mpx > 1.2) {        // closer than the photo's own detail: the grain of the surface
+    if (!SURF.grain) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256);
+      for (let k = 0; k < d.data.length; k += 4) { const v = Math.random() - 0.5; d.data[k] = d.data[k+1] = d.data[k+2] = v > 0 ? 255 : 0; d.data[k+3] = Math.abs(v)*70; } g.putImageData(d, 0, 0); SURF.grain = c; }
+    const p = cx.createPattern(SURF.grain, 'repeat'); p.setTransform(new DOMMatrix().translate(sx(0), sy(0)).scale(0.18*mpx));
+    cx.globalAlpha = clamp((mpx - 1.2)/1.5, 0, 1); cx.fillStyle = p; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1; }
+  if (C.name === 'dark') { cx.fillStyle = 'rgba(5,13,20,.66)'; cx.fillRect(0, 0, W, H); }
   cx.restore(); surfTrim();
   return true;
 }
-if (SURF_HAS.length) MAP_SRC.street.credit += ` · ${SURFACE.credit}`;
+// under the photo the street map is neither drawn nor fetched, and the credit names what is on screen
+if (SURF_LV.length) {
+  const map = drawImagery; drawImagery = function(){ if (!surfaceOn()) map(); };
+  const credit = drawImageryCredit; drawImageryCredit = function(){ const S0 = MAP_SRC[MAP_LAYER], c = S0.credit; if (surfaceOn()) S0.credit = `${SURFACE.credit} · Layout © OpenStreetMap contributors`; credit(); S0.credit = c; };
+}
 
 // ═════════════════════════ the wider picture: flights en route to and from Gibraltar ═════════════════════════
 // Every timetabled flight is shown for its whole journey. Inbounds leave their origin at the right time and fly a
