@@ -42,7 +42,7 @@ def local_median(L, ok, m=21):
     out = np.dstack([cv2.medianBlur(np.uint8(np.clip(s[..., c] + (0 if c == 0 else 128), 0, 255)), m).astype(np.float32) - (0 if c == 0 else 128) for c in range(3)])
     return cv2.resize(cv2.GaussianBlur(out, (0, 0), 2), (L.shape[1], L.shape[0]))
 
-def mixed(F, pave, rw):
+def mixed(F, pave, rw, stay=None):
     """where concrete and asphalt lie side by side: each spot is judged only against itself in the other surveys, so
     neighbouring materials never run into each other. gives the picture without what was parked, and where it had to guess"""
     small = lambda i: cv2.resize(i, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
@@ -62,9 +62,11 @@ def mixed(F, pave, rw):
     soft = [cv2.GaussianBlur(n, (0, 0), 1.2) for n in N]; ms = cv2.GaussianBlur(med, (0, 0), 1.2)
     far = np.stack([np.abs(n - ms).max(-1) for n in soft])
     el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
-    obj = ((far[0] > 15) & (pave > 0) & (rw == 0)).astype(np.uint8); obj = cv2.dilate(cv2.morphologyEx(obj, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), el(9))*pave
+    # (cfg moving: off the aprons nothing stays parked, so there only what plainly differs goes, and nothing is guessed)
+    lim = 15 if stay is None else np.where(stay > 0, 15, 30)
+    obj = ((far[0] > lim) & (pave > 0) & (rw == 0)).astype(np.uint8); obj = cv2.dilate(cv2.morphologyEx(obj, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), el(9))*pave
     # too few of them agree: something stands there most of the time
-    hole = (((far < 13).sum(0) < min(3, len(N))) & (pave > 0) & (rw == 0)).astype(np.uint8); hole = cv2.dilate(cv2.morphologyEx(hole, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), el(9))*pave
+    hole = (((far < 13).sum(0) < min(3, len(N))) & (pave > 0) & (rw == 0) & (True if stay is None else stay > 0)).astype(np.uint8); hole = cv2.dilate(cv2.morphologyEx(hole, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), el(9))*pave
     out = np.where(obj[..., None] > 0, med, N[0]); good = (pave & (1 - hole)).astype(np.float32); guess = blur_fill(out, good, 4)
     # there: whichever survey looks most like the bare ground round it, if any does
     e = np.stack([np.abs(n - guess).max(-1) for n in soft]); best = e.argmin(0); pick = np.take_along_axis(st, best[None, ..., None], 0)[0]
@@ -131,7 +133,7 @@ def tile(t):
     pave = ((grass == 0) & (bld == 0)).astype(np.uint8)
     if 'paving' in cfg: pave *= m
     rng = np.random.default_rng(ti*100 + tj); grain = cv2.GaussianBlur(rng.normal(0, 1, shp).astype(np.float32), (0, 0), 1.0)*7
-    if cfg.get('mixed'): out = mixed(F, pave, rw)
+    if cfg.get('mixed'): out = mixed(F, pave, rw, polymask(shp, cfg['paving']['areas'][:cfg['paving']['parked']], x0, y0, 10) if cfg.get('moving') else None)
     else: out = plain(F, pave, rw, new, shp, grain)
     # 3. painted lines and signs: colour the concrete does not have, or thin and brighter than both sides
     l = lab(out); mm = np.dstack([cv2.blur(cv2.medianBlur(np.uint8(np.clip(l[..., c] + (0 if c == 0 else 128), 0, 255)), 21), (5, 5)).astype(np.float32) - (0 if c == 0 else 128) for c in range(3)])
@@ -154,6 +156,12 @@ def runway(img, r):
     n, hw = int(L), int(r['width']/2/R) + 6
     M = np.float32([[u[0], v[0], ax - v[0]*hw], [u[1], v[1], ay - v[1]*hw]])
     s = cv2.warpAffine(img, M, (n, hw*2), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); g = s.mean(-1)
+    # an aircraft's shadow is far darker than the rest of its own track; rubber builds up and fades slowly along it
+    md = np.stack([np.percentile(s[:, max(0, k-200):k+200], 50, axis=1) for k in range(0, n + 20, 20)], 1).astype(np.float32); md = cv2.resize(md, (md.shape[1]*20, hw*2))[:, :n]
+    q = g/np.maximum(md.mean(-1), 1); sh = cv2.morphologyEx(((q < .74) & (s.min(-1) > 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    sh = np.maximum(sh, cv2.dilate(sh, np.ones((25, 25), np.uint8))*(q < .9)).astype(np.uint8); print('shadow', int(sh.sum()*R*R), 'm2 of', int(n*hw*2*R*R))
+    sh = cv2.GaussianBlur(cv2.dilate(sh, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1.5)[..., None]
+    s = s*(1 - sh) + (md + cv2.GaussianBlur(np.random.default_rng(4).normal(0, 1, g.shape).astype(np.float32), (0, 0), sigmaX=2.5, sigmaY=.7)[..., None]*8)*sh; g = s.mean(-1)
     step = 20; ref = np.zeros_like(s); q = np.stack([np.percentile(s[:, max(0, k-130):k+130], 28, axis=1) for k in range(0, n + step, step)], 1)
     q[3:-3] = np.minimum(q[3:-3], np.maximum(q[:-6], q[6:]) + 3)          # the solid edge lines, from the tracks either side
     q = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 1.2); ref = cv2.resize(q, (q.shape[1]*step, hw*2))[:, :n]
