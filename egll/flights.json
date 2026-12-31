@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:16:23Z",
+ "updated": "2026-12-31T23:23:17Z",
  "source": "avionio.com",
  "days": {
   "2027-01-01": {
@@ -195,6 +195,13 @@
      "expected": ""
     },
     {
+     "place": "Manchester",
+     "flight": "BA1383",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Tokyo",
      "flight": "JL41",
      "sched": "06:25",
@@ -220,7 +227,7 @@
      "flight": "VS104",
      "sched": "06:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:02"
     },
     {
      "place": "Toronto",
@@ -289,8 +296,8 @@
      "place": "Boston",
      "flight": "DL58",
      "sched": "06:39",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "00:33"
     },
     {
      "place": "New York",
@@ -373,8 +380,8 @@
      "place": "Boston",
      "flight": "B61620",
      "sched": "06:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "00:30"
     },
     {
      "place": "Chicago",
@@ -391,11 +398,18 @@
      "expected": "06:22"
     },
     {
+     "place": "Hamburg",
+     "flight": "BA971",
+     "sched": "06:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Boston",
      "flight": "AA108",
      "sched": "07:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "01:08"
     },
     {
      "place": "Minneapolis/Saint Paul",
@@ -415,22 +429,22 @@
      "place": "New York",
      "flight": "BA176",
      "sched": "07:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Baltimore/Washington",
      "flight": "BA228",
      "sched": "07:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Montreal",
      "flight": "AC864",
      "sched": "07:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "00:22"
     },
     {
      "place": "Seattle",
@@ -438,6 +452,13 @@
      "sched": "07:10",
      "status": "Estimated",
      "expected": "06:26"
+    },
+    {
+     "place": "Zurich",
+     "flight": "BA725",
+     "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Dubai",
@@ -464,7 +485,7 @@
      "place": "New York",
      "flight": "VS46",
      "sched": "07:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -524,6 +545,20 @@
      "expected": ""
     },
     {
+     "place": "Paris",
+     "flight": "BA323",
+     "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "BA753",
+     "sched": "07:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Atlanta",
      "flight": "DL30",
      "sched": "07:38",
@@ -536,6 +571,13 @@
      "sched": "07:40",
      "status": "Estimated",
      "expected": "07:24"
+    },
+    {
+     "place": "Berlin",
+     "flight": "BA993",
+     "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Singapore",
@@ -554,6 +596,13 @@
     {
      "place": "Aberdeen",
      "flight": "BA1323",
+     "sched": "07:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "VL924",
      "sched": "07:45",
      "status": "Scheduled",
      "expected": ""
@@ -580,6 +629,13 @@
      "expected": ""
     },
     {
+     "place": "Frankfurt",
+     "flight": "BA911",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "New York",
      "flight": "DL1",
      "sched": "08:05",
@@ -589,6 +645,13 @@
     {
      "place": "Zurich",
      "flight": "LX316",
+     "sched": "08:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Munich",
+     "flight": "VL2470",
      "sched": "08:05",
      "status": "Scheduled",
      "expected": ""
@@ -608,6 +671,13 @@
      "expected": "07:38"
     },
     {
+     "place": "Copenhagen",
+     "flight": "BA819",
+     "sched": "08:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Fort Worth",
      "flight": "AA20",
      "sched": "08:15",
@@ -620,6 +690,13 @@
      "sched": "08:15",
      "status": "Estimated",
      "expected": "23:45"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "BA497",
+     "sched": "08:15",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Geneva",
@@ -639,6 +716,13 @@
      "place": "Vienna",
      "flight": "OS331",
      "sched": "08:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Madrid",
+     "flight": "IB711",
+     "sched": "08:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -666,6 +750,20 @@
     {
      "place": "Bridgetown",
      "flight": "BA154",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Venice",
+     "flight": "BA601",
+     "sched": "08:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "BA775",
      "sched": "08:30",
      "status": "Scheduled",
      "expected": ""
@@ -706,6 +804,13 @@
      "expected": ""
     },
     {
+     "place": "Budapest",
+     "flight": "BA871",
+     "sched": "08:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Stockholm",
      "flight": "SK525",
      "sched": "08:55",
@@ -723,6 +828,13 @@
      "place": "Montreal",
      "flight": "BA94",
      "sched": "09:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Helsinki",
+     "flight": "AY1331",
+     "sched": "09:10",
      "status": "Scheduled",
      "expected": ""
     },
@@ -828,6 +940,27 @@
      "place": "New York",
      "flight": "BA114",
      "sched": "09:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "TK1979",
+     "sched": "09:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Athens",
+     "flight": "BA641",
+     "sched": "09:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Istanbul",
+     "flight": "BA681",
+     "sched": "09:50",
      "status": "Scheduled",
      "expected": ""
     },
@@ -941,6 +1074,20 @@
      "flight": "VS317",
      "sched": "10:40",
      "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Beirut",
+     "flight": "ME201",
+     "sched": "10:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairo",
+     "flight": "BA407",
+     "sched": "10:50",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -1084,6 +1231,13 @@
      "expected": ""
     },
     {
+     "place": "Tbilisi",
+     "flight": "BA891",
+     "sched": "11:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Delhi",
      "flight": "BA136",
      "sched": "11:55",
@@ -1135,6 +1289,13 @@
     {
      "place": "Doha",
      "flight": "QR3",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Jeddah",
+     "flight": "SV119",
      "sched": "12:15",
      "status": "Scheduled",
      "expected": ""
@@ -1287,6 +1448,13 @@
      "expected": ""
     },
     {
+     "place": "Lahore",
+     "flight": "PK757",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Las Vegas",
      "flight": "BA274",
      "sched": "14:50",
@@ -1304,7 +1472,7 @@
      "place": "Hong Kong",
      "flight": "CX257",
      "sched": "15:00",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -1343,6 +1511,13 @@
      "expected": ""
     },
     {
+     "place": "Kuala Lumpur",
+     "flight": "MH4",
+     "sched": "15:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Bogota",
      "flight": "6R120",
      "sched": "15:35",
@@ -1360,6 +1535,13 @@
      "place": "Seoul",
      "flight": "KE909",
      "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mumbai",
+     "flight": "VS355",
+     "sched": "15:40",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1394,6 +1576,13 @@
     {
      "place": "Seoul",
      "flight": "KE907",
+     "sched": "16:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Los Angeles",
+     "flight": "VS24",
      "sched": "16:30",
      "status": "Scheduled",
      "expected": ""
@@ -1441,6 +1630,13 @@
      "expected": ""
     },
     {
+     "place": "Guangzhou",
+     "flight": "CZ303",
+     "sched": "18:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Geneva",
      "flight": "LX356",
      "sched": "18:40",
@@ -1483,6 +1679,13 @@
      "expected": ""
     },
     {
+     "place": "Shenzhen",
+     "flight": "ZH887",
+     "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Tokyo",
      "flight": "BA6",
      "sched": "19:20",
@@ -1493,6 +1696,13 @@
      "place": "Milan",
      "flight": "BA575",
      "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "CX253",
+     "sched": "20:10",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1555,9 +1765,37 @@
    ],
    "dep": [
     {
+     "place": "Brussels",
+     "flight": "VS505",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "BA972",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Zurich",
      "flight": "LX345",
      "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lisbon",
+     "flight": "TP1363",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "BA472",
+     "sched": "06:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -2522,6 +2760,13 @@
      "place": "Houston",
      "flight": "UA880",
      "sched": "07:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Fort Worth",
+     "flight": "AA20",
+     "sched": "08:15",
      "status": "Scheduled",
      "expected": ""
     }

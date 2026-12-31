@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:16:29Z",
+ "updated": "2026-12-31T23:23:23Z",
  "source": "avionio.com",
  "days": {
   "2026-12-31": {
@@ -27,43 +27,7 @@
      "expected": "23:36"
     }
    ],
-   "dep": [
-    {
-     "place": "Kaunas",
-     "flight": "FR8681",
-     "sched": "18:15",
-     "status": "Departed",
-     "expected": "18:20"
-    },
-    {
-     "place": "Paris",
-     "flight": "U22775",
-     "sched": "18:25",
-     "status": "Departed",
-     "expected": "18:41"
-    },
-    {
-     "place": "Dublin",
-     "flight": "FR505",
-     "sched": "19:00",
-     "status": "Departed",
-     "expected": "19:02"
-    },
-    {
-     "place": "Edinburgh",
-     "flight": "U2217",
-     "sched": "19:45",
-     "status": "Departed",
-     "expected": "20:26"
-    },
-    {
-     "place": "Belfast",
-     "flight": "U2106",
-     "sched": "20:35",
-     "status": "Departed",
-     "expected": "20:38"
-    }
-   ]
+   "dep": []
   },
   "2027-01-01": {
    "utcOffsetMin": 0,
@@ -83,8 +47,22 @@
      "expected": ""
     },
     {
+     "place": "Geneva",
+     "flight": "DS1443",
+     "sched": "07:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Alicante",
      "flight": "FR2291",
+     "sched": "08:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Turin",
+     "flight": "FR9869",
      "sched": "08:00",
      "status": "Scheduled",
      "expected": ""
@@ -97,7 +75,22 @@
      "expected": ""
     }
    ],
-   "dep": []
+   "dep": [
+    {
+     "place": "Amsterdam",
+     "flight": "KL1074",
+     "sched": "05:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malaga",
+     "flight": "FR4121",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
   }
  }
 }
