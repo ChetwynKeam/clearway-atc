@@ -245,6 +245,10 @@ for (const s of STANDS) { const L = GN[s.node] && s.id !== '14' ? GN[s.node].adj
 { const at = (m, o) => Object.keys(GN).reduce((b, id) => { const d = dist(...GN[id].p, ...rm(m, o)); return !b || d < b.d ? { id, d } : b; }, null), a = at(1960, -270), t = STANDS.find(s => s.id === '192');
   if (t && a.d < 3*M2NM && a.id !== t.node) { ge(a.id, t.node, 'APRON'); GE[GE.length - 1].dashed = true; } }
 joinGaps(); tFillets({ R: 30, minR: 14 }); kinkLinks(); smoothKinks();
+// 61 from Delta: its line starts just inside Delta's curve on to Outer, so an arrival rolls straight on to it from the curve instead of going
+// past and doubling back. Not painted, and in only
+{ const t = STANDS.find(s => s.id === '61'), q = rm(1604, -158), on = t && Object.keys(GN).filter(id => GN[id].adj.some(([, e]) => e.tw === 'D')).sort((a, b) => dist(...GN[a].p, ...q) - dist(...GN[b].p, ...q))[0];
+  if (on && dist(...GN[on].p, ...q) < 4*M2NM) { ge(on, t.node, 'APRON'); Object.assign(GE[GE.length - 1], { bare: true, ow: 1 }); } }
 // the way round: with 22 in use the departures run north-east along Outer to A and the arrivals from D come back south-west along
 // Inner; with 04 in use both run south-west to F and G. A preference (e.pf, core.js): a short hop the other way is still open
 { const flow = tw => () => typeof S === 'undefined' ? 0 : S.rwy === RW_HI ? (tw === 'OUTER' ? 1 : -1) : -1;

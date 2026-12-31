@@ -5025,13 +5025,17 @@ const TURN_START = 100, TURN_MAX = 115;
 // a leg's bearing; a zero-length leg (two nodes on the same spot, where generated graphs join) keeps the heading
 const legBrg = (u, v, inB) => dist(...GN[u].p, ...GN[v].p) < 0.3/1852 ? inB : brg(...GN[u].p, ...GN[v].p);
 // the ways on from node u: a zero-length edge (two nodes on one spot) is looked through to the edges beyond it
-function waysOn(u){ const out = []; for (const [v, e] of GN[u].adj) { if (e.len < 0.3/1852) { for (const [w, f] of GN[v].adj) if (w !== u) out.push([w, f]); } else out.push([v, e]); } return out; }
+function waysOn(u){ const out = []; for (const [v, e] of GN[u].adj) { if (e.bare && e.ow && (e.a === u) !== (e.ow > 0)) continue;   // an unpainted run-in is no way out
+  if (e.len < 0.3/1852) { for (const [w, f] of GN[v].adj) if (w !== u) out.push([w, f]); } else out.push([v, e]); } return out; }
 // no hairpins: within HAIR_WIN of route (two junction fillets back to back, a lap round a junction's circle) the heading
 // never swings round by more than HAIR_MAX, whatever the single turns. A state carries the bearings of the legs that
 // started within HAIR_WIN of its node ([bearing, distance back to the leg's start]), the aircraft's own heading first
-const HAIR_WIN = 65/1852, HAIR_MAX = 150;
-const hairOk = (hist, b) => hist.every(([hb]) => Math.abs(angDiff(hb, b)) <= HAIR_MAX);
-function histOn(hist, b, len){ if (len < 0.5/1852) return hist; const out = [[b, len]]; for (const [hb, d] of hist) if (d + len < HAIR_WIN) out.push([hb, d + len]); return out; }
+// A wide-body needs more room: the same swing within HAIR_WIDE counts as HAIR_COST more to taxi, so it goes round another way if there is one
+// (Paris: off Y6 and straight back along Q, a hook of 8 m radius)
+const HAIR_WIN = 65/1852, HAIR_MAX = 150, HAIR_WIDE = 115/1852, HAIR_COST = 1500/1852;
+const hairOk = (hist, b) => hist.every(([hb, d]) => d >= HAIR_WIN || Math.abs(angDiff(hb, b)) <= HAIR_MAX);
+const hairWide = (hist, b) => ROUTE_HALF >= 25 && hist.some(([hb, d]) => d >= HAIR_WIN && Math.abs(angDiff(hb, b)) > HAIR_MAX) ? HAIR_COST : 0;
+function histOn(hist, b, len){ if (len < 0.5/1852) return hist; const out = [[b, len]]; for (const [hb, d] of hist) if (d + len < (ROUTE_HALF >= 25 ? HAIR_WIDE : HAIR_WIN)) out.push([hb, d + len]); return out; }
 // a line that doubles back on itself, by the same rule
 function doublesBack(pts){ let hist = []; for (let i = 1; i < pts.length; i++) { const len = dist(...pts[i-1], ...pts[i]); if (len < 0.5/1852) continue;
   const b = brg(...pts[i-1], ...pts[i]); if (!hairOk(hist, b)) return true; hist = histOn(hist, b, len); } return false; }
@@ -5045,7 +5049,7 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
     // how far the heading has swung within the hairpin window (in 30° steps): a cheaper way in that has swung further
     // must not shut out a dearer one that can still turn on (the search would miss routes that exist)
     const nh = histOn(hist, b, e.len); let sw = 0; for (const [hb] of nh) sw = Math.max(sw, Math.abs(angDiff(hb, b)));
-    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e), k, e);
+    push(v + '|' + u + '|' + from_ + '|' + Math.floor(sw/30), [v, u, b, nh], d + e.len*(e.k || 1)*(pen ? pen(e) : 1)*gfK(e, u)*wingK(e) + hairWide(hist, b), k, e);
   }
 }
 function routeFacing(from, to, pen, face, outB){
@@ -6415,6 +6419,10 @@ for (const s of STANDS) { const L = GN[s.node] && s.id !== '14' ? GN[s.node].adj
 { const at = (m, o) => Object.keys(GN).reduce((b, id) => { const d = dist(...GN[id].p, ...rm(m, o)); return !b || d < b.d ? { id, d } : b; }, null), a = at(1960, -270), t = STANDS.find(s => s.id === '192');
   if (t && a.d < 3*M2NM && a.id !== t.node) { ge(a.id, t.node, 'APRON'); GE[GE.length - 1].dashed = true; } }
 joinGaps(); tFillets({ R: 30, minR: 14 }); kinkLinks(); smoothKinks();
+// 61 from Delta: its line starts just inside Delta's curve on to Outer, so an arrival rolls straight on to it from the curve instead of going
+// past and doubling back. Not painted, and in only
+{ const t = STANDS.find(s => s.id === '61'), q = rm(1604, -158), on = t && Object.keys(GN).filter(id => GN[id].adj.some(([, e]) => e.tw === 'D')).sort((a, b) => dist(...GN[a].p, ...q) - dist(...GN[b].p, ...q))[0];
+  if (on && dist(...GN[on].p, ...q) < 4*M2NM) { ge(on, t.node, 'APRON'); Object.assign(GE[GE.length - 1], { bare: true, ow: 1 }); } }
 // the way round: with 22 in use the departures run north-east along Outer to A and the arrivals from D come back south-west along
 // Inner; with 04 in use both run south-west to F and G. A preference (e.pf, core.js): a short hop the other way is still open
 { const flow = tw => () => typeof S === 'undefined' ? 0 : S.rwy === RW_HI ? (tw === 'OUTER' ? 1 : -1) : -1;
