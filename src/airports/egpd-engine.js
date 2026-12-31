@@ -378,7 +378,9 @@ const HELI_CFG = (() => {
   const looks = { BHL: ['#f3f5f7', '#1b3f8b', '#c8102e'], HKS: ['#ffffff', '#c8102e', '#1f2a44'], ULR: ['#f4d21f', '#1d2b3a', '#ffffff'], NHZ: ['#f5f6f7', '#e4002b', '#8f99a3'], HLE: ['#ffd400', '#0a7d3c', '#0a7d3c'] };
   return {
     unit: unit(EGPD.UNITS.heli), net: { ...N, spots }, xy: EN, main: '1634', mainId: '1634', squawks: [4250, 4267],
-    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]]],   // the pavement between C3 and the starts of 36 and 05
+    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]],   // the pavement between C3 and the starts of 36 and 05
+      [[-242.2, 340.7], [-242.2, 486.5], [-247.9, 546.1], [-220.1, 543.6], [-157.1, 366.0], [-172.9, 362.9], [-191.8, 358.4], [-203.1, 349.6]]],   // and, from the aerodrome chart, 36's surface on to where it runs into 16/34
+    twyPave: [[[-302.0, 808.6], [-289.4, 798.4], [-256.1, 811.7], [-194.9, 813.7], [-157.1, 811.1], [-157.1, 795.3], [-194.9, 797.2], [-209.4, 779.4], [-208.8, 559.4], [-264.2, 670.4], [-314.6, 784.5]]],   // the old runway beyond 16/34, up to E9 (aerodrome chart)
     lineEnds: ['M1', 'M5', 'M7', 'M9', 'E2', 'E3', 'E4', 'E6', 'E9', 'D2', 'A4', 'C3'],
     ends: {
       // 05, 14 and 36 are for departures, 23 and 32 for landing (AD 2.13: no landing or take-off distance published the other way),

@@ -739,17 +739,18 @@ if (HELI.on) (() => {
     cx.save(); clipOut(box); groundLines(w, () => leadLines().forEach(L => strokeSmooth(L.map(P)))); cx.restore(); };
   // the helicopter runways, taxiways and aprons that the aeroplanes' chart doesn't have, under everything else
   function drawField(){
-    const sc = V.scale; if (sc <= 70 || (typeof mapImagery === 'function' && mapImagery())) return; const m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; };
+    const sc = V.scale; if (sc <= 70) return; const IMG = typeof mapImagery === 'function' && mapImagery(), m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; };
     const line = pts => { cx.beginPath(); pts.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P(q))); }; cx.save(); cx.lineCap = cx.lineJoin = 'round';
-    for (const a of K.paved || []) { line(a); cx.closePath(); cx.fillStyle = C.concrete; cx.fill(); }
-    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot') continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
+    // (over the street map, which has the aprons already, only the taxiways: at their width, like the aeroplanes')
+    if (!IMG) for (const a of K.paved || []) { line(a); cx.closePath(); cx.fillStyle = C.concrete; cx.fill(); }
+    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot' || (K.noLead || []).some(q => q.includes(a) && q.includes(b)) || IMG && (pass[1] > 16 || nm === 'APRON')) continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
     cx.restore();
   }
   // the helicopter runways' surface and markings. An airport's own drawing calls HELI.paintRunways() under its main runway, so that one's
   // paint and the signs lie over it; otherwise they go on top
   function paintRunways(){
     const sc = V.scale, m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; }; if (sc <= 70) return; cx.save(); cx.setLineDash([]);
-    for (const a of K.rwyPave || []) { cx.fillStyle = C.rwy; cx.beginPath(); a.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P(q))); cx.closePath(); cx.fill(); }
+    for (const a of [...(K.twyPave || []), ...(K.rwyPave || [])]) { cx.fillStyle = (K.twyPave || []).includes(a) ? C.asphalt : C.rwy; cx.beginPath(); a.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P(q))); cx.closePath(); cx.fill(); }
     for (const r of N.runways) { if (r.id === K.main) continue; const E = END[r.lo], L = E.len, w = r.w || 23, q = (a, o) => { const p = E.at(a, o); return [sx(p[0]), sy(p[1])]; }, quad = (a, b, o, z) => { cx.beginPath(); cx.moveTo(...q(a, o)); cx.lineTo(...q(b, o)); cx.lineTo(...q(b, z)); cx.lineTo(...q(a, z)); cx.closePath(); };
       cx.fillStyle = C.rwy; quad(0, L, -w/2, w/2); cx.fill();
       if (sc > 200) for (const [e, F] of [[r.lo, END[r.lo]], [r.hi, END[r.hi]]]) { if (!e) continue; const p = F.at(F.thr || 0), X = sx(p[0]), Y = sy(p[1]); cx.save(); cx.translate(X, Y); cx.rotate(F.crs*D2R);   // as charted: a bar at the threshold, the number, an H beyond it, and no centreline
