@@ -1,30 +1,16 @@
 {
- "updated": "2026-12-31T01:56:34Z",
+ "updated": "2026-12-31T08:51:04Z",
  "source": "avionio.com",
  "days": {
   "2026-12-31": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Amsterdam",
-     "flight": "KL977",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Luxembourg",
-     "flight": "LG4605",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Guernsey",
      "flight": "GR400",
      "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "07:43"
     },
     {
      "place": "Amsterdam",
@@ -37,15 +23,15 @@
      "place": "Amsterdam",
      "flight": "CJ8450",
      "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Landed",
+     "expected": "07:58"
     },
     {
      "place": "Milan",
      "flight": "AZ218",
      "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "08:32"
     },
     {
      "place": "Amsterdam",
@@ -58,78 +44,141 @@
      "place": "Madrid",
      "flight": "CJ3271",
      "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "08:55"
     },
     {
      "place": "Frankfurt",
      "flight": "EN930",
      "sched": "09:15",
+     "status": "Estimated",
+     "expected": "09:08"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL983",
+     "sched": "09:30",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Milan",
-     "flight": "BA7304",
-     "sched": "16:00",
+     "place": "Amsterdam",
+     "flight": "CJ8496",
+     "sched": "10:15",
      "status": "Scheduled",
      "expected": ""
     },
     {
-     "place": "Milan",
-     "flight": "AZ224",
-     "sched": "21:30",
+     "place": "Zurich",
+     "flight": "CJ8764",
+     "sched": "10:50",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "CJ8701",
+     "sched": "11:00",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Luxembourg",
+     "flight": "LG4593",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "CJ8715",
+     "sched": "12:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Berlin",
+     "flight": "CJ8492",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Dublin",
+     "flight": "CJ4465",
+     "sched": "12:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Zurich",
+     "flight": "LX456",
+     "sched": "12:50",
      "status": "Scheduled",
      "expected": ""
     }
    ],
    "dep": [
     {
-     "place": "Zurich",
-     "flight": "CJ8763",
-     "sched": "07:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Milan",
-     "flight": "AZ217",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "CJ8497",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Madrid",
-     "flight": "CJ3272",
-     "sched": "07:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL978",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Luxembourg",
      "flight": "LG4606",
      "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "08:21"
     },
     {
      "place": "Verona",
      "flight": "UGJ56",
      "sched": "08:05",
+     "status": "Estimated",
+     "expected": "08:20"
+    },
+    {
+     "place": "Guernsey",
+     "flight": "GR401",
+     "sched": "08:30",
+     "status": "Departed",
+     "expected": "08:24"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL980",
+     "sched": "08:40",
+     "status": "Estimated",
+     "expected": "08:50"
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "CJ8702",
+     "sched": "08:50",
+     "status": "Estimated",
+     "expected": "08:59"
+    },
+    {
+     "place": "Dublin",
+     "flight": "CJ4462",
+     "sched": "09:10",
+     "status": "Estimated",
+     "expected": "09:20"
+    },
+    {
+     "place": "Ibiza",
+     "flight": "CJ8461",
+     "sched": "09:10",
+     "status": "Estimated",
+     "expected": "09:20"
+    },
+    {
+     "place": "Milan",
+     "flight": "AZ221",
+     "sched": "09:15",
+     "status": "Estimated",
+     "expected": "09:25"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL982",
+     "sched": "09:20",
      "status": "Scheduled",
      "expected": ""
     },
@@ -137,6 +186,20 @@
      "place": "Frankfurt",
      "flight": "EN931",
      "sched": "09:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Florence",
+     "flight": "CJ8471",
+     "sched": "09:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL984",
+     "sched": "10:00",
      "status": "Scheduled",
      "expected": ""
     },
@@ -149,57 +212,36 @@
     },
     {
      "place": "Milan",
-     "flight": "AZ247",
-     "sched": "17:25",
+     "flight": "CJ7303",
+     "sched": "11:20",
      "status": "Scheduled",
      "expected": ""
-    }
-   ]
-  },
-  "2027-01-01": {
-   "utcOffsetMin": 0,
-   "arr": [
+    },
     {
-     "place": "Zurich",
-     "flight": "LX456",
+     "place": "Florence",
+     "flight": "CJ3279",
+     "sched": "11:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Luxembourg",
+     "flight": "LG4594",
+     "sched": "12:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Geneva",
+     "flight": "CJ2283",
      "sched": "12:50",
      "status": "Scheduled",
      "expected": ""
     },
     {
      "place": "Zurich",
-     "flight": "LX464",
-     "sched": "17:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "EN936",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": ""
-    }
-   ],
-   "dep": [
-    {
-     "place": "Zurich",
      "flight": "LX457",
      "sched": "13:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Zurich",
-     "flight": "LX465",
-     "sched": "17:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "EN937",
-     "sched": "18:15",
      "status": "Scheduled",
      "expected": ""
     }
