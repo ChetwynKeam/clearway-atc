@@ -280,19 +280,11 @@ function drawOmdb(){
     // runway holding positions, pattern A: two solid and two dashed lines across the taxiway, the dashes on the runway side
     // (yellow, Annex 14; the rapid exits' are drawn too, with the no-entry bar where they meet the parallel taxiway)
     cx.fillStyle = '#f5c518'; cx.strokeStyle = '#f5c518';
-    for (const [id, rid] of Object.entries(G.hs)) {
-      // across the taxiway, square to its centreline (as charted), the dashed lines on the runway side
-      const n = GN[id]; if (!n) continue; const R = rwyById(rid), ws = waysOn(id); if (!ws.length) continue;
-      let d = brg(...n.p, ...GN[ws[0][0]].p); if (Math.abs(R.offOf(add(n.p, d, 5*M2NM))) > Math.abs(R.offOf(n.p))) d += 180;   // d: towards the runway
-      const at = (k, w) => add(add(n.p, d, k*M2NM), d + 90, w*M2NM);
-      cx.lineWidth = lw(0.3);
-      for (const [k, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([at(k, -11), at(k, 11)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // runway-holding positions on a runway before another (none at Dubai)
     cx.lineWidth = lw(0.3);
     for (const [rid, m, side] of G.rrh || []) { const R = rwyById(rid), hw = R.width/2;
-      for (const [d, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([R.rm(m + side*d, -hw), R.rm(m + side*d, hw)], false); cx.stroke(); }
+      { const B = holdBarPx(); cx.lineWidth = B.w; for (let i = 0; i < B.n; i++) { const d = (i - (B.n - 1)/2)*B.gap/mpx; cx.setLineDash(i >= B.n/2 ? [Math.max(0.9*mpx, 3), Math.max(0.9*mpx, 2.6)] : []); pathP([R.rm(m + side*d, -hw), R.rm(m + side*d, hw)], false); cx.stroke(); } }
       cx.setLineDash([]); }
     // CAT II/III holding positions, pattern B: two solid lines with the rungs of a ladder between them, across the taxiway
     { cx.save(); cx.lineCap = 'butt'; cx.strokeStyle = '#f5c518'; cx.lineWidth = lw(0.3);

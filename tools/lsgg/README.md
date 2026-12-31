@@ -30,12 +30,23 @@ the newest one to hand: the vACC charts don't print them.
 - Arrivals: the AKITO, DJL and LUSAR STARs over the Jura were missing (gates NNW, NW and W); everything from the UK, France and
   America came in by BENOT. FRIBU, KINES and BENOT routings corrected. DINIG, NEMOS, ROMOM, GOLEB and CBY holds added, GEVEA's inbound
   track is 205 degrees magnetic. The published levels differ between the runways (`LEVELS_RW`).
-- BELUS 4N is shortened (CBY straight to GG502); the published one goes 47 NM round over the field.
+- BELUS 4N is flown as published: CBY, INDIS, over the field to GEVEA, then back by BIVLO and PITOM to GG502 (47 NM).
+- Geneva Apron (121.855) works the south side, Geneva Ground (121.680) the North Apron: `gndFor` and `gndUnits` in `lsgg-engine.js`.
+- `seqCare`: Approach slows a PAN that would otherwise catch the one ahead up, and takes back approaches to the old runway after a
+  runway change. `rollKt`: a landing keeps 55 kt on towards Delta instead of slowing to 30 kt a kilometre early.
 - Departures: the charted fixes from the first turn (PAS, GG608, PETAL), DIPIR, DEPUL, ROCCA and SAPRE added, initial climb FL090.
   The CBY SIDs exist but no traffic uses them (chart note: only for Chambery and Annecy).
 - Missed approach 22: straight ahead to GG803, then left to SAPRE; 04: straight ahead by GG852 to SAPRE.
 - The North Apron's rows E, F, G and L have their published size (21.5 m) and stop points midway between the lanes (`fixed` stands,
   `lsgg-engine.js`); 19 of them used to be closed. Larger business jets go to the West Apron.
+- North Apron: rows E and F share the lane between them, G stands nose out on the grass side, L comes off November. The middle lane ends
+  just past E7 and F7, so their pushes are short (`pushTail`).
+- D1 to D5 are drive-through: in from the lane by Link D, out to the lane off Link A. D5 (dashed) is used alone.
+- The cargo apron (PC, PE, PF) opens onto Alfa only through 48's entrance, so not while 48, 48A or 48B is taken. PC stands leave forwards,
+  PE1, PF1 and PF2 are pushed back.
+- Dashed on the charts and in the game: `DASHED`, `DASH_EXTRA` (stand 24's curves) and the generator's `dash` (48's and 192's curves).
+- Lanes OpenStreetMap has but the charts don't are removed in `../lsgg_ground.py` (Bravo's loop, Charlie straight over Outer, the loops
+  south-west of D3), and no junction curve tighter than 14 m is made up (`tFillets` `minR`).
 - The runway is 50 m wide (it was 60). Landing on 22 the crew plans Delta, then Echo; Charlie only when told. Heavies on 04 skip Delta.
 - Outer and Inner have a preferred direction for the runway in use (`e.pf` in `core.js`), a runway crossing costs extra (`e.xk`), and of the
   lines off at one exit the one with the shorter way to the stand is taken.

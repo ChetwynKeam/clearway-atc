@@ -125,6 +125,8 @@ function tFillets(opts = {}){
       const own = new Set([id]); { let u = id, w = br; for (let g = 0; g < 40 && w; g++) { own.add(w); if (w === A.w || w === A.u && g) break; const nx = GN[w].adj.filter(([y]) => y !== u); if (nx.length !== 1) break; u = w; w = nx[0][0]; } }
       const near = GE.filter(e => !isR(e.a) && !isR(e.b) && !(own.has(e.a) && own.has(e.b)) && segDistM(GN[id].p, GN[e.a].p, GN[e.b].p) < 120);
       if (near.some(e => e !== A.e && e !== B.e && Q.some((q, i) => i && X(Q[i-1], q, GN[e.a].p, GN[e.b].p)))) continue; }
+    // (opts.minR: where the graph has the painted curves already, one bent back tighter than this, m, is a hairpin nobody paints)
+    if (opts.minR) { const h0 = brg(...A.q, ...GN[id].p), h1 = brg(...GN[id].p, ...B.q), sw = Math.abs(angDiff(h0, h1)); if (sw > 100 && dist(...A.q, ...B.q)/M/(2*Math.sin(sw/2*D2R)) < opts.minR) continue; }
     const na = cut(A, 'fa' + n0), nb = cut(along(id, th, dd), 'fb' + n0);
     const P0 = GN[na].p, P1 = GN[id].p, P2 = GN[nb].p; let prev = na;
     for (let s = 1; s < 8; s++) { const u = s/8, w = 1 - u, q = [w*w*P0[0] + 2*w*u*P1[0] + u*u*P2[0], w*w*P0[1] + 2*w*u*P1[1] + u*u*P2[1]], fid = 'fc' + n0 + '_' + s;

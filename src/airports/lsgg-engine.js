@@ -42,7 +42,9 @@ const TURN_W = R0.TURN_W, TURN_E = R0.TURN_E, TURN_END = R0.TURN_END, TURN_PAD =
 const inF0 = (e, n) => { const p = EN(e, n); return [mOf(p), offOf(p)]; };
 for (const [id, e, n] of G.nodes) gn(id, ...inF0(e, n));
 for (const [id, e, n] of G.rnodes) gn(id, ...inF0(e, n));
-for (const [a, b, tw, mid] of G.edges) chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw);
+// (G.dash: the lanes the parking chart draws dashed, painted dashed here too: e.dashed)
+{ const D = new Set((G.dash || []).map(([a, b]) => a + '|' + b));
+  for (const [a, b, tw, mid] of G.edges) { const i = GE.length; chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw); if (D.has(a + '|' + b)) for (const e of GE.slice(i)) e.dashed = true; } }
 // published wingspan limits (aerodrome chart): Inner between Link 0 and Link 4 and Links 0 to 3 48 m, Links A and D 36 m
 for (const e of GE) { const m = Math.max(mOf(GN[e.a].p), mOf(GN[e.b].p));
   const lim = /^LINK[AD]$/.test(e.tw) ? 36 : /^LINK[0-3]$/.test(e.tw) || (e.tw === 'INNER' && m < 1560) ? 48 : 0; if (lim) e.lim = lim; }
@@ -106,7 +108,7 @@ const LEADS = (() => {
 const CL = (() => {
   const M = 1852, pieces = [], grid = new Map(), K = 3, cell = 6;
   const gk = (x, y) => Math.floor(x/cell) + ',' + Math.floor(y/cell);
-  const edges = GE.filter(e => !e.bare).sort((a, b) => (a.tw === 'APRON') - (b.tw === 'APRON'));
+  const edges = GE.filter(e => !e.bare).sort((a, b) => !!a.dashed - !!b.dashed || (a.tw === 'APRON') - (b.tw === 'APRON'));
   const kept = [];
   for (const e of edges) {
     const a = GN[e.a].p.map(v => v*M), b = GN[e.b].p.map(v => v*M), L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.05) continue;
@@ -159,9 +161,11 @@ const CL = (() => {
     }
     return chains;
   };
-  return { paint: chainify(kept), pave: chainify(all.filter(pc => pc.e.tw !== 'APRON')) };
+  return { paint: chainify(kept.filter(pc => !pc.e.dashed)), dash: chainify(kept.filter(pc => pc.e.dashed)), pave: chainify(all.filter(pc => pc.e.tw !== 'APRON')) };
 })();
-const CLINES = CL.paint;
+// stand 24's two dashed curves on the chart: off Link 1 and off Inner, onto its line
+const DASH_EXTRA = [[[974, -326], [976, -335], [981, -342], [988, -347], [994, -344]], [[1018, -378], [1008, -372], [1000, -362], [993, -350], [988, -347]]].map(l => l.map(p => rm(...p)));
+const CLINES = [...CL.paint, ...(G.ends || []).map(l => l.map(([e, n]) => EN(e, n)))];   // with the lane ends that lead to no stand (painted only)
 // stands: the terminal (T), the three round satellites (S: drive-through stands, bussed passengers), the east (E) and west (W)
 // aprons and the north apron (N, business aviation)
 const STANDS = G.gates.map(([id, term, [e, n], node, hdg, line, out]) => { const p = EN(e, n);
@@ -169,7 +173,7 @@ const STANDS = G.gates.map(([id, term, [e, n], node, hdg, line, out]) => { const
     ...(out ? { out: { node: out[0], pts: out[1].map(([e, n]) => EN(e, n)) } } : {}) }; });   // out: a drive-through stand's way out to the far lane
 // satellite stands are entered one way only: the way that puts the left (door) side of the aircraft towards the satellite, so the
 // aircraft circle each satellite anticlockwise seen from above. Stands mapped the other way round are turned about.
-{ const S = STANDS.filter(s => s.out && s.line), cl = [];
+{ const S = STANDS.filter(s => s.out && s.line && s.term === 'S'), cl = [];
   for (const s of S) { const c = cl.find(c => c.some(o => dist(...o.p, ...s.p)/M2NM < 95)); if (c) c.push(s); else cl.push([s]); }
   for (const c of cl) { const ce = [c.reduce((a, s) => a + s.p[0], 0)/c.length, c.reduce((a, s) => a + s.p[1], 0)/c.length];
     for (const s of c) {
@@ -179,13 +183,21 @@ const STANDS = G.gates.map(([id, term, [e, n], node, hdg, line, out]) => { const
       const far = s.out.pts[s.out.pts.length - 1], oldLine = s.line, oldNode = s.node;
       s.line = [far, s.p]; s.out = { node: oldNode, pts: [s.p, oldLine[0]] }; s.node = s.outNodeWas = G.gates.find(g => g[0] === s.id)[6][0]; s.h0 = norm((s.h0 ?? brg(...oldLine[0], ...s.p)) + 180);
     } } }
+// the cargo apron (PC, PE and PF stands) opens onto Alfa only where 48's lines come in: in and out that way, so not while
+// anything is on 48, 48A or 48B. The PC stands are parked on nose out and leave forwards (st.swing: turned round on the stand)
+{ const gate = STANDS.find(s => s.id === '48'), W = rm(mOf(gate.p), -345), first = ['48', '48A', '48B'];
+  for (const s of STANDS) if (/^P[CEF]\d/.test(s.id)) { s.node = gate.node; s.cargo = W; s.swing = true; s.vacant = first;
+    for (const id of first) { const o = STANDS.find(x => x.id === id); o.vacant = [...(o.vacant || []), s.id]; } } }
 STANDS.forEach(s => { s.lp = GN[s.node].p; s.hdg = s.h0 ?? brg(...s.lp, ...s.p); });
 // the MARS groups on the parking chart: a widebody centre stand over two narrowbody halves (the Aile Est's 14 with 141 and
 // 142, 15, 18 and 19; 3A over 3 and 4, 64A over 63 and 64, 66A over 65 and 66). Never the centre and a half at once
 const MARS = { 14: [65, '141', '142'], 15: [65, '151', '152'], 18: [65, '181', '182'], 19: [65, '191', '192'], '3A': [52, '3', '4'], '64A': [52, '63', '64'], '66A': [52, '65', '66'] };
 for (const [c, [span, ...h]] of Object.entries(MARS)) { const s = STANDS.find(x => x.id === c); if (!s) continue; s.maxSpan = span; s.vacant = h;
   for (const id of h) { const o = STANDS.find(x => x.id === id); if (o) o.vacant = [...(o.vacant || []), c]; } }
-STANDS.forEach(s => { if (s.out) s.dash = null; });         // the satellite stands get their own turn-in curves (drawLsgg)
+// the stand lines the parking chart (GND 02, 11 JUN 26) draws dashed: the second line where two stands share the ground. Painted dashed here
+// too, and nothing else is: no dashed turn-in curves of our own (s.dash)
+const DASHED = new Set('3A 21 22 23 24 25 26 27 28 48 64A 66A 72 85A 86A 87A 89 141 142 151 152 181 182 191 192 D5'.split(' '));
+STANDS.forEach(s => { s.dash = null; if (DASHED.has(s.id)) s.dashed = true; });
 // the mapped stand line ends where the nose stops: the stand's point is the aircraft's middle, set back from that end by
 // the stop-bar distance of the largest aircraft the stand takes (as at Madrid and Manchester)
 { const at = new Map();
@@ -205,18 +217,39 @@ STANDS.forEach(s => { if (s.out) s.dash = null; });         // the satellite sta
   for (const [t, p] of at) { t.p = p; t.m = mOf(p); t.off = offOf(p); } }
 // shared graph repairs (core): lanes that stop just short of each other joined, junction fillets the paint has but the
 // centreline lacks, corner links past kinks, and slightly-too-sharp corners chamfered
-// the North Apron (chart 10-1P1: aircraft up to 21.5 m span). Rows E, F and G stand between its three lanes, 46 to 49 m apart, and row L
-// along the grass: each aircraft stops midway between the lanes, nose to the south-east, so the lanes either side stay open.
-// Their size and stop points are set here and kept (s.fixed). Row G is entered from its lane, nose to the grass.
-{ const ROW = { E: 380.5, F: 428, G: 470, L: 327 }, SPAN = 20.5;
+// the North Apron (chart 10-1P1: aircraft up to 21.5 m span), as on GND 02 of 11 JUN 26. Rows E and F are both entered from the lane
+// between them, E nose to the south-east, F to the north-west; row L from November, nose to the south-east. Each stops midway between the lanes,
+// so the lanes either side stay open. Row G, along the grass, is parked nose out to the lane in front of it (st.swing: turned round on the
+// stand) and leaves forwards. Their size and stop points are set here and kept (s.fixed).
+{ const ROW = { E: 380.5, F: 428, G: 471, L: 327 }, SPAN = 20.5;
   for (const t of STANDS) { if (t.term !== 'N') continue; t.maxSpan = SPAN; t.fixed = true;
     const off = ROW[t.id[0]]; if (off == null) continue;
-    if (t.id[0] === 'G') { t.hdg = t.h0 = norm(CRS['04'] - 90); t.line = null; }
-    t.p = rm(mOf(t.p), off); t.m = mOf(t.p); t.off = off; } }
+    t.p = rm(mOf(t.p), off); t.m = mOf(t.p); t.off = off;
+    if (t.id[0] === 'G') { t.hdg = t.h0 = norm(CRS['04'] + 90); t.line = null; t.noLead = true; t.swing = true; t.out = { node: t.node, pts: [t.p, t.lp] }; } } }
+// D1 to D5 (business jets): in from the lane by Link D, nose to the south-east, and on out the other side to the lane off Link A. D3 and D1
+// are on one line and D4 and D2 on another, 26 m apart, D5 on the dashed line between them for a bigger one: one aircraft to a line, and
+// nothing else while D5 is in use
+{ const PAIR = { D1: ['D3', 'D5'], D3: ['D1', 'D5'], D2: ['D4', 'D5'], D4: ['D2', 'D5'], D5: ['D1', 'D2', 'D3', 'D4'] };
+  for (const [id, v] of Object.entries(PAIR)) { const t = STANDS.find(s => s.id === id), nose = t.line[t.line.length - 1], big = id === 'D5';
+    t.vacant = v; t.fixed = true; t.maxSpan = big ? 36 : 24; t.p = add(nose, t.hdg + 180, (big ? 19 : 10)*M2NM); t.m = mOf(t.p); t.off = offOf(t.p);
+    t.out.pts = [t.p, ...t.out.pts.slice(1)]; } }
+// the cargo apron's stands: in past 48's stop mark, and out again the same way
+for (const s of STANDS) if (s.cargo) { s.line = [s.lp, s.cargo, s.p]; s.noLead = true; s.fixed = true; s.maxSpan = 36; 
+  if (!/^P(E1|F[12])$/.test(s.id)) s.out = { node: s.node, pts: [s.p, s.cargo, s.lp] }; }   // PE1, PF1 and PF2 stand nose away from the way out: pushed back
+// a line with a bend in it (58, 89, 95D, 95E, the D stands ...) is taxied along as painted, not cut across: its points short of the stop
+for (const s of STANDS) if (s.line && s.line.length > 2 && s.term !== 'S') {
+  const u = dirv(s.hdg), q = s.line.slice(1, -1).filter(p => ((s.p[0] - p[0])*u[0] + (s.p[1] - p[1])*u[1])/M2NM > 8 || s.cargo); if (q.length) s.inPts = q; }
+// pushed back along a bent line the same way it came in
+function pushPath(ac, face){ const st = ac.stand; return [...(st.inPts || []).slice().reverse(), st.lp, add(st.lp, laneDir(st, face), pushTail(st, face)*M2NM)]; }
+// how far along the lane the push goes on: 40 m, less where the North Apron's middle lane ends on the grass past E7 and F7
+function pushTail(st, face){ if (!/^[EF]\d/.test(st.id)) return 40; const q = add(st.lp, laneDir(st, face), 40*M2NM); return mOf(q) >= 1288 ? 40 : Math.max(8, mOf(st.lp) - 1288); }
 // a stand reached only along a lane with a wingspan limit takes nothing wider than that (st.wayMax, sim.js): the wide-bodies go to 14 to
 // 19, 33, 43, 44, 58, 69 and 125. (14 is next to Link 4, where the limit on Inner begins)
 for (const s of STANDS) { const L = GN[s.node] && s.id !== '14' ? GN[s.node].adj.map(([, e]) => e.lim || 0) : []; if (L.length && L.every(Boolean)) s.wayMax = Math.max(...L); }
-joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
+// 192 from Outer: Link 5's dashed curve runs straight on into the stand's line (the graph only had it going past and doubling back)
+{ const at = (m, o) => Object.keys(GN).reduce((b, id) => { const d = dist(...GN[id].p, ...rm(m, o)); return !b || d < b.d ? { id, d } : b; }, null), a = at(1960, -270), t = STANDS.find(s => s.id === '192');
+  if (t && a.d < 3*M2NM && a.id !== t.node) { ge(a.id, t.node, 'APRON'); GE[GE.length - 1].dashed = true; } }
+joinGaps(); tFillets({ R: 30, minR: 14 }); kinkLinks(); smoothKinks();
 // the way round: with 22 in use the departures run north-east along Outer to A and the arrivals from D come back south-west along
 // Inner; with 04 in use both run south-west to F and G. A preference (e.pf, core.js): a short hop the other way is still open
 { const flow = tw => () => typeof S === 'undefined' ? 0 : S.rwy === RW_HI ? (tw === 'OUTER' ? 1 : -1) : -1;
@@ -343,46 +376,28 @@ function drawLsgg(){
     // lead-on and lead-off lines: the mapped fillet curves carried over the runway to its centreline
     groundLines(lw(0.35), () => LEADS.forEach(l => strokeSmooth(l.map(p => P2(R.rm(...p))))));
     // taxiway centrelines, stopping at the runway edges
-    groundLines(lw(0.35), () => CLINES.forEach(c => strokeSmooth(c.map(P2))));
+    const DASH = [Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)];   // dashed where the chart is
+    groundLines(lw(0.35), () => { CLINES.forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash(DASH); [...CL.dash, ...DASH_EXTRA].forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash([]); });
     // runway holding positions (pattern A): two solid lines on the taxiway side and two dashed on the runway side, across
     // the taxiway (GX is on G where it runs alongside the runway, so it isn't simply parallel to it)
+    // (one bar to a taxiway: where two lines run side by side through a holding position, A, D, C and G, the charts have a single one)
+    const bars = [], once = p => !bars.some(q => dist(...p, ...q)/M2NM < 8) && bars.push(p);   // (the runway-holding ones: holdBars, ui.js)
     cx.strokeStyle = C.yellow;
-    for (const [id, [u, v]] of Object.entries(HOLD_AXIS)) {
-      const n = GN[id]; if (!n) continue; const at = (a, b) => [n.p[0] + (v*a + u*b)*M2NM, n.p[1] + (-u*a + v*b)*M2NM];   // a across, b along
-      for (const [d, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([at(-9, d), at(9, d)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // CAT II/III holding positions (the chart's dashed red lines on A to G, P and Q), pattern B: two solid lines with the
     // rungs of a ladder between them, across the taxiway
     { cx.save(); cx.lineCap = 'butt'; cx.lineWidth = lw(0.3);
-      for (const id of G.cat23 || []) { if (!GN[id]) continue; const p = GN[id].p, ws = waysOn(id); if (!ws.length) continue;
+      for (const id of G.cat23 || []) { if (!GN[id]) continue; const p = GN[id].p, ws = waysOn(id); if (!ws.length || !once(p)) continue;
         const d = brg(...p, ...GN[ws[0][0]].p), at = (k, w) => add(add(p, d, k*M2NM), d + 90, w*M2NM);
         for (const k of [-0.75, 0.75]) { pathP([at(k, -11), at(k, 11)], false); cx.stroke(); }
         cx.beginPath(); for (let w = -10.5; w <= 10.5; w += 1.5) { cx.moveTo(...P2(at(-0.75, w))); cx.lineTo(...P2(at(0.75, w))); } cx.stroke(); }
       cx.restore(); }
-    // the intermediate holding points IHP1 to IHP13: a single dashed line across the taxiway
-    { cx.save(); cx.lineCap = 'butt'; cx.lineWidth = Math.max(1.6, 0.6*mpx); cx.setLineDash([Math.max(3, 1.2*mpx), Math.max(2, 0.9*mpx)]);
-      for (const [id, node] of G.ihps) { if (!/^IHP\d/.test(id) || !GN[node]) continue; const p = GN[node].p, ws = waysOn(node);
-        const d = ws.length ? brg(...p, ...GN[ws[0][0]].p) : 0; pathP([add(p, d + 90, 11*M2NM), add(p, d - 90, 11*M2NM)], false); cx.stroke(); }
-      cx.restore(); }
     // stand lead-in lines and numbers
-    groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); } });
-    // drive-through satellite stands, as painted: the lead line runs straight through and on out the far side, with a turn-in arc
-    // from the lane either side of the start of the lead-in
-    groundLines(lw(0.3), () => { for (const s of STANDS) if (s.out && s.line) {
-      pathP([s.p, s.out.pts[s.out.pts.length - 1]], false); cx.stroke();
-      // dashed turn-in curves linking the lane to the lead line, at the nose end and at the exit end: each runs from a point on the
-      // lane's own centreline, through the lane node, round onto the lead line (as at every other stand)
-      cx.setLineDash([2*mpx + 2, 2*mpx + 2]);
-      for (const nid of [s.node, s.out.node]) { const gn = GN[nid]; if (!gn) continue; const P = gn.p, lead = brg(...P, ...s.p), seen = [];
-        const at = (q, bg, k) => [q[0] + Math.sin(bg*D2R)*k*M2NM, q[1] + Math.cos(bg*D2R)*k*M2NM];
-        for (const [v, e] of waysOn(nid)) { const w = GN[v] && GN[v].p; if (!w || !/^(OUTER|INNER|LINK\w)$/.test(e.tw || '') || dist(...P, ...w)/M2NM < 3) continue;
-          const bg = brg(...P, ...w), an = Math.abs(angDiff(bg, lead)); if (an < 25 || an > 112 || seen.some(x => Math.abs(angDiff(x, bg)) < 20)) continue; seen.push(bg);
-          const A = at(P, bg, Math.min(18, dist(...P, ...w)/M2NM*0.9)), B = at(P, lead, 12), pts = [];
-          for (let i = 0; i <= 12; i++) { const u = i/12, q = 1 - u; pts.push([q*q*A[0] + 2*q*u*P[0] + u*u*B[0], q*q*A[1] + 2*q*u*P[1] + u*u*B[1]]); }
-          pathP(pts, false); cx.stroke(); } }
-      cx.setLineDash([]);
-    } });
+    groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) {
+      if (s.dashed) cx.setLineDash(DASH);
+      pathP(s.line || [s.lp, s.p], false); cx.stroke();
+      if (s.out && s.id !== 'D3' && s.id !== 'D4') { pathP(s.out.pts, false); cx.stroke(); }   // a drive-through stand's line runs on out the far side
+      cx.setLineDash([]); } });
     cx.save(); if (IMG) clipOut(G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n))))); drawStandDetail(null, null, mpx, false); cx.restore();   // stand paint stops at the terminal walls
     drawGroundSigns();
     cx.font = `600 11px ${FONT_L}`;
@@ -498,7 +513,10 @@ const APT = {
   get arrAlt(){ return ARR_ALT[S.rwy] || ARR_ALT['22']; },
   icao: 'LSGG', name: 'Geneva', coordName: 'Geneva', radarName: 'GVA', utcOff: 1, tz: 'Europe/Zurich',
   radar: [LSGG.UNITS.app.name, LSGG.UNITS.app.freq], depRadar: [LSGG.UNITS.dep.name, LSGG.UNITS.dep.freq],   // departures go to Geneva Departure, then Swiss Radar
-  tower: [LSGG.UNITS.twr.name, LSGG.UNITS.twr.freq], gnd: [LSGG.UNITS.gnd.name, LSGG.UNITS.gnd.freq],
+  tower: [LSGG.UNITS.twr.name, LSGG.UNITS.twr.freq], gnd: [LSGG.UNITS.apron.name, LSGG.UNITS.apron.freq],
+  // Geneva Apron works everything south of the runway, Geneva Ground the north side (GND charts, 11 JUN 26)
+  gndUnits: [[LSGG.UNITS.apron.name, LSGG.UNITS.apron.freq], [LSGG.UNITS.gnd.name, LSGG.UNITS.gnd.freq]],
+  gndFor: ac => { const u = northSide(ac) ? LSGG.UNITS.gnd : LSGG.UNITS.apron; return [u.name, u.freq]; },
   runways: RWY_LIST, bigGround: true, rwyHalfWidth: 25,
   ihps: G.ihps.map(([id, node]) => ({ id, node })),
   xing: false, drawnTown: false, ta: LSGG.TA, initClimb: 7000, gaAlt: 7000, appAlt: 7000, handoffNM: 14, climbFL: 190, divertAlt: 9000,
@@ -557,6 +575,8 @@ const APT = {
   // last way round to the terminal and satellites if the stand is changed
   vacShort: (n, ex) => HOLDS[ex].tw === 'D' && R0.mOf(n.p) > 1915 && R0.offOf(n.p) < -170 && R0.offOf(n.p) > -190,
   keepSide: true,   // a way round other traffic never crosses the runway and back
+  seqCare: true,   // Approach slows a PAN that would catch the one ahead up, and takes back approaches to the old runway after a change
+  rollKt: 55,   // kept on the way to Delta, 1.8 km from the 22 threshold
   occPad: 25,   // a landing rolls about 1.8 km to Delta: a little more room behind it, or the next one goes around
   luMax: 1,   // one runway, arrivals and departures mixed: one line-up at a time (the two entries at the 22 end are 63 m apart)
   taxiHint: rw => rw === '22' ? 'Runway 22 departures taxi north-east along taxiway Alfa to holding point A at the end of the runway (holding bay A); the intersections are Bravo (2,600 m) and Charlie (2,000 m). North Apron traffic lines up at P1.' : 'Runway 04 departures taxi south-west along Outer to holding point G (holding bay G), on the pavement before the displaced 04 threshold; the intersections are Foxtrot (3,200 m) and Echo (2,600 m). North Apron traffic lines up at Q1 (2,750 m).',
@@ -571,7 +591,8 @@ const APT = {
     push: (ac, dn, face) => { const top = sidTopOf(ac.sid), np = driveOutNow(ac);
       return [`cleared to ${dn} via ${sidSpoken(ac.sid)} departure, climb ${altWords(top)}, squawk ${ac.sqk}, start-up approved${np ? ', expect to taxi forward' : ', push back approved, facing ' + faceSay(ac, face)}, QNH ${S.wx.qnh}`,
         `cleared ${dn}, ${sidSpoken(ac.sid)}, altitude ${altShort(top)}, squawk ${ac.sqk}, start-up approved${np ? '' : ', push approved facing ' + faceSay(ac, face)}, QNH ${S.wx.qnh}`]; },
-    startReq: ac => `${LSGG.UNITS.gnd.name}, stand ${ac.stand.id}, ${ac.perf.name} to ${AP[ac.d] ? AP[ac.d][2] : ac.d}, information ${phonetic(S.atis)}, request start-up${driveOutNow(ac) ? '' : ' and push back'}`
+    vacated: ac => `${APT.gndFor(ac)[0]}, runway vacated via ${PHON[ac.exit] || ac.exit.replace(/~\d+$/, '')}, request taxi${ac.stand ? ' to stand ' + ac.stand.id : ''}`,
+    startReq: ac => `${APT.gndFor(ac)[0]}, stand ${ac.stand.id}, ${ac.perf.name} to ${AP[ac.d] ? AP[ac.d][2] : ac.d}, information ${phonetic(S.atis)}, request start-up${driveOutNow(ac) ? '' : ' and push back'}`
   },
   atisPanel(w){
     const c = windComp(w, crsOf(S.rwy)), bad = !minsOk(w, S.rwy);

@@ -208,7 +208,8 @@ function drawStandDetail(c, path, mpx, box = true){
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke();
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash([Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)]);   // s.dashed: drawn dashed on the airport's chart
+      cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off

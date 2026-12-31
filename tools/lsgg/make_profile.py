@@ -69,8 +69,7 @@ STARS = {
     'DJL 2N':   ('04', 'NW', ['DJL', 'GG517', 'LIRKO', 'DINIG', 'SOVAD', 'KERAD', 'GG503']),
     'LUSAR 2N': ('04', 'W', ['LUSAR', 'SAUNI', 'LIRKO', 'DINIG', 'SOVAD', 'KERAD', 'GG503']),
     'BANKO 3N': ('04', 'SE', ['BANKO', 'GG520', 'GOLEB', 'VALBU', 'SUVEL', 'BIVLO', 'PITOM', 'GG502']),
-    # (published CBY - INDIS - GEVEA - BIVLO - PITOM - GG502, 47 NM once round over the field; flown here as ATC shortens it)
-    'BELUS 4N': ('04', 'SW', ['BELUS', 'RILTI', 'CBY', 'GG502']),
+    'BELUS 4N': ('04', 'SW', ['BELUS', 'RILTI', 'CBY', 'INDIS', 'GEVEA', 'BIVLO', 'PITOM', 'GG502']),
     'KINES 2N': ('04', 'S', ['KINES', 'GG519', 'ROCCA', 'GOLEB', 'VALBU', 'SUVEL', 'BIVLO', 'PITOM', 'GG502']),
     'BENOT 1N': ('04', 'NE', ['BENOT', 'NEMOS', 'GG514', 'SOVAD', 'KERAD', 'GG503']),
     'FRIBU 2P': ('04', 'N', ['FRIBU', 'ROMOM', 'GG512', 'BIVLO', 'PITOM', 'GG502']),
@@ -78,7 +77,7 @@ STARS = {
 }
 # the "at or above" levels printed on the charts (and the 7,000 ft of the ILS intermediate fixes); LEVELS_RW: on one runway's charts only
 LEVELS = {'LUSAR': 20000, 'SAUNI': 16000, 'LIRKO': 8000, 'SOVAD': 8000, 'GG520': 18000, 'VALBU': 14000, 'SUVEL': 11000, 'PITOM': 7000, 'SAPRE': 7000, 'GG503': 7000}
-LEVELS_RW = {'22': {'RILTI': 18000, 'GG502': 10000, 'BIVLO': 7000, 'ROMOM': 7000}, '04': {'BELUS': 16000, 'CBY': 10000, 'GG502': 7000}}
+LEVELS_RW = {'22': {'RILTI': 18000, 'GG502': 10000, 'BIVLO': 7000, 'ROMOM': 7000}, '04': {'BELUS': 16000, 'CBY': 10000, 'INDIS': 7000, 'GG502': 7000}}
 def star_js(name, rw, g, pts):
     L = {**LEVELS, **LEVELS_RW[rw]}
     return "    '%s': { rwy: '%s', from: '%s', pts: [%s] }" % (name, rw, g, ', '.join("['%s'%s]" % (p, ', %d' % L[p] if p in L else '') for p in pts))

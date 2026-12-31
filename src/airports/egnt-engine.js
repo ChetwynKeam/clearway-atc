@@ -219,11 +219,7 @@ function drawEgnt(){
     groundLines(lw(0.3), () => { for (const q of G.paint || []) strokeSmooth(q.map(([e, n]) => P2(EN(e, n)))); });
     // runway holding positions (pattern A): two solid lines on the taxiway side and two dashed on the runway side
     cx.strokeStyle = C.yellow;
-    for (const [id, [u, v]] of Object.entries(HOLD_AXIS)) {
-      const n = GN[id]; if (!n) continue; const at = (a, b) => [n.p[0] + (v*a + u*b)*M2NM, n.p[1] + (-u*a + v*b)*M2NM];   // a across, b along
-      for (const [d, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([at(-11, d), at(11, d)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // CAT II/III holding positions A2, D2 and D3 (pattern B): two solid lines with the rungs of a ladder between them; the
     // intermediate holding points (A3-A5, B2, D4-D8): a single dashed line across the taxiway
     { cx.save(); cx.lineCap = 'butt'; cx.lineWidth = lw(0.3);

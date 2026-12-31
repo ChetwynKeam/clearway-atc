@@ -438,11 +438,7 @@ function drawBelfast(){
       groundLines(lw(0.35), () => leads.forEach(strokeSmooth)); }
     groundLines(lw(0.35), () => { for (const c of smoothTaxiways().paint) { if (c.pts.length < 2) continue; cx.beginPath(); c.pts.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P2(q))); cx.stroke(); } });
     cx.strokeStyle = C.yellow;
-    for (const [id, [u, v]] of Object.entries(HOLD_AXIS)) {
-      const n = GN[id]; if (!n) continue; const at = (a, b) => [n.p[0] + (v*a + u*b)*M2NM, n.p[1] + (-u*a + v*b)*M2NM];
-      for (const [d, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([at(-11, d), at(11, d)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); } });
     cx.save(); if (IMG) clipOut(G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n))))); drawStandDetail(null, null, mpx, false); cx.restore();   // stand paint stops at the terminal walls
     drawGroundSigns();

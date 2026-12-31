@@ -71,17 +71,7 @@ def _at(m, o): a, U, N = _FR['a'], _FR['U'], _FR['N']; return (a[0] + U[0]*m + N
 _new = [-1]
 def _node(p): _new[0] -= 1; NODE[_new[0]] = p; return _new[0]
 def _insert(w, i, n): w['nodes'] = w['nodes'][:i+1] + [n] + w['nodes'][i+1:]
-# North Apron: the chart has the lanes round rows E and F joined at both ends; OpenStreetMap leaves their south-west ends
-# open, so aircraft could only get at rows E, F and G from one side. Joined 15 m beyond the last stands (E7, F7, G4).
-def _end(m, o): return min((n for w in taxi for n in (w['nodes'][0], w['nodes'][-1])), key=lambda n: math.dist(_mo(NODE[n]), (m, o)))
-_f, _g = _end(1298, 405), _end(1298, 451)
-_nw = next(w for w in taxi if w.get('tags', {}).get('ref') == 'N' and any(math.dist(_mo(NODE[n]), (1276, 356)) < 3 for n in w['nodes']))
-_i = max(i for i, n in enumerate(_nw['nodes']) if _mo(NODE[n])[0] < 1270)
-_j = _node(_at(1268, 356)); _insert(_nw, _i, _j)
-_m = _node(_at(1283, 393))
-taxi += [{'type': 'way', 'id': -101, 'tags': {}, 'nodes': [_g, _node(_at(1290, 449)), _node(_at(1284, 442)), _node(_at(1283, 434)), _node(_at(1283, 415)), _m]},
-         {'type': 'way', 'id': -102, 'tags': {}, 'nodes': [_f, _node(_at(1291, 403.5)), _node(_at(1285, 399.5)), _m]},
-         {'type': 'way', 'id': -103, 'tags': {}, 'nodes': [_m, _node(_at(1283, 376)), _node(_at(1280, 365)), _node(_at(1275, 359)), _j]}]
+# (the lanes round rows E and F on the North Apron end beyond E7, F7 and G4, as on GND 02: no way through at their south-west end)
 # lanes that cross on the ground but share no node: joined where they cross (Outer and E, Outer and D, A and B ...), clear of
 # the runway strip, whose lead-on and lead-off lines do cross
 def _crossing():
@@ -139,6 +129,32 @@ for w in taxi:
     for n in ns[1:]:
         cur.append(n)
         if n in gnodes: segs.append([cur[0], cur[-1], ref, cur[1:-1], w['id']]); cur = [n]
+# ── lanes OpenStreetMap has that the charts (GND 01 and 02, 11 JUN 26) don't, by their ends in the runway frame:
+#  B meets A with one curve each way, on the runway side (no loop round the south side of A);
+#  C runs into Outer with a curve south-west and into A with one north-east, and Link 5 leaves Outer where C's curve comes in (no
+#  second lane straight across Outer from C);
+#  the three lines through the D stands are those stands' own lines (in from the lane by Link D, out to the one off Link A)
+def _seg(u, v, tol=6):
+    f = [s for s in segs if any(math.dist(_mo(NODE[a]), u) < tol and math.dist(_mo(NODE[b]), v) < tol for a, b in ((s[0], s[1]), (s[1], s[0])))]
+    assert len(f) == 1, ('lane not found', u, v, len(f)); return f[0]
+def _pl(s, u):
+    q = [NODE[n] for n in [s[0]] + s[3] + [s[1]]]; return q if math.dist(_mo(q[0]), u) < 6 else q[::-1]
+for u, v in (((2824, -179), (2947, -179)),):                      # B's loop (Alfa itself runs straight between the same two points)
+    f = [s for s in segs if s[2] == 'B' and {round(_mo(NODE[n])[0]) for n in (s[0], s[1])} == {u[0], v[0]}]
+    assert len(f) == 1, 'B loop'; segs.remove(f[0])
+for u, v in (((2947, -179), (2950, -171)), ((2950, -171), (2939, -120)), ((2939, -120), (2922, -108)),
+             ((2026, -148), (2004, -179)), ((2004, -179), (1978, -215)), ((1951, -262), (1978, -215)), ((1978, -215), (2041, -179))): segs.remove(_seg(u, v, 2.5))
+_c, _o = _seg((2026, -148), (1961, -179), 2.5), next(n for s in segs for n in (s[0], s[1]) if math.dist(_mo(NODE[n]), (1975, -179)) < 2)
+_e = next(n for n in (_c[0], _c[1]) if _mo(NODE[n])[0] < 1970)
+_mid = [n for n in _c[3] if _mo(NODE[n])[0] > 1980]
+segs.remove(_c); segs.append([_c[0], _o, _c[2], _mid, _c[4]] if _c[1] == _e else [_o, _c[1], _c[2], _mid, _c[4]])
+# the loops on the open apron south-west of D3: painted once, on neither chart now, and leading to no stand
+_lp = [t for t in segs if any(math.dist(_mo(NODE[n]), q) < 3 for n in (t[0], t[1]) for q in ((100, -376), (93, -388), (71, -380), (88, -398), (102, -396)))]
+assert 4 <= len(_lp) <= 9, ('D apron loops', len(_lp)); print('D apron loops removed', len(_lp)); segs = [t for t in segs if t not in _lp]
+DLINE = {}                                                         # D stand: (its line from the lane by Link D, its line on to the lane off Link A)
+for u, v, near, far in (((193, -315), (219, -428), 'D4', 'D2'), ((166, -319), (190, -433), 'D3', 'D1'), ((179, -317), (208, -430), 'D5', None)):
+    q = _seg(u, v); segs.remove(q); DLINE[near] = DLINE[far] = _pl(q, u)
+DLINE.pop(None); DEND = {n for s in segs for n in (s[0], s[1]) if any(math.dist(NODE[n], DLINE[r][-1]) < 1 for r in ('D1', 'D2', 'D5')) or any(math.dist(NODE[n], DLINE[r][0]) < 1 for r in ('D3', 'D4', 'D5'))}   # the lanes they come in from and out on are kept
 adj = collections.defaultdict(list)
 for s in segs: adj[s[0]].append(s); adj[s[1]].append(s)
 LINE = {}                                                          # no multi-line lanes at Geneva
@@ -155,6 +171,7 @@ for it in range(8):
         elif it >= 2 and (na or nb): s[2] = (nb or na)[0]
 for s in segs:
     if not s[2]: s[2] = 'APRON'
+_seg((974, -217), (948, -243), 4)[2] = 'LINK1'                      # Link 1's curve onto Inner westbound (unnamed on the map)
 # ── each runway's entries and exits: from each holding position near it, every way down to its centreline
 nid = {}
 def NID(n): return nid.setdefault(n, 'n%d' % len(nid))
@@ -299,13 +316,14 @@ big = max(comps, key=len); print('components', sorted(len(c) for c in comps)[-6:
 edges = [e for e in edges if e[0] in big]
 inv = {v: k for k, v in nid.items()}
 # short unnamed apron stubs that lead to no stand (service lanes, the ends of closed lanes): nothing can use them
-_isstand = lambda n: any(math.dist(NODE[inv[n]], q) < 25 for q in _STANDPTS) if n in inv else True
+_isstand = lambda n: inv.get(n) in DEND or any(math.dist(NODE[inv[n]], q) < 25 for q in _STANDPTS) if n in inv else True
 _STANDPTS = [NODE[n] for w in ways if tagged(w, 'parking_position') and 'geometry' in w for n in (w['nodes'][0], w['nodes'][-1])]
-_hn = {h[0] for h in holds.values()}; _np = 0
+_hn = {h[0] for h in holds.values()}; _np = 0; paint_only = []
 while True:
     dg = collections.Counter(n for e in edges for n in e[:2])
     cut = [e for e in edges if e[2] == 'APRON' and any(dg[n] == 1 and n not in _hn and not _isstand(n) for n in e[:2])]
     if not cut: break
+    paint_only += [[list(NODE[inv[e[0]]])] + e[3] + [list(NODE[inv[e[1]]])] for e in cut]
     _np += len(cut); edges = [e for e in edges if e not in cut]
 print('stubs dropped', _np)
 for x, p in XN.items(): inv[x] = x; NODE[x] = p
@@ -411,6 +429,10 @@ for c, (fx, fy) in {'14': (3150, 4205), '15': (3300, 4060), '16': (3440, 3945), 
         if c == '17' and sfx or c == '16' and sfx: continue        # 16 and 17 are single stands
         x0, y0 = fx + k*45*0.72, fy - k*45*0.69
         NEW[c + sfx] = ((x0 + 290*0.69, y0 + 290*0.72), (x0, y0))   # the nose 8-10 m off the Aile Est's wall, under its bridges
+# the cargo stands whose chart arrow (the nose) points the other way from OpenStreetMap's line: they park nose out
+NOSE_OUT = {'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'PC7', 'PC8', 'PC9', 'PE1'}
+# lead-in lines the chart runs across another lane: 83 and 84 over Inner, 85 and 85A over Link 0
+ACROSS = {'83', '84', '85', '85A'}
 def chart_fix(lines):
     out = []
     for r, q in lines:
@@ -439,7 +461,22 @@ def chart_fix(lines):
     if 'F5' in by and 'F6' in by and 'F7' not in by:
         dv = (by['F6'][0][0] - by['F5'][0][0], by['F6'][0][1] - by['F5'][0][1])
         out.append(('F7', [(p[0] + dv[0], p[1] + dv[1]) for p in by['F6']]))
+    # the North Apron rows as the chart has them: F entered from the lane between E and F, nose to the north-west; E from the same lane,
+    # nose to the south-east; G parked nose out to the lane in front of it (no line). OpenStreetMap runs the lines from lane to lane
+    def row(p, o0, o1): m = _mo(p)[0]; return [_at(m, o0), _at(m, o1)]
+    out = [(r, row(q[0], 405, 440) if re.match(r'F\d', r) else row(q[0], 405, 369) if re.match(r'E\d', r) else row(q[0], 451, 480) if re.match(r'G\d', r) else q) for r, q in out]
+    # D1 to D5: along the three lines through them, nose to the south-east
+    for r in ('D1', 'D2', 'D3', 'D4', 'D5'):
+        L = DLINE[r]; o = {'D1': -399, 'D2': -396, 'D3': -366, 'D4': -362, 'D5': -389}[r]
+        k = next(i for i in range(len(L)) if _mo(L[i])[1] < o + 1.5); a, b = _mo(L[k-1]), _mo(L[k]); f = (a[1] - o)/((a[1] - b[1]) or 1)
+        p = _at(a[0] + (b[0] - a[0])*f, o); DOUT[r] = [p] + [q for q in L[k:] if math.dist(q, p) > 3]
+        out = [x for x in out if x[0] != r] + [(r, L[:k] + [p])]; CUTDONE.add(r)
+    # 95E turns off the line to 95D (its mapped line starts from the lane, with a crooked end)
+    by = dict(out); tip = _mo(by['95E'][-1])
+    out = [x for x in out if x[0] != '95E'] + [('95E', [_at(244, -308), _at(228, -299.5), _at(tip[0], tip[1])])]
+    CUTDONE.update(['95E'] + [r for r, q in out if re.match(r'[EFG]\d', r)])
     return out
+DOUT = {}
 CUTDONE = set()
 for sid, (tip, frm) in NEW.items():
     AIP_STANDS[sid] = CHART(*tip); f_ = CHART(*frm)
@@ -563,9 +600,11 @@ for sid, (q, L) in sorted(pp.items(), key=lambda kv: (kv[0].lstrip('0123456789')
     # the painted lead-in: the mapped line from where it meets the lane; a straight one from the lane only when short.
     # None where it would cross another lane
     paint = [lq] + (line[1:] if line else [p]) if line or math.dist(p, lq) <= 45 else None
-    if paint and any(crosses(paint[j], paint[j+1], e) for j in range(len(paint) - 1)): paint = None
-    if re.match(r'^P[CEF]\d', sid): paint = None                  # the cargo apron's PC/PE/PF stands are self-manoeuvring: no lead-in lines
+    if paint and sid not in ACROSS and any(crosses(paint[j], paint[j+1], e) for j in range(len(paint) - 1)): paint = None
+    if sid in NOSE_OUT and len(q) > 1: Lq = math.dist(q[0], q[-1]); p = tuple(q[-1][i] + (q[0][i] - q[-1][i])*38/Lq for i in (0, 1)); hd = (hd + 180) % 360   # its tail where the box is
+    if re.match(r'^(P[CEF]|G)\d', sid): paint = None                  # the cargo apron's PC/PE/PF stands are self-manoeuvring: no lead-in lines
     splits.append((sid, hit))
+    if sid in DOUT: n_ = nearest_seg(DOUT[sid][-1]); outs[sid] = (DOUT[sid], (n_[0], n_[1], n_[2], n_[3]))
     if sid in outs: splits.append((sid + '>', outs[sid][1]))
     gates.append([sid, term(sid, p), [r1(p[0]), r1(p[1])], hit, round(hd, 1), [[r1(x) for x in pt] for pt in paint] if paint else 0])
 IHP_ADD = [CHART(*q) for q in IHP_ADD_PX]
@@ -585,6 +624,7 @@ for e in edges:
             sid = lst[k][1]
             if mids == [] and prev in POS and math.dist(POS[prev], q) < 4: gnode[sid] = prev; k += 1; continue
             if mids == [] and prev not in POS and math.dist(NODE[inv[prev]], q) < 3: gnode[sid] = prev; k += 1; continue
+            if idx == len(pl) - 2 and math.dist(q, q1) < 3: gnode[sid] = e[1]; k += 1; continue   # at the end of the lane: its own node
             nn = 's' + sid
             nodes.append([nn, r1(q[0]), r1(q[1])]); POS[nn] = q
             newedges.append([prev, nn, e[2], [[r1(x) for x in m] for m in mids]] + e[4:]); prev, mids = nn, []; gnode[sid] = nn; k += 1
@@ -611,10 +651,28 @@ for e in edges:
     if e[2] == 'P2': e[2] = 'P'
     elif e[2] == 'Q2': e[2] = 'Q'
     elif e[2] in ('OUTER', 'INNER', 'APRON') and all(_near_l0(q) for q in [_NP[e[0]], _NP[e[1]]] + [tuple(x) for x in e[3]]): e[2] = 'LINK0'
+# (Link 0 runs on to where it turns along Inner: the mapped lane is one piece from Outer to Inner, cut at that bend)
+_sp = [e for e in edges if e[2] == 'INNER' and _mo(_NP[e[0]])[0] < 705 and _mo(_NP[e[1]])[0] > 900]
+assert len(_sp) == 1, 'Link 0'
+_e = _sp[0]; _k = next(i for i, q in enumerate(_e[3]) if _mo(q)[0] > 780); _q = _e[3][_k]; _id = 'n%d' % (max(int(n[0][1:]) for n in nodes if n[0][0] == 'n') + 1)
+nodes.append([_id, _q[0], _q[1]]); _NP[_id] = tuple(_q); edges.remove(_e)
+edges += [[_e[0], _id, 'LINK0', _e[3][:_k]] + _e[4:], [_id, _e[1], 'INNER', _e[3][_k+1:]] + _e[4:]]
 for h in holds.values():
     if h[8] in ('P2', 'Q2'): h[8] = h[8][0]
 print('Link 0 edges', sum(e[2] == 'LINK0' for e in edges))
+# ── dashed lines: every lane the parking chart draws dashed is dashed in the game too. Here the lanes (the stands are in the engine,
+# DASHED): 48's two curves off Alfa and 192's two off Link 5 and Inner. Pairs of node ids.
+dash = []
+for u, v in (((3356, -179), (3366, -184)), ((3366, -184), (3381, -208)), ((3381, -208), (3399, -181)), ((3399, -181), (3406, -179)),
+             ((1950, -281), (1959, -273)), ((1959, -273), (1966, -273)), ((1966, -273), (1951, -262))):
+    f = [e for e in edges if any(math.dist(_mo(_NP[a]), u) < 2.5 and math.dist(_mo(_NP[b]), v) < 2.5 for a, b in ((e[0], e[1]), (e[1], e[0])))]
+    assert len(f) == 1, ('dashed lane', u, v, len(f)); dash.append([f[0][0], f[0][1]])
 # ── aprons, buildings, hangars
+# (only those the charts show: the lane by Link D and the one off Link A carrying on south-west, the curve to the hangar, Airport
+# Services off Link 5, the GAC lanes and W)
+_ENDS = [(166, -319), (62, -333), (190, -433), (193, -315), (1966, -273), (1187, 366), (1117, 470), (1144, 362), (976, 242)]
+paint_only = [q for q in paint_only if any(math.dist(_mo(q[0]), c) < 3 or math.dist(_mo(q[-1]), c) < 3 for c in _ENDS)]
+ring_ = lambda q: [[r1(x) for x in p] for p in q]
 def ring(pts): return [[r1(x) for x in p] for p in pts]
 # the ground in front of the Aile Est (stands 14 to 19): OpenStreetMap's apron outline is from before the East Wing was built
 aprons.append([_at(m, o) for m, o in ((1470, -452), (1981, -452), (1996, -444), (1996, -365), (1538, -365), (1485, -397), (1470, -437))])
@@ -636,7 +694,7 @@ for e in E:
                 blds.append({'pts': ring([en(g['lat'], g['lon']) for g in m['geometry']]), 'h': 18, 'name': e['tags'].get('name')})
 out = {'runways': runways, 'nodes': nodes, 'edges': edges, 'rnodes': rnodes,
        'holds': {k: h[:7] + [h[8]] for k, h in holds.items()}, 'hlink': {k: h[7] for k, h in holds.items() if h[7]}, 'fil': fil, 'hs': hs,
-       'gates': gates, 'ihps': ihps, 'cat23': cat23, 'aprons': aprons_out, 'buildings': blds}
+       'gates': gates, 'ihps': ihps, 'cat23': cat23, 'dash': dash, 'ends': [ring_(q) for q in paint_only], 'aprons': aprons_out, 'buildings': blds}
 with open(OUT, 'w') as fo:
     fo.write('''// ═════════════════════════ Geneva (LSGG): aerodrome layout ═════════════════════════
 // Generated by tools/lsgg_ground.py from OpenStreetMap (taxiways, holding positions, parking positions, aprons, terminals,
@@ -649,7 +707,7 @@ with open(OUT, 'w') as fo:
 // offset, directions that can turn off there, runway end it serves, taxiway]; hlink: the bend between the runway edge and
 // the holding point; fil: centreline to runway-edge fillet in the runway frame; hs: holding positions before a runway;
 // gates: [stand, apron (T terminal, S satellites, E east, W west, N north apron), stop point [e, n], lead-in node, heading into the stand, the painted lead-in line from the lane (0: none)]; ihps: [name, node] holding points away
-// from the runways.
+// from the runways; dash: the lanes the chart draws dashed; ends: lane ends that lead to no stand (painted only).
 const LSGG_GROUND = ''')
     fo.write(json.dumps(out, separators=(',', ':')).replace('"s#IHP', '"i'))   # the added holding points' nodes: i0, i1 ...
     fo.write(';\nif (typeof module !== \'undefined\') module.exports = LSGG_GROUND;\n')

@@ -308,11 +308,7 @@ function drawEgll(){
     // painted from edge to edge of the pavement they cross: an angled taxiway (A4) is wider along the runway than
     // across itself, and where two taxiways meet at the holding position (a fillet beside the straight) both are covered
     cx.strokeStyle = C.yellow; cx.lineWidth = lw(0.3);
-    for (const [id, rid] of Object.entries(G.hs)) {
-      const n = GN[id]; if (!n) continue; const R = rwyById(rid), m = R.mOf(n.p), o = R.offOf(n.p), s = Math.sign(o);
-      for (const [d, dash] of [[0.9, false], [0.3, false], [-0.3, true], [-0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); for (const [a, b] of holdSpan(R, m, o + s*d)) { pathP([R.rm(a, o + s*d), R.rm(b, o + s*d)], false); cx.stroke(); } }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // stand lead-in lines and numbers
     groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); } });
     cx.save(); if (IMG) clipOut(G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n))))); drawStandDetail(null, null, mpx, false); cx.restore();   // stand paint stops at the terminal walls
@@ -490,6 +486,7 @@ function standAt(ac, t){
 }
 const flowText = c => `land ${CFG[c].land}, depart ${CFG[c].dep}`;
 const APT = {
+  holdSpan,   // the runway-holding lines lie along the runway, across the whole pavement (holdBars, ui.js)
   arrAlt: { ...arrAltOf(GATES.map(STAR_OF)), ...FEED_ALT, ...Object.fromEntries(Object.keys(FINAL).map(rw => ['J' + rw, JOIN_ALT])) },   // STAR levels, then the downwind, base and joining point
   icao: 'EGLL', name: 'London Heathrow', coordName: 'Heathrow', radarName: 'LHR',
   get utcOff(){ const t = clockMs(); return EGLL.londonOff(t == null ? Date.now() : t)/60; },   // BST or GMT
