@@ -1,126 +1,7 @@
 {
- "updated": "2026-12-31T18:04:32Z",
+ "updated": "2026-12-31T22:30:35Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-31": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Barcelona",
-     "flight": "FI993",
-     "sched": "18:15",
-     "status": "Estimated",
-     "expected": "18:29"
-    },
-    {
-     "place": "Budapest",
-     "flight": "W62573",
-     "sched": "18:40",
-     "status": "Estimated",
-     "expected": "18:03"
-    },
-    {
-     "place": "Montreal",
-     "flight": "NP9502",
-     "sched": "18:54",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "NP9502",
-     "sched": "18:55",
-     "status": "Estimated",
-     "expected": "21:06"
-    },
-    {
-     "place": "London",
-     "flight": "U22645",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "19:25"
-    },
-    {
-     "place": "Katowice",
-     "flight": "W61167",
-     "sched": "19:30",
-     "status": "Estimated",
-     "expected": "18:59"
-    },
-    {
-     "place": "Gdansk",
-     "flight": "W61773",
-     "sched": "20:05",
-     "status": "Estimated",
-     "expected": "19:24"
-    },
-    {
-     "place": "Manchester",
-     "flight": "U22261",
-     "sched": "21:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Montreal",
-     "flight": "NP9502",
-     "sched": "21:33",
-     "status": "Estimated",
-     "expected": ""
-    }
-   ],
-   "dep": [
-    {
-     "place": "Helsinki",
-     "flight": "AY994",
-     "sched": "18:00",
-     "status": "Estimated",
-     "expected": "18:10"
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "SK2596",
-     "sched": "18:05",
-     "status": "Estimated",
-     "expected": "18:15"
-    },
-    {
-     "place": "Budapest",
-     "flight": "W62574",
-     "sched": "19:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "U22646",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Katowice",
-     "flight": "W61168",
-     "sched": "20:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gdansk",
-     "flight": "W61774",
-     "sched": "20:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Manchester",
-     "flight": "U22262",
-     "sched": "21:55",
-     "status": "Scheduled",
-     "expected": ""
-    }
-   ]
-  },
   "2027-01-01": {
    "utcOffsetMin": 0,
    "arr": [
@@ -128,6 +9,13 @@
      "place": "Warsaw",
      "flight": "W61539",
      "sched": "00:15",
+     "status": "Estimated",
+     "expected": "23:48"
+    },
+    {
+     "place": "Boston",
+     "flight": "FI630",
+     "sched": "06:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -135,13 +23,27 @@
      "place": "Denver",
      "flight": "FI670",
      "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:49"
     },
     {
      "place": "Vancouver",
      "flight": "FI696",
      "sched": "06:05",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "FI614",
+     "sched": "06:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "New York",
+     "flight": "FI622",
+     "sched": "06:15",
      "status": "Scheduled",
      "expected": ""
     },
@@ -149,20 +51,48 @@
      "place": "Portland",
      "flight": "FI664",
      "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:56"
     },
     {
      "place": "Seattle",
      "flight": "FI680",
      "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:53"
     },
     {
      "place": "Orlando",
      "flight": "FI688",
      "sched": "06:15",
+     "status": "Cancelled",
+     "expected": ""
+    },
+    {
+     "place": "Toronto",
+     "flight": "FI602",
+     "sched": "06:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Baltimore/Washington",
+     "flight": "FI642",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Washington",
+     "flight": "FI644",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Chicago",
+     "flight": "FI852",
+     "sched": "06:45",
      "status": "Scheduled",
      "expected": ""
     },
@@ -175,6 +105,13 @@
     }
    ],
    "dep": [
+    {
+     "place": "Warsaw",
+     "flight": "W61540",
+     "sched": "00:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "Milan",
      "flight": "W46454",

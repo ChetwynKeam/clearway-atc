@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:03:44Z",
+ "updated": "2026-12-31T22:29:42Z",
  "source": "avionio.com",
  "days": {
   "2026-12-31": {
@@ -7,47 +7,54 @@
    "arr": [
     {
      "place": "London",
-     "flight": "U2617",
-     "sched": "19:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "London",
-     "flight": "U2859",
-     "sched": "21:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "London",
      "flight": "BA1322",
      "sched": "22:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:13"
     },
     {
      "place": "Amsterdam",
      "flight": "KL919",
      "sched": "23:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:59"
     }
    ],
    "dep": [
     {
+     "place": "London",
+     "flight": "BA1313",
+     "sched": "16:55",
+     "status": "Departed",
+     "expected": "17:23"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL918",
+     "sched": "17:15",
+     "status": "Departed",
+     "expected": "17:18"
+    },
+    {
+     "place": "Nottingham",
+     "flight": "D02877",
+     "sched": "18:30",
+     "status": "Departed",
+     "expected": "18:38"
+    },
+    {
      "place": "Nottingham",
      "flight": "D02877",
      "sched": "19:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "19:40"
     },
     {
      "place": "London",
      "flight": "U2618",
      "sched": "20:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Departed",
+     "expected": "20:32"
     }
    ]
   }
