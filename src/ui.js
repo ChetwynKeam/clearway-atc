@@ -92,13 +92,15 @@ function draw(){
   if (img) drawImageryCredit();
   else if (MAP_LAYER !== 'drawn' && TILE.failed && cv.id === 'scope') { cx.font = `11px ${FONT_L}`; cx.fillStyle = rgba('lab', .7); cx.textAlign = 'right'; cx.fillText('Map imagery could not load here, so the drawn chart is shown', W - 12, H - 8); cx.textAlign = 'left'; }
   // scale bar
-  cx.fillStyle = rgba('lab', .75); cx.font = `11px ${FONT_D}`;
+  const onPhoto = C.name !== 'dark' && typeof surfaceOn === 'function' && surfaceOn(), ink = onPhoto ? '#fff' : rgba('lab', .75);   // white with a shadow over the aerial photo
+  cx.save(); if (onPhoto) { cx.shadowColor = 'rgba(0,0,0,.9)'; cx.shadowBlur = 3*DPR; }
+  cx.fillStyle = ink; cx.font = `11px ${FONT_D}`;
   const nm = sc > 900 ? 0.05 : sc > 300 ? 0.2 : sc > 100 ? 0.5 : sc > 30 ? 1 : 5, lp = nm*sc;
   cx.fillRect(W-20-lp, H-30, lp, 2); cx.fillRect(W-20-lp, H-34, 1, 6); cx.fillRect(W-21, H-34, 1, 6);
   cx.textAlign = 'right'; cx.fillText(nm < 1 ? Math.round(nm*1852)+' m' : nm+' NM', W-20, H-38); cx.textAlign = 'left';
   // north arrow
-  cx.save(); cx.translate(W-28, 74); cx.strokeStyle = rgba('lab', .6); cx.fillStyle = rgba('lab', .75); cx.lineWidth = 1;
-  cx.beginPath(); cx.moveTo(0,-14); cx.lineTo(5,6); cx.lineTo(0,2); cx.lineTo(-5,6); cx.closePath(); cx.fill(); cx.font = `600 11px ${FONT_L}`; cx.textAlign = 'center'; cx.fillText('N', 0, -18); cx.restore(); cx.textAlign = 'left';
+  cx.save(); cx.translate(W-28, 74); cx.fillStyle = ink; cx.lineWidth = 1;
+  cx.beginPath(); cx.moveTo(0,-14); cx.lineTo(5,6); cx.lineTo(0,2); cx.lineTo(-5,6); cx.closePath(); cx.fill(); cx.font = `600 11px ${FONT_L}`; cx.textAlign = 'center'; cx.fillText('N', 0, -18); cx.restore(); cx.restore(); cx.textAlign = 'left';
 }
 
 function drawRadarMap(){
