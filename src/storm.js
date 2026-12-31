@@ -46,7 +46,9 @@ function stormStep(dt){
       if (along > 0 && along < 22 + R && Math.abs(cross) < R && (!hit || along < hit.along)) hit = { c, d, along, cross, edge, th: brg(ac.x, ac.y, c.x, c.y), R };
     }
     if (hit) {
-      const half = Math.asin(Math.min(0.95, (hit.R + 1)/Math.max(hit.d, hit.R + 2)))*R2D, hdg = Math.round((hit.th + (hit.cross > 0 ? -1 : 1)*(half + 6) + 360) % 360 / 5)*5 || 360;
+      const half = Math.asin(Math.min(0.95, (hit.R + 1)/Math.max(hit.d, hit.R + 2)))*R2D, way = k => Math.round((hit.th + k*(half + 6) + 360) % 360 / 5)*5 || 360, k0 = hit.cross > 0 ? -1 : 1;
+      // round the other side where the nearer one leads over high ground it is not above
+      const hdg = stormHigh(ac, way(k0)) && !stormHigh(ac, way(-k0)) ? way(-k0) : way(k0);
       ac.stormHdg = hdg;
       if (!ac.storm) { ac.storm = { t0: S.t }; const w = hit.c.I >= 3 ? 'heavy returns, tops ' : hit.c.I === 2 ? 'moderate returns, tops ' : 'light returns, tops ';
         if (!ac.need && !(typeof aiOwns === 'function' && aiOwns(ac))) { ac.need = 'Weather ahead'; pilot(ac, `weather ahead, ${w}FL${hit.c.top*10 > 99 ? hit.c.top*10 : '0' + hit.c.top*10}, request heading ${String(hdg).padStart(3, '0')} to avoid`); } }
@@ -60,6 +62,14 @@ function stormStep(dt){
       if (ac.stormDev && near > 4) stormClear(ac);
     }
   }
+}
+// high ground within 14 NM on that heading, at the level it has or is descending to
+function stormHigh(ac, hdg){
+  const T = APT.terrain; if (!T) return false;
+  const alt = Math.min(ac.alt, ac.tgtAlt ?? ac.alt), s = Math.sin(hdg*D2R), c = Math.cos(hdg*D2R);
+  for (let d = 1; d <= 14; d++) { const x = ac.x + s*d, y = ac.y + c*d;
+    if (T.check ? T.check({ ...ac, x, y, alt, mode: 'HDG', onSid: false }) : T.poly && T.poly.length && alt < T.min && inPoly([x, y], T.poly)) return true; }
+  return false;
 }
 // clear of the weather after a deviation: the AI's aircraft go back to their route, the player's ask for direct
 function stormClear(ac, quiet){

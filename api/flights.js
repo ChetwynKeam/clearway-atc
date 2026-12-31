@@ -24,6 +24,7 @@ const BOARDS = {
   OMDB: { codes: ['dxb'], tz: 'Asia/Dubai', pages: [-1, 0, 1, 2, 3] },
   LSGG: { codes: ['gva'], tz: 'Europe/Zurich', pages: [-1, 0, 1, 2] },
   EGNT: { codes: ['ncl'], tz: 'Europe/London', pages: [-1, 0, 1, 2] },
+  LFMN: { codes: ['nce'], tz: 'Europe/Paris', pages: [-1, 0, 1, 2, 3] },
   EGPD: { codes: ['abz'], tz: 'Europe/London', pages: [-1, 0, 1, 2] },
   EHAM: { codes: ['ams'], tz: 'Europe/Amsterdam', pages: [-1, 0, 1, 2, 3, 4] },
   LSZH: { codes: ['zrh'], tz: 'Europe/Zurich', pages: [-1, 0, 1, 2, 3] },

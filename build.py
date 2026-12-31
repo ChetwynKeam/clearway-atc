@@ -7,7 +7,7 @@ EGCC: dist/egcc/index.html and dist/manchester-atc.html; EGLL: dist/egll/index.h
 EGGD: dist/eggd/index.html and dist/bristol-atc.html; LSGG: dist/lsgg/index.html and dist/geneva-atc.html; YSSY: dist/yssy/index.html and dist/sydney-atc.html;
 EIDW: dist/eidw/index.html and dist/dublin-atc.html; OMDB: dist/omdb/index.html and dist/dubai-atc.html;
 EGPH: dist/egph/index.html and dist/edinburgh-atc.html; EHAM: dist/eham/index.html and dist/amsterdam-atc.html;
-EGNT: dist/egnt/index.html and dist/newcastle-atc.html; EGPD: dist/egpd/index.html and dist/aberdeen-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
+EGNT: dist/egnt/index.html and dist/newcastle-atc.html; EGPD: dist/egpd/index.html and dist/aberdeen-atc.html; LFMN: dist/lfmn/index.html and dist/nice-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
 EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html;
 RJTT: dist/rjtt/index.html and dist/haneda-atc.html;
 LFPG: dist/lfpg/index.html and dist/paris-cdg-atc.html;
@@ -112,6 +112,9 @@ AIRPORTS = {
     'EGPD': dict(title='Aberdeen · Clearway ATC Simulator', desc='Clearway: air traffic control at Aberdeen (EGPD), the North Sea\'s helicopter gateway: runway 16/34 with three helicopter runways crossing and beside it, offshore flights on the real HMRI routes with their own radar position, a helicopter desk, ILS approaches and live traffic.',
                  geo='airports/egpd.geo.json', profile=['airports/egpd.js', 'airports/egpd-ground.js', 'airports/egpd-engine.js'], site=['airports/egpd-site.js'], fx=['heli.js'], artifact='aberdeen-atc.html', page='egpd/index.html',
                  data=('EGPD', 'airports/egpd.js')),
+    'LFMN': dict(title='Nice · Clearway ATC Simulator', desc='Clearway: air traffic control at Nice Côte d\'Azur (LFMN), on its platform in the sea: parallel runways 04/22 with arrivals on the inner one and departures crossing to the outer, visual circuits round the Cap d\'Antibes and the Cap Ferrat, the ILS and a curved RNP approach, and the heliport with two landing pads and the seven-minute Monaco shuttle.',
+                 geo='airports/lfmn.geo.json', profile=['airports/lfmn.js', 'airports/lfmn-ground.js', 'airports/lfmn-surface.js', 'airports/lfmn-engine.js'], surface=True, site=['airports/lfmn-site.js'], fx=['heli.js'], artifact='nice-atc.html', page='lfmn/index.html',
+                 data=('LFMN', 'airports/lfmn.js')),
 }
 # One website: the airport whose page is index.html hosts every page of the site (home, airports, every briefing, the
 # whole Academy, Career). The other airports' pages only run their simulator (#sim, #ex/<key>, #wx/<preset>, #live)

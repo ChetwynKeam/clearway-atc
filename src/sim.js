@@ -2163,7 +2163,7 @@ function commandRun(str){
     else if ((r = t.match(/^([HLR])(\d{1,3})$/)) && air) {
       const h = (+r[2]) % 360 || 360; ac.mode = 'HDG'; ac.tgtHdg = h; ac.turnDir = r[1]==='L' ? -1 : r[1]==='R' ? 1 : 0; ac.route = []; ac.onSid = false; ac.divDct = false;
       if (['HOLDING','INBOUND','FINAL'].includes(ac.state)) ac.state = 'VECTORS';
-      if (ac.appId) rnpCancel(ac);
+      if (ac.appId && finOf(ac).rnp) rnpCancel(ac);
       if (ac.via) viaStop(ac, said, reads);
       const dif = angDiff(ac.hdg, h);
       const ts = r[1]==='L' ? 'turn left' : r[1]==='R' ? 'turn right' : (Math.abs(dif) < 4 ? 'fly' : dif < 0 ? 'turn left' : 'turn right');
@@ -2183,7 +2183,7 @@ function commandRun(str){
       const id = toks[i+1], w = id && WP[id];
       if (!w) { sys(`Unknown fix ${id||''}. Fixes: ${Object.keys(WP).filter(k => !WP[k].hide).join(' ')}`); return; }
       i++; const idx = ac.route.indexOf(id); ac.onSid = false;
-      if (ac.appId && id !== finOf(ac).entry) rnpCancel(ac);
+      if (ac.appId && finOf(ac).rnp && id !== finOf(ac).entry) rnpCancel(ac);
       ac.route = idx >= 0 ? ac.route.slice(idx) : (ac.kind === 'DEP' && exitRouteOf(ac).includes(id) ? exitRouteOf(ac).slice(exitRouteOf(ac).indexOf(id)) : [id]); ac.mode = 'NAV';
       if (ac.alt < 3500 && crossesRock(ac, w.p)) sys(`Caution: ${ac.cs} direct ${id} tracks over ${APT.terrain.name}.`, true);
       if (ac.state === 'HOLDING') ac.state = 'VECTORS';
@@ -2205,7 +2205,7 @@ function commandRun(str){
       // RNP: "APP RNP", "APP 05 RNPY", "APP RNP Z" (airports with RNP approaches only)
       let v = null; if (APT.rnp && /^RNP[A-Z]?$/.test(toks[i+1] || '')) { v = toks[++i].slice(3) || (/^[A-Z]$/.test(toks[i+1] || '') ? toks[++i] : '*'); }
       if (ac.kind !== 'ARR') { sys(`${ac.cs} is a departure.`); continue; }
-      const key = v ? APT.rnp(ac, rw, v) : null;
+      const key = v ? APT.rnp(ac, rw, v) : APT.appKey ? APT.appKey(rw) : null;   // (appKey: the approach this weather gives, kept once cleared)
       if (v && !key) { sys(`There is no RNP ${v} approach to runway ${rw}.`); return; }
       const F = FINAL[key || rw];
       const lim = windLimit(ac, rw) || (appMinsOk(F, rw, S.wx) ? null : (F.rnp ? 'weather below the RNP minima' : APT.minsText)) || (typeof lvoLimit === 'function' ? lvoLimit(ac, F, rw) : null) || (typeof worksLimit === 'function' ? worksLimit(ac, F, rw) : null);

@@ -760,7 +760,7 @@ function dctClear(ac, rt, lo, hi){
   return true;
 }
 function aiDirect(ac, seat){
-  if (!ac.airborne || ac.handed || ac.need || ac.mode !== 'NAV' || ac.appId || ac.aiLev || ['MISSED', 'DIVERTING', 'PRE'].includes(ac.state)) return false;
+  if (!ac.airborne || ac.handed || ac.need || ac.mode !== 'NAV' || ac.appId && finOf(ac).rnp || ac.aiLev || ['MISSED', 'DIVERTING', 'PRE'].includes(ac.state)) return false;
   const rt = ac.route || []; if (rt.length < 2 || S.t < (ac.aiDctT || 0) || S.t < (ac.aiNext || 0)) return false;
   ac.aiDctT = S.t + 10;   // looked at again every ten seconds
   const arr = ac.kind === 'ARR', F = arr ? (ac.app ? finOf(ac) : FINAL[landRw(ac)]) : null;
