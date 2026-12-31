@@ -56,7 +56,7 @@ function parse(pages, tz, tag){
       if (cls.includes('tt-child')) continue;   // codeshare of the row above
       const t = cell(row, 'tt-t'), d = cell(row, 'tt-d'), fl = cell(row, 'tt-f');
       if (!t.length || d.length < 2 || !fl.length || !MON[d[1]]) continue;
-      const year = yr + (MON[d[1]] < mo - 6 ? 1 : 0), dayKey = `${year}-${String(MON[d[1]]).padStart(2, '0')}-${String(+d[0]).padStart(2, '0')}`;
+      const year = yr + (MON[d[1]] < mo - 6 ? 1 : MON[d[1]] > mo + 6 ? -1 : 0), dayKey = `${year}-${String(MON[d[1]]).padStart(2, '0')}-${String(+d[0]).padStart(2, '0')}`;
       const place = cell(row, 'tt-ap').join(' '), k = `${dayKey}|${key}|${t[0]}|${place}`;
       const e = days[dayKey] ||= { utcOffsetMin: offsetMin(tz, year, MON[d[1]], +d[0]), arr: [], dep: [] };
       if (seen.has(k) && !fl[0].startsWith('CJ')) continue;   // BA8454 and CJ8454 are one flight: keep the operator's number
