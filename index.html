@@ -3139,7 +3139,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
     <div class="features">
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3"/></svg><h3>Round satellites, taxi-in taxi-out</h3><p>Stands 31 to 34, 42 to 44 and 121 to 127 round the satellites have no push back: the aircraft taxis in nose-first and taxis out forwards through the stand to the far lane. The simulator refuses PUSH there and gives start-up and taxi together.</p><div class="src">Aerodrome chart</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h26M6 20v-6h8v6M20 20v-5h6v5"/><circle cx="9" cy="23" r="2"/><circle cx="23" cy="23" r="2"/></svg><h3>Apron buses</h3><p>Passengers ride between the terminal and the satellites by bus. A bus meets each arrival on its stand as the aircraft parks, and each departure's bus is there ahead of boarding and gone before the engines start.</p><div class="src">Operations</div></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26L16 6"/><path d="M20 26h8" stroke-dasharray="2 2"/></svg><h3>ILS to both ends</h3><p>The ILS 22 from SAPRE and the ILS 04 from INDIS, both at 7,000 ft on a 3° glidepath. STARs from BENOT, FRIBU, ULMES, BANKO, KINES and BELUS.</p><div class="src">ILS charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26L16 6"/><path d="M20 26h8" stroke-dasharray="2 2"/></svg><h3>ILS to both ends</h3><p>The ILS 22 from SAPRE and the ILS 04 from INDIS, both at 7,000 ft on a 3° glidepath. STARs from AKITO, Dijon, LUSAR, BENOT, FRIBU, ULMES, BANKO, KINES and BELUS.</p><div class="src">ILS charts</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>RNAV SIDs</h3><p>Seventeen SIDs, from ARBOS and SIROD to the north to BALSI and CBY to the south: straight ahead to the turn point, then the route.</p><div class="src">SID charts</div></div>
     </div>
   </div></div>
@@ -3167,7 +3167,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   <div class="section"><div class="wrap">
     <div class="sources">
       <div><div class="eyebrow">Sources and accuracy</div><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 16px">What is real and what is modelled.</h2>
-        <p class="note">The fix positions were measured off the published charts (they are close, not survey-grade), the SID routings are simplified, Geneva Approach, Arrival, Director and Tower are one position, the timetable is a representative day and not the live board, and the apron buses are a simple model. This is a training game and is not for real-world navigation. It is not affiliated with Genève Aéroport, skyguide or any airline.</p></div>
+        <p class="note">The fix positions were measured off the published charts (they are close, not survey-grade), the BELUS 4N arrival is shortened, Geneva Approach, Arrival, Director and Tower are one position, the timetable is a representative day and not the live board, and the apron buses are a simple model. This is a training game and is not for real-world navigation. It is not affiliated with Genève Aéroport, skyguide or any airline.</p></div>
       <ul>
         <li><b>SID, STAR and ILS charts</b>Fixes, procedures, holds and frequencies.</li>
         <li><b>vACC Switzerland GND charts</b>Aerodrome/taxi and parking charts (11 JUN 26): stands, holding points, taxiway names.</li>
@@ -4892,7 +4892,13 @@ let ROUTE_HALF = 0;
 const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
-const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
+// e.pf: the airport's own preferred direction for the runway in use (a function giving 1, -1 or 0: Geneva's Outer and Inner);
+// against it a stretch counts as three times as long, so traffic circulates but short hops the other way are still open.
+// e.xk: a cost multiplier on a stretch over the runway, so no route crosses it and back only to keep with that direction.
+// taxiFlowKey: what that direction depends on, so remembered routes aren't used after it changes
+let taxiFlowKey = () => '';
+const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 3 : e.xk || 1; };
+const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf ? ((e.a === u) !== (e.uf > 0) ? 20 : 1) : pfK(e, u);
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
 // then starts within 100 degrees of that heading and never doubles back on itself at a node further on
@@ -4900,7 +4906,7 @@ const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e
 function route(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
   if (face != null) return routeFacing(from, to, pen, face, outB);
-  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   const dd = new Map([[from, 0]]), prev = new Map(), done = new Set(), h = [[0, from]];
   let found = false;
@@ -4945,7 +4951,7 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
 }
 function routeFacing(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   // states are (node, the node it came from, the one before that); the seed comes from nowhere, pointing `face`
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), prev = new Map(), done = new Set(), h = [[0, k0]];
@@ -4989,7 +4995,7 @@ function headsOut(from, face){
 function routesFrom(from, targets, face){
   if (typeof refreshShut === 'function') refreshShut();
   const out = new Map(), want = new Set(), facing = face != null;
-  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   for (const t of targets) { if (t === from || out.has(t)) continue; const k = ck(t);
     if (TAXI_MEMO.has(k)) { const r = TAXI_MEMO.get(k); out.set(t, r && { nodes: r.nodes.slice(), tws: r.tws.slice() }); } else want.add(t); }
   if (!want.size) return out;
@@ -5026,6 +5032,8 @@ function splitAt(id, p, tw){
   GN[e.a].adj = GN[e.a].adj.filter(([v, x]) => x !== e); GN[e.b].adj = GN[e.b].adj.filter(([v, x]) => x !== e);
   ge(e.a, id, tw); ge(id, e.b, tw);
   if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;
+  if (e.xk) GE[GE.length - 1].xk = GE[GE.length - 2].xk = e.xk;
+  if (e.pf) GE[GE.length - 1].pf = GE[GE.length - 2].pf = e.pf;
   if (e.uf) GE[GE.length - 1].uf = GE[GE.length - 2].uf = e.uf;
   if (e.shut) GE[GE.length - 1].shut = GE[GE.length - 2].shut = true;   // (the halves keep a fixed one-way direction)
   return id;
@@ -13028,36 +13036,43 @@ const LSGG = (() => {
 
   // ── fixes (STAR, SID and ILS charts; positions measured off the charts, see tools/lsgg/README.md)
   const FIX = {
+    AKITO: [47.21333, 6.64889],
     ALPOZ: [45.80256, 6.38767],
     ARBOS: [46.98434, 6.02593],
-    ARGIS: [45.97171, 5.59556],
-    BALSI: [45.47725, 5.95982],
-    BANKO: [45.81792, 7.03389],
-    BELKA: [46.06162, 5.84984],
-    BELUS: [45.72037, 5.51908],
-    BENOT: [47.04583, 7.18163],
+    ARGIS: [45.97111, 5.59917],
+    BALSI: [45.47750, 5.96083],
+    BANKO: [45.82000, 7.05500],
+    BELKA: [46.06250, 5.84722],
+    BELUS: [45.67528, 5.59389],
+    BENOT: [47.05778, 7.17278],
     BEVEN: [45.68827, 5.97206],
-    BIVLO: [46.20312, 6.24281],
-    CBY: [45.88255, 5.75482],
-    DEPUL: [45.92619, 5.48952],
+    BIVLO: [46.19722, 6.25389],
+    BOLGI: [46.66778, 5.93833],
+    CBY: [45.88280, 5.75700],
+    DEPUL: [45.92500, 5.49444],
     DEREM: [46.35680, 6.17607],
-    DIPIR: [46.66998, 5.59465],
-    ESAPI: [45.89020, 6.29256],
-    ESEVA: [46.80355, 7.00512],
+    DINIG: [46.49528, 5.89056],
+    DIPIR: [46.66917, 5.59306],
+    DJL: [47.27080, 5.09730],
+    ESAPI: [45.89000, 6.29028],
+    ESEVA: [46.80222, 7.01472],
     FRIBU: [46.76482, 7.22426],
     GEVEA: [46.23912, 6.11051],
-    GG502: [45.96633, 5.88082],
-    GG503: [46.09614, 5.69445],
-    GG512: [46.39698, 6.54472],
-    GG514: [46.54039, 6.34843],
-    GG519: [45.52916, 6.70220],
-    GG520: [45.95617, 6.74993],
-    GG525: [46.30124, 6.39542],
+    GG502: [45.95389, 5.89917],
+    GG503: [46.09583, 5.69694],
+    GG507: [46.44083, 6.20000],
+    GG512: [46.39722, 6.54917],
+    GG514: [46.54028, 6.34694],
+    GG517: [46.93972, 5.43944],
+    GG518: [46.90722, 6.24889],
+    GG519: [45.52722, 6.70194],
+    GG520: [45.95639, 6.76833],
+    GG525: [46.29833, 6.40222],
     GG601: [46.21891, 6.08091],
     GG602: [46.11638, 6.06724],
     GG603: [46.26862, 6.05791],
     GG604: [46.20214, 6.30984],
-    GG605: [45.97606, 6.29365],
+    GG605: [45.97583, 6.29167],
     GG607: [46.50446, 6.37075],
     GG608: [46.34749, 6.26983],
     GG609: [46.06220, 6.15906],
@@ -13069,41 +13084,46 @@ const LSGG = (() => {
     GG618: [46.01823, 5.99079],
     GG619: [46.04315, 6.12871],
     GG622: [45.79735, 5.97712],
-    GG803: [46.16937, 6.00807],
-    GG808: [46.34745, 6.26961],
+    GG803: [46.14481, 5.97201],
+    GG808: [46.34512, 6.26617],
     GG852: [46.33225, 6.24728],
     GLEND: [46.40901, 6.24410],
-    GOLEB: [46.05447, 6.54825],
-    INDIS: [46.02420, 5.79489],
+    GOLEB: [46.05167, 6.56250],
+    INDIS: [46.02583, 5.79694],
     KELUK: [46.55612, 5.68588],
-    KERAD: [46.23641, 5.89858],
-    KINES: [45.33326, 6.75150],
-    KONIL: [46.56939, 6.45676],
+    KERAD: [46.23444, 5.89917],
+    KINES: [45.33139, 6.75528],
+    KONIL: [46.56844, 6.45836],
     KOVIM: [46.61488, 6.20539],
     LEGVO: [46.66839, 6.28398],
     LIKIQ: [46.84641, 6.13852],
     LINNA: [45.81705, 5.97949],
-    MEDAM: [45.26788, 6.95977],
-    MOLUS: [46.44586, 6.67887],
-    NEMOS: [46.90345, 6.91667],
-    ODIKI: [45.94272, 6.34635],
-    PAS: [46.16370, 5.99971],
-    PETAL: [46.36855, 6.30037],
-    PITOM: [46.10398, 6.08830],
-    RILTI: [45.80209, 5.58777],
-    ROCCA: [45.74691, 6.65329],
+    LIRKO: [46.57083, 5.81417],
+    LUSAR: [46.66889, 5.17944],
+    MEDAM: [45.26444, 6.94000],
+    MOLUS: [46.44389, 6.67944],
+    NEMOS: [46.91194, 6.90667],
+    ODIKI: [45.94222, 6.34361],
+    PAS: [46.16370, 5.99990],
+    PETAL: [46.36944, 6.30111],
+    PITOM: [46.09472, 6.10194],
+    RILTI: [45.75859, 5.65937],
+    ROCCA: [45.74528, 6.64556],
+    ROMOM: [46.68111, 6.97056],
     RUMIL: [45.86191, 5.98096],
-    SAPRE: [46.46992, 6.44711],
+    SAPRE: [46.46870, 6.44810],
+    SAUNI: [46.62361, 5.48028],
     SIROD: [46.72704, 6.01925],
-    SOSAL: [46.56145, 6.88211],
-    SOVAD: [46.33894, 6.04682],
-    SUVEL: [46.15650, 6.33876],
-    TINAM: [46.36113, 6.53097],
-    ULMES: [46.95310, 7.28314],
-    VADAR: [46.65402, 6.75506],
-    VALBU: [46.08972, 6.47574],
-    VANAS: [45.45938, 6.75996],
-    VEROX: [46.72485, 6.58231]
+    SOSAL: [46.55806, 6.88444],
+    SOVAD: [46.33750, 6.04833],
+    SUVEL: [46.15139, 6.35083],
+    TINAM: [46.36000, 6.53056],
+    ULMES: [46.95500, 7.29250],
+    VADAR: [46.65722, 6.75361],
+    VALBU: [46.08611, 6.48972],
+    VANAS: [45.45722, 6.74694],
+    VEROX: [46.72750, 6.57333],
+    WATQO: [45.78968, 6.57749]
   };
   const NAV = {};
 
@@ -13112,86 +13132,104 @@ const LSGG = (() => {
   const RWY = {
     lo: '04', hi: '22', magHdg: { '04': 43, '22': 223 }, var: 3,
     thr: { '04': [46.23000, 6.09711], '22': [46.25040, 6.12708] },
-    elev: { '04': 1411, '22': 1365 }, length: 3919, width: 60
+    elev: { '04': 1411, '22': 1365 }, length: 3919, width: 50
   };
 
   // ── STARs. Runway 22 (ILS from the north-east) ends at SAPRE, the ILS 22 intermediate fix; runway 04 ends at GG502 or GG503
   // and the aircraft is brought to INDIS, the ILS 04 intermediate fix. Alt = level constraint at the fix (feet).
   const STARS = {
-    'BANKO 3R': { rwy: '22', from: 'SE', pts: [['BANKO', 14000], ['GG520', 12000], ['GOLEB', 11000], ['VALBU'], ['SUVEL'], ['BIVLO', 9000], ['GG525', 8500], ['GG512', 8000], ['SAPRE', 7000]] },
-    'BELUS 3R': { rwy: '22', from: 'SW', pts: [['BELUS', 14000], ['RILTI'], ['CBY', 11000], ['GG502', 7000], ['PITOM', 8000], ['BIVLO', 9000], ['GG525', 8500], ['GG512', 8000], ['SAPRE', 7000]] },
-    'KINES 2R': { rwy: '22', from: 'S', pts: [['KINES', 14000], ['GG519'], ['ROCCA', 11000], ['BIVLO', 9000], ['GG525', 8500], ['GG512', 8000], ['SAPRE', 7000]] },
-    'BENOT 2R': { rwy: '22', from: 'NE', pts: [['BENOT', 15000], ['NEMOS', 13000], ['VADAR', 11000], ['SAPRE', 7000]] },
-    'FRIBU 1R': { rwy: '22', from: 'N', pts: [['FRIBU', 15000], ['VADAR', 11000], ['SAPRE', 7000]] },
-    'ULMES 2R': { rwy: '22', from: 'E', pts: [['ULMES', 15000], ['ESEVA', 13000], ['VADAR', 11000], ['SAPRE', 7000]] },
-    'BANKO 3N': { rwy: '04', from: 'SE', pts: [['BANKO', 14000], ['GG520', 12000], ['GOLEB', 11000], ['VALBU'], ['SUVEL'], ['BIVLO', 9000], ['PITOM', 8000], ['GG502', 7000]] },
-    'BELUS 4N': { rwy: '04', from: 'SW', pts: [['BELUS', 14000], ['RILTI'], ['CBY', 11000], ['GG502', 7000]] },
-    'KINES 2N': { rwy: '04', from: 'S', pts: [['KINES', 14000], ['GG519'], ['ROCCA', 11000], ['BIVLO', 9000], ['PITOM', 8000], ['GG502', 7000]] },
-    'BENOT 1N': { rwy: '04', from: 'NE', pts: [['BENOT', 15000], ['NEMOS', 13000], ['GG514', 10000], ['SOVAD', 9000], ['KERAD', 8000], ['GG503', 7000]] },
-    'FRIBU 1P': { rwy: '04', from: 'N', pts: [['FRIBU', 15000], ['VADAR', 11000], ['GG512', 8000], ['BIVLO', 9000], ['PITOM', 8000], ['GG502', 7000]] },
-    'ULMES 1N': { rwy: '04', from: 'E', pts: [['ULMES', 15000], ['ESEVA', 13000], ['VADAR', 11000], ['GG514', 10000], ['SOVAD', 9000], ['KERAD', 8000], ['GG503', 7000]] }
+    'AKITO 3R': { rwy: '22', from: 'NNW', pts: [['AKITO'], ['GG518'], ['BOLGI'], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['GG507'], ['GG514'], ['SAPRE', 7000]] },
+    'DJL 2R': { rwy: '22', from: 'NW', pts: [['DJL'], ['GG517'], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['GG507'], ['GG514'], ['SAPRE', 7000]] },
+    'LUSAR 2R': { rwy: '22', from: 'W', pts: [['LUSAR', 20000], ['SAUNI', 16000], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['GG507'], ['GG514'], ['SAPRE', 7000]] },
+    'BANKO 3R': { rwy: '22', from: 'SE', pts: [['BANKO'], ['GG520', 18000], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO', 7000], ['GG525'], ['GG512'], ['SAPRE', 7000]] },
+    'BELUS 3R': { rwy: '22', from: 'SW', pts: [['BELUS'], ['RILTI', 18000], ['CBY'], ['GG502', 10000], ['PITOM', 7000], ['BIVLO', 7000], ['GG525'], ['GG512'], ['SAPRE', 7000]] },
+    'KINES 2R': { rwy: '22', from: 'S', pts: [['KINES'], ['GG519'], ['ROCCA'], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO', 7000], ['GG525'], ['GG512'], ['SAPRE', 7000]] },
+    'BENOT 2R': { rwy: '22', from: 'NE', pts: [['BENOT'], ['NEMOS'], ['VADAR'], ['SAPRE', 7000]] },
+    'FRIBU 2R': { rwy: '22', from: 'N', pts: [['FRIBU'], ['ROMOM', 7000], ['SAPRE', 7000]] },
+    'ULMES 2R': { rwy: '22', from: 'E', pts: [['ULMES'], ['ESEVA'], ['VADAR'], ['SAPRE', 7000]] },
+    'AKITO 2N': { rwy: '04', from: 'NNW', pts: [['AKITO'], ['GG518'], ['BOLGI'], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
+    'DJL 2N': { rwy: '04', from: 'NW', pts: [['DJL'], ['GG517'], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
+    'LUSAR 2N': { rwy: '04', from: 'W', pts: [['LUSAR', 20000], ['SAUNI', 16000], ['LIRKO', 8000], ['DINIG'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
+    'BANKO 3N': { rwy: '04', from: 'SE', pts: [['BANKO'], ['GG520', 18000], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
+    'BELUS 4N': { rwy: '04', from: 'SW', pts: [['BELUS', 16000], ['RILTI'], ['CBY', 10000], ['GG502', 7000]] },
+    'KINES 2N': { rwy: '04', from: 'S', pts: [['KINES'], ['GG519'], ['ROCCA'], ['GOLEB'], ['VALBU', 14000], ['SUVEL', 11000], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
+    'BENOT 1N': { rwy: '04', from: 'NE', pts: [['BENOT'], ['NEMOS'], ['GG514'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] },
+    'FRIBU 2P': { rwy: '04', from: 'N', pts: [['FRIBU'], ['ROMOM'], ['GG512'], ['BIVLO'], ['PITOM', 7000], ['GG502', 7000]] },
+    'ULMES 1N': { rwy: '04', from: 'E', pts: [['ULMES'], ['ESEVA'], ['VADAR'], ['GG514'], ['SOVAD', 8000], ['KERAD'], ['GG503', 7000]] }
   };
   // published holds (inbound track true)
   const HOLDS_AIR = {
-    SAPRE: { inb: 223, turn: 'R', min: 7000, max: 23000, maxKt: 230 },
-    GEVEA: { inb: 223, turn: 'R', min: 7000, max: 15000, maxKt: 220 },
-    VADAR: { inb: 223, turn: 'R', min: 10000, max: 23000, maxKt: 230 },
-    NEMOS: { inb: 223, turn: 'R', min: 11000, max: 23000, maxKt: 230 },
-    GOLEB: { inb: 301, turn: 'R', min: 18000, max: 24000, maxKt: 250 },
-    CBY:   { inb: 43, turn: 'R', min: 10000, max: 14000, maxKt: 220 }
+    SAPRE: { inb: 226, turn: 'R', min: 7000, max: 23000, maxKt: 230 },
+    GEVEA: { inb: 208, turn: 'R', min: 7000, max: 15000, maxKt: 230 },
+    DINIG: { inb: 145, turn: 'L', min: 8000, max: 24000, maxKt: 230 },
+    VADAR: { inb: 231, turn: 'R', min: 10000, max: 23000, maxKt: 230 },
+    NEMOS: { inb: 231, turn: 'R', min: 11000, max: 23000, maxKt: 230 },
+    ROMOM: { inb: 241, turn: 'R', min: 9000, max: 12000, maxKt: 230 },
+    GOLEB: { inb: 349, turn: 'R', min: 18000, max: 24000, maxKt: 250 },
+    CBY:   { inb: 29, turn: 'R', min: 10000, max: 14000, maxKt: 220 }
   };
 
   // ── ILS/DME approaches: 3° glidepath. 04: INE 110.90, intermediate fix INDIS D17.6 at 7,000 ft, final approach fix BELKA D14.4.
-  // 22: ISW 108.70, intermediate SAPRE, final approach fix GG808 D8.3 at 4,000 ft. Both missed approaches climb to 7,000 ft and go to SAPRE.
+  // 22: ISW 108.70, intermediate SAPRE, final approach fix GG808 D8.3 at 4,000 ft. Both missed approaches
+  // climb to 7,000 ft for SAPRE: 04 straight ahead, 22 straight ahead to GG803 and then left.
   const ILS = {
-    '04': { loc: 'INE', freq: '110.90', ifx: 'INDIS', faf: 'BELKA', ifAlt: 7000, fafAlt: 7000, missed: ['SAPRE', 7000], turn: 1 },
-    '22': { loc: 'ISW', freq: '108.70', ifx: 'SAPRE', faf: 'GG808', ifAlt: 7000, fafAlt: 4000, missed: ['SAPRE', 7000], turn: -1 }
+    '04': { loc: 'INE', freq: '110.90', ifx: 'INDIS', faf: 'BELKA', ifAlt: 7000, fafAlt: 7000, missed: ['GG852', 'SAPRE', 7000], turn: 0 },
+    '22': { loc: 'ISW', freq: '108.70', ifx: 'SAPRE', faf: 'GG808', ifAlt: 7000, fafAlt: 4000, missed: ['GG803', 'M22', 'SAPRE', 7000], turn: 0 }
   };
 
-  // ── SIDs: straight ahead to the turn point T04 / T22 (5 NM from the far end of the runway), then the route; every SID stops at
-  // the level shown on its last fix (Geneva Departure then hands it to Swiss Radar).
+  // ── SIDs: straight ahead to the first fix, on the extended centreline, then the route; every SID stops at
+  // the initial climb level shown on its last fix (Geneva Departure then hands it to Swiss Radar).
   const SIDS = {
-    'ARBOS1N': { rwy: '04', spoken: 'Arbos One November', turn: 'L', pts: [['T04', 7000], ['GG608'], ['LEGVO'], ['LIKIQ'], ['ARBOS', 11000]] },
-    'SIROD1N': { rwy: '04', spoken: 'Sirod One November', turn: 'L', pts: [['T04', 7000], ['KOVIM'], ['SIROD', 9000]] },
-    'SOSAL1N': { rwy: '04', spoken: 'Sosal One November', turn: 'R', pts: [['T04', 7000], ['TINAM'], ['SOSAL', 11000]] },
-    'SAPRE1N': { rwy: '04', spoken: 'Sapre One November', turn: 'R', pts: [['T04', 7000], ['SAPRE', 9000]] },
-    'MEDAM1N': { rwy: '04', spoken: 'Medam One November', turn: 'R', pts: [['T04', 7000], ['GG604'], ['ALPOZ'], ['VANAS'], ['MEDAM', 11000]] },
-    'ROCCA1N': { rwy: '04', spoken: 'Rocca One November', turn: 'R', pts: [['T04', 7000], ['GG604'], ['ALPOZ'], ['ROCCA', 11000]] },
-    'BALSI1N': { rwy: '04', spoken: 'Balsi One November', turn: 'R', pts: [['T04', 7000], ['GG604'], ['ODIKI'], ['BALSI', 11000]] },
-    'CBY2N': { rwy: '04', spoken: 'Charlie Bravo Yankee Two November', turn: 'L', pts: [['T04', 7000], ['GG603'], ['GG618'], ['CBY', 9000]] },
-    'DEPUL1P': { rwy: '04', spoken: 'Depul One Papa', turn: 'L', pts: [['T04', 7000], ['GG603'], ['GG611'], ['DEPUL', 9000]] },
-    'DIPIR1A': { rwy: '22', spoken: 'Dipir One Alfa', turn: 'R', pts: [['T22', 7000], ['KELUK'], ['DIPIR', 9000]] },
-    'KONIL1R': { rwy: '22', spoken: 'Konil One Romeo', turn: 'L', pts: [['T22', 7000], ['DEREM'], ['KONIL', 9000]] },
-    'SOSAL1R': { rwy: '22', spoken: 'Sosal One Romeo', turn: 'L', pts: [['T22', 7000], ['DEREM'], ['MOLUS'], ['SOSAL', 11000]] },
-    'MEDAM1A': { rwy: '22', spoken: 'Medam One Alfa', turn: 'L', pts: [['T22', 7000], ['BEVEN'], ['VANAS'], ['MEDAM', 11000]] },
-    'ROCCA1A': { rwy: '22', spoken: 'Rocca One Alfa', turn: 'L', pts: [['T22', 7000], ['BEVEN'], ['ROCCA', 11000]] },
-    'BALSI1A': { rwy: '22', spoken: 'Balsi One Alfa', turn: 'L', pts: [['T22', 7000], ['GG622'], ['BALSI', 11000]] },
-    'CBY2A': { rwy: '22', spoken: 'Charlie Bravo Yankee Two Alfa', turn: 'L', pts: [['T22', 7000], ['CBY', 9000]] },
-    'DEPUL1A': { rwy: '22', spoken: 'Depul One Alfa', turn: 'R', pts: [['T22', 7000], ['ARGIS'], ['DEPUL', 9000]] }
+    'ARBOS1N': { rwy: '04', spoken: 'Arbos One November', turn: 'L', pts: [['GG608'], ['LEGVO'], ['LIKIQ'], ['ARBOS', 9000]] },
+    'SIROD1N': { rwy: '04', spoken: 'Sirod One November', turn: 'L', pts: [['GG608'], ['KOVIM'], ['SIROD', 9000]] },
+    'SOSAL1N': { rwy: '04', spoken: 'Sosal One November', turn: 'R', pts: [['PETAL'], ['MOLUS'], ['SOSAL', 9000]] },
+    'SAPRE1N': { rwy: '04', spoken: 'Sapre One November', turn: 'R', pts: [['GG608'], ['SAPRE', 9000]] },
+    'MEDAM1N': { rwy: '04', spoken: 'Medam One November', turn: 'R', pts: [['GG608'], ['GG604'], ['ESAPI'], ['ALPOZ'], ['VANAS'], ['MEDAM', 9000]] },
+    'ROCCA1N': { rwy: '04', spoken: 'Rocca One November', turn: 'R', pts: [['GG608'], ['GG604'], ['GG605'], ['ODIKI'], ['WATQO'], ['ROCCA', 9000]] },
+    'BALSI1N': { rwy: '04', spoken: 'Balsi One November', turn: 'R', pts: [['GG608'], ['GG604'], ['GG618'], ['RUMIL'], ['LINNA'], ['BEVEN'], ['BALSI', 9000]] },
+    'CBY2N': { rwy: '04', spoken: 'Charlie Bravo Yankee Two November', turn: 'R', pts: [['GG608'], ['GG604'], ['CBY', 8000]] },
+    'DEPUL1T': { rwy: '04', spoken: 'Depul One Tango', turn: 'L', pts: [['GG608'], ['PAS'], ['ARGIS'], ['DEPUL', 9000]] },
+    'DIPIR1A': { rwy: '22', spoken: 'Dipir One Alfa', turn: 'R', pts: [['PAS'], ['GG617'], ['KELUK'], ['DIPIR', 9000]] },
+    'KONIL1R': { rwy: '22', spoken: 'Konil One Romeo', turn: 'R', pts: [['PAS'], ['GG603'], ['DEREM'], ['GLEND'], ['KONIL', 9000]] },
+    'SOSAL1R': { rwy: '22', spoken: 'Sosal One Romeo', turn: 'R', pts: [['PAS'], ['GG603'], ['DEREM'], ['GLEND'], ['KONIL'], ['SOSAL', 9000]] },
+    'MEDAM1A': { rwy: '22', spoken: 'Medam One Alfa', turn: 'L', pts: [['PAS'], ['GG619'], ['GG616'], ['ESAPI'], ['ALPOZ'], ['VANAS'], ['MEDAM', 9000]] },
+    'ROCCA1A': { rwy: '22', spoken: 'Rocca One Alfa', turn: 'L', pts: [['PAS'], ['GG609'], ['GG613'], ['ODIKI'], ['WATQO'], ['ROCCA', 9000]] },
+    'BALSI1A': { rwy: '22', spoken: 'Balsi One Alfa', turn: 'L', pts: [['PAS'], ['GG611'], ['RUMIL'], ['GG622'], ['BEVEN'], ['BALSI', 9000]] },
+    'CBY2A': { rwy: '22', spoken: 'Charlie Bravo Yankee Two Alfa', turn: 'L', pts: [['PAS'], ['CBY', 8000]] },
+    'DEPUL1A': { rwy: '22', spoken: 'Depul One Alfa', turn: 'R', pts: [['PAS'], ['ARGIS'], ['DEPUL', 9000]] }
   };
   const SID_PTS = {};
   const DIR = {
-    NE: { star: { '04': 'BENOT 1N', '22': 'BENOT 2R' }, entry: { '04': 'BENOT', '22': 'BENOT' }, sid: { '04': 'ARBOS1N', '22': 'DIPIR1A' }, ctr: 'n', name: 'the UK, Ireland, the Benelux, northern Germany, Scandinavia and the Baltic' },
-    N: { star: { '04': 'FRIBU 1P', '22': 'FRIBU 1R' }, entry: { '04': 'FRIBU', '22': 'FRIBU' }, sid: { '04': 'SIROD1N', '22': 'KONIL1R' }, ctr: 'n', name: 'Switzerland, southern Germany and Austria' },
+    NNW: { star: { '04': 'AKITO 2N', '22': 'AKITO 3R' }, entry: { '04': 'AKITO', '22': 'AKITO' }, sid: { '04': 'ARBOS1N', '22': 'DIPIR1A' }, ctr: 'w', name: 'the Benelux, eastern England and the north' },
+    NW: { star: { '04': 'DJL 2N', '22': 'DJL 2R' }, entry: { '04': 'DJL', '22': 'DJL' }, sid: { '04': 'ARBOS1N', '22': 'DIPIR1A' }, ctr: 'w', name: 'Paris, London, Ireland and Scotland' },
+    W: { star: { '04': 'LUSAR 2N', '22': 'LUSAR 2R' }, entry: { '04': 'LUSAR', '22': 'LUSAR' }, sid: { '04': 'DEPUL1T', '22': 'DEPUL1A' }, ctr: 'w', name: 'Brittany, the Atlantic coast and North America' },
+    NE: { star: { '04': 'BENOT 1N', '22': 'BENOT 2R' }, entry: { '04': 'BENOT', '22': 'BENOT' }, sid: { '04': 'ARBOS1N', '22': 'DIPIR1A' }, ctr: 'n', name: 'northern Germany, Scandinavia and the Baltic' },
+    N: { star: { '04': 'FRIBU 2P', '22': 'FRIBU 2R' }, entry: { '04': 'FRIBU', '22': 'FRIBU' }, sid: { '04': 'SIROD1N', '22': 'KONIL1R' }, ctr: 'n', name: 'Switzerland, southern Germany and Austria' },
     E: { star: { '04': 'ULMES 1N', '22': 'ULMES 2R' }, entry: { '04': 'ULMES', '22': 'ULMES' }, sid: { '04': 'SOSAL1N', '22': 'SOSAL1R' }, ctr: 'e', name: 'eastern Europe, the Balkans, Greece and Turkey' },
     SE: { star: { '04': 'BANKO 3N', '22': 'BANKO 3R' }, entry: { '04': 'BANKO', '22': 'BANKO' }, sid: { '04': 'MEDAM1N', '22': 'MEDAM1A' }, ctr: 'e', name: 'Italy, Malta, Cyprus and the eastern Mediterranean' },
     S: { star: { '04': 'KINES 2N', '22': 'KINES 2R' }, entry: { '04': 'KINES', '22': 'KINES' }, sid: { '04': 'BALSI1N', '22': 'BALSI1A' }, ctr: 's', name: 'southern France, eastern Spain, the Balearics and North Africa' },
-    SW: { star: { '04': 'BELUS 4N', '22': 'BELUS 3R' }, entry: { '04': 'BELUS', '22': 'BELUS' }, sid: { '04': 'CBY2N', '22': 'CBY2A' }, ctr: 's', name: 'Iberia, the Atlantic islands and West Africa' }
+    SW: { star: { '04': 'BELUS 4N', '22': 'BELUS 3R' }, entry: { '04': 'BELUS', '22': 'BELUS' }, sid: { '04': 'DEPUL1T', '22': 'DEPUL1A' }, ctr: 's', name: 'Iberia, the Atlantic islands and West Africa' }
   };
   const PLACE_DIR = {
-    DTNH: 'SE', DTTA: 'SE', EBBR: 'NE', EDDB: 'N', EDDF: 'NE', EDDM: 'N', EGAA: 'NE', EGAC: 'NE',
-    EGBB: 'NE', EGCC: 'NE', EGFF: 'NE', EGGW: 'NE', EGHH: 'NE', EGJB: 'NE', EGJJ: 'NE', EGKK: 'NE',
-    EGLC: 'NE', EGLL: 'NE', EGNS: 'NE', EGNT: 'NE', EGPD: 'NE', EGPE: 'NE', EGPF: 'NE', EGPH: 'NE',
-    EGSS: 'NE', EGTE: 'NE', EHAM: 'NE', EICK: 'NE', EIDW: 'NE', EIKN: 'NE', EINN: 'NE', EKCH: 'NE',
-    EPBY: 'E', EPKK: 'E', EPPO: 'E', EPWR: 'E', GCLP: 'SW', GCRR: 'SW', GCTS: 'SW', GMAD: 'SW',
-    GMMN: 'SW', GMMX: 'SW', GVAC: 'SW', HEGN: 'SE', HESH: 'SE', LBSF: 'E', LCLK: 'E', LCPH: 'E',
-    LDDU: 'E', LEAL: 'S', LEBB: 'SW', LEBL: 'S', LEGE: 'S', LEIB: 'S', LEMD: 'SW', LEMG: 'SW',
-    LEMI: 'S', LEPA: 'S', LERS: 'SW', LFBD: 'SW', LFBE: 'SW', LFBO: 'SW', LFLL: 'SW', LFML: 'S',
-    LFMN: 'SE', LFPG: 'NE', LFPO: 'NE', LFRS: 'SW', LFSB: 'N', LGAV: 'SE', LGIR: 'SE', LGKO: 'E',
-    LGKR: 'SE', LGPZ: 'SE', LGRP: 'E', LGSA: 'SE', LGSK: 'E', LIMC: 'N', LIML: 'N', LIPX: 'N',
-    LIPZ: 'E', LIRF: 'SE', LIRP: 'SE', LKPR: 'N', LLBG: 'E', LMML: 'SE', LOWW: 'N', LPFR: 'SW',
-    LPPR: 'SW', LPPT: 'SW', LROP: 'E', LSZA: 'N', LSZH: 'N', LTAI: 'E', LTBS: 'E', LTFE: 'E',
-    LTFM: 'E', LXGB: 'SW', OMDB: 'E', OTHH: 'E'
+    BKPR: 'E', CYUL: 'W', DAAG: 'S', DTNH: 'SE', DTTA: 'SE', EBBR: 'NNW', EDDB: 'N', EDDF: 'NE',
+    EDDH: 'NE', EDDK: 'NE', EDDM: 'N', EFHK: 'N', EGAA: 'NW', EGAC: 'NW', EGBB: 'NW', EGCC: 'NW',
+    EGFF: 'NW', EGGD: 'NW', EGGP: 'NW', EGGW: 'NW', EGHH: 'NW', EGJB: 'W', EGJJ: 'W', EGKK: 'NW',
+    EGLC: 'NW', EGLF: 'NW', EGLL: 'NW', EGNS: 'NW', EGNT: 'NW', EGPD: 'NW', EGPE: 'NW', EGPF: 'NW',
+    EGPH: 'NW', EGSS: 'NW', EGTE: 'NW', EHAM: 'NNW', EICK: 'NW', EIDW: 'NW', EIKN: 'NW', EINN: 'NW',
+    EKCH: 'NE', ELLX: 'NNW', EPBY: 'N', EPKK: 'E', EPPO: 'N', EPWA: 'E', EPWR: 'E', ESSA: 'NE',
+    EVRA: 'N', FIMP: 'SE', GCLP: 'SW', GCRR: 'SW', GCTS: 'SW', GMAD: 'SW', GMMN: 'SW', GMMX: 'SW',
+    GVAC: 'SW', HAAB: 'SE', HECA: 'SE', HEGN: 'SE', HESH: 'SE', HESX: 'SE', KEWR: 'W', KIAD: 'W',
+    KJFK: 'W', KTEB: 'W', LBSF: 'E', LCLK: 'E', LCPH: 'E', LDDU: 'E', LEAL: 'S', LEBB: 'SW',
+    LEBL: 'S', LEGE: 'S', LEIB: 'S', LEMD: 'SW', LEMG: 'SW', LEMI: 'S', LEPA: 'S', LERS: 'SW',
+    LEST: 'SW', LEVC: 'SW', LFBD: 'SE', LFBE: 'SE', LFBO: 'SW', LFBZ: 'SW', LFLB: 'S', LFLL: 'SE',
+    LFLP: 'S', LFML: 'S', LFMN: 'S', LFOZ: 'W', LFPB: 'NW', LFPG: 'NW', LFPO: 'NW', LFQQ: 'NW',
+    LFRN: 'W', LFRS: 'W', LFSB: 'N', LGAV: 'SE', LGIR: 'SE', LGKO: 'E', LGKR: 'SE', LGPZ: 'SE',
+    LGRP: 'E', LGSA: 'SE', LGSK: 'E', LHBP: 'E', LIBR: 'SE', LIEE: 'SE', LIMC: 'SE', LIML: 'SE',
+    LIPX: 'SE', LIPZ: 'SE', LIRF: 'SE', LIRN: 'SE', LIRP: 'SE', LKPR: 'N', LLBG: 'E', LMML: 'SE',
+    LOWW: 'N', LPFR: 'SW', LPPR: 'SW', LPPT: 'SW', LROP: 'E', LSGS: 'N', LSZA: 'SE', LSZH: 'N',
+    LTAI: 'E', LTBS: 'E', LTFE: 'E', LTFJ: 'E', LTFM: 'E', LWSK: 'E', LXGB: 'SW', LYBE: 'E',
+    OEJN: 'SE', OERK: 'E', OKKK: 'E', OLBA: 'E', OMAA: 'E', OMDB: 'E', OTHH: 'E', UGTB: 'E',
+    ZBAA: 'E', ZSPD: 'E'
   };
   const dirFor = icao => DIR[PLACE_DIR[icao] || 'S'];
 
@@ -13206,86 +13244,286 @@ const LSGG = (() => {
   const TA = 7000, TZ = 'Europe/Zurich';
   const ALTERNATES = [['Zurich', 'LSZH', 'FRIBU'], ['Lyon', 'LFLL', 'CBY'], ['Milan', 'LIMC', 'BANKO']];
 
-  // ── traffic: a representative day (the live boards are not reachable from here): times UTC, rotations of 40-80 minutes.
+  // ── traffic: Friday 18 December 2026, from the airport's real boards (tools/lsgg/make_timetable.py), times UTC. The aircraft types are
+  // the airlines' usual ones (the boards don't give them); the eight NJE visits are representative business aviation.
   // [arrival, from, arrival UTC, departure, to, departure UTC, type, days, stand]
   const TIMETABLE = [
-    ['DLH302', 'EDDM', '05:50', 'DLH674', 'EDDM', '06:33', 'E190', '1234567', null],
-    ['BAW802', 'EGLL', '05:53', 'BAW674', 'EGLL', '07:09', 'A320', '1234567', null],
-    [null, null, null, 'SWR182', 'LEMG', '05:56', 'BCS3', '1234567', null],
-    ['NJE653', 'LFPG', '06:40', 'NJE798', 'EGGW', '07:39', 'C56X', '1234567', null],
-    [null, null, null, 'TVF409', 'LFBD', '06:50', 'B738', '1234567', null],
-    ['SWR921', 'LEMD', '07:29', 'SWR868', 'LEMD', '08:47', 'BCS3', '1234567', null],
-    ['NJE534', 'EGLC', '07:30', 'NJE474', 'EGLC', '08:44', 'GLF6', '1234567', null],
-    ['TUI948', 'LEMG', '07:33', 'TUI467', 'LEPA', '08:42', 'B738', '1234567', null],
-    ['EZS904', 'EGPH', '07:42', 'EZS629', 'LEPA', '08:30', 'A320', '1234567', null],
-    ['EZY616', 'LFPO', '07:44', 'EZY397', 'EGPF', '08:29', 'A319', '1234567', null],
-    ['TAP118', 'LPPT', '07:51', 'TAP646', 'LPPT', '08:44', 'A319', '1234567', null],
-    ['SWR820', 'EDDF', '07:54', 'SWR833', 'EDDF', '09:10', 'BCS3', '1234567', null],
-    ['EZY194', 'EHAM', '07:59', 'EZY100', 'EGLL', '09:07', 'A21N', '1234567', null],
-    [null, null, null, 'AFR161', 'LFPG', '08:02', 'A319', '1234567', null],
-    ['EZS544', 'LGAV', '08:07', 'EZS738', 'LEPA', '09:08', 'A320', '1234567', null],
-    ['NJE736', 'EGLC', '08:08', 'NJE776', 'LFPG', '08:56', 'C56X', '1234567', null],
-    ['AFR212', 'LFPG', '08:10', 'AFR735', 'LFPO', '09:07', 'A319', '1234567', null],
-    ['RYR596', 'LIRF', '08:12', 'RYR105', 'LEMG', '09:14', 'B738', '1234567', null],
-    ['TVF267', 'LFMN', '08:33', 'TVF129', 'LFMN', '09:20', 'B738', '1234567', null],
-    ['EZY590', 'EGCC', '08:37', 'EZY165', 'EGPF', '09:34', 'A21N', '1234567', null],
-    ['NJE752', 'EGLC', '08:51', 'NJE578', 'EGGW', '09:53', 'C56X', '1234567', null],
-    ['EZY145', 'LIRF', '08:53', 'EZY869', 'LIRF', '10:07', 'A320', '1234567', null],
-    ['SWR456', 'LGAV', '09:05', 'SWR465', 'LGAV', '10:09', 'A21N', '1234567', null],
-    [null, null, null, 'ITY434', 'LIRF', '09:08', 'A319', '1234567', null],
-    [null, null, null, 'SWR801', 'EDDF', '09:11', 'A320', '1234567', null],
-    [null, null, null, 'VLG327', 'LEPA', '09:20', 'A320', '1234567', null],
-    [null, null, null, 'IBE986', 'LEMD', '09:23', 'A320', '1234567', null],
-    [null, null, null, 'KLM834', 'EHAM', '09:37', 'E190', '1234567', null],
-    ['AFR631', 'LFMN', '10:24', 'AFR593', 'LFLL', '11:32', 'A319', '1234567', null],
-    ['EDW465', 'LEMG', '10:29', 'EDW237', 'LGAV', '11:33', 'A320', '1234567', null],
-    ['AFR203', 'LFPO', '10:31', 'AFR900', 'LFPO', '11:27', 'A20N', '1234567', null],
-    ['BAW362', 'EGLL', '10:52', null, null, null, 'A319', '1234567', null],
-    ['BAW573', 'EGLL', '10:53', 'BAW536', 'EGLC', '11:40', 'A319', '1234567', null],
-    ['EZY200', 'LGAV', '10:54', 'EZY548', 'EGAA', '12:06', 'A320', '1234567', null],
-    ['NJE569', 'EGLC', '11:02', 'NJE565', 'LFPG', '12:13', 'C56X', '1234567', null],
-    ['EDW142', 'LEMG', '11:11', 'EDW855', 'LGAV', '12:28', 'A333', '1234567', null],
-    ['EZS575', 'LEMG', '11:22', null, null, null, 'A320', '1234567', null],
-    ['EZS126', 'EGGW', '11:25', 'EZS622', 'EGKK', '12:35', 'A320', '1234567', null],
-    ['RYR661', 'LIRF', '11:53', 'RYR930', 'EIDW', '13:03', 'B738', '1234567', null],
-    ['ITY763', 'LIRF', '12:00', 'ITY220', 'LIML', '13:02', 'A319', '1234567', null],
-    ['EZS524', 'LEBL', '12:09', 'EZS180', 'LPPT', '13:13', 'A320', '1234567', null],
-    ['TAP620', 'LPPT', '12:12', 'TAP207', 'LPPT', '12:57', 'A320', '1234567', null],
-    ['EZY951', 'EGPF', '12:21', 'EZY375', 'EGCC', '13:01', 'A21N', '1234567', null],
-    ['BAW524', 'EGLL', '12:31', 'BAW115', 'EGKK', '13:14', 'A320', '1234567', null],
-    ['KLM895', 'EHAM', '12:35', 'KLM531', 'EHAM', '13:29', 'A320', '1234567', null],
-    ['EZS609', 'LIRF', '13:10', 'EZS577', 'EGGW', '14:26', 'A319', '1234567', null],
-    ['AFR658', 'LFPG', '13:15', 'AFR902', 'LFMN', '14:06', 'A320', '1234567', null],
-    ['EZY927', 'EGPH', '13:27', 'EZY544', 'EHAM', '14:42', 'A20N', '1234567', null],
-    ['SWR762', 'EGLL', '14:04', 'SWR980', 'EGLL', '14:50', 'A21N', '1234567', null],
-    ['EZS114', 'LFPG', '14:22', 'EZS208', 'LFPG', '15:26', 'A320', '1234567', null],
-    ['SWR530', 'LPPT', '14:27', 'SWR677', 'LPPT', '15:37', 'BCS3', '1234567', null],
-    ['AFR968', 'LFPG', '14:27', 'AFR319', 'LFPG', '15:21', 'A20N', '1234567', null],
-    ['IBE422', 'LEMD', '14:44', 'IBE241', 'LEBL', '16:04', 'A20N', '1234567', null],
-    ['SWR232', 'EHAM', '15:19', 'SWR937', 'EHAM', '16:02', 'A320', '1234567', null],
-    ['EZY635', 'EGLL', '15:41', 'EZY601', 'EGAA', '16:44', 'A319', '1234567', null],
-    ['KLM129', 'EHAM', '15:41', 'KLM534', 'EHAM', '16:58', 'A320', '1234567', null],
-    ['EDW464', 'LEMG', '15:50', 'EDW931', 'LCLK', '17:04', 'A320', '1234567', null],
-    ['DLH138', 'EDDF', '16:03', null, null, null, 'A320', '1234567', null],
-    ['SWR790', 'LIRF', '16:11', 'SWR580', 'LIRF', '17:25', 'A320', '1234567', null],
-    ['VLG425', 'LEMG', '16:18', 'VLG157', 'LEPA', '16:58', 'A320', '1234567', null],
-    ['RYR406', 'EIDW', '16:24', null, null, null, 'B738', '1234567', null],
-    ['BAW421', 'EGLC', '16:31', 'BAW383', 'EGLC', '17:48', 'A320', '1234567', null],
-    ['EZS562', 'LEBL', '16:33', 'EZS988', 'EGKK', '17:25', 'A320', '1234567', null],
-    ['EZY981', 'EGCC', '16:50', 'EZY603', 'EGAA', '17:38', 'A20N', '1234567', null],
-    ['SWR661', 'EDDF', '16:55', 'SWR918', 'EDDF', '18:07', 'BCS3', '1234567', null],
-    ['EZS508', 'EGPH', '17:04', 'EZS134', 'LPPT', '17:56', 'A320', '1234567', null],
-    ['DLH498', 'EDDM', '17:07', 'DLH398', 'EDDM', '18:09', 'E190', '1234567', null],
-    ['VLG675', 'LEBL', '17:34', 'VLG948', 'LEBL', '18:31', 'A320', '1234567', null],
-    ['SWR572', 'EDDF', '17:37', 'SWR532', 'EDDF', '18:22', 'A320', '1234567', null],
-    ['DLH388', 'EDDF', '17:42', 'DLH811', 'EDDF', '18:43', 'E190', '1234567', null],
-    ['SWR581', 'EHAM', '17:44', 'SWR245', 'EHAM', '18:54', 'A320', '1234567', null],
-    ['SWR670', 'EHAM', '17:50', 'SWR650', 'EHAM', '18:48', 'A320', '1234567', null],
-    ['DLH404', 'EDDM', '18:37', 'DLH886', 'EDDF', '19:43', 'E190', '1234567', null],
-    ['BAW770', 'EGKK', '18:48', 'BAW831', 'EGLC', '20:07', 'A319', '1234567', null],
-    ['SWR962', 'LIRF', '18:52', 'SWR848', 'LIRF', '20:03', 'BCS3', '1234567', null],
-    ['EZY413', 'LEBL', '18:52', 'EZY619', 'LIRF', '19:58', 'A319', '1234567', null],
-    ['IBE123', 'LEBL', '18:55', null, null, null, 'A20N', '1234567', null]
+    [null, null, null, 'EZS1351', 'LFRS', '05:00', 'A320', '1234567', null],
+    [null, null, null, 'IBE622', 'LEMD', '05:00', 'A20N', '1234567', null],
+    [null, null, null, 'EJU1299', 'LEBL', '05:05', 'A319', '1234567', null],
+    [null, null, null, 'TAP945', 'LPPT', '05:05', 'A20N', '1234567', null],
+    ['ETH728', 'HAAB', '05:15', 'ETH729', 'EGCC', '06:15', 'A359', '1234567', null],
+    ['QTR101', 'OTHH', '05:15', 'QTR102', 'OTHH', '07:30', 'A359', '1234567', null],
+    ['ETD145', 'OMAA', '05:20', 'ETD146', 'OMAA', '08:55', 'B789', '1234567', null],
+    [null, null, null, 'EZS1495', 'BKPR', '05:20', 'A320', '1234567', null],
+    [null, null, null, 'EZS1359', 'LFBO', '05:20', 'A20N', '1234567', null],
+    [null, null, null, 'EZS1553', 'GMMX', '05:25', 'A320', '1234567', null],
+    [null, null, null, 'EZS1577', 'EDDH', '05:25', 'A320', '1234567', null],
+    [null, null, null, 'SWR2078', 'LPPR', '05:30', 'A320', '1234567', null],
+    [null, null, null, 'EZS1411', 'LIRF', '05:30', 'A320', '1234567', null],
+    [null, null, null, 'EZS1555', 'LWSK', '05:30', 'A320', '1234567', null],
+    ['BCS4894', 'EDDK', '05:32', 'BCS211', 'EDDM', '20:10', 'B752', '1234567', null],
+    [null, null, null, 'EZS1449', 'LFBD', '05:40', 'A20N', '1234567', null],
+    [null, null, null, 'EZS1461', 'LPPT', '05:40', 'A20N', '1234567', null],
+    [null, null, null, 'EZS1581', 'UGTB', '05:40', 'A20N', '1234567', null],
+    ['SRN6932', 'EDDK', '05:40', 'SRN6933', 'EDDK', '20:15', 'AT76', '1234567', null],
+    [null, null, null, 'BAW753', 'EGLL', '05:45', 'A320', '1234567', null],
+    ['CES217', 'ZSPD', '05:50', 'CES218', 'ZSPD', '10:00', 'A359', '1234567', null],
+    [null, null, null, 'DLH1223', 'EDDF', '05:50', 'A319', '1234567', null],
+    [null, null, null, 'EZS8486', 'EGKK', '05:55', 'A20N', '1234567', null],
+    [null, null, null, 'EZS1443', 'EGGD', '06:00', 'A20N', '1234567', null],
+    [null, null, null, 'SWR790', 'EBBR', '06:00', 'BCS3', '1234567', null],
+    ['CCA861', 'ZBAA', '06:05', 'CCA862', 'ZBAA', '11:20', 'A359', '1234567', null],
+    [null, null, null, 'EJU1287', 'LEMG', '06:05', 'A319', '1234567', null],
+    [null, null, null, 'SWR2200', 'GMMX', '06:05', 'BCS1', '1234567', null],
+    [null, null, null, 'KLM1928', 'EHAM', '06:10', 'E295', '1234567', null],
+    [null, null, null, 'EZS1423', 'LIEE', '06:10', 'A320', '1234567', null],
+    [null, null, null, 'EZS1451', 'LPPR', '06:15', 'A320', '1234567', null],
+    ['ULC6', 'LFMN', '06:15', null, null, null, 'C56X', '1234567', null],
+    [null, null, null, 'AFR1243', 'LFPG', '06:20', 'A320', '1234567', null],
+    ['UAL956', 'KEWR', '06:25', 'UAL957', 'KEWR', '08:15', 'B763', '1234567', null],
+    [null, null, null, 'SWR352', 'EGLL', '06:25', 'BCS1', '1234567', null],
+    ['EJU1757', 'LFMN', '06:30', 'EJU1758', 'LFMN', '07:05', 'A320', '1234567', null],
+    ['UAL748', 'KIAD', '06:35', 'UAL749', 'KIAD', '10:20', 'B763', '1234567', null],
+    ['BEL2711', 'EBBR', '06:35', 'BEL2712', 'EBBR', '07:15', 'A319', '1234567', null],
+    ['LGL8361', 'ELLX', '06:40', 'LGL8362', 'ELLX', '07:20', 'B738', '1234567', null],
+    [null, null, null, 'SWR2805', 'LSZH', '06:40', 'A21N', '1234567', null],
+    ['EJU7105', 'LEBL', '06:50', 'EJU7106', 'LEBL', '07:30', 'A320', '1234567', null],
+    [null, null, null, 'NJE415', 'LIRF', '06:50', 'C56X', '1234567', null],
+    [null, null, null, 'UEE1', 'LFBZ', '07:00', 'C56X', '1234567', null],
+    [null, null, null, 'EZS1399', 'LEVC', '07:00', 'A320', '1234567', null],
+    ['EJU5469', 'LIMC', '07:15', 'EJU5470', 'LIMC', '08:35', 'A319', '1234567', null],
+    ['SXS128', 'LTAI', '07:20', 'SXS129', 'LTAI', '08:15', 'B738', '1234567', null],
+    ['KLM1929', 'EHAM', '07:20', 'KLM1930', 'EHAM', '08:05', 'E295', '1234567', null],
+    ['AFR1542', 'LFPG', '07:25', 'AFR1543', 'LFPG', '08:20', 'A321', '1234567', null],
+    ['PEA501', 'LFML', '07:26', 'PEA502', 'LFML', '14:00', 'C56X', '1234567', null],
+    ['SWR2802', 'LSZH', '07:30', 'SWR2807', 'LSZH', '09:05', 'A20N', '1234567', null],
+    ['ASL326', 'LYBE', '07:30', 'ASL327', 'LYBE', '08:15', 'A319', '1234567', null],
+    ['DLH1212', 'EDDF', '07:35', 'DLH1213', 'EDDF', '08:15', 'A320', '1234567', null],
+    ['DLH2382', 'EDDM', '07:40', 'DLH2383', 'EDDM', '08:25', 'A320', '1234567', null],
+    ['NJE512', 'EGGW', '07:40', 'NJE513', 'LFMN', '09:20', 'C56X', '1234567', null],
+    ['ELY345', 'LLBG', '07:45', 'ELY346', 'LLBG', '08:50', 'B738', '1234567', null],
+    ['EZY8493', 'EGKK', '07:50', 'EZY8494', 'EGKK', '08:25', 'A20N', '1234567', null],
+    ['AUA151', 'LOWW', '07:50', 'AUA152', 'LOWW', '08:35', 'E195', '1234567', null],
+    ['EZY2883', 'EGGD', '07:55', 'EZY2884', 'EGGD', '09:15', 'A319', '1234567', null],
+    [null, null, null, 'FJO649', 'GVAC', '08:00', 'GLF6', '1234567', null],
+    ['EDC566', 'LIPZ', '08:02', 'EDC567', 'EGPF', '10:00', 'C56X', '1234567', null],
+    ['SAS613', 'EKCH', '08:05', 'SAS1610', 'EKCH', '08:50', 'A20N', '1234567', null],
+    ['EJU6823', 'LPPR', '08:10', 'EJU6826', 'LPPR', '08:45', 'A320', '1234567', null],
+    ['ANE1275', 'LEMD', '08:15', 'ANE1276', 'LEMD', '08:55', 'CRJ9', '1234567', null],
+    ['SWR23', 'KJFK', '08:20', 'SWR22', 'KJFK', '10:35', 'A333', '1234567', null],
+    ['EZS1352', 'LFRS', '08:25', 'EZS1345', 'LFRS', '09:40', 'A20N', '1234567', null],
+    ['NJE437', 'LFPB', '08:25', 'NJE438', 'LFPB', '14:10', 'C56X', '1234567', null],
+    ['ACA802', 'CYUL', '08:30', 'ACA803', 'CYUL', '12:00', 'A333', '1234567', null],
+    ['SWR359', 'EGLL', '08:35', 'SWR2130', 'LEVC', '09:20', 'BCS3', '1234567', null],
+    ['EZY3291', 'EGPH', '08:40', 'EZY3292', 'EGPH', '09:25', 'A319', '1234567', null],
+    ['AFR1642', 'LFPG', '08:40', 'AFR1643', 'LFPG', '09:35', 'A320', '1234567', null],
+    ['SWR2804', 'LSZH', '08:45', 'SWR2809', 'LSZH', '09:35', 'A21N', '1234567', null],
+    ['EJU7641', 'LPPT', '08:45', 'EJU7642', 'LPPT', '09:20', 'A319', '1234567', null],
+    ['EZY3461', 'EGGP', '08:50', 'EZY3462', 'EGGP', '09:35', 'A20N', '1234567', null],
+    ['EJU1300', 'LEBL', '08:50', 'EJU1289', 'LEST', '09:35', 'A320', '1234567', null],
+    ['EZS1450', 'LFBD', '08:50', 'EZS1491', 'LYBE', '10:10', 'A320', '1234567', null],
+    ['RMB1', 'LFLP', '08:53', 'RMB2', 'LTAI', '10:00', 'C56X', '1234567', null],
+    ['THY1917', 'LTFM', '09:00', 'THY1922', 'LTFM', '13:35', 'A333', '1234567', null],
+    [null, null, null, 'EZS1579', 'DTNH', '09:00', 'A320', '1234567', null],
+    ['AEA1663', 'LEMD', '09:00', 'AEA1664', 'LEMD', '10:00', 'B738', '1234567', null],
+    ['FIN1531', 'EFHK', '09:00', 'FIN1532', 'EFHK', '09:45', 'A319', '1234567', null],
+    ['EFW2550', 'EGKK', '09:00', 'EFW2551', 'EGKK', '09:50', 'A321', '1234567', null],
+    ['EZY8495', 'EGGW', '09:05', 'EZY8496', 'EGGW', '10:00', 'A21N', '1234567', null],
+    ['EIN680', 'EIDW', '09:10', 'EIN681', 'EIDW', '09:50', 'A320', '1234567', null],
+    ['DLA1214', 'EDDF', '09:10', 'DLA1215', 'EDDF', '09:50', 'E195', '1234567', null],
+    ['SWR791', 'EBBR', '09:15', 'SWR2104', 'LEMG', '10:25', 'BCS3', '1234567', null],
+    ['EGT584', 'LBSF', '09:16', null, null, null, 'C56X', '1234567', null],
+    ['EJU6819', 'LPPR', '09:20', 'EJU6820', 'LPPR', '09:55', 'A319', '1234567', null],
+    ['EZS1578', 'EDDH', '09:30', 'EZS1425', 'LIBR', '10:50', 'A320', '1234567', null],
+    ['NJE628', 'LSZH', '09:35', 'NJE629', 'EGLF', '11:05', 'C56X', '1234567', null],
+    ['MEA213', 'OLBA', '09:40', 'MEA214', 'OLBA', '10:45', 'A21N', '1234567', null],
+    ['EZY3063', 'EGAA', '09:40', 'EZY3064', 'EGAA', '10:25', 'A21N', '1234567', null],
+    ['EZY2543', 'EGKK', '09:45', 'EZY2544', 'EGKK', '10:25', 'A21N', '1234567', null],
+    ['ITY576', 'LIRF', '09:45', 'ITY575', 'LIRF', '10:35', 'A20N', '1234567', null],
+    [null, null, null, 'THY1918', 'LTFM', '09:55', 'B38M', '1234567', null],
+    ['EZY2191', 'EGCC', '10:00', 'EZY2192', 'EGCC', '10:45', 'A21N', '1234567', null],
+    ['PGT955', 'LTFJ', '10:00', 'PGT956', 'LTFJ', '11:00', 'A21N', '1234567', null],
+    ['KLM1931', 'EHAM', '10:00', 'KLM1932', 'EHAM', '10:50', 'B738', '1234567', null],
+    ['EZS8487', 'EGKK', '10:05', 'EZS8500', 'EGKK', '11:50', 'A20N', '1234567', null],
+    ['AFR1842', 'LFPG', '10:10', 'AFR1843', 'LFPG', '11:05', 'A320', '1234567', null],
+    ['TAP940', 'LPPT', '10:10', 'TAP941', 'LPPT', '11:00', 'A20N', '1234567', null],
+    ['EZS1424', 'LIEE', '10:10', 'EZS1505', 'EGBB', '11:05', 'A20N', '1234567', null],
+    ['BAW728', 'EGLL', '10:10', 'BAW729', 'EGLL', '11:10', 'A320', '1234567', null],
+    ['LOT417', 'EPWA', '10:15', 'LOT418', 'EPWA', '11:00', 'B38M', '1234567', null],
+    ['CFE2281', 'EGLC', '10:25', 'CFE2280', 'EGLC', '11:15', 'E190', '1234567', null],
+    ['SAS2615', 'ESSA', '10:25', 'SAS2616', 'ESSA', '11:10', 'A20N', '1234567', null],
+    ['EZS1496', 'BKPR', '10:30', 'EZS1471', 'LGAV', '12:00', 'A20N', '1234567', null],
+    ['RAM932', 'GMMN', '10:30', 'RAM933', 'GMMN', '11:30', 'B738', '1234567', null],
+    ['SWR353', 'EGLL', '10:45', 'SWR354', 'EGLL', '11:50', 'BCS1', '1234567', null],
+    ['IBE613', 'LEMD', '10:50', 'IBE614', 'LEMD', '11:35', 'A320', '1234567', null],
+    ['SWR2079', 'LPPR', '10:55', 'SWR2092', 'LPPT', '11:40', 'A320', '1234567', null],
+    ['AFR1742', 'LFPG', '11:00', 'AFR1743', 'LFPG', '12:00', 'A321', '1234567', null],
+    ['EZS1556', 'LWSK', '11:00', 'EZS8508', 'EGKK', '12:45', 'A20N', '1234567', null],
+    ['BAW2552', 'EGLL', '11:10', 'BAW731', 'EGLL', '12:10', 'A320', '1234567', null],
+    ['EFW2552', 'EGKK', '11:10', 'EFW2553', 'EGKK', '12:00', 'A320', '1234567', null],
+    ['NJE741', 'EDDM', '11:15', 'NJE742', 'LEPA', '12:50', 'C56X', '1234567', null],
+    ['DLV355', 'LIRP', '11:27', null, null, null, 'C56X', '1234567', null],
+    ['EZS1452', 'LPPR', '11:30', 'EZS1529', 'EBBR', '13:05', 'A320', '1234567', null],
+    ['EZS1462', 'LPPT', '11:35', 'EZS1343', 'LFQQ', '13:35', 'A320', '1234567', null],
+    ['DLH2384', 'EDDM', '11:40', 'DLH2385', 'EDDM', '12:20', 'A20N', '1234567', null],
+    ['UAE89', 'OMDB', '11:45', 'UAE90', 'OMDB', '13:45', 'B77W', '1234567', null],
+    ['PGT953', 'LTFJ', '11:45', 'PGT954', 'LTFJ', '12:45', 'A20N', '1234567', null],
+    ['EZS1400', 'LEVC', '11:50', 'EZS1357', 'LFBO', '13:55', 'A20N', '1234567', null],
+    ['SWR2824', 'LSZH', '11:55', 'SWR2813', 'LSZH', '12:40', 'BCS1', '1234567', null],
+    ['EJU1288', 'LEMG', '12:00', 'EJU1756', 'LFMN', '13:05', 'A320', '1234567', null],
+    ['GPX700', 'BKPR', '12:00', 'GPX701', 'BKPR', '13:00', 'A320', '1234567', null],
+    ['MSR771', 'HECA', '12:05', 'MSR772', 'HECA', '13:05', 'B738', '1234567', null],
+    ['EZY3293', 'EGPH', '12:10', 'EZY3294', 'EGPH', '12:50', 'A20N', '1234567', null],
+    ['DLH1216', 'EDDF', '12:15', 'DLH1217', 'EDDF', '12:55', 'A319', '1234567', null],
+    ['EZY2885', 'EGGD', '12:20', 'EZY2886', 'EGGD', '13:00', 'A20N', '1234567', null],
+    [null, null, null, 'EJU1291', 'LEAL', '12:20', 'A320', '1234567', null],
+    ['EJU1755', 'LFMN', '12:25', 'EJU6824', 'LPPR', '13:50', 'A319', '1234567', null],
+    ['IBE615', 'LEMD', '12:25', 'IBE616', 'LEMD', '13:10', 'A20N', '1234567', null],
+    ['SVA239', 'OERK', '12:35', 'SVA238', 'OERK', '14:00', 'B789', '1234567', null],
+    ['SVA237', 'OEJN', '12:35', 'SVA236', 'OEJN', '14:30', 'B789', '1234567', null],
+    ['EZY2541', 'EGKK', '12:35', 'EZY2542', 'EGKK', '13:20', 'A20N', '1234567', null],
+    [null, null, null, 'GKY518', 'HESX', '12:40', 'GLF6', '1234567', null],
+    ['THY1921', 'LTFM', '12:40', null, null, null, 'A21N', '1234567', null],
+    ['SWR2806', 'LSZH', '12:45', 'SWR2811', 'LSZH', '13:40', 'BCS3', '1234567', null],
+    ['DAH2046', 'DAAG', '12:45', 'DAH2047', 'DAAG', '13:45', 'B738', '1234567', null],
+    ['EZS1332', 'LFRN', '12:45', 'EZS1361', 'LEBB', '14:00', 'A320', '1234567', null],
+    ['EZS1554', 'GMMX', '12:50', 'EZS1545', 'GMMX', '14:00', 'A320', '1234567', null],
+    ['KLM1933', 'EHAM', '12:50', 'KLM1934', 'EHAM', '13:35', 'E190', '1234567', null],
+    ['EZY8497', 'EGKK', '12:55', 'EZY8498', 'EGKK', '13:45', 'A320', '1234567', null],
+    [null, null, null, 'PEA301', 'LFOZ', '13:00', 'C56X', '1234567', null],
+    ['EJU6825', 'LPPR', '13:05', 'EJU4224', 'LIRN', '14:30', 'A319', '1234567', null],
+    ['EZS1346', 'LFRS', '13:05', 'EZS1475', 'LFMN', '14:55', 'A20N', '1234567', null],
+    ['NJE556', 'EGLF', '13:05', 'NJE557', 'EGGW', '15:25', 'C56X', '1234567', null],
+    ['AFR1442', 'LFPG', '13:10', 'AFR1443', 'LFPG', '14:05', 'A320', '1234567', null],
+    ['SWR2201', 'GMMX', '13:25', 'SWR1822', 'LGAV', '14:35', 'BCS1', '1234567', null],
+    ['EZY2539', 'EGSS', '13:35', 'EZY2552', 'EGSS', '14:50', 'A319', '1234567', null],
+    ['DFC53', 'EVRA', '13:39', null, null, null, 'C56X', '1234567', null],
+    ['BAW734', 'EGLL', '13:40', 'BAW735', 'EGLL', '14:35', 'A21N', '1234567', null],
+    ['SAS2613', 'EKCH', '13:45', 'SAS2614', 'EKCH', '14:25', 'A20N', '1234567', null],
+    ['SWR2131', 'LEVC', '13:50', 'SWR348', 'EGLL', '14:55', 'A20N', '1234567', null],
+    ['EZS1580', 'DTNH', '13:55', 'EZS1465', 'LPPT', '15:15', 'A20N', '1234567', null],
+    ['EJU4223', 'LIRN', '13:55', 'EJU7108', 'LEBL', '15:30', 'A320', '1234567', null],
+    [null, null, null, 'LXJ669', 'KTEB', '14:00', 'GLF6', '1234567', null],
+    ['EZY2185', 'EGCC', '14:05', 'EZY2186', 'EGCC', '14:45', 'A320', '1234567', null],
+    ['EZY2545', 'EGGW', '14:10', 'EZY2546', 'EGGW', '15:40', 'A320', '1234567', null],
+    ['EFW2554', 'EGKK', '14:15', 'EFW2555', 'EGKK', '15:05', 'A321', '1234567', null],
+    ['EGT621', 'LBSF', '14:18', null, null, null, 'C56X', '1234567', null],
+    [null, null, null, 'EZY2649', 'EGHH', '14:25', 'A320', '1234567', null],
+    ['EZS8489', 'EGSS', '14:25', 'EZS1493', 'BKPR', '16:00', 'A320', '1234567', null],
+    ['CFE2283', 'EGLC', '14:35', 'CFE2284', 'EGLC', '15:15', 'E190', '1234567', null],
+    ['SWR2814', 'LSZH', '14:45', 'SWR2815', 'LSZH', '15:35', 'A20N', '1234567', null],
+    ['BAW736', 'EGLL', '14:45', 'BAW737', 'EGLL', '15:45', 'A320', '1234567', null],
+    ['EZY3463', 'EGGP', '14:45', 'EZY3464', 'EGGP', '15:40', 'A21N', '1234567', null],
+    ['EJU1290', 'LEST', '14:45', 'EJU1293', 'LEMD', '16:40', 'A320', '1234567', null],
+    ['NJE483', 'LFMN', '14:45', 'NJE484', 'LIML', '16:05', 'C56X', '1234567', null],
+    ['RAM930', 'GMMN', '14:50', 'RAM931', 'GMMN', '15:50', 'B738', '1234567', null],
+    ['EJU7107', 'LEBL', '14:55', null, null, null, 'A319', '1234567', null],
+    ['EZY2551', 'EGKK', '14:55', 'EZY2888', 'EGGD', '15:30', 'A21N', '1234567', null],
+    ['EZS1492', 'LYBE', '15:05', 'EZS1455', 'LPPR', '16:25', 'A320', '1234567', null],
+    ['AFR1142', 'LFPG', '15:10', 'AFR1143', 'LFPG', '16:05', 'A321', '1234567', null],
+    ['BEL2721', 'EBBR', '15:15', 'BEL2722', 'EBBR', '16:10', 'A320', '1234567', null],
+    ['EZS1506', 'EGBB', '15:30', 'EZS1567', 'LHBP', '16:25', 'A320', '1234567', null],
+    ['EZY2187', 'EGCC', '15:30', 'EZY2188', 'EGCC', '16:05', 'A319', '1234567', null],
+    ['EZS1582', 'UGTB', '15:35', 'EZS1537', 'EKCH', '16:45', 'A320', '1234567', null],
+    ['EZS1404', 'LEVC', '15:40', 'EZS1353', 'EPKK', '17:00', 'A320', '1234567', null],
+    ['KLM1935', 'EHAM', '15:40', 'KLM1936', 'EHAM', '16:30', 'E295', '1234567', null],
+    ['KAC161', 'OKKK', '15:55', 'KAC162', 'OKKK', '17:30', 'A339', '1234567', null],
+    ['VLG1124', 'LEBL', '15:55', 'VLG1125', 'LEBL', '16:35', 'A320', '1234567', null],
+    ['AUA153', 'LOWW', '15:55', 'AUA154', 'LOWW', '16:40', 'A320', '1234567', null],
+    ['EZS8499', 'EGSS', '16:00', 'EZS8490', 'EGSS', '17:40', 'A20N', '1234567', null],
+    ['SWR355', 'EGLL', '16:05', 'SWR2817', 'LSZH', '17:45', 'A20N', '1234567', null],
+    ['SWR2105', 'LEMG', '16:05', 'SWR356', 'EGLL', '16:50', 'BCS1', '1234567', null],
+    ['THY1919', 'LTFM', '16:10', 'THY1920', 'LTFM', '17:35', 'B38M', '1234567', null],
+    ['EZY2547', 'EGKK', '16:10', 'EZY2550', 'EGKK', '17:55', 'A319', '1234567', null],
+    ['VJT683', 'LIML', '16:11', null, null, null, 'GLF6', '1234567', null],
+    ['EZS1530', 'EBBR', '16:20', 'EZS1347', 'LFRS', '17:50', 'A320', '1234567', null],
+    ['AFR1342', 'LFPG', '16:20', 'AFR1343', 'LFPG', '17:15', 'A321', '1234567', null],
+    ['AEE856', 'LGAV', '16:20', 'AEE857', 'LGAV', '17:15', 'A20N', '1234567', null],
+    ['NJE695', 'LOWW', '16:20', 'NJE696', 'LFPB', '17:45', 'C56X', '1234567', null],
+    [null, null, null, 'EZY1455', 'LPPR', '16:25', 'A21N', '1234567', null],
+    [null, null, null, 'EZY1567', 'LHBP', '16:25', 'A21N', '1234567', null],
+    ['VJT645', 'EGLF', '16:29', null, null, null, 'GLF6', '1234567', null],
+    ['TAP942', 'LPPT', '16:30', 'TAP943', 'LPPT', '17:20', 'A320', '1234567', null],
+    ['SWR2808', 'LSZH', '16:40', 'SWR2819', 'LSZH', '19:15', 'BCS3', '1234567', null],
+    [null, null, null, 'EZY1293', 'LEMD', '16:40', 'A20N', '1234567', null],
+    ['DLH1220', 'EDDF', '16:40', 'DLH1221', 'EDDF', '17:25', 'A20N', '1234567', null],
+    [null, null, null, 'BAW741', 'EGLL', '16:40', 'A319', '1234567', null],
+    [null, null, null, 'EZY1537', 'EKCH', '16:45', 'A320', '1234567', null],
+    ['MCK308', 'LSGS', '16:48', null, null, null, 'C56X', '1234567', null],
+    ['EIN686', 'EIDW', '16:55', 'EIN687', 'EIDW', '17:35', 'A320', '1234567', null],
+    ['IBE617', 'LEMD', '17:00', 'IBE618', 'LEMD', '17:45', 'A320', '1234567', null],
+    ['EZS8507', 'EGKK', '17:00', 'EZS1439', 'LIPZ', '17:50', 'A320', '1234567', null],
+    ['EZS1344', 'LFQQ', '17:00', 'EZS1413', 'LIRF', '17:50', 'A320', '1234567', null],
+    ['ITY578', 'LIRF', '17:05', 'ITY577', 'LIRF', '17:55', 'A320', '1234567', null],
+    ['EZS1358', 'LFBO', '17:05', 'EZS1342', 'LFPG', '18:00', 'A20N', '1234567', null],
+    ['MAU48', 'FIMP', '17:10', 'MAU59', 'FIMP', '18:55', 'A359', '1234567', null],
+    ['EJU1292', 'LEAL', '17:10', 'EJU1297', 'LEBL', '18:15', 'A319', '1234567', null],
+    ['AEA1665', 'LEMD', '17:10', 'AEA1666', 'LEMD', '18:05', 'B738', '1234567', null],
+    ['FIN1533', 'EFHK', '17:20', 'FIN1534', 'EFHK', '18:05', 'A320', '1234567', null],
+    ['BAW742', 'EGLL', '17:25', 'BAW743', 'EGLL', '18:20', 'A21N', '1234567', null],
+    ['SWR2093', 'LPPT', '17:35', 'SWR528', 'LFMN', '18:30', 'BCS1', '1234567', null],
+    ['EZS1476', 'LFMN', '17:40', 'EZS1327', 'LFMN', '19:00', 'A320', '1234567', null],
+    ['UAE83', 'OMDB', '17:45', 'UAE84', 'OMDB', '19:40', 'B77W', '1234567', null],
+    ['SWR2810', 'LSZH', '17:50', 'SWR358', 'EGLL', '19:50', 'A320', '1234567', null],
+    ['EZS1362', 'LEBB', '17:55', 'EZS1469', 'LFBD', '18:40', 'A320', '1234567', null],
+    ['UEE2', 'LFBZ', '17:57', null, null, null, 'C56X', '1234567', null],
+    ['LOT415', 'EPWA', '18:00', 'LOT416', 'EPWA', '18:45', 'E195', '1234567', null],
+    ['AUA155', 'LOWW', '18:10', 'AUA156', 'LOWW', '18:55', 'E195', '1234567', null],
+    [null, null, null, 'SWR798', 'EBBR', '18:10', 'A20N', '1234567', null],
+    ['BAW744', 'EGLL', '18:20', 'BAW745', 'EGLL', '19:15', 'A320', '1234567', null],
+    ['EZS1472', 'LGAV', '18:25', null, null, null, 'A20N', '1234567', null],
+    ['EZY1472', 'LGAV', '18:25', 'EZY3466', 'EGGP', '19:35', 'A320', '1234567', null],
+    ['DLH2388', 'EDDM', '18:25', 'DLH2389', 'EDDM', '19:05', 'A320', '1234567', null],
+    ['SAS617', 'EKCH', '18:25', 'SAS618', 'EKCH', '19:10', 'A20N', '1234567', null],
+    ['EZY2650', 'EGHH', '18:30', 'EZY2892', 'EGGD', '19:40', 'A319', '1234567', null],
+    ['LGL8367', 'ELLX', '18:30', 'LGL8368', 'ELLX', '19:10', 'B738', '1234567', null],
+    ['VJT775', 'LSZH', '18:38', null, null, null, 'GLF6', '1234567', null],
+    ['AFR1042', 'LFPG', '18:40', 'AFR1043', 'LFPG', '19:35', 'A320', '1234567', null],
+    ['EZY3465', 'EGGP', '18:50', 'EZY2681', 'EGBB', '19:50', 'A320', '1234567', null],
+    ['EZY2891', 'EGGD', '18:55', 'EZY2190', 'EGCC', '20:00', 'A319', '1234567', null],
+    ['EZY3295', 'EGPH', '19:00', null, null, null, 'A21N', '1234567', null],
+    ['IBE619', 'LEMD', '19:00', 'IBE620', 'LEMD', '19:45', 'A20N', '1234567', null],
+    ['SWR349', 'EGLL', '19:05', null, null, null, 'BCS3', '1234567', null],
+    ['EZY2682', 'EGBB', '19:10', null, null, null, 'A319', '1234567', null],
+    ['EJU5181', 'EDDB', '19:15', 'EJU5186', 'EDDB', '19:55', 'A319', '1234567', null],
+    ['EJU6821', 'LPPR', '19:20', 'EJU6822', 'LPPR', '19:55', 'A320', '1234567', null],
+    ['EFW2558', 'EGKK', '19:25', 'EFW2559', 'EGKK', '20:15', 'A321', '1234567', null],
+    ['EZY2189', 'EGCC', '19:25', null, null, null, 'A20N', '1234567', null],
+    ['BEL2723', 'EBBR', '19:35', 'BEL2724', 'EBBR', '20:15', 'A319', '1234567', null],
+    ['ETH731', 'EGCC', '20:20', null, null, null, 'A359', '1234567', null],
+    ['EZS1341', 'LFPG', '20:50', null, null, null, 'A20N', '1234567', null],
+    ['EZS1564', 'LKPR', '20:50', null, null, null, 'A320', '1234567', null],
+    ['BAW750', 'EGLL', '20:55', null, null, null, 'A21N', '1234567', null],
+    ['EZS1440', 'LIPZ', '20:55', null, null, null, 'A320', '1234567', null],
+    ['SWR2816', 'LSZH', '20:55', null, null, null, 'A21N', '1234567', null],
+    ['SWR1823', 'LGAV', '21:00', null, null, null, 'BCS3', '1234567', null],
+    ['EZS1568', 'LHBP', '21:00', null, null, null, 'A20N', '1234567', null],
+    ['EZS1466', 'LPPT', '21:10', null, null, null, 'A20N', '1234567', null],
+    ['SWR357', 'EGLL', '21:10', null, null, null, 'A21N', '1234567', null],
+    [null, null, null, 'ETH730', 'HAAB', '21:15', 'A359', '1234567', null],
+    ['EZS1546', 'GMMX', '21:15', null, null, null, 'A320', '1234567', null],
+    ['EZS1348', 'LFRS', '21:20', null, null, null, 'A320', '1234567', null],
+    ['IBE621', 'LEMD', '21:20', null, null, null, 'A320', '1234567', null],
+    ['SWR529', 'LFMN', '21:20', null, null, null, 'BCS3', '1234567', null],
+    ['EZS1494', 'BKPR', '21:25', null, null, null, 'A320', '1234567', null],
+    ['EZS1538', 'EKCH', '21:25', null, null, null, 'A20N', '1234567', null],
+    ['SWR799', 'EBBR', '21:30', null, null, null, 'A20N', '1234567', null],
+    ['EJU1294', 'LEMD', '21:30', null, null, null, 'A320', '1234567', null],
+    ['EZS8491', 'EGKK', '21:35', null, null, null, 'A320', '1234567', null],
+    ['EZS1414', 'LIRF', '21:40', null, null, null, 'A320', '1234567', null],
+    ['EZS1354', 'EPKK', '21:40', null, null, null, 'A320', '1234567', null],
+    ['EZS1456', 'LPPR', '21:45', null, null, null, 'A320', '1234567', null],
+    ['KLM1939', 'EHAM', '21:45', null, null, null, 'E190', '1234567', null],
+    ['EZS1328', 'LFMN', '21:50', null, null, null, 'A20N', '1234567', null],
+    ['EJU1298', 'LEBL', '21:50', null, null, null, 'A319', '1234567', null],
+    ['EZY1298', 'LEBL', '21:50', null, null, null, 'A319', '1234567', null],
+    ['EZS1470', 'LFBD', '22:00', null, null, null, 'A320', '1234567', null],
+    ['AFR1242', 'LFPG', '22:00', null, null, null, 'A320', '1234567', null],
+    ['BAW752', 'EGLL', '22:05', null, null, null, 'A320', '1234567', null],
+    ['DLH1222', 'EDDF', '22:05', null, null, null, 'A319', '1234567', null],
+    ['TAP944', 'LPPT', '22:15', null, null, null, 'A20N', '1234567', null],
+    ['SWR2818', 'LSZH', '22:35', null, null, null, 'BCS3', '1234567', null]
   ];
 
   const LONG_STAY = [['HBJJA', 'PC12', null, '1234567']];
@@ -13297,7 +13535,7 @@ const LSGG = (() => {
   ];
   const EXERCISES = {
     dep: { name: 'Geneva 1 · Taxi out from satellite stand 31', wx: 'west', rwy: '22', sched: [{ cs: 'SWR123', t: 'A320', k: 'DEP', d: 'LEBL', m: 0, stand: '31' }] },
-    arr: { name: 'Geneva 2 · From BENOT to the ILS 22', wx: 'west', rwy: '22', sched: [{ cs: 'EZY8821', t: 'A319', k: 'ARR', o: 'EGLL', m: 0 }] },
+    arr: { name: 'Geneva 2 · From Dijon to the ILS 22', wx: 'west', rwy: '22', sched: [{ cs: 'EZY8821', t: 'A319', k: 'ARR', o: 'EGLL', m: 0 }] },
     mix: { name: 'Geneva 3 · One runway, both ways', wx: 'west', rwy: '22', sched: [{ cs: 'AFR2305', t: 'A320', k: 'ARR', o: 'LFPG', m: 0 },
       { cs: 'BAW729', t: 'A320', k: 'DEP', d: 'EGLL', m: 0, stand: '42' }, { cs: 'EZS1711', t: 'A320', k: 'DEP', d: 'EGKK', m: 0, stand: '2' }] }
   };
@@ -13311,38 +13549,63 @@ const LSGG = (() => {
   };
 
   const TEL = { SWR: 'Swiss', EZY: 'Easy', EZS: 'Topswiss', AFR: 'Airfrans', BAW: 'Speedbird', DLH: 'Lufthansa', KLM: 'KLM', IBE: 'Iberia', VLG: 'Vueling',
-    RYR: 'Ryanair', TAP: 'Air Portugal', EDW: 'Edelweiss', TVF: 'France Soleil', ITY: 'Itarrow', TUI: 'Tui', NJE: 'Fraction', VJT: 'Vista', EJU: 'Alpine' };
-  const AIRLINE_ICAO = { LX: 'SWR', U2: 'EZY', DS: 'EZS', AF: 'AFR', BA: 'BAW', LH: 'DLH', KL: 'KLM', IB: 'IBE', VY: 'VLG', FR: 'RYR', TP: 'TAP', WK: 'EDW', TO: 'TVF', AZ: 'ITY', EC: 'EJU' };
+    RYR: 'Ryanair', TAP: 'Air Portugal', EDW: 'Edelweiss', TVF: 'France Soleil', ITY: 'Itarrow', TUI: 'Tui', NJE: 'Fraction', VJT: 'Vista', EJU: 'Alpine',
+    ACA: 'Air Canada', AEA: 'Europa', AEE: 'Aegean', ANE: 'Air Nostrum', ASL: 'Air Serbia', AUA: 'Austrian', BCS: 'Eurotrans', BEL: 'Beeline', CCA: 'Air China', CES: 'China Eastern', CFE: 'Flyer', DAH: 'Air Algerie', DLA: 'Dolomiti', EFW: 'Griffin', EIN: 'Shamrock', ELY: 'El Al', ETD: 'Etihad', ETH: 'Ethiopian', FIN: 'Finnair', KAC: 'Kuwaiti', LGL: 'Luxair', LOT: 'Lot', MAU: 'Air Mauritius', MEA: 'Cedar Jet', MSR: 'Egyptair', PGT: 'Sunturk', QTR: 'Qatari', RAM: 'Royalair Maroc', SAS: 'Scandinavian', SRN: 'Sprintair', SVA: 'Saudia', SXS: 'Sunexpress', TAR: 'Tunair', THY: 'Turkish', UAE: 'Emirates', UAL: 'United' };
+  const AIRLINE_ICAO = { LX: 'SWR', U2: 'EZY', DS: 'EZS', AF: 'AFR', BA: 'BAW', LH: 'DLH', KL: 'KLM', IB: 'IBE', VY: 'VLG', FR: 'RYR', TP: 'TAP', WK: 'EDW', TO: 'TVF', AZ: 'ITY', EC: 'EJU',
+    A0: 'EFW', CJ: 'CFE', EN: 'DLA', YW: 'ANE', SK: 'SAS', OS: 'AUA', SN: 'BEL', TK: 'THY', PC: 'PGT', UA: 'UAL', ET: 'ETH', LG: 'LGL', AY: 'FIN', SV: 'SVA', UX: 'AEA', EI: 'EIN', LO: 'LOT', AT: 'RAM', EK: 'UAE', KU: 'KAC', TU: 'TAR', AC: 'ACA', MU: 'CES', QR: 'QTR', EY: 'ETD', CA: 'CCA', XQ: 'SXS', JU: 'ASL', LY: 'ELY', ME: 'MEA', MK: 'MAU', QY: 'BCS', P8: 'SRN', IV: 'GPX', MS: 'MSR', AH: 'DAH', A3: 'AEE' };
   const AIRLINE_TYPE = { SWR: 'A320', EZY: 'A320', EZS: 'A320', AFR: 'A320', BAW: 'A320', DLH: 'A320', KLM: 'E190', IBE: 'A320', VLG: 'A320', RYR: 'B738', TAP: 'A320',
-    EDW: 'A320', TVF: 'B738', ITY: 'A319', TUI: 'B738', NJE: 'C56X', VJT: 'GLF6', EJU: 'A320' };
+    EDW: 'A320', TVF: 'B738', ITY: 'A319', TUI: 'B738', NJE: 'C56X', VJT: 'GLF6', EJU: 'A320',
+    EFW: 'A320', CFE: 'E190', DLA: 'E195', ANE: 'CRJ9', SAS: 'A20N', AUA: 'A320', BEL: 'A320', THY: 'A21N', PGT: 'A20N', UAL: 'B763', ETH: 'A359', LGL: 'B738', FIN: 'A320', SVA: 'B789', AEA: 'B738', EIN: 'A320', LOT: 'B38M', RAM: 'B738', UAE: 'B77W', KAC: 'A339', TAR: 'A320', ACA: 'A333', CES: 'A359', QTR: 'A359', ETD: 'B789', CCA: 'A359', SXS: 'B738', ASL: 'A319', ELY: 'B738', MEA: 'A21N', MAU: 'A359', BCS: 'B752', SRN: 'AT76', GPX: 'A320', MSR: 'B738', DAH: 'B738', AEE: 'A20N' };
   // the area each airline normally uses: Swiss and its partners and the big network carriers on the satellites (taxi-in, taxi-out
   // stands, bussed passengers), easyJet on the east and west aprons, business aviation on the north apron
-  const APRON_OF = { SWR: 'S', AFR: 'S', BAW: 'S', DLH: 'S', KLM: 'S', IBE: 'T', TAP: 'T', ITY: 'T', EDW: 'T', EZY: 'W', EZS: 'W', EJU: 'W', VLG: 'E', RYR: 'E', TVF: 'E', TUI: 'E', NJE: 'N', VJT: 'N' };
+  const APRON_OF = { SWR: 'S', AFR: 'S', BAW: 'S', DLH: 'S', KLM: 'S', IBE: 'T', TAP: 'T', ITY: 'T', EDW: 'T', EZY: 'W', EZS: 'W', EJU: 'W', VLG: 'E', RYR: 'E', TVF: 'E', TUI: 'E', NJE: 'N', VJT: 'N',
+    CFE: 'S', EFW: 'S', DLA: 'S', BEL: 'S', AUA: 'S', SAS: 'S', LGL: 'S', AEA: 'T', EIN: 'T', LOT: 'T', FIN: 'T', THY: 'T', PGT: 'T', RAM: 'T', DAH: 'T', TAR: 'T', MSR: 'T', ELY: 'T', MEA: 'T', ASL: 'T', SXS: 'T', AEE: 'T', GPX: 'T', ANE: 'T', UAL: 'T', ACA: 'T', ETH: 'T', QTR: 'T', ETD: 'T', UAE: 'T', SVA: 'T', KAC: 'T', CES: 'T', CCA: 'T', MAU: 'T', BCS: 'W', SRN: 'W' };
   const TYPES = {
     B38M: { name: '737 MAX 8',     wake: 'M', vapp: 145, vr: 150, climb: 2400, desc: 2100, cruise: 290, span: 35.9, len: 39.5, shape: 'jet' },
     E190: { name: 'Embraer 190',   wake: 'M', vapp: 128, vr: 135, climb: 2500, desc: 2000, cruise: 280, span: 28.7, len: 36.2, shape: 'jet' },
     BCS3: { name: 'A220-300',      wake: 'M', vapp: 133, vr: 138, climb: 2700, desc: 2100, cruise: 290, span: 35.1, len: 38.7, shape: 'jet' },
+    BCS1: { name: 'A220-100', wake: 'M', vapp: 128, vr: 135, climb: 2700, desc: 2000, cruise: 290, span: 35.1, len: 35, shape: 'jet' },
+    A321: { name: 'A321', wake: 'M', vapp: 140, vr: 150, climb: 2100, desc: 2000, cruise: 290, span: 34.1, len: 44.5, shape: 'jet' },
+    E195: { name: 'Embraer 195', wake: 'M', vapp: 130, vr: 138, climb: 2400, desc: 2000, cruise: 280, span: 28.7, len: 38.7, shape: 'jet' },
+    E295: { name: 'Embraer 195-E2', wake: 'M', vapp: 127, vr: 138, climb: 2400, desc: 2000, cruise: 280, span: 35.1, len: 41.5, shape: 'jet' },
+    CRJ9: { name: 'CRJ900', wake: 'M', vapp: 135, vr: 140, climb: 2500, desc: 2000, cruise: 280, span: 24.9, len: 36.2, shape: 'jet' },
+    B752: { name: '757-200F', wake: 'M', vapp: 135, vr: 145, climb: 2600, desc: 2000, cruise: 290, span: 38.1, len: 47.3, shape: 'jet' },
+    B763: { name: '767-300ER', wake: 'H', vapp: 140, vr: 150, climb: 2200, desc: 2000, cruise: 300, span: 47.6, len: 54.9, shape: 'jet' },
+    B788: { name: '787-8', wake: 'H', vapp: 145, vr: 155, climb: 2100, desc: 2000, cruise: 300, span: 60.1, len: 57, shape: 'jet' },
+    B789: { name: '787-9', wake: 'H', vapp: 145, vr: 155, climb: 2100, desc: 2000, cruise: 300, span: 60.1, len: 62.8, shape: 'jet' },
+    B77W: { name: '777-300ER', wake: 'H', vapp: 149, vr: 160, climb: 1800, desc: 2000, cruise: 300, span: 64.8, len: 73.9, shape: 'jet' },
+    A339: { name: 'A330-900neo', wake: 'H', vapp: 138, vr: 150, climb: 2000, desc: 2000, cruise: 300, span: 64, len: 63.7, shape: 'jet' },
+    A359: { name: 'A350-900', wake: 'H', vapp: 140, vr: 150, climb: 2100, desc: 2000, cruise: 300, span: 64.8, len: 66.8, shape: 'jet' },
     A333: { name: 'A330-300',      wake: 'H', vapp: 140, vr: 155, climb: 1900, desc: 2000, cruise: 300, span: 60.3, len: 63.7, shape: 'jet' }
   };
-  const PLACES = { 'aberdeen': 'EGPD', 'agadir': 'GMAD', 'alicante': 'LEAL', 'amsterdam': 'EHAM', 'antalya': 'LTAI', 'athens': 'LGAV', 'barcelona': 'LEBL', 'basel': 'LFSB', 'belfast': 'EGAA', 'belfast city': 'EGAC', 'bergerac': 'LFBE', 'berlin': 'EDDB', 'bilbao': 'LEBB', 'bodrum': 'LTFE', 'bordeaux': 'LFBD', 'brussels': 'EBBR', 'bucharest': 'LROP', 'bydgoszcz': 'EPBY', 'casablanca': 'GMMN', 'chania': 'LGSA', 'copenhagen': 'EKCH', 'corfu': 'LGKR', 'cork': 'EICK', 'dalaman': 'LTBS', 'doha': 'OTHH', 'dubai': 'OMDB', 'dublin': 'EIDW', 'dubrovnik': 'LDDU', 'edinburgh': 'EGPH', 'enfidha': 'DTNH', 'faro': 'LPFR', 'frankfurt': 'EDDF', 'geneva': 'LSGG', 'gibraltar': 'LXGB', 'girona': 'LEGE', 'glasgow': 'EGPF', 'gran canaria': 'GCLP', 'guernsey': 'EGJB', 'heraklion': 'LGIR', 'hurghada': 'HEGN', 'ibiza': 'LEIB', 'inverness': 'EGPE', 'isle of man': 'EGNS', 'istanbul': 'LTFM', 'jersey': 'EGJJ', 'kerkyra': 'LGKR', 'knock': 'EIKN', 'kos': 'LGKO', 'krakow': 'EPKK', 'krakow/balice': 'EPKK', 'lanzarote': 'GCRR', 'larnaca': 'LCLK', 'lisbon': 'LPPT', 'london': 'EGLL', 'london city': 'EGLC', 'london gatwick': 'EGKK', 'london heathrow': 'EGLL', 'london luton': 'EGGW', 'lugano': 'LSZA', 'lyon': 'LFLL', 'madrid': 'LEMD', 'malaga': 'LEMG', 'malta': 'LMML', 'manchester': 'EGCC', 'marrakech': 'GMMX', 'marseille': 'LFML', 'milan': 'LIMC', 'milan linate': 'LIML', 'milan malpensa': 'LIMC', 'munich': 'EDDM', 'murcia': 'LEMI', 'nantes': 'LFRS', 'newcastle': 'EGNT', 'nice': 'LFMN', 'orly': 'LFPO', 'palma': 'LEPA', 'palma de mallorca': 'LEPA', 'paphos': 'LCPH', 'paris': 'LFPG', 'paris orly': 'LFPO', 'pisa': 'LIRP', 'porto': 'LPPR', 'poznan': 'EPPO', 'prague': 'LKPR', 'preveza/lefkada': 'LGPZ', 'reus': 'LERS', 'rhodes': 'LGRP', 'rome': 'LIRF', 'sal island': 'GVAC', 'shannon': 'EINN', 'sharm el-sheikh': 'HESH', 'skiathos': 'LGSK', 'sofia': 'LBSF', 'tel aviv': 'LLBG', 'tenerife': 'GCTS', 'toulouse': 'LFBO', 'tunis': 'DTTA', 'venice': 'LIPZ', 'verona': 'LIPX', 'vienna': 'LOWW', 'wroclaw': 'EPWR', 'zurich': 'LSZH' };
+  const PLACES = { 'aberdeen': 'EGPD', 'abu dhabi': 'OMAA', 'addis ababa': 'HAAB', 'agadir': 'GMAD', 'algiers': 'DAAG', 'alicante': 'LEAL', 'amsterdam': 'EHAM', 'antalya': 'LTAI', 'athens': 'LGAV', 'barcelona': 'LEBL', 'basel': 'LFSB', 'basel/mulhouse': 'LFSB', 'beijing': 'ZBAA', 'beirut': 'OLBA', 'belfast': 'EGAA', 'belfast city': 'EGAC', 'belgrade': 'LYBE', 'bergerac': 'LFBE', 'berlin': 'EDDB', 'biarritz': 'LFBZ', 'bilbao': 'LEBB', 'birmingham': 'EGBB', 'bodrum': 'LTFE', 'bordeaux': 'LFBD', 'bournemouth': 'EGHH', 'bristol': 'EGGD', 'brussels': 'EBBR', 'bucharest': 'LROP', 'budapest': 'LHBP', 'bydgoszcz': 'EPBY', 'cagliari': 'LIEE', 'cairo': 'HECA', 'casablanca': 'GMMN', 'chania': 'LGSA', 'cologne/bonn': 'EDDK', 'copenhagen': 'EKCH', 'corfu': 'LGKR', 'cork': 'EICK', 'dalaman': 'LTBS', 'doha': 'OTHH', 'dubai': 'OMDB', 'dublin': 'EIDW', 'dubrovnik': 'LDDU', 'edinburgh': 'EGPH', 'enfidha': 'DTNH', 'faro': 'LPFR', 'frankfurt': 'EDDF', 'geneva': 'LSGG', 'gibraltar': 'LXGB', 'girona': 'LEGE', 'glasgow': 'EGPF', 'gran canaria': 'GCLP', 'guernsey': 'EGJB', 'hamburg': 'EDDH', 'helsinki': 'EFHK', 'heraklion': 'LGIR', 'hurghada': 'HEGN', 'ibiza': 'LEIB', 'inverness': 'EGPE', 'isle of man': 'EGNS', 'istanbul': 'LTFM', 'jeddah': 'OEJN', 'jersey': 'EGJJ', 'kerkyra': 'LGKR', 'knock': 'EIKN', 'kos': 'LGKO', 'krakow': 'EPKK', 'krakow/balice': 'EPKK', 'kuwait': 'OKKK', 'lanzarote': 'GCRR', 'larnaca': 'LCLK', 'leipzig/halle': 'EDDP', 'lisbon': 'LPPT', 'liverpool': 'EGGP', 'london': 'EGLL', 'london city': 'EGLC', 'london gatwick': 'EGKK', 'london heathrow': 'EGLL', 'london luton': 'EGGW', 'lugano': 'LSZA', 'luxembourg': 'ELLX', 'lyon': 'LFLL', 'madrid': 'LEMD', 'malaga': 'LEMG', 'malta': 'LMML', 'manchester': 'EGCC', 'marrakech': 'GMMX', 'marseille': 'LFML', 'mauritius': 'FIMP', 'milan': 'LIMC', 'milan linate': 'LIML', 'milan malpensa': 'LIMC', 'montreal': 'CYUL', 'munich': 'EDDM', 'murcia': 'LEMI', 'nantes': 'LFRS', 'naples': 'LIRN', 'new york': 'KJFK', 'newcastle': 'EGNT', 'nice': 'LFMN', 'orly': 'LFPO', 'palma': 'LEPA', 'palma de mallorca': 'LEPA', 'paphos': 'LCPH', 'paris': 'LFPG', 'paris orly': 'LFPO', 'pisa': 'LIRP', 'porto': 'LPPR', 'poznan': 'EPPO', 'prague': 'LKPR', 'preveza/lefkada': 'LGPZ', 'pristina': 'BKPR', 'rennes': 'LFRN', 'reus': 'LERS', 'rhodes': 'LGRP', 'riga': 'EVRA', 'riyadh': 'OERK', 'rome': 'LIRF', 'sal island': 'GVAC', 'santiago de compostela': 'LEST', 'shanghai': 'ZSPD', 'shannon': 'EINN', 'sharm el-sheikh': 'HESH', 'sion': 'LSGS', 'skiathos': 'LGSK', 'skopje': 'LWSK', 'sofia': 'LBSF', 'stockholm': 'ESSA', 'tbilisi': 'UGTB', 'tel aviv': 'LLBG', 'tel aviv-yafo': 'LLBG', 'tenerife': 'GCTS', 'teterboro': 'KTEB', 'toulouse': 'LFBO', 'tunis': 'DTTA', 'turin': 'LIMF', 'valencia': 'LEVC', 'venice': 'LIPZ', 'verona': 'LIPX', 'vienna': 'LOWW', 'warsaw': 'EPWA', 'washington': 'KIAD', 'wroclaw': 'EPWR', 'zurich': 'LSZH' };
   const AIRPORTS = {
+    BKPR: [42.573, 21.036, 'Pristina'],
+    CYUL: [45.471, -73.741, 'Montreal'],
+    DAAG: [36.691, 3.2154, 'Algiers'],
     DTNH: [36.0758, 10.4386, 'Enfidha'],
     DTTA: [36.851, 10.2272, 'Tunis'],
     EBBR: [50.9014, 4.4844, 'Brussels'],
     EDDB: [52.3667, 13.5033, 'Berlin'],
     EDDF: [50.0333, 8.5706, 'Frankfurt'],
+    EDDH: [53.63, 9.988, 'Hamburg'],
+    EDDK: [50.866, 7.143, 'Cologne'],
     EDDM: [48.3538, 11.7861, 'Munich'],
+    EFHK: [60.317, 24.963, 'Helsinki'],
     EGAA: [54.6575, -6.2158, 'Belfast'],
     EGAC: [54.6181, -5.8725, 'Belfast City'],
     EGBB: [52.4539, -1.748, 'Birmingham'],
     EGCC: [53.3537, -2.275, 'Manchester'],
     EGFF: [51.3967, -3.3433, 'Cardiff'],
+    EGGD: [51.383, -2.719, 'Bristol'],
+    EGGP: [53.334, -2.85, 'Liverpool'],
     EGGW: [51.8747, -0.3683, 'London Luton'],
     EGHH: [50.78, -1.8425, 'Bournemouth'],
     EGJB: [49.435, -2.6019, 'Guernsey'],
     EGJJ: [49.2079, -2.1955, 'Jersey'],
     EGKK: [51.1481, -0.1903, 'London Gatwick'],
     EGLC: [51.5053, 0.0553, 'London City'],
+    EGLF: [51.2758, -0.7763, 'Farnborough'],
     EGLL: [51.47, -0.4543, 'London Heathrow'],
     EGNS: [54.0833, -4.6239, 'Isle of Man'],
     EGNT: [55.0375, -1.6917, 'Newcastle'],
@@ -13358,10 +13621,15 @@ const LSGG = (() => {
     EIKN: [53.9103, -8.8185, 'Knock'],
     EINN: [52.702, -8.9248, 'Shannon'],
     EKCH: [55.6181, 12.6561, 'Copenhagen'],
+    ELLX: [49.627, 6.211, 'Luxembourg'],
     EPBY: [53.0968, 17.9777, 'Bydgoszcz'],
     EPKK: [50.0777, 19.7848, 'Kraków'],
     EPPO: [52.4211, 16.8263, 'Poznań'],
+    EPWA: [52.166, 20.967, 'Warsaw'],
     EPWR: [51.1027, 16.8858, 'Wrocław'],
+    ESSA: [59.652, 17.919, 'Stockholm Arlanda'],
+    EVRA: [56.924, 23.971, 'Riga'],
+    FIMP: [-20.4302, 57.6836, 'Mauritius'],
     GCLP: [27.9319, -15.3866, 'Gran Canaria'],
     GCRR: [28.9455, -13.6052, 'Lanzarote'],
     GCTS: [28.0445, -16.5725, 'Tenerife South'],
@@ -13369,8 +13637,15 @@ const LSGG = (() => {
     GMMN: [33.3675, -7.5898, 'Casablanca'],
     GMMX: [31.6069, -8.0363, 'Marrakech'],
     GVAC: [16.7414, -22.9494, 'Sal'],
+    HAAB: [8.978, 38.799, 'Addis Ababa'],
+    HECA: [30.112, 31.4, 'Cairo'],
     HEGN: [27.1783, 33.7994, 'Hurghada'],
     HESH: [27.9773, 34.395, 'Sharm el-Sheikh'],
+    HESX: [30.1097, 30.8944, 'Cairo Sphinx'],
+    KEWR: [40.69, -74.175, 'Newark'],
+    KIAD: [38.945, -77.456, 'Washington Dulles'],
+    KJFK: [40.64, -73.779, 'New York JFK'],
+    KTEB: [40.8501, -74.0608, 'Teterboro'],
     LBSF: [42.6967, 23.4114, 'Sofia'],
     LCLK: [34.8751, 33.6249, 'Larnaca'],
     LCPH: [34.718, 32.4857, 'Paphos'],
@@ -13385,14 +13660,22 @@ const LSGG = (() => {
     LEMI: [37.803, -1.125, 'Murcia'],
     LEPA: [39.5517, 2.7388, 'Palma'],
     LERS: [41.1474, 1.1672, 'Reus'],
+    LEST: [42.8963, -8.4151, 'Santiago'],
+    LEVC: [39.489, -0.482, 'Valencia'],
     LFBD: [44.8283, -0.7156, 'Bordeaux'],
     LFBE: [44.8253, 0.5186, 'Bergerac'],
     LFBO: [43.6291, 1.3638, 'Toulouse'],
+    LFBZ: [43.4684, -1.5233, 'Biarritz'],
     LFLL: [45.7256, 5.0811, 'Lyon'],
+    LFLP: [45.9308, 6.1064, 'Annecy'],
     LFML: [43.4393, 5.2214, 'Marseille'],
     LFMN: [43.6584, 7.2159, 'Nice'],
+    LFOZ: [47.8978, 2.1633, 'Orleans'],
+    LFPB: [48.9694, 2.4414, 'Paris Le Bourget'],
     LFPG: [49.0097, 2.5479, 'Paris CDG'],
     LFPO: [48.7233, 2.3794, 'Paris Orly'],
+    LFQQ: [50.5633, 3.0869, 'Lille'],
+    LFRN: [48.072, -1.733, 'Rennes'],
     LFRS: [47.1532, -1.6107, 'Nantes'],
     LFSB: [47.5896, 7.5299, 'Basel'],
     LGAV: [37.9364, 23.9445, 'Athens'],
@@ -13403,11 +13686,15 @@ const LSGG = (() => {
     LGRP: [36.4054, 28.0862, 'Rhodes'],
     LGSA: [35.5317, 24.1497, 'Chania'],
     LGSK: [39.1771, 23.5037, 'Skiathos'],
+    LHBP: [47.437, 19.256, 'Budapest'],
+    LIBR: [40.6576, 17.947, 'Brindisi'],
+    LIEE: [39.2515, 9.0543, 'Cagliari'],
     LIMC: [45.6306, 8.7281, 'Milan Malpensa'],
     LIML: [45.4451, 9.2767, 'Milan Linate'],
     LIPX: [45.3957, 10.8885, 'Verona'],
     LIPZ: [45.5053, 12.3519, 'Venice'],
     LIRF: [41.8003, 12.2389, 'Rome'],
+    LIRN: [40.886, 14.2908, 'Naples'],
     LIRP: [43.6839, 10.3927, 'Pisa'],
     LKPR: [50.1008, 14.26, 'Prague'],
     LLBG: [32.0114, 34.8867, 'Tel Aviv'],
@@ -13418,15 +13705,27 @@ const LSGG = (() => {
     LPPT: [38.7742, -9.1342, 'Lisbon'],
     LROP: [44.5711, 26.085, 'Bucharest'],
     LSGG: [46.2381, 6.109, 'Geneva'],
+    LSGS: [46.2196, 7.3268, 'Sion'],
     LSZA: [46.0043, 8.9106, 'Lugano'],
     LSZH: [47.4647, 8.5492, 'Zurich'],
     LTAI: [36.8987, 30.8005, 'Antalya'],
     LTBS: [36.7131, 28.7925, 'Dalaman'],
     LTFE: [37.2506, 27.6643, 'Bodrum'],
+    LTFJ: [40.8986, 29.3092, 'Istanbul Sabiha Gökçen'],
     LTFM: [41.2753, 28.7519, 'Istanbul'],
+    LWSK: [41.96, 21.62, 'Skopje'],
     LXGB: [36.1512, -5.3497, 'Gibraltar'],
+    LYBE: [44.818, 20.309, 'Belgrade'],
+    OEJN: [21.68, 39.157, 'Jeddah'],
+    OERK: [24.9576, 46.6988, 'Riyadh'],
+    OKKK: [29.2266, 47.9689, 'Kuwait'],
+    OLBA: [33.8209, 35.4884, 'Beirut'],
+    OMAA: [24.433, 54.651, 'Abu Dhabi'],
     OMDB: [25.2528, 55.3644, 'Dubai'],
-    OTHH: [25.2731, 51.6081, 'Doha']
+    OTHH: [25.2731, 51.6081, 'Doha'],
+    UGTB: [41.6692, 44.9547, 'Tbilisi'],
+    ZBAA: [40.0801, 116.5846, 'Beijing'],
+    ZSPD: [31.144, 121.808, 'Shanghai']
   };
 
   return {
@@ -19390,7 +19689,8 @@ for (const t of STANDS) {
   const gap = (a, b, c, d) => side(a, b, c)*side(a, b, d) < 0 && side(c, d, a)*side(c, d, b) < 0 ? 0 : Math.min(segDistM(a, c, d), segDistM(b, c, d), segDistM(c, a, b), segDistM(d, a, b));
   // the outline as a cross: [nose, tail, left tip, right tip]
   const cross = (p, h, sp, len) => [add(p, h, len/2*M), add(p, h + 180, len/2*M), add(p, h - 90, sp/2*M), add(p, h + 90, sp/2*M)];
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar') continue;
+  // (s.fixed: a stand whose size and stop point the airport's profile takes from its charts, kept as they are: Geneva's North Apron)
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.fixed) continue;
     const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 130; }).map(e => [GN[e.a].p, GN[e.b].p]);
     const cur = Math.min(s.maxSpan || 36, 80), nbSp = Math.min(cur, 36);
     const onLane = (p, sp, wing, body) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)); return near.some(([a, b]) => gap(l, r, a, b) < wing || gap(n, t, a, b) < body); };
@@ -19426,7 +19726,7 @@ for (const t of STANDS) {
   // The stop point moves along the lead-in; where no move gives the room at the stand's size, it takes the next size down
   // that has it; where none has, it stops where it has the most.
   const PASS = 21;
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.onLane) continue;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.onLane || s.fixed) continue;
     const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 190; }).map(e => [GN[e.a].p, GN[e.b].p]);
     // the outline's distance from the nearest centreline, not measured further once it is under "under"
     const clear = (p, sp, under) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)), P = [n, r, t, l]; let m = 999;
@@ -19469,7 +19769,7 @@ for (const t of STANDS) {
   // aircraft still (down to the light ones); where nothing gives the room, the stand is closed (noUse).
   const every = GE.filter(e => !e.bare && !isR(e.a) && !isR(e.b) && dist(...GN[e.a].p, ...GN[e.b].p) > 1e-7);
   const LENS = sp => sp >= 28 ? LEN(sp) : sp >= 23 ? 27 : 16;
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.noUse) continue;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.noUse || s.fixed) continue;
     const lp = s.lp || (s.node && GN[s.node].p);
     // (a dead-end apron stub that stops at the stand is the way onto it, not a lane going past)
     const near = every.filter(e => { const a = GN[e.a].p, b = GN[e.b].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, b) < 210 && !(e.tw === 'APRON' && [e.a, e.b].some(id => GN[id].adj.length < 2 && dist(...GN[id].p, ...s.p) < 8*M)); }).map(e => [GN[e.a].p, GN[e.b].p]);
@@ -19530,8 +19830,9 @@ function refreshShut(){
   for (const s of on) for (const e of s.under) if (covers(s, s.ownOcc, e)) e.closed = true;
 }
 function standBy(st, ac){ for (const [o, d] of st.nb || []) { const a = o.ownOcc; if (a && a !== ac && d < (spanOf(a) + spanOf(ac))/2 + 1) return a; } return null; }
+// (st.wayMax: the wingspan limit of the taxiway it is reached by)
 // a stand takes nothing wider than its size (st.maxSpan: published at Heathrow, from the room around it elsewhere)
-const standRoom = (st, ac) => !st.noUse && !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
+const standRoom = (st, ac) => !st.noUse && !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.wayMax && spanOf(ac) > st.wayMax) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
 // why a stand can't take it, for the controller: a neighbour in the way, or bigger than the stand is published for (st.maxType: Bristol's stand plan)
 const noRoomWhy = (st, ac) => { const b = standBy(st, ac); return b ? `is too wide for ${APT.standWord || 'stand'} ${st.id} with ${b.cs} next to it` : `is too big for ${APT.standWord || 'stand'} ${st.id}${st.maxType ? ` (${st.maxType} at most)` : ''}`; };
 // (a stand an arrival is waiting for, st.waitBy, is kept for it: nothing else is given it)
@@ -20002,8 +20303,9 @@ function vacatePath(ac){
   // the planned route on: leaving the runway along the link, so it can't turn back on itself (see route)
   const vf = vacFace(ex);
   // a turn-off that ends at another runway's holding position (Istanbul's 16R/34L, short of 16L/34R) stops right there
-  if (st && !(GN[H.node].p.hs && GN[H.node].p.hs !== R.id)) { const r = route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
+  if (st && !(GN[H.node].p.hs && GN[H.node].p.hs !== R.id)) { const r = keepSide(route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)), () => route(H.node, st.node, undefined, vf)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
     for (let i = 1; i < r.nodes.length - 1 && D < VAC_CLEAR; i++) { const n = GN[r.nodes[i]];
+      if (APT.vacShort && APT.vacShort(n, ex)) break;   // a turn-off some stands need: stop before it
       if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p) || (D += dist(...GN[r.nodes[i-1]].p, ...n.p)) > VAC_CLEAR*3) break;
       pts.push(n.p); stop = n.id; }
     // and it stops lined up: the last stretch must be straight for the whole aircraft, so a stop just after the turn
@@ -20014,7 +20316,7 @@ function vacatePath(ac){
     for (let i = r.nodes.indexOf(stop) + 1; i > 0 && i < r.nodes.length - 1 && pts.length > 1; i++) {
       const s = straight(); if (s >= need) break;
       const n = GN[r.nodes[i]], last = pts[pts.length-1], L = dist(...last, ...n.p);
-      if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p)) break;
+      if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p) || APT.vacShort && APT.vacShort(n, ex)) break;
       if (L > need - s && Math.abs(angDiff(brg(...pts[pts.length-2], ...last), brg(...last, ...n.p))) < 15) {
         const k = (need - s)/L, q = [last[0] + (n.p[0]-last[0])*k, last[1] + (n.p[1]-last[1])*k]; q.ext = true; pts.push(q); break; }
       pts.push(n.p); stop = n.id;
@@ -20141,6 +20443,10 @@ function depVacate(ac, ex, back){
   setPath(ac, pts, 20, ['depOff', { ex }]);
 }
 // TAXI for an arrival that has vacated: to its planned stand, or another (st), by the shortest route or via named taxiways
+// APT.keepSide: a route that lines up with the stand's lead-in only by crossing the runway gives way to one, facing the same
+// way at the start, that stays on this side
+const rwyEdges = r => r.nodes.filter((id, i) => i > 1 && /^[Rx]\d/.test(id)).length;
+function keepSide(r, plain){ if (!APT.keepSide || !r || !rwyEdges(r)) return r; const p = plain(); return p && rwyEdges(p) < rwyEdges(r) ? p : r; }
 function taxiIn(ac, st, via, hold){
   // still rolling off (or re-routed while taxiing in): carry on to the vacate stop point, then on from there
   // the route starts the way it is facing: rolling off, along its vacate path into the stop point; otherwise from where it is
@@ -20151,7 +20457,7 @@ function taxiIn(ac, st, via, hold){
   else [from, face] = taxiStart(ac);
   // onto a stand: arriving the way its lead-in turns off, if there is such a route
   const qp = APT.queuePen ? queuePen(ac) : null;   // lanes with a queue of stopped aircraft on them cost more: go round by another where there is one
-  const rt0 = pen => (!hold && face != null && (route(from, st.node, pen, face, leadInB(st)) || route(from, st.node, pen, face, brg(...st.lp, ...st.p)))) || route(from, hold ? hold.node : st.node, pen, face)
+  const rt0 = pen => (!hold && face != null && keepSide(route(from, st.node, pen, face, leadInB(st)) || route(from, st.node, pen, face, brg(...st.lp, ...st.p)), () => route(from, st.node, pen, face))) || route(from, hold ? hold.node : st.node, pen, face)
     // no way round from where it stopped (it can't stay on the runway's exit): the tight turn, rather than a jam
     || (ac.vacated || rolling ? route(from, hold ? hold.node : st.node, pen) : null);
   const rt = pen => rt0(qp ? (pen ? e => pen(e)*qp(e) : qp) : pen);
@@ -21565,6 +21871,7 @@ function goRoundFor(ac, o){
   const shut = e => { const a = GN[e.a].p, b = GN[e.b].p, seg = [[[a[0]*1852, a[1]*1852], [b[0]*1852, b[1]*1852]]]; return bodies.some(B => outlineGap(seg, B) < half); };
   const [from, face] = taxiStart(ac), r = route(from, to, e => shut(e) ? 1000 : 1, face);
   if (!r) return false;
+  if (APT.keepSide && !P.some(p => p.hs) && rwyEdges(r)) return false;   // not over the runway and back just to pass someone
   for (let i = 1; i < r.nodes.length; i++) { const e = GE.find(e => (e.a === r.nodes[i-1] && e.b === r.nodes[i]) || (e.b === r.nodes[i-1] && e.a === r.nodes[i])); if (e && shut(e)) return false; }
   ac.wentRound = S.t; const { pts, spd, onDone, prev, inR, thru } = ac.path;
   setPath(ac, [...r.nodes.map(id => GN[id].p), ...pts.slice(k + 1)], spd, onDone, { inR, thru });
@@ -24835,8 +25142,11 @@ function routePts(ids, v){
       if (!k) { sp = pts[0].slice(); at = 0; }
       else { const a = pts[k-1], b = pts[k], fa = off(a), t = (fa - HOLD_OFF)/(fa - off(b)); sp = [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t]; at = k; }
     }
+    // sent somewhere else while already crossing this runway: it carries on over, it doesn't stop on it to ask again
+    if (at === 0 && v && v.onRwy === R.id && !(S.rc && S.rc.v === v)) X.ok = true;
     sp.stop = X; pts.splice(at, 0, sp);
   }
+  if (v && v.onRwy && !(S.rc && S.rc.v === v) && !pts.some(p => p.stop && p.stop.k === 'rwy' && p.stop.ok)) v.onRwy = null;   // back the way it came
   return pts;
 }
 // what a vehicle does on reaching a point of its route (p.cb: a list of [name, arg], so a saved stint keeps it): clear of
@@ -25023,7 +25333,7 @@ function newVeh(type, at, hdg, o = {}){
 function driveTo(v, p, h, urgent){
   const a = vgNear([v.x, v.y], 400), b = vgNear(p, 350, N => N.road) || vgNear(p, 600);
   let pts = [];
-  v.req = null; if (v.onRwy && !(S.rc && S.rc.v === v)) v.onRwy = null;
+  v.req = null; if (v.onRwy && !(a && b) && !(S.rc && S.rc.v === v)) v.onRwy = null;
   if (a && b) { const r = vroute(a, b, urgent); if (r) pts = routePts(r, v); if (pts.length && dist(v.x, v.y, ...pts[0]) < 4*VM && !pts[0].stop) pts.shift(); }
   // the last bit, across the apron: lined up a few lengths out so it noses in square to its slot
   if (h != null) { const back = v.T.len*1.6 + 8; pts.push([p[0] - Math.sin(h*D2R)*back*VM, p[1] - Math.cos(h*D2R)*back*VM]); }
@@ -28151,7 +28461,8 @@ function pickRoute(cands, F){
       for (const [w, e] of GN[u].adj) if (w === v && F.blockE.has(e) && i > 1 && i < r.nodes.length - 1) c += 0.3; }
     r.cost = c; r.head = head; }
   if (!ok.length) return null;
-  const short = ok.reduce((a, b) => b.L < a.L ? b : a), best = ok.reduce((a, b) => b.cost < a.cost ? b : a);
+  const short = ok.reduce((a, b) => b.L < a.L ? b : a);
+  const best = (APT.keepSide ? ok.filter(r => rwyEdges(r) <= rwyEdges(short)) : ok).reduce((a, b) => b.cost < a.cost ? b : a);   // keepSide: never over the runway and back just to pass someone
   if (best === short || best.L > short.L*1.8 || best.cost > short.cost - 0.05 || best.nodes.join() === short.nodes.join()) return null;
   return best;
 }
@@ -35726,7 +36037,7 @@ const ENDORSE = {
   LEMD: { name: 'Madrid-Barajas', ex: ['ldep', 'larr', 'lmix'], badge: 'barajas', p: 'Four runways at once: independent parallel ILS approaches, two departure runways, the north and south flows, RNAV SIDs to 13,000 ft and the 18R/36L crossing between Terminals 4 and 4S.' },
   EGLL: { name: 'London Heathrow', ex: ['hdep', 'harr', 'hmix'], badge: 'heathrow', p: 'Segregated mode on two parallel runways and the 15:00 alternation, arrivals from the Bovingdon, Lambourne, Biggin and Ockham stacks, Terminal 5 departures taxiing the length of the airport and Terminal 4 arrivals crossing the departure runway.' },
   EGAA: { name: 'Belfast', ex: ['fdep', 'farr', 'fmix'], badge: 'aldergrove', p: 'Two airfields on one approach: Aldergrove 07/25 with the ILS 25 and the RNP 07, Belfast City 04/22 over the Lough, vectors in place of STARs, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
-  LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
+  LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the AKITO, Dijon, LUSAR, BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
   EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },

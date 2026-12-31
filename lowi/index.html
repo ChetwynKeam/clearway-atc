@@ -3138,7 +3138,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
     <div class="features">
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3"/></svg><h3>Round satellites, taxi-in taxi-out</h3><p>Stands 31 to 34, 42 to 44 and 121 to 127 round the satellites have no push back: the aircraft taxis in nose-first and taxis out forwards through the stand to the far lane. The simulator refuses PUSH there and gives start-up and taxi together.</p><div class="src">Aerodrome chart</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h26M6 20v-6h8v6M20 20v-5h6v5"/><circle cx="9" cy="23" r="2"/><circle cx="23" cy="23" r="2"/></svg><h3>Apron buses</h3><p>Passengers ride between the terminal and the satellites by bus. A bus meets each arrival on its stand as the aircraft parks, and each departure's bus is there ahead of boarding and gone before the engines start.</p><div class="src">Operations</div></div>
-      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26L16 6"/><path d="M20 26h8" stroke-dasharray="2 2"/></svg><h3>ILS to both ends</h3><p>The ILS 22 from SAPRE and the ILS 04 from INDIS, both at 7,000 ft on a 3° glidepath. STARs from BENOT, FRIBU, ULMES, BANKO, KINES and BELUS.</p><div class="src">ILS charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26L16 6"/><path d="M20 26h8" stroke-dasharray="2 2"/></svg><h3>ILS to both ends</h3><p>The ILS 22 from SAPRE and the ILS 04 from INDIS, both at 7,000 ft on a 3° glidepath. STARs from AKITO, Dijon, LUSAR, BENOT, FRIBU, ULMES, BANKO, KINES and BELUS.</p><div class="src">ILS charts</div></div>
       <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>RNAV SIDs</h3><p>Seventeen SIDs, from ARBOS and SIROD to the north to BALSI and CBY to the south: straight ahead to the turn point, then the route.</p><div class="src">SID charts</div></div>
     </div>
   </div></div>
@@ -3166,7 +3166,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   <div class="section"><div class="wrap">
     <div class="sources">
       <div><div class="eyebrow">Sources and accuracy</div><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 16px">What is real and what is modelled.</h2>
-        <p class="note">The fix positions were measured off the published charts (they are close, not survey-grade), the SID routings are simplified, Geneva Approach, Arrival, Director and Tower are one position, the timetable is a representative day and not the live board, and the apron buses are a simple model. This is a training game and is not for real-world navigation. It is not affiliated with Genève Aéroport, skyguide or any airline.</p></div>
+        <p class="note">The fix positions were measured off the published charts (they are close, not survey-grade), the BELUS 4N arrival is shortened, Geneva Approach, Arrival, Director and Tower are one position, the timetable is a representative day and not the live board, and the apron buses are a simple model. This is a training game and is not for real-world navigation. It is not affiliated with Genève Aéroport, skyguide or any airline.</p></div>
       <ul>
         <li><b>SID, STAR and ILS charts</b>Fixes, procedures, holds and frequencies.</li>
         <li><b>vACC Switzerland GND charts</b>Aerodrome/taxi and parking charts (11 JUN 26): stands, holding points, taxiway names.</li>
@@ -4891,7 +4891,13 @@ let ROUTE_HALF = 0;
 const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.room < ROUTE_HALF + 1.5 ? 3 : 1;
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
-const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e.a === u) !== (e.uf > 0) ? 20 : 1;
+// e.pf: the airport's own preferred direction for the runway in use (a function giving 1, -1 or 0: Geneva's Outer and Inner);
+// against it a stretch counts as three times as long, so traffic circulates but short hops the other way are still open.
+// e.xk: a cost multiplier on a stretch over the runway, so no route crosses it and back only to keep with that direction.
+// taxiFlowKey: what that direction depends on, so remembered routes aren't used after it changes
+let taxiFlowKey = () => '';
+const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 3 : e.xk || 1; };
+const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf ? ((e.a === u) !== (e.uf > 0) ? 20 : 1) : pfK(e, u);
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
 // then starts within 100 degrees of that heading and never doubles back on itself at a node further on
@@ -4899,7 +4905,7 @@ const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf && (e
 function route(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
   if (face != null) return routeFacing(from, to, pen, face, outB);
-  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   const dd = new Map([[from, 0]]), prev = new Map(), done = new Set(), h = [[0, from]];
   let found = false;
@@ -4944,7 +4950,7 @@ function facingSteps(k, u, from_, inB, hist, d, pen, ok, push){
 }
 function routeFacing(from, to, pen, face, outB){
   if (typeof refreshShut === 'function') refreshShut();
-  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = pen ? null : from + '>' + to + '>' + face.toFixed(1) + '>' + (outB == null ? '' : outB.toFixed(1)) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   if (ck && TAXI_MEMO.has(ck)) { const r = TAXI_MEMO.get(ck); return r && { nodes: r.nodes.slice(), tws: r.tws.slice() }; }
   // states are (node, the node it came from, the one before that); the seed comes from nowhere, pointing `face`
   const k0 = from + '|', dd = new Map([[k0, 0]]), st = new Map([[k0, [from, '', face, [[face, 0]]]]]), prev = new Map(), done = new Set(), h = [[0, k0]];
@@ -4988,7 +4994,7 @@ function headsOut(from, face){
 function routesFrom(from, targets, face){
   if (typeof refreshShut === 'function') refreshShut();
   const out = new Map(), want = new Set(), facing = face != null;
-  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '');
+  const ck = t => (facing ? from + '>' + t + '>' + face.toFixed(1) + '>' : from + '>' + t) + (ROUTE_HALF ? '|' + ROUTE_HALF : '') + taxiFlowKey();
   for (const t of targets) { if (t === from || out.has(t)) continue; const k = ck(t);
     if (TAXI_MEMO.has(k)) { const r = TAXI_MEMO.get(k); out.set(t, r && { nodes: r.nodes.slice(), tws: r.tws.slice() }); } else want.add(t); }
   if (!want.size) return out;
@@ -5025,6 +5031,8 @@ function splitAt(id, p, tw){
   GN[e.a].adj = GN[e.a].adj.filter(([v, x]) => x !== e); GN[e.b].adj = GN[e.b].adj.filter(([v, x]) => x !== e);
   ge(e.a, id, tw); ge(id, e.b, tw);
   if (e.ow) GE[GE.length - 1].ow = GE[GE.length - 2].ow = e.ow;
+  if (e.xk) GE[GE.length - 1].xk = GE[GE.length - 2].xk = e.xk;
+  if (e.pf) GE[GE.length - 1].pf = GE[GE.length - 2].pf = e.pf;
   if (e.uf) GE[GE.length - 1].uf = GE[GE.length - 2].uf = e.uf;
   if (e.shut) GE[GE.length - 1].shut = GE[GE.length - 2].shut = true;   // (the halves keep a fixed one-way direction)
   return id;
@@ -7369,7 +7377,8 @@ for (const t of STANDS) {
   const gap = (a, b, c, d) => side(a, b, c)*side(a, b, d) < 0 && side(c, d, a)*side(c, d, b) < 0 ? 0 : Math.min(segDistM(a, c, d), segDistM(b, c, d), segDistM(c, a, b), segDistM(d, a, b));
   // the outline as a cross: [nose, tail, left tip, right tip]
   const cross = (p, h, sp, len) => [add(p, h, len/2*M), add(p, h + 180, len/2*M), add(p, h - 90, sp/2*M), add(p, h + 90, sp/2*M)];
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar') continue;
+  // (s.fixed: a stand whose size and stop point the airport's profile takes from its charts, kept as they are: Geneva's North Apron)
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.fixed) continue;
     const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 130; }).map(e => [GN[e.a].p, GN[e.b].p]);
     const cur = Math.min(s.maxSpan || 36, 80), nbSp = Math.min(cur, 36);
     const onLane = (p, sp, wing, body) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)); return near.some(([a, b]) => gap(l, r, a, b) < wing || gap(n, t, a, b) < body); };
@@ -7405,7 +7414,7 @@ for (const t of STANDS) {
   // The stop point moves along the lead-in; where no move gives the room at the stand's size, it takes the next size down
   // that has it; where none has, it stops where it has the most.
   const PASS = 21;
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.onLane) continue;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.area === 'hangar' || s.onLane || s.fixed) continue;
     const near = lanes.filter(e => { const a = GN[e.a].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, GN[e.b].p) < 190; }).map(e => [GN[e.a].p, GN[e.b].p]);
     // the outline's distance from the nearest centreline, not measured further once it is under "under"
     const clear = (p, sp, under) => { const [n, t, l, r] = cross(p, s.hdg, sp, LEN(sp)), P = [n, r, t, l]; let m = 999;
@@ -7448,7 +7457,7 @@ for (const t of STANDS) {
   // aircraft still (down to the light ones); where nothing gives the room, the stand is closed (noUse).
   const every = GE.filter(e => !e.bare && !isR(e.a) && !isR(e.b) && dist(...GN[e.a].p, ...GN[e.b].p) > 1e-7);
   const LENS = sp => sp >= 28 ? LEN(sp) : sp >= 23 ? 27 : 16;
-  for (const s of STANDS) { if (!s.p || s.hdg == null || s.noUse) continue;
+  for (const s of STANDS) { if (!s.p || s.hdg == null || s.noUse || s.fixed) continue;
     const lp = s.lp || (s.node && GN[s.node].p);
     // (a dead-end apron stub that stops at the stand is the way onto it, not a lane going past)
     const near = every.filter(e => { const a = GN[e.a].p, b = GN[e.b].p; return Math.abs(a[0] - s.p[0]) < 0.6 && Math.abs(a[1] - s.p[1]) < 0.6 && segDistM(s.p, a, b) < 210 && !(e.tw === 'APRON' && [e.a, e.b].some(id => GN[id].adj.length < 2 && dist(...GN[id].p, ...s.p) < 8*M)); }).map(e => [GN[e.a].p, GN[e.b].p]);
@@ -7509,8 +7518,9 @@ function refreshShut(){
   for (const s of on) for (const e of s.under) if (covers(s, s.ownOcc, e)) e.closed = true;
 }
 function standBy(st, ac){ for (const [o, d] of st.nb || []) { const a = o.ownOcc; if (a && a !== ac && d < (spanOf(a) + spanOf(ac))/2 + 1) return a; } return null; }
+// (st.wayMax: the wingspan limit of the taxiway it is reached by)
 // a stand takes nothing wider than its size (st.maxSpan: published at Heathrow, from the room around it elsewhere)
-const standRoom = (st, ac) => !st.noUse && !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
+const standRoom = (st, ac) => !st.noUse && !standBy(st, ac) && !(st.maxSpan && spanOf(ac) > st.maxSpan + 1) && !(st.wayMax && spanOf(ac) > st.wayMax) && !(st.maxLen && ((ac.perf && ac.perf.len) || 0) > st.maxLen + 0.3);
 // why a stand can't take it, for the controller: a neighbour in the way, or bigger than the stand is published for (st.maxType: Bristol's stand plan)
 const noRoomWhy = (st, ac) => { const b = standBy(st, ac); return b ? `is too wide for ${APT.standWord || 'stand'} ${st.id} with ${b.cs} next to it` : `is too big for ${APT.standWord || 'stand'} ${st.id}${st.maxType ? ` (${st.maxType} at most)` : ''}`; };
 // (a stand an arrival is waiting for, st.waitBy, is kept for it: nothing else is given it)
@@ -7981,8 +7991,9 @@ function vacatePath(ac){
   // the planned route on: leaving the runway along the link, so it can't turn back on itself (see route)
   const vf = vacFace(ex);
   // a turn-off that ends at another runway's holding position (Istanbul's 16R/34L, short of 16L/34R) stops right there
-  if (st && !(GN[H.node].p.hs && GN[H.node].p.hs !== R.id)) { const r = route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
+  if (st && !(GN[H.node].p.hs && GN[H.node].p.hs !== R.id)) { const r = keepSide(route(H.node, st.node, undefined, vf, leadInB(st)) || route(H.node, st.node, undefined, vf, brg(...st.lp, ...st.p)), () => route(H.node, st.node, undefined, vf)) || route(H.node, st.node, undefined, vf) || route(H.node, st.node); if (r) { via = viaOf(r.tws, ex); let D = 0;
     for (let i = 1; i < r.nodes.length - 1 && D < VAC_CLEAR; i++) { const n = GN[r.nodes[i]];
+      if (APT.vacShort && APT.vacShort(n, ex)) break;   // a turn-off some stands need: stop before it
       if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p) || (D += dist(...GN[r.nodes[i-1]].p, ...n.p)) > VAC_CLEAR*3) break;
       pts.push(n.p); stop = n.id; }
     // and it stops lined up: the last stretch must be straight for the whole aircraft, so a stop just after the turn
@@ -7993,7 +8004,7 @@ function vacatePath(ac){
     for (let i = r.nodes.indexOf(stop) + 1; i > 0 && i < r.nodes.length - 1 && pts.length > 1; i++) {
       const s = straight(); if (s >= need) break;
       const n = GN[r.nodes[i]], last = pts[pts.length-1], L = dist(...last, ...n.p);
-      if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p)) break;
+      if (n.p.hs || /^R/.test(n.id) || n.id === st.node || sharp(n.p) || APT.vacShort && APT.vacShort(n, ex)) break;
       if (L > need - s && Math.abs(angDiff(brg(...pts[pts.length-2], ...last), brg(...last, ...n.p))) < 15) {
         const k = (need - s)/L, q = [last[0] + (n.p[0]-last[0])*k, last[1] + (n.p[1]-last[1])*k]; q.ext = true; pts.push(q); break; }
       pts.push(n.p); stop = n.id;
@@ -8120,6 +8131,10 @@ function depVacate(ac, ex, back){
   setPath(ac, pts, 20, ['depOff', { ex }]);
 }
 // TAXI for an arrival that has vacated: to its planned stand, or another (st), by the shortest route or via named taxiways
+// APT.keepSide: a route that lines up with the stand's lead-in only by crossing the runway gives way to one, facing the same
+// way at the start, that stays on this side
+const rwyEdges = r => r.nodes.filter((id, i) => i > 1 && /^[Rx]\d/.test(id)).length;
+function keepSide(r, plain){ if (!APT.keepSide || !r || !rwyEdges(r)) return r; const p = plain(); return p && rwyEdges(p) < rwyEdges(r) ? p : r; }
 function taxiIn(ac, st, via, hold){
   // still rolling off (or re-routed while taxiing in): carry on to the vacate stop point, then on from there
   // the route starts the way it is facing: rolling off, along its vacate path into the stop point; otherwise from where it is
@@ -8130,7 +8145,7 @@ function taxiIn(ac, st, via, hold){
   else [from, face] = taxiStart(ac);
   // onto a stand: arriving the way its lead-in turns off, if there is such a route
   const qp = APT.queuePen ? queuePen(ac) : null;   // lanes with a queue of stopped aircraft on them cost more: go round by another where there is one
-  const rt0 = pen => (!hold && face != null && (route(from, st.node, pen, face, leadInB(st)) || route(from, st.node, pen, face, brg(...st.lp, ...st.p)))) || route(from, hold ? hold.node : st.node, pen, face)
+  const rt0 = pen => (!hold && face != null && keepSide(route(from, st.node, pen, face, leadInB(st)) || route(from, st.node, pen, face, brg(...st.lp, ...st.p)), () => route(from, st.node, pen, face))) || route(from, hold ? hold.node : st.node, pen, face)
     // no way round from where it stopped (it can't stay on the runway's exit): the tight turn, rather than a jam
     || (ac.vacated || rolling ? route(from, hold ? hold.node : st.node, pen) : null);
   const rt = pen => rt0(qp ? (pen ? e => pen(e)*qp(e) : qp) : pen);
@@ -9544,6 +9559,7 @@ function goRoundFor(ac, o){
   const shut = e => { const a = GN[e.a].p, b = GN[e.b].p, seg = [[[a[0]*1852, a[1]*1852], [b[0]*1852, b[1]*1852]]]; return bodies.some(B => outlineGap(seg, B) < half); };
   const [from, face] = taxiStart(ac), r = route(from, to, e => shut(e) ? 1000 : 1, face);
   if (!r) return false;
+  if (APT.keepSide && !P.some(p => p.hs) && rwyEdges(r)) return false;   // not over the runway and back just to pass someone
   for (let i = 1; i < r.nodes.length; i++) { const e = GE.find(e => (e.a === r.nodes[i-1] && e.b === r.nodes[i]) || (e.b === r.nodes[i-1] && e.a === r.nodes[i])); if (e && shut(e)) return false; }
   ac.wentRound = S.t; const { pts, spd, onDone, prev, inR, thru } = ac.path;
   setPath(ac, [...r.nodes.map(id => GN[id].p), ...pts.slice(k + 1)], spd, onDone, { inR, thru });
@@ -12814,8 +12830,11 @@ function routePts(ids, v){
       if (!k) { sp = pts[0].slice(); at = 0; }
       else { const a = pts[k-1], b = pts[k], fa = off(a), t = (fa - HOLD_OFF)/(fa - off(b)); sp = [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t]; at = k; }
     }
+    // sent somewhere else while already crossing this runway: it carries on over, it doesn't stop on it to ask again
+    if (at === 0 && v && v.onRwy === R.id && !(S.rc && S.rc.v === v)) X.ok = true;
     sp.stop = X; pts.splice(at, 0, sp);
   }
+  if (v && v.onRwy && !(S.rc && S.rc.v === v) && !pts.some(p => p.stop && p.stop.k === 'rwy' && p.stop.ok)) v.onRwy = null;   // back the way it came
   return pts;
 }
 // what a vehicle does on reaching a point of its route (p.cb: a list of [name, arg], so a saved stint keeps it): clear of
@@ -13002,7 +13021,7 @@ function newVeh(type, at, hdg, o = {}){
 function driveTo(v, p, h, urgent){
   const a = vgNear([v.x, v.y], 400), b = vgNear(p, 350, N => N.road) || vgNear(p, 600);
   let pts = [];
-  v.req = null; if (v.onRwy && !(S.rc && S.rc.v === v)) v.onRwy = null;
+  v.req = null; if (v.onRwy && !(a && b) && !(S.rc && S.rc.v === v)) v.onRwy = null;
   if (a && b) { const r = vroute(a, b, urgent); if (r) pts = routePts(r, v); if (pts.length && dist(v.x, v.y, ...pts[0]) < 4*VM && !pts[0].stop) pts.shift(); }
   // the last bit, across the apron: lined up a few lengths out so it noses in square to its slot
   if (h != null) { const back = v.T.len*1.6 + 8; pts.push([p[0] - Math.sin(h*D2R)*back*VM, p[1] - Math.cos(h*D2R)*back*VM]); }
@@ -16130,7 +16149,8 @@ function pickRoute(cands, F){
       for (const [w, e] of GN[u].adj) if (w === v && F.blockE.has(e) && i > 1 && i < r.nodes.length - 1) c += 0.3; }
     r.cost = c; r.head = head; }
   if (!ok.length) return null;
-  const short = ok.reduce((a, b) => b.L < a.L ? b : a), best = ok.reduce((a, b) => b.cost < a.cost ? b : a);
+  const short = ok.reduce((a, b) => b.L < a.L ? b : a);
+  const best = (APT.keepSide ? ok.filter(r => rwyEdges(r) <= rwyEdges(short)) : ok).reduce((a, b) => b.cost < a.cost ? b : a);   // keepSide: never over the runway and back just to pass someone
   if (best === short || best.L > short.L*1.8 || best.cost > short.cost - 0.05 || best.nodes.join() === short.nodes.join()) return null;
   return best;
 }
@@ -23705,7 +23725,7 @@ const ENDORSE = {
   LEMD: { name: 'Madrid-Barajas', ex: ['ldep', 'larr', 'lmix'], badge: 'barajas', p: 'Four runways at once: independent parallel ILS approaches, two departure runways, the north and south flows, RNAV SIDs to 13,000 ft and the 18R/36L crossing between Terminals 4 and 4S.' },
   EGLL: { name: 'London Heathrow', ex: ['hdep', 'harr', 'hmix'], badge: 'heathrow', p: 'Segregated mode on two parallel runways and the 15:00 alternation, arrivals from the Bovingdon, Lambourne, Biggin and Ockham stacks, Terminal 5 departures taxiing the length of the airport and Terminal 4 arrivals crossing the departure runway.' },
   EGAA: { name: 'Belfast', ex: ['fdep', 'farr', 'fmix'], badge: 'aldergrove', p: 'Two airfields on one approach: Aldergrove 07/25 with the ILS 25 and the RNP 07, Belfast City 04/22 over the Lough, vectors in place of STARs, the BEL, HB and MAGEE holds, and City departures released by Aldergrove Radar.' },
-  LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
+  LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the AKITO, Dijon, LUSAR, BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
   EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },
