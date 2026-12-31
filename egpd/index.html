@@ -5416,6 +5416,41 @@ function leadInB(st){
   if (L && L.length > 1 && dist(...L[0], ...st.lp) < 5/1852) { let k = 1; while (k < L.length - 1 && dist(...L[0], ...L[k]) < 15/1852) k++; return brg(...L[0], ...L[k]); }
   return brg(...st.lp, ...st.p);
 }
+// ── bends drawn and taxied as curves: a survey gives a bend as a few straight legs. roundPts rounds each corner of a line (a curve that
+// starts d before it and ends d after it, d at most D and half the leg either side, so neighbouring curves never overlap). mpu: metres in
+// one unit of the points; keep: corners left as they are. Returns the points and where each old one now is (at).
+function roundPts(P, D = 15, mpu = 1, keep = null){
+  const pts = [P[0]], at = [0], leg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (let i = 1; i < P.length - 1; i++) { const a = P[i-1], b = P[i], c = P[i+1], la = leg(a, b), lc = leg(b, c);
+    const t = la && lc ? Math.abs(angDiff(brg(...a, ...b), brg(...b, ...c))) : 0, d = Math.min(D/mpu, la/2, lc/2);
+    if (t < 2 || t > 150 || d*mpu < 0.3 || keep && keep(i)) { at.push(pts.length); pts.push(b); continue; }
+    const A = [b[0] + (a[0] - b[0])*d/la, b[1] + (a[1] - b[1])*d/la], C = [b[0] + (c[0] - b[0])*d/lc, b[1] + (c[1] - b[1])*d/lc], n = 2*Math.max(1, Math.min(6, Math.ceil(t/8)));
+    for (let k = 0; k <= n; k++) { const u = k/n, w = 1 - u, q = [w*w*A[0] + 2*w*u*b[0] + u*u*C[0], w*w*A[1] + 2*w*u*b[1] + u*u*C[1]];
+      if (k === n/2) at.push(pts.length); if (k || leg(q, pts[pts.length-1])*mpu > 0.05) pts.push(q); else if (k === n/2) at[at.length-1]--; } }
+  if (P.length > 1) { at.push(pts.length); pts.push(P[P.length-1]); }
+  return { pts, at };
+}
+// the same for the taxi graph: at each node the straightest way through becomes a curve, the node moving onto it. Holding points and the
+// lines on the runways stay where they are. Returns the count.
+function roundBends(stay = [], D = 15){   // stay: more nodes to leave alone
+  const M = 1/1852, isR = id => id[0] === 'R', fixed = new Set([...Object.values(HOLDS).map(h => h.node), ...stay]);
+  const ends = new Map(), move = [];   // edge → the curve's points at its a and b ends, from the node outwards
+  for (const [x, X] of Object.entries(GN)) { if (isR(x) || fixed.has(x) || X.p.hs) continue; const ws = X.adj.filter(([v, e]) => !e.bare && !isR(v) && e.len > 0.5*M); let best = null;
+    if (X.adj.some(([v]) => isR(v))) continue;
+    for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) { const t = Math.abs(angDiff(brg(...GN[ws[i][0]].p, ...X.p), brg(...X.p, ...GN[ws[j][0]].p))); if (!best || t < best.t) best = { t, u: ws[i], w: ws[j] }; }
+    if (!best || best.t < 3 || best.t > 60) continue;
+    const { pts, at } = roundPts([GN[best.u[0]].p, X.p, GN[best.w[0]].p], D, 1852), k = at[1]; if (pts.length < 5) continue;
+    for (const [[, e], L] of [[best.u, pts.slice(1, k).reverse()], [best.w, pts.slice(k + 1, -1)]]) { if (!ends.has(e)) ends.set(e, {}); ends.get(e)[e.a === x ? 'a' : 'b'] = L; }
+    move.push([X, pts[k]]); }
+  for (const [X, q] of move) { X.p[0] = q[0]; X.p[1] = q[1]; X.m = mOf(X.p); X.off = offOf(X.p); }
+  let n = 0;
+  for (const [e, { a = [], b = [] }] of ends) { GE.splice(GE.indexOf(e), 1); for (const id of [e.a, e.b]) GN[id].adj = GN[id].adj.filter(([, z]) => z !== e);
+    let last = GN[e.a].p, u = e.a; const L = [...a, ...b.slice().reverse()].filter(q => { const ok = dist(...q, ...last) > 0.3*M && dist(...q, ...GN[e.b].p) > 0.3*M; if (ok) last = q; return ok; });
+    const join = v => { const k = GE.length; ge(u, v, e.tw); for (const z of GE.slice(k)) for (const f of Object.keys(e)) if (!['a', 'b', 'len', 'tw'].includes(f)) z[f] = e[f]; u = v; };
+    for (const q of L) { const id = 'rb' + n++; GN[id] = { id, m: mOf(q), off: offOf(q), p: q, adj: [] }; join(id); } join(e.b); }
+  for (const m of move) for (const [, e] of m[0].adj) if (!ends.has(e) && e.len != null) e.len = dist(...GN[e.a].p, ...GN[e.b].p);
+  TAXI_MEMO.clear(); return move.length;
+}
 // ── sharp corners: a corner in a lane a little sharper than the turn limit (a surveyed centreline with its curve cut
 // short, 115 to 145 degrees) is chamfered: the corner node goes and its two legs are joined by a short straight cut
 // across it, so each turn is about half. Holding points, stands and runway entries are left alone. Returns the count.
@@ -5816,6 +5851,16 @@ for (const [id, rid] of Object.entries(G.hs)) if (GN[id]) GN[id].p.hs = rid;
 // stands (AD 2-EGPD-2-2, at their published coordinates): 1-9 on the terminal's east side, 10-22 along its north and west, 30 and 31 on
 // the island opposite, which are taxied out of forwards by the curves the chart draws dashed. Each takes up to the size in
 // egpd.js's STAND_SPAN; 1A, 7A, 10A, 10L and 10R are laid over their neighbours.
+// 30 and 31 are taxi in, taxi out: in from Charlie along the chart's curved lead-in, out forwards onto Delta along its dashed one
+const LEAD_IN = {
+  30: [[-532.1, -13.5], [-529.3, -10.7], [-525.7, -9.0], [-522.6, -9.0], [-519.2, -10.0], [-516.0, -12.1], [-512.0, -15.8], [-508.8, -18.4], [-505.6, -19.7], [-501.0, -20.7]],
+  31: [[-503.3, 22.5], [-500.3, 23.9], [-497.3, 23.7], [-494.4, 22.3], [-491.8, 19.6], [-488.2, 15.6], [-485.5, 13.1], [-482.2, 11.1], [-478.1, 9.8]] };
+// a line read off the chart point by point, drawn as the smooth curve it is there (Catmull-Rom, 4 steps a leg)
+const smoothLine = L => { const o = [L[0]], at = i => L[Math.max(0, Math.min(L.length - 1, i))];
+  for (let i = 0; i < L.length - 1; i++) for (let j = 1; j <= 4; j++) { const t = j/4, [a, b, c, d] = [at(i-1), at(i), at(i+1), at(i+2)];
+    o.push([0, 1].map(k => 0.5*(2*b[k] + (c[k] - a[k])*t + (2*a[k] - 5*b[k] + 4*c[k] - d[k])*t*t + (3*b[k] - a[k] - 3*c[k] + d[k])*t*t*t))); }
+  return o; };
+for (const k of [0, 1]) G.dashed[k] = smoothLine(G.dashed[k]);
 const DRIVE_OUT = { 31: 0, 30: 1 };                        // stand → its exit curve in G.dashed
 const STANDS = G.gates.map(([id, term, [e, n], node, hdg, line]) => { const p = EN(e, n);
   return { id, term, p, m: mOf(p), off: offOf(p), node, area: 'civil', occ: null, noLead: !line, h0: hdg, dashed: G.dashStands.includes(id),
@@ -5825,16 +5870,19 @@ for (const [c, hs] of Object.entries(EGPD.STAND_VACANT)) for (const h of hs) { c
 STANDS.forEach(s => { s.lp = GN[s.node].p; s.hdg = s.h0 ?? brg(...s.lp, ...s.p); });
 // the published coordinate is where the nose stops: the stand's point is the aircraft's middle, set back along its line
 standsNoseToMiddle({ same: (a, b) => (a.vacant || []).includes(b.id) });
+for (const [id, L] of Object.entries(LEAD_IN)) { const s = STANDS.find(x => x.id === id); if (!s || !s.line) continue;
+  const c = smoothLine(L).map(([e, n]) => EN(e, n)); s.line = [s.lp, ...c, s.line[s.line.length - 1]]; s.inPts = c; s.straight = dist(...c[c.length - 1], ...s.p)/M2NM; }
 // shared graph repairs (core), as at Newcastle
-joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks();
+joinGaps(); tFillets({ R: 30 }); kinkLinks(); smoothKinks(); roundBends(G.ihps.map(h => h[1]));
+for (const s of STANDS) if (s.line) s.line[0] = s.lp;
 // what the parking chart draws dashed is painted dashed: the lead-ins of 1A, 7A and 10A, and the way out of 30 and 31
 // from the holding positions to the runway the lines are painted by heli.js (paintLeads), not from the aeroplanes' graph
 { const q = Object.keys(GN).filter(id => id[0] === 'R'), inn = new Set(q); while (q.length) for (const [v] of GN[q.pop()].adj) if (!inn.has(v) && !GN[v].p.hs) { inn.add(v); q.push(v); }
   for (const e of GE) if (inn.has(e.a) || inn.has(e.b)) e.onDash = true; }
 dashedLines(G.dashed.map(l => l.map(([e, n]) => EN(e, n))));
 for (const [id, k] of Object.entries(DRIVE_OUT)) { const s = STANDS.find(x => x.id === id), c = G.dashed[k] && G.dashed[k].map(([e, n]) => EN(e, n)); if (!s || !c) continue;
-  const pts = dist(...c[0], ...s.p) < dist(...c[c.length-1], ...s.p) ? c.slice() : c.slice().reverse(), end = pts[pts.length-1];
-  const node = Object.keys(GN).filter(i => i[0] !== 'R' && GN[i].adj.some(([, e]) => !e.bare)).sort((a, b) => dist(...GN[a].p, ...end) - dist(...GN[b].p, ...end))[0];
+  const pts = dist(...c[0], ...s.p) < dist(...c[c.length-1], ...s.p) ? c.slice() : c.slice().reverse(), end = pts[pts.length-1], fin = brg(...pts[pts.length-3], ...end);
+  const node = Object.keys(GN).filter(i => i[0] !== 'R' && GN[i].adj.filter(([, e]) => !e.bare && e.tw === 'D').length > 1 && Math.abs(angDiff(fin, brg(...end, ...GN[i].p))) < 60).sort((a, b) => dist(...GN[a].p, ...end) - dist(...GN[b].p, ...end))[0];
   if (node && dist(...GN[node].p, ...end) < 25*M2NM) s.out = { node, pts: [s.p, ...pts.slice(1), ...(dist(...GN[node].p, ...end) > 1*M2NM ? [GN[node].p] : [])] }; }
 const APRONS = G.aprons.map(r => r.map(([e, n]) => inF0(e, n)));
 R0.side = -1;                                              // the terminal, Mike and every exit are west of the runway
@@ -5896,7 +5944,7 @@ function heliBars(){
   return out;
 }
 const HOTSPOTS = [['HS1', HELI_HOLD.M1], ['HS2', HELI_HOLD.E8], ['HS3', HELI_HOLD.E7], ['HS4', HELI_HOLD.E5]].filter(h => h[1]);
-const TERM_LABELS = (() => { const by = {}; for (const s of STANDS) (by[s.term] ||= []).push(s.p); return Object.entries(by).map(([t, ps]) => [TERM_NAME[t].toUpperCase(), ps.reduce((a, p) => [a[0] + p[0]/ps.length, a[1] + p[1]/ps.length], [0, 0])]); })();
+const TERM_LABELS = (() => { const by = {}; for (const s of STANDS) if (s.term !== 'C') (by[s.term] ||= []).push(s.p); return Object.entries(by).map(([t, ps]) => [TERM_NAME[t].toUpperCase(), ps.reduce((a, p) => [a[0] + p[0]/ps.length, a[1] + p[1]/ps.length], [0, 0])]); })();
 function drawEgpd(){
   const sc = V.scale, mpx = sc/1852, IMG = mapImagery();
   const P2 = p => [sx(p[0]), sy(p[1])];
@@ -6132,7 +6180,7 @@ const HELI_CFG = (() => {
   const looks = { BHL: ['#f3f5f7', '#1b3f8b', '#c8102e'], HKS: ['#ffffff', '#c8102e', '#1f2a44'], ULR: ['#f4d21f', '#1d2b3a', '#ffffff'], NHZ: ['#f5f6f7', '#e4002b', '#8f99a3'], HLE: ['#ffd400', '#0a7d3c', '#0a7d3c'] };
   return {
     unit: unit(EGPD.UNITS.heli), net: { ...N, spots }, xy: EN, main: '1634', mainId: '1634', squawks: [4250, 4267],
-    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]],   // the pavement between C3 and the starts of 36 and 05
+    aim: ['23', 'E6', 0.356], leadOn: [['C3', '36', 38]], noLead: [['h16', 'h18']], onMap: nm => /^E\d*$/.test(nm), lineRuns: [[[-20, 365.2], [-41.7, 344.5]]], rwyPave: [[[-239.4, 227.2], [-203.4, 227.2], [-150, 274], [-196, 229.5], [-232, 195], [-249, 199]],   // the pavement between C3 and the starts of 36 and 05
       [[-242.2, 340.7], [-242.2, 486.5], [-247.9, 546.1], [-220.1, 543.6], [-157.1, 366.0], [-172.9, 362.9], [-191.8, 358.4], [-203.1, 349.6]]],   // and, from the aerodrome chart, 36's surface on to where it runs into 16/34
     twyPave: [[[-302.0, 808.6], [-289.4, 798.4], [-256.1, 811.7], [-194.9, 813.7], [-157.1, 811.1], [-157.1, 795.3], [-194.9, 797.2], [-209.4, 779.4], [-208.8, 559.4], [-264.2, 670.4], [-314.6, 784.5]]],   // the old runway beyond 16/34, up to E9 (aerodrome chart)
     lineEnds: ['M1', 'M5', 'M7', 'M9', 'E2', 'E3', 'E4', 'E6', 'E9', 'D2', 'A4', 'C3'],
@@ -9312,7 +9360,7 @@ function step(dt){
     if (ac.lost && S.t >= ac.lost.until) { const f = ac.lost.f; ac.lost = null; SC(ac).pts -= 10; pilot(ac, `${ac.unit()}, back with you, no reply on ${f}`); ac.need = 'Back on frequency'; if (S.sel === ac) renderSel(); }
     // the whole track flown (holds, taxi routes, go-arounds), drawn as a thin line while the flight is selected: [x, y, altitude, on the ground]
     { const T = ac.track, l = T[T.length - 1], g = ac.ground ? 1 : 0;
-      if (!l || Math.hypot(ac.x - l[0], ac.y - l[1]) >= (g ? 0.004 : 0.03)) { T.push([ac.x, ac.y, Math.round(ac.alt), g]); if (T.length > 15000) T.splice(0, 1000); } }
+      if (!l || Math.hypot(ac.x - l[0], ac.y - l[1]) >= (g ? 0.0016 : 0.03)) { T.push([ac.x, ac.y, Math.round(ac.alt), g]); if (T.length > 15000) T.splice(0, 1000); } }
     ac.histT += dt; if (ac.histT >= 4) { ac.histT = 0; ac.hist.push([ac.x, ac.y]); if (ac.hist.length > 7) ac.hist.shift(); }
   }
   S.acs = S.acs.filter(ac => {
@@ -11233,9 +11281,10 @@ function renderSel(){
     else if (ac.kind === 'DEP') {
       const south = ac.stand && ac.stand.area === 'south', canTaxi = ac.state === 'READY' || (ac.state === 'PARKED' && !!ac.need && ac.need !== 'Request tow') || ac.state === 'TAXI' || ac.state === 'HOLDPT';
       const startReq = ac.state === 'PARKED' && !!ac.need && ac.need !== 'Request tow';
-      html += b('POP:push','Start &amp; push…', startReq, startReq ? 'go' : '');
+      const fwd = ac.state === 'PARKED' && !!driveOut(ac);   // a taxi-out stand: no push back, straight to the taxi
+      if (!fwd) html += b('POP:push','Start &amp; push…', startReq, startReq ? 'go' : '');
       if (ac.state === 'PUSH' || ac.state === 'READY') html += b('PULL', `Pull back to ${APT.standWord || 'stand'} ${ac.stand ? ac.stand.id : ''}`, !ac.leftStand);
-      html += b('POP:taxi', ac.state === 'TAXI' ? 'Re-route taxi…' : 'Taxi…', canTaxi && ac.state !== 'HOLDPT', ac.state === 'READY' && ac.need ? 'go' : '');
+      html += b('POP:taxi', ac.state === 'TAXI' ? 'Re-route taxi…' : fwd ? 'Start &amp; taxi out…' : 'Taxi…', canTaxi && ac.state !== 'HOLDPT', (ac.state === 'READY' && ac.need) || (fwd && startReq) ? 'go' : '');
       const R = ac.rel, relOk = !needRel(ac) || (R && R.st === 'OK' && !(R.nb && S.t < R.nb)), canRel = ac.state !== 'TOW';
       if (needRel(ac)) html += b('REL', R && R.st === 'REQ' ? 'Release requested…' : relOk ? 'Released' : 'Request release', canRel && (!R || R.st === 'EXP'), ac.state === 'HOLDPT' && !R ? 'go' : '');
       // taxiing to the runway, it can be cleared on before it reaches the holding point, and won't stop there
@@ -11609,6 +11658,7 @@ function stripNext(ac){
   if (!ac || aiOwns(ac) || (ac.emerg && !ac.emerg.ack)) return null;
   const n = ac.need || '';
   if (n === 'Request clearance' && ac.state === 'PARKED') return { cmd: 'CLR', label: 'Clearance', to: 'push' };
+  if (n === 'Request start-up' && ac.state === 'PARKED' && driveOut(ac)) return { cmd: 'TAXI', label: 'Taxi', to: 'taxi' };   // taxis out forwards
   if (n === 'Request start-up' && ac.state === 'PARKED') return { cmd: 'PUSH', label: 'Push', to: 'push' };
   if (n === 'Request EAT' || (n === 'Minimum fuel' && ac.mode === 'HOLD' && !ac.eat)) return { cmd: 'EAT', label: 'EAT' };
   if (n === 'Weather ahead' && ac.stormHdg) return { cmd: 'H' + String(ac.stormHdg).padStart(3, '0'), label: 'Heading ' + String(ac.stormHdg).padStart(3, '0') };
@@ -12898,19 +12948,20 @@ function drawStandDetail(c, path, mpx, box = true){
       if (bw > 40) { cx.setLineDash([2*mpx, 2*mpx]); cx.strokeRect(-bw/2 - 2.5*mpx, -bh*f - 2.5*mpx, bw + 5*mpx, bh + 5*mpx); cx.setLineDash([]); }
       cx.globalAlpha = 1;
     }
+    const back = s.straight != null ? s.straight*mpx : Infinity;   // s.straight: metres of straight lead-in behind its middle, where the painted line curves before that
     // stop bar at the nosewheel position with a short perpendicular tick
     if (!s.noLead) {
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, Math.min(bh*0.38, back)); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off
     if (sc > 160 && !(sz.sub && sc < 900)) {
       const fs = Math.max(7, 2.6*mpx); if (fs >= 7.5 || sc > 600) {
         cx.font = `700 ${fs}px ${FONT_L}`; const tw = cx.measureText(s.id).width, flip = Math.cos(h) < 0; if (flip) cx.rotate(Math.PI);
-        const yb = flip ? -bh*0.34 : bh*0.34, xo = tw/2 + 0.9*mpx;
+        const yb = (flip ? -1 : 1)*Math.min(bh*0.34, back - fs), xo = tw/2 + 0.9*mpx;
         if (mapImagery() && C.name !== 'dark') { cx.strokeStyle = 'rgba(30,34,40,.55)'; cx.lineWidth = 1.6; cx.textAlign = 'center'; cx.strokeText(s.id, xo, yb + fs*0.35); }
         cx.fillStyle = C.yellow; cx.textAlign = 'center'; cx.fillText(s.id, xo, yb + fs*0.35); cx.textAlign = 'left'; }
     }
@@ -23241,7 +23292,7 @@ if (HELI.on) (() => {
   // ═════════════ the ground network ═════════════
   const node = {}, adj = {};
   for (const [id, e, n] of N.nodes) { node[id] = { id, m: [e, n], p: XY([e, n]) }; adj[id] = []; }
-  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), BEND = 15;   // metres either side of a corner that its curve takes
   for (const [a, b, nm, mid] of N.edges) {
     const m = [node[a].m, ...mid, node[b].m]; let L = 0; for (let i = 1; i < m.length; i++) L += seg(m[i-1], m[i]);
     const h = (p, q) => brg(p[0], p[1], q[0], q[1]), n = m.length;
@@ -23511,7 +23562,17 @@ if (HELI.on) (() => {
   }
   const holdPoint = ac => { const g = route(ac).gate, R = RADAR_REF; return plus(R, brg(...R, ...g), Math.min(3.5, dist(...R, ...g))); };
   // ═════════════ on the ground ═════════════
-  function setPath(ac, pts, kind, stops, done){ ac.h.path = { pts: pts.slice(), kind, stops: stops || [], i: 0, done: done || null }; }
+  // a junction mapped with legs too short for a curve still leaves a tight corner: the route is re-spaced every 1.5 m and each point eased to the
+  // middle of the 6 m of route either side (less towards its ends and its stops, which don't move)
+  function easeTurns(R, stops){
+    const P = R.pts, M = 1/1852;
+    const Q = [P[0]], fix = [0], at = [0]; for (let i = 1; i < P.length; i++) { const a = P[i-1], b = P[i], n = Math.max(1, Math.ceil(dist(...a, ...b)/(1.5*M))); for (let k = 1; k <= n; k++) Q.push([a[0] + (b[0] - a[0])*k/n, a[1] + (b[1] - a[1])*k/n]); at.push(Q.length - 1); if (stops.has(i) || i === P.length - 1) fix.push(Q.length - 1); }
+    let f = 0; R.pts = Q; for (let pass = 0; pass < 2; pass++) { f = 0; R.pts = R.pts.map((q, i, L) => { while (fix[f + 1] < i) f++; const w = Math.min(4, i - fix[f], (fix[f + 1] ?? i) - i); if (w < 1) return q; let x = 0, y = 0; for (let k = i - w; k <= i + w; k++) { x += L[k][0]; y += L[k][1]; } return [x/(2*w + 1), y/(2*w + 1)]; }); }
+    R.at = R.at.map(k => at[k]); }
+  // the route, its corners rounded as the painted lines are (roundPts); the places it stops at stay exactly where they are
+  function setPath(ac, pts, kind, stops, done){ const st = stops || [], R = roundPts([[ac.x, ac.y], ...pts], BEND, 1852, i => st.some(s => s.i === i - 1));
+    if (kind === 'TAXI' || kind === 'VAC') easeTurns(R, new Set(st.map(s => R.at[s.i + 1])));
+    ac.h.path = { pts: R.pts.slice(1), kind, stops: st.map(s => ({ ...s, i: R.at[s.i + 1] - 1 })), i: 0, done: done || null }; }
   // ground taxi (TAXI, a helicopter on wheels) or air taxi, a few feet up (ATX; the ones on skids always)
   const airTx = ac => !ac.perf.wheels || !!ac.h.atx, taxiKt = ac => (airTx(ac) ? 20 : 14);
   function roll(ac, dt){
@@ -23894,7 +23955,13 @@ if (HELI.on) (() => {
   function yellowLines(){
     if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = INN;
     if (ends.size) { const q = Object.keys(node).filter(id => !ends.has(id) && onStrip(RW[K.main], node[id].m)); q.forEach(x => inn.add(x)); while (q.length) for (const { to } of adj[q.pop()]) if (!inn.has(to) && !ends.has(to)) { inn.add(to); q.push(to); } }
-    return YL = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => [node[a].m, ...mid, node[b].m])
+    const E = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => ({ a, b, L: [node[a].m, ...mid, node[b].m].filter((q, i, l) => !i || seg(q, l[i-1]) > 0.3) })).filter(e => e.L.length > 1);
+    // rounded as they are taxied: every way through a junction that isn't a sharp turn gets its curve, from the middle of one leg to the next's
+    const mid = (p, q) => [(p[0] + q[0])/2, (p[1] + q[1])/2], at = {}, joins = [];
+    for (const e of E) for (const [id, L] of [[e.a, e.L], [e.b, e.L.slice().reverse()]]) (at[id] ||= []).push({ e, k: id === e.a && L === e.L ? 'ca' : 'cb', q: L[1] });
+    for (const id in at) for (let i = 0; i < at[id].length; i++) for (let j = i + 1; j < at[id].length; j++) { const x = at[id][i], y = at[id][j], o = node[id].m;
+      if (HOLD[id] || Math.abs(angDiff(brg(...x.q, ...o), brg(...o, ...y.q))) > 60) continue; x.e[x.k] = y.e[y.k] = true; joins.push([mid(x.q, o), ...roundPts([x.q, o, y.q], BEND).pts.slice(1, -1), mid(o, y.q)]); }
+    return YL = E.map(({ L, ca, cb }) => { const P = roundPts(L, BEND).pts.slice(), n = L.length; if (ca) P[0] = mid(L[0], L[1]); if (cb) P[P.length-1] = mid(L[n-1], L[n-2]); return P; }).concat(joins)
       .concat(K.lineRuns || []);   // and the lines the chart carries along a runway, in metres
   }
   // the lines from the holding positions onto the runways: along the surveyed lines, then beside the runway's centreline for a set distance
@@ -23924,7 +23991,7 @@ if (HELI.on) (() => {
     const line = pts => { cx.beginPath(); pts.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P(q))); }; cx.save(); cx.lineCap = cx.lineJoin = 'round';
     // (over the street map, which has the aprons already, only the taxiways: at their width, like the aeroplanes')
     if (!IMG) for (const a of K.paved || []) { line(a); cx.closePath(); cx.fillStyle = C.concrete; cx.fill(); }
-    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot' || (K.noLead || []).some(q => q.includes(a) && q.includes(b)) || IMG && (pass[1] > 16 || nm === 'APRON')) continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
+    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot' || (K.noLead || []).some(q => q.includes(a) && q.includes(b)) || IMG && (pass[1] > 16 || !(K.onMap || (() => false))(nm))) continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
     cx.restore();
   }
   // the helicopter runways' surface and markings. An airport's own drawing calls HELI.paintRunways() under its main runway, so that one's

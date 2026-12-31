@@ -239,6 +239,41 @@ function leadInB(st){
   if (L && L.length > 1 && dist(...L[0], ...st.lp) < 5/1852) { let k = 1; while (k < L.length - 1 && dist(...L[0], ...L[k]) < 15/1852) k++; return brg(...L[0], ...L[k]); }
   return brg(...st.lp, ...st.p);
 }
+// ── bends drawn and taxied as curves: a survey gives a bend as a few straight legs. roundPts rounds each corner of a line (a curve that
+// starts d before it and ends d after it, d at most D and half the leg either side, so neighbouring curves never overlap). mpu: metres in
+// one unit of the points; keep: corners left as they are. Returns the points and where each old one now is (at).
+function roundPts(P, D = 15, mpu = 1, keep = null){
+  const pts = [P[0]], at = [0], leg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (let i = 1; i < P.length - 1; i++) { const a = P[i-1], b = P[i], c = P[i+1], la = leg(a, b), lc = leg(b, c);
+    const t = la && lc ? Math.abs(angDiff(brg(...a, ...b), brg(...b, ...c))) : 0, d = Math.min(D/mpu, la/2, lc/2);
+    if (t < 2 || t > 150 || d*mpu < 0.3 || keep && keep(i)) { at.push(pts.length); pts.push(b); continue; }
+    const A = [b[0] + (a[0] - b[0])*d/la, b[1] + (a[1] - b[1])*d/la], C = [b[0] + (c[0] - b[0])*d/lc, b[1] + (c[1] - b[1])*d/lc], n = 2*Math.max(1, Math.min(6, Math.ceil(t/8)));
+    for (let k = 0; k <= n; k++) { const u = k/n, w = 1 - u, q = [w*w*A[0] + 2*w*u*b[0] + u*u*C[0], w*w*A[1] + 2*w*u*b[1] + u*u*C[1]];
+      if (k === n/2) at.push(pts.length); if (k || leg(q, pts[pts.length-1])*mpu > 0.05) pts.push(q); else if (k === n/2) at[at.length-1]--; } }
+  if (P.length > 1) { at.push(pts.length); pts.push(P[P.length-1]); }
+  return { pts, at };
+}
+// the same for the taxi graph: at each node the straightest way through becomes a curve, the node moving onto it. Holding points and the
+// lines on the runways stay where they are. Returns the count.
+function roundBends(stay = [], D = 15){   // stay: more nodes to leave alone
+  const M = 1/1852, isR = id => id[0] === 'R', fixed = new Set([...Object.values(HOLDS).map(h => h.node), ...stay]);
+  const ends = new Map(), move = [];   // edge → the curve's points at its a and b ends, from the node outwards
+  for (const [x, X] of Object.entries(GN)) { if (isR(x) || fixed.has(x) || X.p.hs) continue; const ws = X.adj.filter(([v, e]) => !e.bare && !isR(v) && e.len > 0.5*M); let best = null;
+    if (X.adj.some(([v]) => isR(v))) continue;
+    for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) { const t = Math.abs(angDiff(brg(...GN[ws[i][0]].p, ...X.p), brg(...X.p, ...GN[ws[j][0]].p))); if (!best || t < best.t) best = { t, u: ws[i], w: ws[j] }; }
+    if (!best || best.t < 3 || best.t > 60) continue;
+    const { pts, at } = roundPts([GN[best.u[0]].p, X.p, GN[best.w[0]].p], D, 1852), k = at[1]; if (pts.length < 5) continue;
+    for (const [[, e], L] of [[best.u, pts.slice(1, k).reverse()], [best.w, pts.slice(k + 1, -1)]]) { if (!ends.has(e)) ends.set(e, {}); ends.get(e)[e.a === x ? 'a' : 'b'] = L; }
+    move.push([X, pts[k]]); }
+  for (const [X, q] of move) { X.p[0] = q[0]; X.p[1] = q[1]; X.m = mOf(X.p); X.off = offOf(X.p); }
+  let n = 0;
+  for (const [e, { a = [], b = [] }] of ends) { GE.splice(GE.indexOf(e), 1); for (const id of [e.a, e.b]) GN[id].adj = GN[id].adj.filter(([, z]) => z !== e);
+    let last = GN[e.a].p, u = e.a; const L = [...a, ...b.slice().reverse()].filter(q => { const ok = dist(...q, ...last) > 0.3*M && dist(...q, ...GN[e.b].p) > 0.3*M; if (ok) last = q; return ok; });
+    const join = v => { const k = GE.length; ge(u, v, e.tw); for (const z of GE.slice(k)) for (const f of Object.keys(e)) if (!['a', 'b', 'len', 'tw'].includes(f)) z[f] = e[f]; u = v; };
+    for (const q of L) { const id = 'rb' + n++; GN[id] = { id, m: mOf(q), off: offOf(q), p: q, adj: [] }; join(id); } join(e.b); }
+  for (const m of move) for (const [, e] of m[0].adj) if (!ends.has(e) && e.len != null) e.len = dist(...GN[e.a].p, ...GN[e.b].p);
+  TAXI_MEMO.clear(); return move.length;
+}
 // ── sharp corners: a corner in a lane a little sharper than the turn limit (a surveyed centreline with its curve cut
 // short, 115 to 145 degrees) is chamfered: the corner node goes and its two legs are joined by a short straight cut
 // across it, so each turn is about half. Holding points, stands and runway entries are left alone. Returns the count.

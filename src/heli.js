@@ -60,7 +60,7 @@ if (HELI.on) (() => {
   // ═════════════ the ground network ═════════════
   const node = {}, adj = {};
   for (const [id, e, n] of N.nodes) { node[id] = { id, m: [e, n], p: XY([e, n]) }; adj[id] = []; }
-  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), BEND = 15;   // metres either side of a corner that its curve takes
   for (const [a, b, nm, mid] of N.edges) {
     const m = [node[a].m, ...mid, node[b].m]; let L = 0; for (let i = 1; i < m.length; i++) L += seg(m[i-1], m[i]);
     const h = (p, q) => brg(p[0], p[1], q[0], q[1]), n = m.length;
@@ -330,7 +330,17 @@ if (HELI.on) (() => {
   }
   const holdPoint = ac => { const g = route(ac).gate, R = RADAR_REF; return plus(R, brg(...R, ...g), Math.min(3.5, dist(...R, ...g))); };
   // ═════════════ on the ground ═════════════
-  function setPath(ac, pts, kind, stops, done){ ac.h.path = { pts: pts.slice(), kind, stops: stops || [], i: 0, done: done || null }; }
+  // a junction mapped with legs too short for a curve still leaves a tight corner: the route is re-spaced every 1.5 m and each point eased to the
+  // middle of the 6 m of route either side (less towards its ends and its stops, which don't move)
+  function easeTurns(R, stops){
+    const P = R.pts, M = 1/1852;
+    const Q = [P[0]], fix = [0], at = [0]; for (let i = 1; i < P.length; i++) { const a = P[i-1], b = P[i], n = Math.max(1, Math.ceil(dist(...a, ...b)/(1.5*M))); for (let k = 1; k <= n; k++) Q.push([a[0] + (b[0] - a[0])*k/n, a[1] + (b[1] - a[1])*k/n]); at.push(Q.length - 1); if (stops.has(i) || i === P.length - 1) fix.push(Q.length - 1); }
+    let f = 0; R.pts = Q; for (let pass = 0; pass < 2; pass++) { f = 0; R.pts = R.pts.map((q, i, L) => { while (fix[f + 1] < i) f++; const w = Math.min(4, i - fix[f], (fix[f + 1] ?? i) - i); if (w < 1) return q; let x = 0, y = 0; for (let k = i - w; k <= i + w; k++) { x += L[k][0]; y += L[k][1]; } return [x/(2*w + 1), y/(2*w + 1)]; }); }
+    R.at = R.at.map(k => at[k]); }
+  // the route, its corners rounded as the painted lines are (roundPts); the places it stops at stay exactly where they are
+  function setPath(ac, pts, kind, stops, done){ const st = stops || [], R = roundPts([[ac.x, ac.y], ...pts], BEND, 1852, i => st.some(s => s.i === i - 1));
+    if (kind === 'TAXI' || kind === 'VAC') easeTurns(R, new Set(st.map(s => R.at[s.i + 1])));
+    ac.h.path = { pts: R.pts.slice(1), kind, stops: st.map(s => ({ ...s, i: R.at[s.i + 1] - 1 })), i: 0, done: done || null }; }
   // ground taxi (TAXI, a helicopter on wheels) or air taxi, a few feet up (ATX; the ones on skids always)
   const airTx = ac => !ac.perf.wheels || !!ac.h.atx, taxiKt = ac => (airTx(ac) ? 20 : 14);
   function roll(ac, dt){
@@ -713,7 +723,13 @@ if (HELI.on) (() => {
   function yellowLines(){
     if (YL) return YL; const ends = new Set((K.lineEnds || []).map(k => HOLD[k] && HOLD[k].id)), inn = INN;
     if (ends.size) { const q = Object.keys(node).filter(id => !ends.has(id) && onStrip(RW[K.main], node[id].m)); q.forEach(x => inn.add(x)); while (q.length) for (const { to } of adj[q.pop()]) if (!inn.has(to) && !ends.has(to)) { inn.add(to); q.push(to); } }
-    return YL = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => [node[a].m, ...mid, node[b].m])
+    const E = N.edges.filter(([a, b, nm]) => !nm.startsWith('RWY') && !inn.has(a) && !inn.has(b)).map(([a, b, , mid]) => ({ a, b, L: [node[a].m, ...mid, node[b].m].filter((q, i, l) => !i || seg(q, l[i-1]) > 0.3) })).filter(e => e.L.length > 1);
+    // rounded as they are taxied: every way through a junction that isn't a sharp turn gets its curve, from the middle of one leg to the next's
+    const mid = (p, q) => [(p[0] + q[0])/2, (p[1] + q[1])/2], at = {}, joins = [];
+    for (const e of E) for (const [id, L] of [[e.a, e.L], [e.b, e.L.slice().reverse()]]) (at[id] ||= []).push({ e, k: id === e.a && L === e.L ? 'ca' : 'cb', q: L[1] });
+    for (const id in at) for (let i = 0; i < at[id].length; i++) for (let j = i + 1; j < at[id].length; j++) { const x = at[id][i], y = at[id][j], o = node[id].m;
+      if (HOLD[id] || Math.abs(angDiff(brg(...x.q, ...o), brg(...o, ...y.q))) > 60) continue; x.e[x.k] = y.e[y.k] = true; joins.push([mid(x.q, o), ...roundPts([x.q, o, y.q], BEND).pts.slice(1, -1), mid(o, y.q)]); }
+    return YL = E.map(({ L, ca, cb }) => { const P = roundPts(L, BEND).pts.slice(), n = L.length; if (ca) P[0] = mid(L[0], L[1]); if (cb) P[P.length-1] = mid(L[n-1], L[n-2]); return P; }).concat(joins)
       .concat(K.lineRuns || []);   // and the lines the chart carries along a runway, in metres
   }
   // the lines from the holding positions onto the runways: along the surveyed lines, then beside the runway's centreline for a set distance
@@ -743,7 +759,7 @@ if (HELI.on) (() => {
     const line = pts => { cx.beginPath(); pts.forEach((q, i) => cx[i ? 'lineTo' : 'moveTo'](...P(q))); }; cx.save(); cx.lineCap = cx.lineJoin = 'round';
     // (over the street map, which has the aprons already, only the taxiways: at their width, like the aeroplanes')
     if (!IMG) for (const a of K.paved || []) { line(a); cx.closePath(); cx.fillStyle = C.concrete; cx.fill(); }
-    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot' || (K.noLead || []).some(q => q.includes(a) && q.includes(b)) || IMG && (pass[1] > 16 || nm === 'APRON')) continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
+    for (const pass of [[C.gShoulder || C.grass, 21], [C.asphalt, 16]]) { cx.strokeStyle = pass[0]; cx.lineWidth = Math.max(1, pass[1]*m); for (const [a, b, nm, mid] of N.edges) { if (nm.startsWith('RWY') || nm === 'spot' || (K.noLead || []).some(q => q.includes(a) && q.includes(b)) || IMG && (pass[1] > 16 || !(K.onMap || (() => false))(nm))) continue; line([node[a].m, ...mid, node[b].m]); cx.stroke(); } }
     cx.restore();
   }
   // the helicopter runways' surface and markings. An airport's own drawing calls HELI.paintRunways() under its main runway, so that one's

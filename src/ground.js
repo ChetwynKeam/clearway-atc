@@ -203,19 +203,20 @@ function drawStandDetail(c, path, mpx, box = true){
       if (bw > 40) { cx.setLineDash([2*mpx, 2*mpx]); cx.strokeRect(-bw/2 - 2.5*mpx, -bh*f - 2.5*mpx, bw + 5*mpx, bh + 5*mpx); cx.setLineDash([]); }
       cx.globalAlpha = 1;
     }
+    const back = s.straight != null ? s.straight*mpx : Infinity;   // s.straight: metres of straight lead-in behind its middle, where the painted line curves before that
     // stop bar at the nosewheel position with a short perpendicular tick
     if (!s.noLead) {
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, Math.min(bh*0.38, back)); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off
     if (sc > 160 && !(sz.sub && sc < 900)) {
       const fs = Math.max(7, 2.6*mpx); if (fs >= 7.5 || sc > 600) {
         cx.font = `700 ${fs}px ${FONT_L}`; const tw = cx.measureText(s.id).width, flip = Math.cos(h) < 0; if (flip) cx.rotate(Math.PI);
-        const yb = flip ? -bh*0.34 : bh*0.34, xo = tw/2 + 0.9*mpx;
+        const yb = (flip ? -1 : 1)*Math.min(bh*0.34, back - fs), xo = tw/2 + 0.9*mpx;
         if (mapImagery() && C.name !== 'dark') { cx.strokeStyle = 'rgba(30,34,40,.55)'; cx.lineWidth = 1.6; cx.textAlign = 'center'; cx.strokeText(s.id, xo, yb + fs*0.35); }
         cx.fillStyle = C.yellow; cx.textAlign = 'center'; cx.fillText(s.id, xo, yb + fs*0.35); cx.textAlign = 'left'; }
     }

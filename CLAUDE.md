@@ -4,6 +4,8 @@ Rules from the owner that apply to every airport, existing and future.
 
 ## Dashed lines follow the charts
 - Where a chart draws a taxi line or a stand lead-in line dashed, the game draws it dashed. Where the chart's line is solid, the game's is solid.
+- Taxi-in, taxi-out stands (the chart draws a dashed way out past the stop mark): give the stand `s.out`, so there is no push back and the panel offers "Start & taxi out". Its lead-in follows the chart's curve (`s.inPts`, `s.line`, `s.straight`), and its way out must join the taxiway it leads onto, ahead of it: check a departure from every such stand.
+- Taxi lines and routes are curves, never corners: `roundBends()` after `smoothKinks()` for the aeroplanes' graph; helicopter lines and routes are rounded in `heli.js`.
 - When adding or reviewing an airport, go through its parking and ground charts at high zoom and list every dashed line before drawing any.
 - How: `s.dashed = true` on a stand (its lead-in and the line through the stand), and `e.dashed` on taxiway edges, painted as a separate
   set. Geneva is the worked example: `DASHED` and `DASH_EXTRA` in `src/airports/lsgg-engine.js`, and the `dash` list written by
