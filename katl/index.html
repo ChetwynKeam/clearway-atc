@@ -1862,7 +1862,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   <footer class="footer2"><div class="wrap">
     <div class="fcol brandcol"><div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#cwg2)"/><path d="M8.5 13.5 A14 14 0 0 1 31.5 13.5" fill="none" stroke="#5b8cff" stroke-width="2.2" stroke-linecap="round"/><path d="M12.6 15.6 A9 9 0 0 1 27.4 15.6" fill="none" stroke="#5b8cff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M17.6 17 H22.4 L27 34 H13 Z" fill="#fff"/><path d="M20 19.5 V21.5 M20 24 V26.5 M20 29 V31" stroke="#0b2a4a" stroke-width="1.1"/><path d="M15 32.6 h2.2 M22.8 32.6 h2.2" stroke="#0b2a4a" stroke-width="1.3"/><circle cx="20" cy="11" r="1.8" fill="#ffb547"/></svg>Clearway</div><p>ATC simulation for the browser. A training game, not for real-world navigation, and not affiliated with any air navigation service provider, airport or airline.</p></div>
     <div class="fcol"><div class="lbl">Product</div><a href="#airports">Airports</a><a href="#sim">Simulator</a></div>
-    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ybbn">Brisbane · YBBN</a><a href="#ymml">Melbourne · YMML</a><a href="#ymml">Melbourne · YMML</a><a href="#zbaa">Beijing Capital · ZBAA</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
+    <div class="fcol"><div class="lbl">Airports</div><a href="#lxgb">Gibraltar · LXGB</a><a href="#lpma">Madeira · LPMA</a><a href="#lfpg">Paris CDG · LFPG</a><a href="#ybbn">Brisbane · YBBN</a><a href="#ymml">Melbourne · YMML</a><a href="#ymml">Melbourne · YMML</a><a href="#zbaa">Beijing Capital · ZBAA</a><a href="#ltfm">Istanbul · LTFM</a><a href="#eglc">London City · EGLC</a><a href="#lowi">Innsbruck · LOWI</a><a href="#kjfk">New York JFK · KJFK</a><a href="#rjtt">Tokyo Haneda · RJTT</a><a href="#egkk">London Gatwick · EGKK</a><a href="#lemd">Madrid-Barajas · LEMD</a><a href="#egcc">Manchester · EGCC</a><a href="#egll">London Heathrow · EGLL</a><a href="#eggd">Bristol · EGGD</a><a href="#egnt">Newcastle · EGNT</a><a href="#egpd">Aberdeen · EGPD</a><a href="#egph">Edinburgh · EGPH</a><a href="#egaa">Belfast · EGAA · EGAC</a><a href="#yssy">Sydney · YSSY</a><a href="#eidw">Dublin · EIDW</a><a href="#omdb">Dubai · OMDB</a><a href="#eham">Amsterdam Schiphol · EHAM</a><a href="#lszh">Zurich · LSZH</a><a href="#ekch">Copenhagen · EKCH</a><a href="#bikf">Keflavik · BIKF</a><a href="#katl">Atlanta · KATL</a></div>
     <div class="fcol"><div class="lbl">Data</div><span>Aerodrome data from national AIPs</span><span>Map data © OpenStreetMap contributors</span><span>Live traffic: adsb.lol, adsb.fi</span><a href="#credits">Credits and sources</a></div>
   </div></footer>
 </section>
@@ -1903,6 +1903,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
       <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Melbourne</td><td>Jeppesen terminal charts for YMML (cycle 11-2024).</td></tr>
       <tr><td>Sydney</td><td>Aeronautical Information Package (Airservices Australia), DAP and ERSA.</td></tr>
+      <tr><td>Aberdeen</td><td>UK AIP (NATS), AD 2 EGPD, ENR 1.6, 2.1 and 6, and the VATSIM UK Aberdeen documents.</td></tr>
       <tr><td>Dublin</td><td>AIP Ireland (AirNav Ireland), EIDW.</td></tr>
       <tr><td>Dubai</td><td>AIP United Arab Emirates (GCAA), OMDB.</td></tr>
       <tr><td>Amsterdam</td><td>AIP Netherlands (LVNL), EHAM.</td></tr>
@@ -3779,6 +3780,94 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
   </div></div>
   <footer class="footer"><div class="wrap"><span>Clearway · Newcastle EGNT</span><span>Opened as Woolsington Aerodrome in July 1935; the runway was strengthened and extended in the winter of 1965–66, and the new terminal opened in 1967.</span></div></footer>
 </section>
+<section class="page" id="page-egpd" data-page="egpd" hidden>
+  <div class="aphead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#airports">Airports</a><span>›</span><span>UK &amp; Ireland</span><span>›</span><b>Aberdeen</b></nav>
+      <div class="ap-grid">
+        <div>
+          <div class="ap-id"><span class="icao">EGPD</span><span class="iata">ABZ</span><span class="badge new">New</span></div>
+          <h1>Aberdeen</h1>
+          <p class="lede">The North Sea's helicopter gateway, at Dyce, five miles north-west of the city. Airliners share runway 16/34 with flights to the oil and gas platforms, which have three runways of their own crossing it and beside it. You work Aberdeen Radar, the helicopter sector, Tower and Ground combined, out to the platforms and back to the stands.</p>
+          <div class="kv"><span>Radar <b>119.055</b></span><span>Helicopters <b>134.100</b></span><span>Tower <b>118.105</b></span><span>Ground <b>121.705</b></span><span>TA <b>6,000 ft</b></span><span>Charts <b>UK AIP</b></span></div>
+          <div class="ctas"><a class="btn primary" href="#sim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Open the position</a></div>
+        </div>
+        <div class="ap-shot"><img loading="lazy" src="shots/egpd-tower.jpg" width="1240" height="770" alt="Aberdeen aerodrome in the simulator"><span class="fa-tag">AERODROME · MAPPED TO SCALE</span></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="facts">
+      <div><b>4</b><span>Runways: 16/34 for everyone, 05/23, 14/32 and 36 for helicopters</span></div>
+      <div><b>1,953 m</b><span>Runway 16/34, 46 m wide</span></div>
+      <div><b>32</b><span>HMRI routes, three degrees apart, from the ADN VOR to the platforms</span></div>
+      <div><b>40</b><span>Helicopter parking spots on the operators' aprons, and 26 aircraft stands</span></div>
+      <div><b>CAT I</b><span>ILS on both ends: when the haar is thick, nobody lands</span></div>
+      <div><b>FL110</b><span>The usual first level, with a release for every departure</span></div>
+    </div></div>
+  </div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">What makes it Aberdeen</div><h2>Two kinds of traffic on one field.</h2></div>
+      <p>The runways, holding points, stands, frequencies, airspace and helicopter routes come from the UK AIP. The taxiway centrelines are OpenStreetMap's, checked against the aerodrome chart, and the stands sit at their AIP coordinates.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h24"/><path d="M16 7v5"/><path d="M8 18a8 5 0 0 1 16 0v4H12a4 4 0 0 1-4-4z"/><path d="M10 27h13"/></svg><h3>Helicopters, worked like the aeroplanes</h3><p>Each has a strip, a clearance, a runway and a parking spot. It asks for its route, starts its rotors, taxis on its wheels or air taxis (<code>ATX</code>) to its runway, lifts, and goes to the offshore radar sector. Coming home it waits for your clearance to enter controlled airspace.</p><div class="src">AD 2 EGPD, VATSIM UK Aberdeen helicopter procedures</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 27L27 5"/><path d="M5 5l22 22"/><path d="M12 2v28" stroke-dasharray="3 2"/></svg><h3>Runways that cross</h3><p>05/23 and 14/32 cross 16/34. Hold the helicopter until the aeroplane is past the crossing, or land it on 23 or 32 to stop short. Runway 36 climbs out beside 34, so it waits for the main runway too. 14/32 and 36 close at night.</p><div class="src">Aerodrome chart, AD 2.20 and 2.22</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 28L28 6M4 28L30 14M4 28L30 22M4 28L22 3"/></svg><h3>The HMRI routes</h3><p>The real tracks from the Aberdeen VOR, outbound and inbound in turn, with Whiskey and Echo along the coast swapping direction with the runway, the named departures (SPIKE, SHRUB, GORSE, PETOX, ATSIB) and the platforms where the charts put them.</p><div class="src">ENR 1.6, ENR 6-24 and 6-26</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22h24M7 17h18M10 12h12"/></svg><h3>When the haar comes in</h3><p>In clear weather helicopters fly visually. When the cloud or visibility is too low, every one goes IFR: out at 3,000 feet and back on the ILS, in the same sequence as the airliners.</p><div class="src">AD 2.22, instrument approach charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 26l10-10 6 6 8-14"/><path d="M22 8h6v6"/></svg><h3>No SIDs, no STARs</h3><p>A departure is cleared by an airway and released with an instruction: straight ahead, then left or right for its first fix. You vector the arrivals to RIKKY or AZDAT for the ILS.</p><div class="src">AD 2.22, approach charts</div></div>
+      <div class="feature"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h8v16H3zM13 8h8v16h-8z"/><path d="M23 24c4 0 6-3 6-8" stroke-dasharray="2.5 2"/></svg><h3>Stands drawn as charted</h3><p>Where the parking chart shows a dashed line, so does the simulator: the lead-ins to 1A, 7A and 10A, and the curves by which stands 30 and 31 taxi out forwards.</p><div class="src">Parking and docking chart</div></div>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Every position, one console</div><h2>From the platforms to the stand.</h2></div>
+      <p>Scroll out for the North Sea and the routes to the platforms, scroll in for the aprons. The helicopter desk lists every offshore flight, in and out.</p>
+    </div>
+    <div class="positions">
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-radar.jpg" width="1240" height="770" alt="Aberdeen approach radar in the simulator"></div><div class="body"><div class="freq">ABERDEEN RADAR · 119.055 · HELICOPTERS 134.100</div><h3>Approach</h3><p>Vector the airliners onto the ILS, release the departures, and clear the helicopters in and out of the zone by their HMRI routes, with a level that keeps them apart.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-runway.jpg" width="1240" height="770" alt="The crossing runways at Aberdeen in the simulator"></div><div class="body"><div class="freq">ABERDEEN TOWER · 118.105</div><h3>Tower</h3><p>One picture, four runways. Fit the helicopters through the gaps on the crossing runways and the airliners through the gaps on 16/34.</p></div></div>
+      <div class="pos"><div class="shot"><img loading="lazy" src="shots/egpd-ground.jpg" width="1240" height="770" alt="The aprons at Aberdeen in the simulator"></div><div class="body"><div class="freq">ABERDEEN GROUND · 121.705</div><h3>Ground</h3><p>Taxi the airliners along Mike and the helicopters from the Bristow, CHC, OHS and NHV aprons to their holding points, across each other's paths at A4, C3 and D2.</p></div></div>
+    </div>
+  </div></div>
+
+  <div class="section live-sec"><div class="wrap">
+    <div class="academy">
+      <div><div class="eyebrow"><span class="live-dot"></span>Live now at Aberdeen</div><h2>Work today’s real traffic at EGPD.</h2><p>Pick Live now in the session setup and the position opens at the current time with Aberdeen's real airline flights, live aircraft positions over the North East and the current METAR. The helicopter flights are simulated.</p><div class="ctas"><a class="btn primary" href="#sim" data-live>Control live traffic</a></div></div>
+      <ol class="steps3">
+        <li><b>Today’s real schedule</b><span>Every airline arrival and departure for the next few hours, from avionio’s public ABZ boards.</span></li>
+        <li><b>Aircraft in the air right now</b><span>Live ADS-B positions from the adsb.lol and adsb.fi networks. When a real Aberdeen inbound comes within range, it becomes your flight.</span></li>
+        <li><b>The weather outside</b><span>The live EGPD METAR sets the runway, the ATIS, the QNH and whether the helicopters can fly visually.</span></li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Weather scenarios</div><h2>Pick the weather you want to work.</h2></div>
+      <p>Each scenario is a METAR the simulation reads for wind, visibility, cloud and QNH. You can also switch on Live METAR to use the current EGPD report, or paste one yourself.</p>
+    </div>
+    <div class="scen" data-scen></div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="sources">
+      <div><div class="eyebrow">Sources and accuracy</div><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 16px">What is real and what is modelled.</h2>
+        <p class="note">The runways, holding points, stands, frequencies, fixes, airspace, ILS and HMRI routes come from the UK AIP (AIRAC 24 December 2026). The initial levels, usual stands and the helicopters' named departures and arrivals follow the VATSIM UK Aberdeen documents, which are written for online flying, not the real unit's manual. The platforms are read from the AIP's offshore charts to within about half a mile, and four floating ones come from OpenStreetMap. The airline timetable is one real day, 29 December 2026. The helicopter flights are invented: the operators are real, but the callsigns, fleet mix, destinations and hourly numbers are estimates, and so is NHV's radio callsign. Which helicopter lands or leaves on which side of the field, the helicopter's intercept level on the ILS and the spot kept for the air ambulance are also choices made for the simulator. Aberdeen really splits these positions between several controllers. This is a training game and is not for real-world navigation. It is not affiliated with Aberdeen International Airport, NATS or any operator.</p></div>
+      <ul>
+        <li><b>Aerodrome chart</b>The runways, taxiways, holding points and hot spots.</li>
+        <li><b>Parking and docking chart</b>The 26 stands and their dashed and solid lines.</li>
+        <li><b>ENR 1.6 and ENR 6 charts</b>The HMRI routes, the offshore sectors and the platforms.</li>
+        <li><b>ENR 2.1</b>The control zone and control areas.</li>
+        <li><b>Approach charts</b>The ILS 16 and 34, their fixes, glidepaths and missed approaches.</li>
+        <li><b>VATSIM UK</b>Aberdeen aerodrome, approach and helicopter procedures.</li>
+        <li><b>OpenStreetMap</b>Taxiway centrelines, helicopter spots, buildings, roads and the street map.</li>
+        <li><b>Live now</b>Airline flights from avionio.com; live aircraft positions from adsb.lol and adsb.fi.</li>
+      </ul>
+    </div>
+  </div></div>
+  <footer class="footer"><div class="wrap"><span>Clearway · Aberdeen EGPD</span><span>About half of Aberdeen's movements are helicopters.</span></div></footer>
+</section>
 <section class="page" id="page-egaa" data-page="egaa" hidden>
   <div class="aphead">
     <div class="wrap">
@@ -4590,6 +4679,12 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
         <div class="sub">EGNT · RWY 07/25 2330 × 45 m · ELEV 266 ft · ILS · TA 6000 · Radar 124.380 · Director 125.830 · Tower 119.705 · Ground 121.730</div>
         <p style="margin-top:14px">You hold all four positions for the shift you pick below: choose a day and a start time and the traffic comes from that slot of the weekly timetable, or pick <b>Live now</b> to work every one of today’s real Newcastle flights from the current time with the live METAR. Bring arrivals off their STARs onto the ILS, and fit the departures, each released by Newcastle Radar, between the landings on the one runway.</p>
         </div>
+        <div data-only="EGPD">
+        <div class="eyebrow">Position briefing</div>
+        <h1>Aberdeen Radar, Tower &amp; Ground, and the helicopters</h1>
+        <div class="sub">EGPD · RWY 16/34 1953 × 46 m · helicopter runways 05/23, 14/32 and 36 · ELEV 215 ft · ILS CAT I · TA 6000 · Radar 119.055 · Helicopters 134.100 · Tower 118.105 · Ground 121.705</div>
+        <p style="margin-top:14px">You hold every position for the shift you pick below: choose a day and a start time and the traffic comes from that slot of the timetable, or pick <b>Live now</b> to work today’s real Aberdeen flights from the current time with the live METAR. Vector the arrivals onto the ILS, get a release for every departure, and work the North Sea helicopters in between: out and back on the HMRI routes, on their own runways when they can see, on the ILS with everyone else when they can’t. Set how busy they are with <b>Helicopters</b>.</p>
+        </div>
         <div data-only="EGAA">
         <div class="eyebrow">Position briefing</div>
         <h1>Aldergrove Approach, Tower &amp; Ground, with Belfast City</h1>
@@ -4779,6 +4874,11 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
           <li>Runway 25 departures enter at D1 at the east end, runway 07 departures at A1 at the west end; the south side lines up from F, E or G and backtracks. Every departure needs a release from Newcastle Radar (<code>REL</code>) and goes within five minutes of it.</li>
           <li>Type commands in the bar under the scope, for example <code>EXS583 PUSH</code> or <code>KLM953 A40 APP</code>, or use the buttons on the selected flight.</li>
         </ul>
+        <ul data-only="EGPD">
+          <li>Runway 34 departures enter at M1, runway 16 departures at M9 or M7. There are no SIDs: each one needs a release (<code>REL</code>) and goes straight ahead before it turns.</li>
+          <li>Helicopters leave from 05, 14 and 36 and land on 23 and 32. 05/23 and 14/32 cross runway 16/34, so check both. The desk (<code>HELI</code>) lists every offshore flight with its route.</li>
+          <li>Type commands in the bar under the scope, for example <code>BAW1303 PUSH</code>, <code>BHL68A CLR</code>, <code>BHL68A TAXI 36</code> or <code>ULR25 APP 23</code>, or use the buttons on the selected flight.</li>
+        </ul>
         <ul data-only="EGAA">
           <li>Each airfield has its own runway switch in the ATIS panel: Aldergrove 25 or 07, Belfast City 22 or 04. Arrivals for the two airfields turn onto their finals close together over the Lough, so keep them apart.</li>
           <li>Belfast City departures need a release from you (Aldergrove Radar) and are handed on by 2,000 ft. There are no SIDs: departures follow their airway route after the runway heading.</li>
@@ -4795,7 +4895,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
           <li>Type commands in the bar under the scope, for example <code>TAP1681 A30 APP</code>, or use the buttons on the selected flight.</li>
         </ul>
         <div class="row"><button class="btn primary" id="startBtn">Open the position</button><button class="btn" id="flyBtn" type="button" title="Open the session and pick a flight to fly yourself, with the AI controllers working every position">Fly a flight</button><button class="btn" id="newBtn" type="button">New session</button><a class="btn" href="#training">Training guide</a></div>
-        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="ZBAA">Data from Jeppesen charts (cycle 05-2025) and OpenStreetMap.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YBBN">Data from Airservices Australia AIP charts for YBBN.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
+        <p class="fine"><span data-only="LXGB">Data from UK Mil AIP AD 2 LXGB.</span><span data-only="LPMA">Data from AIP Portugal AD 2 LPMA.</span><span data-only="EGLC">Data from UK AIP AD 2 EGLC.</span><span data-only="LOWI">Data from AIP Austria AD 2 LOWI.</span><span data-only="KJFK">Data from FAA terminal procedures for KJFK.</span><span data-only="EGKK">Data from UK AIP AD 2 EGKK.</span><span data-only="EGCC">Data from UK AIP AD 2 EGCC.</span><span data-only="EGGD">Data from UK AIP AD 2 EGGD.</span><span data-only="EGNT">Data from UK AIP AD 2 EGNT.</span><span data-only="EGPD">Data from UK AIP AD 2 EGPD and ENR 1.6.</span><span data-only="EGPH">Data from UK AIP AD 2 EGPH.</span><span data-only="EGAA">Data from UK AIP AD 2 EGAA and EGAC.</span><span data-only="EGLL">Data from UK AIP AD 2 EGLL.</span><span data-only="ZBAA">Data from Jeppesen charts (cycle 05-2025) and OpenStreetMap.</span><span data-only="LTFM">Data from Jeppesen charts (2022) and OpenStreetMap.</span><span data-only="LFPG">Data from Jeppesen charts (2011 to 2014) and OpenStreetMap.</span><span data-only="LEMD">Data from AIP España AD 2 LEMD.</span><span data-only="YBBN">Data from Airservices Australia AIP charts for YBBN.</span><span data-only="YMML">Data from Jeppesen charts for YMML.</span><span data-only="YSSY">Data from Airservices Australia AIP and ERSA for YSSY.</span><span data-only="EIDW">Data from AIP Ireland AD 2 EIDW.</span><span data-only="OMDB">Data from the UAE AIP AD 2 OMDB.</span><span data-only="EHAM">Data from the Dutch AIP AD 2 EHAM (LVNL).</span><span data-only="LSZH">Data from the Jeppesen Zurich charts (cycle 07-2023) and OpenStreetMap.</span><span data-only="EKCH">Data from the Jeppesen Copenhagen charts (cycle 03-2020) and OpenStreetMap.</span><span data-only="KATL">Data from the FAA terminal procedures for Atlanta (KATL) and OpenStreetMap.</span><span data-only="RJTT">Data from the AIP Japan charts for Tokyo Haneda (RJTT) and OpenStreetMap.</span><span data-only="BIKF">Data from the Isavia AIP Iceland charts for Keflavik (BIKF) and OpenStreetMap.</span> Map data © OpenStreetMap contributors. Representative airline timetable. Not for real-world navigation.</p>
       </div>
     </div>
   </div>
@@ -4830,7 +4930,7 @@ body[data-route="sim"] .sysbar, body[data-route="sim"] .sb-menupop, body[data-ro
 
 <script>
 const AIRPORT = 'KATL';
-const SITE = {"LXGB": "../", "LPMA": "../lpma/", "EGLC": "../eglc/", "LOWI": "../lowi/", "KJFK": "../kjfk/", "YSSY": "../yssy/", "EGKK": "../egkk/", "LEMD": "../lemd/", "EGCC": "../egcc/", "EGLL": "../egll/", "EIDW": "../eidw/", "OMDB": "../omdb/", "EGPH": "../egph/", "EHAM": "../eham/", "EGAA": "../egaa/", "EGGD": "../eggd/", "LSGG": "../lsgg/", "EGNT": "../egnt/", "LSZH": "../lszh/", "EKCH": "../ekch/", "KATL": "../katl/", "RJTT": "../rjtt/", "LFPG": "../lfpg/", "YBBN": "../ybbn/", "YMML": "../ymml/", "ZBAA": "../zbaa/", "LTFM": "../ltfm/", "BIKF": "../bikf/"};
+const SITE = {"LXGB": "../", "LPMA": "../lpma/", "EGLC": "../eglc/", "LOWI": "../lowi/", "KJFK": "../kjfk/", "YSSY": "../yssy/", "EGKK": "../egkk/", "LEMD": "../lemd/", "EGCC": "../egcc/", "EGLL": "../egll/", "EIDW": "../eidw/", "OMDB": "../omdb/", "EGPH": "../egph/", "EHAM": "../eham/", "EGAA": "../egaa/", "EGGD": "../eggd/", "LSGG": "../lsgg/", "EGNT": "../egnt/", "LSZH": "../lszh/", "EKCH": "../ekch/", "KATL": "../katl/", "RJTT": "../rjtt/", "LFPG": "../lfpg/", "YBBN": "../ybbn/", "YMML": "../ymml/", "ZBAA": "../zbaa/", "LTFM": "../ltfm/", "BIKF": "../bikf/", "EGPD": "../egpd/"};
 const SITE_HOST = 'LXGB';
 const GEO = {"land":[[[[-86.5,32.0],[-82.5,32.0],[-82.5,35.2],[-86.5,35.2],[-86.5,32.0]]]],"coast":[],"borders":[],"towns":[["ATLANTA",-84.388,33.749],["MARIETTA",-84.5499,33.9526],["DECATUR",-84.2963,33.7748],["COLLEGE PARK",-84.4494,33.6534],["SANDY SPRINGS",-84.3733,33.9304],["MACON",-83.6324,32.8407],["ATHENS",-83.3576,33.9519],["ROME",-85.1647,34.257],["COLUMBUS",-84.9877,32.461],["LAGRANGE",-85.0319,33.0362]],"airports":[["KATL",-84.4277,33.6407],["KPDK",-84.302,33.8756],["KFTY",-84.5714,33.7791],["KRYY",-84.5986,34.0132],["KCCO",-84.7697,33.3116],["KMCN",-83.6492,32.6928]]};
 "use strict";
@@ -4842,7 +4942,7 @@ const GEO = {"land":[[[[-86.5,32.0],[-82.5,32.0],[-82.5,35.2],[-86.5,35.2],[-86.
 
 // ═════════════════════════ geometry ═════════════════════════
 const D2R = Math.PI/180, R2D = 180/Math.PI;
-const AIRPORT_ORIGIN = { ZBAA: [40.07333, 116.59833], YBBN: [-(27 + 23.05/60), 153 + 7.05/60], YMML: [-(37 + 40.4/60), 144 + 50.6/60], LTFM: [41.275, 28.752], LFPG: [49.0097, 2.5479], RJTT: [35 + 33/60 + 12/3600, 139 + 46/60 + 52/3600], KATL: [33 + 38/60 + 12/3600, -(84 + 25/60 + 41/3600)], BIKF: [63 + 59/60 + 6/3600, -(22 + 36/60 + 20/3600)], EKCH: [55 + 37.07/60, 12 + 39.36/60], LSZH: [47.458, 8.548], LXGB: [36.1512, -5.3494], LPMA: [32.6942, -16.7781], EGLC: [51.5053, 0.0553], LOWI: [47.2602, 11.3439], KJFK: [40.639925, -73.778939], EGKK: [51 + 8/60 + 53/3600, -(11/60 + 25/3600)], LEMD: [40 + 28/60 + 20/3600, -(3 + 33/60 + 39/3600)], EGCC: [53 + 21/60 + 13/3600, -(2 + 16/60 + 30/3600)], EGLL: [51 + 28/60 + 39/3600, -(27/60 + 41/3600)], EGGD: [51 + 22/60 + 58/3600, -(2 + 43/60 + 9/3600)], EGAA: [54 + 39/60 + 27/3600, -(6 + 12/60 + 57/3600)], YSSY: [-(33 + 56/60 + 46/3600), 151 + 10/60 + 38/3600], LSGG: [46 + 14/60 + 17/3600, 6 + 6/60 + 33/3600], EIDW: [53 + 25/60 + 17/3600, -(6 + 16/60 + 12/3600)], OMDB: [25 + 15/60 + 10/3600, 55 + 21/60 + 52/3600], EGPH: [55 + 57/60, -(3 + 22/60 + 21/3600)], EHAM: [52 + 18/60 + 29/3600, 4 + 45/60 + 51/3600], EGNT: [55 + 2/60 + 17/3600, -(1 + 41/60 + 23/3600)] };
+const AIRPORT_ORIGIN = { EGPD: [57 + 12/60 + 9/3600, -(2 + 11/60 + 53/3600)], ZBAA: [40.07333, 116.59833], YBBN: [-(27 + 23.05/60), 153 + 7.05/60], YMML: [-(37 + 40.4/60), 144 + 50.6/60], LTFM: [41.275, 28.752], LFPG: [49.0097, 2.5479], RJTT: [35 + 33/60 + 12/3600, 139 + 46/60 + 52/3600], KATL: [33 + 38/60 + 12/3600, -(84 + 25/60 + 41/3600)], BIKF: [63 + 59/60 + 6/3600, -(22 + 36/60 + 20/3600)], EKCH: [55 + 37.07/60, 12 + 39.36/60], LSZH: [47.458, 8.548], LXGB: [36.1512, -5.3494], LPMA: [32.6942, -16.7781], EGLC: [51.5053, 0.0553], LOWI: [47.2602, 11.3439], KJFK: [40.639925, -73.778939], EGKK: [51 + 8/60 + 53/3600, -(11/60 + 25/3600)], LEMD: [40 + 28/60 + 20/3600, -(3 + 33/60 + 39/3600)], EGCC: [53 + 21/60 + 13/3600, -(2 + 16/60 + 30/3600)], EGLL: [51 + 28/60 + 39/3600, -(27/60 + 41/3600)], EGGD: [51 + 22/60 + 58/3600, -(2 + 43/60 + 9/3600)], EGAA: [54 + 39/60 + 27/3600, -(6 + 12/60 + 57/3600)], YSSY: [-(33 + 56/60 + 46/3600), 151 + 10/60 + 38/3600], LSGG: [46 + 14/60 + 17/3600, 6 + 6/60 + 33/3600], EIDW: [53 + 25/60 + 17/3600, -(6 + 16/60 + 12/3600)], OMDB: [25 + 15/60 + 10/3600, 55 + 21/60 + 52/3600], EGPH: [55 + 57/60, -(3 + 22/60 + 21/3600)], EHAM: [52 + 18/60 + 29/3600, 4 + 45/60 + 51/3600], EGNT: [55 + 2/60 + 17/3600, -(1 + 41/60 + 23/3600)] };
 const [LAT0, LON0] = AIRPORT_ORIGIN[AIRPORT], COSL = Math.cos(LAT0*D2R);
 const M2NM = 1/1852;
 const dms = (d, m, s=0) => d + m/60 + s/3600;
@@ -5278,6 +5378,14 @@ function standsClearLanes(){
     t.p = best.c; if (typeof mOf === 'function') { t.m = mOf(t.p); t.off = offOf(t.p); } n++;
   }
   return n;
+}
+// the lines the airport's chart draws dashed that are not a stand's lead-in: map points, from the profile. They are painted
+// dashed (ui.js paintEdgeLines) and the taxi graph's edges that run along them are not painted solid underneath
+var CHART_DASHED = [];
+function dashedLines(polys){
+  CHART_DASHED = polys; if (!polys.length) return;
+  const on = p => polys.some(l => l.some((q, i) => i && segDistM(p, l[i-1], q) < 2.5));
+  for (const e of GE) { const a = GN[e.a].p, b = GN[e.b].p; if (on(a) && on(b) && on([(a[0] + b[0])/2, (a[1] + b[1])/2])) e.onDash = true; }
 }
 // ── gaps: a lane that ends within a few metres of another lane it isn't joined to (two surveyed lines that stop just
 // short of each other) is joined to the nearest point on it. Returns the number joined.
@@ -9587,7 +9695,7 @@ function outlineGap(A, B){
   return m;
 }
 // switched on where simulated traffic showed no extra jams; elsewhere the older give-way rules alone
-const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPH', 'LPMA', 'ZBAA'].includes(AIRPORT);
+const SOLID = typeof AIRPORT !== 'undefined' && ['EGAA', 'EGNT', 'EGPD', 'EGPH', 'LPMA', 'ZBAA'].includes(AIRPORT);
 // Beijing's lanes pass so close to parked aircraft that a wide one can end up with no way on or back. After this long
 // standing, it creeps past the one aircraft in its way (for a minute); everything else still stops it.
 const SOLID_PATIENCE = typeof AIRPORT !== 'undefined' && AIRPORT === 'ZBAA' ? 150 : Infinity;
@@ -10249,13 +10357,26 @@ function clipOut(blds){ if (!blds.length) return; cx.beginPath(); cx.rect(0, 0, 
 // off the screen and the unpainted links (e.bare)
 function edgeSegs(){
   const out = [];
-  for (const e of GE) { if (e.bare) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
-    if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null]); }
+  for (const e of GE) { if (e.bare || e.onDash) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
+    if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null, !!e.dashed]); }
   return out;
 }
-// the taxi graph's lines painted on the ground: yellow, the blue and orange lines of three-line lanes in their colours
+// lines the charts draw dashed are painted dashed (CLAUDE.md): 2.5 m on, 2 m off
+const chartDash = () => [2.5*V.scale/1852, 2*V.scale/1852];
+// the taxi graph's lines painted on the ground: yellow, the blue and orange lines of three-line lanes in their colours;
+// the edges the chart draws dashed (e.dashed), and the profile's dashed lines (dashedLines, ground-common.js), dashed
 function paintEdgeLines(w){ const segs = edgeSegs();
-  for (const col of [null, ...Object.values(LINE_COL)]) groundLines(w, () => { for (const [x1, y1, x2, y2, c] of segs) if (c === col) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); } }, col); }
+  for (const col of [null, ...Object.values(LINE_COL)]) groundLines(w, () => { for (const [x1, y1, x2, y2, c, d] of segs) if (c === col && !d) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); } }, col);
+  if (!CHART_DASHED.length && !segs.some(s => s[5])) return;
+  cx.save(); cx.lineCap = 'butt'; cx.setLineDash(chartDash());
+  groundLines(w, () => { for (const [x1, y1, x2, y2, , d] of segs) if (d) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); }
+    for (const l of CHART_DASHED) { cx.beginPath(); l.forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } });
+  cx.restore(); }
+// the stands' lead-in lines: solid, or dashed where the chart has them dashed (s.dashed)
+function paintStandLeads(w){ cx.save(); cx.lineCap = 'butt';
+  for (const d of [false, true]) { const L = STANDS.filter(s => !s.noLead && !!s.dashed === d); if (!L.length) continue; cx.setLineDash(d ? chartDash() : []);
+    groundLines(w, () => { for (const s of L) { cx.beginPath(); (s.line || [s.lp, s.p]).forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } }); }
+  cx.restore(); }
 function drawPavement(lines, blds, mpx){
   const P = AD.pave || {}, byW = new Map();
   // one opaque path per width, so where stretches overlap at a junction the shading never shows a darker patch
@@ -10345,6 +10466,7 @@ function holdBars(){
     if (a.rid !== b.rid || !(s < 12 && D < 60 || D < 45 && al < 6 && s < a.hw + b.hw)) continue;
     a.d = md; const w = Math.abs(Math.sin(angDiff(a.d, brg(...a.p, ...b.p))*D2R))*s;
     a.p = [(a.p[0] + b.p[0])/2, (a.p[1] + b.p[1])/2]; a.hw = Math.max(a.hw, b.hw) + w/2; a.ids.push(...b.ids); list.splice(j--, 1); }
+  if (APT.moreBars) list.push(...APT.moreBars());   // lines at positions that aren't on the aeroplanes' taxi graph: { p, d, hw, rid, sign, k, ids: [] }
   HBARS = { key, list }; return list;
 }
 // the paint at this zoom, in pixels: how many lines, how far apart; back: how far short of the bar's middle the lights stand
@@ -10391,7 +10513,7 @@ function drawGroundSigns(){
   if (own ? sc > 220 : APT.runways && sc > (APT.holdSigns ? 150 : 800)) { const fr = clamp(3*mpx, 9.5, 14); cx.font = `700 ${fr}px ${FONT_L}`;
     const nameAt = {}; if (APT.holdSigns) for (const [k, Hd] of Object.entries(HOLDS)) if (!(Hd.node in nameAt)) nameAt[Hd.node] = Hd.ref;
     // beside the taxiway, off the end of the bar (the left side, or the right where something is in the way), never on the paint
-    for (const hb of holdBars()) { const R = rwyById(hb.rid), t = own ? `${RW_LO}-${RW_HI}` : `${R.lo}-${R.hi}`, nm = hb.k || hb.ids.map(i => nameAt[i]).find(Boolean) || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = own || sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, hh = fr*1.25; if (!w) continue;
+    for (const hb of holdBars()) { const R = hb.sign ? null : rwyById(hb.rid), t = hb.sign ? hb.sign : own ? `${RW_LO}-${RW_HI}` : `${R.lo}-${R.hi}`, nm = hb.k || hb.ids.map(i => nameAt[i]).find(Boolean) || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = own || sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, hh = fr*1.25; if (!w) continue;
       const { X, Y, u, v, h } = holdBarXY(hb), out = h + 7 + Math.abs(v[0])*w/2 + Math.abs(v[1])*hh/2, B = holdBarPx().back; let at = null;
       for (const g of [0, hh*1.5, -hh*1.5]) { for (const s of [-1, 1]) { const x = X + s*v[0]*(out + (hb.rgl ? 6 : 0)) - u[0]*(B + g) - w/2, y = Y + s*v[1]*(out + (hb.rgl ? 6 : 0)) - u[1]*(B + g) - hh/2; if (!onBar(x, y, w, hh) && free(x, y, w, hh)) { at = [x, y]; break; } } if (at) break; }
       if (!at) continue; const [x, y] = at;
@@ -11815,7 +11937,7 @@ function start(){
     S.running = true; S.rwy = newRwy; if (APT.onStart) APT.onStart(newRwy, /^live/.test(mode)); S.depRwy = RF ? (ex && ex.depRwy) || RF.dep : null; S.mode = mode; S.atis = ATIS_LETTERS[8 + Math.floor(Math.random()*6)];
     const live = /^live/.test(mode), now = new Date(Math.floor(Date.now()/60e3)*60e3);
     const day = live ? (now.getUTCDay() + 6) % 7 : +daySel.value, hour = live ? now.getUTCHours() + now.getUTCMinutes()/60 : +hourSel.value; S.day = day; S.hour = hour;
-    if (live) { S.start = +now; S.speed = 1; $('tgSpeed').textContent = '1×'; } else if (!ex) S.start = Date.UTC(2026, 9, 5 + day, hour, 0, 0); else S.start = Date.UTC(2026, 9, 4, 18, 55, 0);
+    if (live) { S.start = +now; S.speed = 1; $('tgSpeed').textContent = '1×'; } else if (!ex) S.start = Date.UTC(2026, 9, 5 + day, hour, 0, 0); else S.start = Date.UTC(2026, 9, 4, ...(ex.at || '18:55').split(':').map(Number), 0);   // (an exercise can set its own time, at: 'HH:MM' UTC)
     if (!live) S.wx = parseMetar(S.wx.raw.replace(new RegExp(`^(${APT.icao} )\\d{6}Z`), (m, p) => { const z = new Date(S.start - 600e3); return p + String(z.getUTCDate()).padStart(2,'0') + String(z.getUTCHours()).padStart(2,'0') + '50Z'; }));
     S.sched = buildSchedule(mode, day, hour);
     S.liveWait = live && typeof liveJoin === 'function' ? 20 : 0;   // Real world: arrivals wait (up to 20 s) for the live traffic, which may already be flying them
@@ -11834,7 +11956,7 @@ function start(){
     flowInit(ex ? 'off' : ($('flowSel') ? $('flowSel').value : 'some'));
     if (S.flow.rate) sys(`Area control may stop departures now and then this session (${S.flow.level === 'often' ? 'often' : 'occasionally'}): take-offs are refused until the stop ends, so hold them, or vacate the runway (VAC) and taxi back later.`);
     if (S.emg.rate) sys(`Emergencies are ${S.emg.level === 'often' ? 'frequent' : 'occasional'} this session: expect MAYDAYs, medical diversions, bird strikes and runway closures.`);
-    step(0.01); setView(ex && ex.sched[0].k === 'DEP' ? 'gnd' : 'app');
+    step(0.01); setView(ex && (ex.sched[0] || ex.heli[0]).k === 'DEP' ? 'gnd' : 'app');
     emit('start', mode);
   } else { nextAtis(); sys(`Weather updated: ${S.wx.raw}. Information ${phonetic(S.atis)}.`); if (newRwy !== S.rwy) sys(`Wind now favours runway ${newRwy}${RF ? ' for landing' : ''}.`); if (RF && RF.dep !== depRw()) sys(`Wind now favours departures from runway ${RF.dep}.`); }
   $('setup').hidden = true; S.paused = false; $('tgPause').textContent = 'Pause';
@@ -11957,7 +12079,8 @@ const DIVERTS = APT.diverts || [
 ];
 const MAYDAYS = ['engine failure', 'engine fire, fire is out', 'smoke in the cabin', 'hydraulic failure'];
 const MEDICAL = ['a passenger with suspected heart attack', 'a passenger having a stroke', 'a passenger unconscious, not responding', 'a crew member taken seriously ill'];
-const pob = ac => ac.perf.wake === 'L' ? Math.round(rnd(3, 9)) : ac.t === 'AT76' ? Math.round(rnd(40, 68)) : Math.round(rnd(120, 186));
+const POB_OF = { DH8D: [40, 80], AT46: [24, 50], JS32: [8, 20], E145: [24, 52], E190: [60, 104] };
+const pob = ac => ac.h && ac.h.pob ? ac.h.pob : POB_OF[ac.t] ? Math.round(rnd(...POB_OF[ac.t])) : ac.perf.wake === 'L' ? Math.round(rnd(3, 9)) : ac.t === 'AT76' ? Math.round(rnd(40, 68)) : Math.round(rnd(120, 186));
 function emgInit(level){
   S.emg = { level, rate: EMG_RATE[level] || 0, next: S.t + rnd(7, 13)*60, rwyBlock: null, incursion: null, ws: null, inspectAfter: null, handled: 0 };
 }
@@ -11995,7 +12118,7 @@ function block(why, mins, rw = S.rwy){
 
 const EVENTS = {
   mayday(){
-    const c = S.acs.filter(a => !a.fxGA && a.airborne && !a.emerg && a.state !== 'PRE' && !a.handed && a.state !== 'MISSED' && a.state !== 'DIVERTING' &&
+    const c = S.acs.filter(a => !a.fxGA && a.kind !== 'HELI' && a.airborne && !a.emerg && a.state !== 'PRE' && !a.handed && a.state !== 'MISSED' && a.state !== 'DIVERTING' &&
       ((a.kind === 'ARR' && ['INBOUND','VECTORS','HOLDING'].includes(a.state) && Math.hypot(a.x - RADAR_REF[0], a.y - RADAR_REF[1]) > 10) || (a.kind === 'DEP' && a.state === 'CLIMB' && a.alt > 2500)));
     if (!c.length) return false;
     const ac = c[Math.floor(Math.random()*c.length)], why = MAYDAYS[Math.floor(Math.random()*MAYDAYS.length)];
@@ -12049,7 +12172,7 @@ const EVENTS = {
   },
   incursion(){
     if (!APT.xing || S.xing.st !== 'CLOSED' || S.emg.incursion) return false;
-    const ac = S.acs.find(a => !a.fxGA && onFinalNear(a, 4) && finalDist(a) > 1.2); if (!ac) return false;
+    const ac = S.acs.find(a => !a.fxGA && a.kind !== 'HELI' && onFinalNear(a, 4) && finalDist(a) > 1.2); if (!ac) return false;
     S.emg.incursion = { until: S.t + rnd(70, 110), ac: ac.cs, gaBy: null };
     sys(`RUNWAY INCURSION: a pedestrian has climbed the barrier at Winston Churchill Avenue and is on the runway. ${ac.cs} is on ${finalDist(ac).toFixed(1)} NM final: send it around (GA).`, true);
     emit('incursion', ac); if (S.sel !== ac) select(ac);
@@ -12159,7 +12282,7 @@ function flowLine(){ const F = S.flow && S.flow.stop; return F ? `<div class="wa
 function flowAtRwy(ac){ return ac.kind === 'DEP' && ac.ground && !ac.handed && (['HOLDPT', 'LINEUP', 'LINEDUP'].includes(ac.state) || (ac.state === 'TAXI' && !ac.holdAt && ac.hp && HOLDS[ac.hp])); }
 
 // a stop for one exit is named the way the area says it: the SID's route name (EXMOR, DEGUN), else the exit fix
-function flowFix(ac){ const sid = sidName(ac.gate, depRw(ac), ac), w = sid && String(sid).split(' ')[0].replace(/\d[A-Z]$/, ''); return w && /^[A-Z]{3,5}$/.test(w) ? w : (exitRouteOf(ac) || [ac.gate])[0]; }
+function flowFix(ac){ const sid = sidName(ac.gate, depRw(ac), ac), w = sid && String(sid).split(' ')[0].replace(/\d[A-Z]$/, ''); return w && /^[A-Z]{3,5}$/.test(w) ? w : (exitRouteOf(ac) || []).find(id => WP[id] && !WP[id].hide) || ac.gate; }
 function flowStart(){
   const at = S.acs.filter(flowAtRwy), lined = at.filter(o => o.state === 'LINEDUP' || o.state === 'LINEUP');
   const ac = lined[0] || at[Math.floor(Math.random()*at.length)];
@@ -12264,6 +12387,8 @@ const BADGES = [
   { id: 'heathrow', ap: 'EGLL', name: 'Heathrow endorsement', d: 'Complete the three London Heathrow guided exercises.', ic: 'M2 21h20M4 21V12h5v9M10 21V8h4v13M15 21v-6h5v6M12 8V3' },
   { id: 'hillfog',  ap: 'EGGD', name: 'Hill fog',          d: 'Land five arrivals at Bristol in one session in low cloud or fog: a cloud base below 500 ft or visibility under 3 km.', ic: 'M3 10h18M5 14h14M3 18h18M8 6l4-3 4 3' },
   { id: 'aldergrove', ap: 'EGAA', name: 'Aldergrove endorsement', d: 'Complete the three Belfast guided exercises.', ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' },
+  { id: 'rotary', ap: 'EGPD', name: 'North Sea shuttle', d: 'Land five helicopters and send five out in one Aberdeen session, with no incidents.', ic: 'M3 5h18M12 5v4M6 13a6 4 0 0 1 12 0v3H9a3 3 0 0 1-3-3zM18 13h4M7 20h11' },
+  { id: 'dyce', ap: 'EGPD', name: 'Dyce endorsement', d: 'Complete the five Aberdeen guided exercises.', ic: 'M3 21h18M5 21V11l7-5 7 5v10M9 21v-6h6v6' },
   { id: 'lulsgate', ap: 'EGGD', name: 'Lulsgate endorsement', d: 'Complete the three Bristol guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' },
   { id: 'cointrin', ap: 'LSGG', name: 'Cointrin endorsement', d: 'Complete the three Geneva guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' }
 ];
@@ -12301,6 +12426,7 @@ function careerCheck(){
     if (s.ap === 'EGKK' && (s.gaps || 0) >= 10) careerAward('gapfiller');
     if (s.ap === 'EGCC' && s.landed >= 10 && s.departed >= 10 && !s.los) careerAward('twoways');
     if (s.ap === 'EGGD' && (s.lfog || 0) >= 5) careerAward('hillfog');
+    if (s.ap === 'EGPD' && (s.hl || 0) >= 5 && (s.hd || 0) >= 5 && !s.incidents) careerAward('rotary');   // (counted in heli.js)
     if (s.ap === 'EGLL' && s.lrw && (s.lrw['27R'] || 0) + (s.lrw['09L'] || 0) >= 3 && (s.lrw['27L'] || 0) + (s.lrw['09R'] || 0) >= 3 && !s.los) careerAward('alternation');
     if (s.ap === 'LEMD' && s.lrw && [['32L', '32R'], ['18R', '18L']].some(([a, b]) => (s.lrw[a] || 0) >= 5 && (s.lrw[b] || 0) >= 5)) careerAward('sidebyside');
   }
@@ -12309,6 +12435,7 @@ function careerCheck(){
   if (['cdep','carr','ceast'].every(k => CAR.ex[k])) careerAward('docklands');
   if (['idep','iarr','ifoehn'].every(k => CAR.ex[k])) careerAward('valley');
   if (['kdep','karr','kcross'].every(k => CAR.ex[k])) careerAward('kennedy');
+  if (['abdep','abarr','abhdep','abharr','abmix'].every(k => CAR.ex[k])) careerAward('dyce');
   if (['ydep','yarr','ymix'].every(k => CAR.ex[k])) careerAward('kingsford');
   if (['wdep','warr','wmix'].every(k => CAR.ex[k])) careerAward('tullamarine');
   if (['xdep','xarr','xmix'].every(k => CAR.ex[k])) careerAward('eaglefarm');
@@ -12747,7 +12874,7 @@ function drawStandDetail(c, path, mpx, box = true){
   if (sc > 350) { cx.font = `600 ${Math.max(8, 2.6*mpx)}px ${FONT_L}`; cx.fillStyle = C.gWhite; cx.textAlign = 'center'; const q = c(1270, 125); cx.save(); cx.translate(...q); cx.rotate(RWY_ANGLE()*Math.PI/180); cx.fillText('SERVICE ROAD', 0, Math.max(3, 0.9*mpx)); cx.restore(); cx.textAlign = 'left'; }
   }
   // the turn-in curves off the taxilane into each stand: short dashed lines that start on the lane's own centreline
-  if (sc > 120) {
+  if (sc > 120 && AD.turnIns !== false) {   // (turnIns false: the profile's chart shows its own dashed lines, and no others)
     for (const t of STANDS) if (t.dash === undefined) t.dash = standDashes(t);
     groundLines(Math.max(1, 0.3*mpx), () => { cx.setLineDash([2.5*mpx, 2*mpx]);
       for (const t of STANDS) if (t.dash) for (const [a, k, b] of t.dash) { cx.beginPath(); for (let i = 0; i <= 10; i++) { const u = i/10, w = 1 - u;
@@ -12770,8 +12897,7 @@ function drawStandDetail(c, path, mpx, box = true){
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash([Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)]);   // s.dashed: drawn dashed on the airport's chart
-      cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off
@@ -17206,7 +17332,7 @@ function conflictWith(a, b, lv){
 // a flight cleared for the approach is descending to lv nearby: that level is its, not for holding at
 // (every level from where it is now down to where it is going: it will descend through them)
 const appPathBusy = (ac, lv) => !ac.app && S.acs.some(o => o !== ac && o.kind === 'ARR' && o.airborne && o.app && o.state !== 'MISSED' && lv < o.alt + 990 && lv > Math.min(o.tgtAlt ?? o.alt, o.alt) - 990 && dist(o.x, o.y, ac.x, ac.y) < 12);
-const airNow = () => S.acs.filter(a => a.airborne && a.state !== 'PRE' && a.alt > 500);   // handed-off ones still fly here
+const airNow = () => S.acs.filter(a => a.airborne && a.state !== 'PRE' && a.alt > 500 && !(a.kind === 'HELI' && a.h.rules !== 'IFR'));   // a helicopter flying visually sees and avoids (heli.js)   // handed-off ones still fly here
 // a level for ac that conflicts with nobody (null: none of the candidates works)
 function safeLevel(ac, cands){
   const air = airNow().filter(o => o !== ac);
@@ -17216,7 +17342,7 @@ function safeLevel(ac, cands){
 // approach to one that is; otherwise the later callsign
 const yieldRank = a => a.emerg ? 4 : a.kind === 'DEP' ? 0 : a.state === 'MISSED' ? 1 : !a.app ? 2 : 3;   // (an emergency never)
 // (a flight on the approach can still be stopped in its descent, until it is on the final)
-const canMove = a => aiOwns(a) && a.mode !== 'FINAL' && !(a.kind === 'ARR' && a.aiSlot != null) && !(a.kind === 'DEP' && a.alt < ELEV + 2500) && ['APP', 'DEP', 'TWR'].includes(seatOf(a));
+const canMove = a => a.kind !== 'HELI' && aiOwns(a) && a.mode !== 'FINAL' && !(a.kind === 'ARR' && a.aiSlot != null) && !(a.kind === 'DEP' && a.alt < ELEV + 2500) && ['APP', 'DEP', 'TWR'].includes(seatOf(a));
 // two on the approach: the one behind (further to go) gives way to the one ahead
 const yields = (a, o) => !!a.emerg !== !!o.emerg ? !a.emerg : a.kind === 'ARR' && o.kind === 'ARR' && a.app && o.app && a.state !== 'MISSED' && o.state !== 'MISSED' ? eta(a) > eta(o) : yieldRank(a) < yieldRank(o) || (yieldRank(a) === yieldRank(o) && a.cs > o.cs);
 function aiProbe(){
@@ -17489,6 +17615,7 @@ function barDropped(h){
     if (!ac.ground || dist(ac.x, ac.y, ...h.p) > 0.12) continue;
     if (ac.xing === h.rid || (ac.xok || []).includes(h.rid)) return true;
     if (ac.kind === 'DEP' && (ac.luq || ac.cto) && rwyOf(depRw(ac)).id === h.rid) return true;
+    if (ac.kind === 'HELI' && ac.h && ((ac.h.xok || []).includes(h.hrid || h.rid) || (ac.luq || ac.cto || ac.state === 'LINEUP') && (h.ends || []).includes(ac.h.end))) return true;
   }
   return false;
 }
@@ -17500,7 +17627,7 @@ function drawLvpLights(){
   // stop bars: a row of lights along the painted holding position, just short of it (holdBars, ui.js), on a runway in use
   const lr = clamp(0.45*k, 1.2, 4), back = holdBarPx().back, sd = (X, Y, col) => { cx.fillStyle = col; cx.beginPath(); cx.arc(X, Y, lr, 0, 7); cx.fill(); };
   for (const h of holdBars()) {
-    if (!activeRwy(h.rid)) continue;
+    if (!h.sign && !activeRwy(h.rid)) continue;
     const drop = barDropped(h), { X, Y, u, v, h: L } = holdBarXY(h), n = Math.max(1, Math.round(L/Math.max(3*k, lr*3)));
     for (let i = -n; i <= n; i++) sd(X - u[0]*back + v[0]*L*i/n, Y - u[1]*back + v[1]*L*i/n, drop ? 'rgba(255,60,60,.12)' : 'rgba(255,45,45,.95)');
   }
@@ -17939,7 +18066,7 @@ function teamAnswers(low){
 
 // ── what the team says
 // landings an hour the airport declares in good weather (its single landing runway, or the pair it lands on)
-const ARR_CAP = { ZBAA: 74, YBBN: 46, YMML: 40, LTFM: 74, LFPG: 74, EHAM: 68, EGLL: 44, EGKK: 30, EIDW: 32, EGCC: 34, EGAA: 20, EGGD: 20, EGPH: 22, EGNT: 18, KJFK: 40, OMDB: 40, YSSY: 44, LEMD: 48, LSGG: 28, EGLC: 18, LXGB: 10, LPMA: 12, LOWI: 12 };
+const ARR_CAP = { ZBAA: 74, YBBN: 46, YMML: 40, LTFM: 74, LFPG: 74, EHAM: 68, EGLL: 44, EGKK: 30, EIDW: 32, EGCC: 34, EGAA: 20, EGGD: 20, EGPH: 22, EGNT: 18, EGPD: 16, KJFK: 40, OMDB: 40, YSSY: 44, LEMD: 48, LSGG: 28, EGLC: 18, LXGB: 10, LPMA: 12, LOWI: 12 };
 // (an airport with a declared rate for each mode of its runways gives it: APT.arrCap, Schiphol)
 const capHour = () => { let c = (APT.arrCap ? APT.arrCap() : ARR_CAP[APT.icao]) || 28; if (S.lvpOn || (typeof lvpNeeded === 'function' && lvpNeeded())) c = Math.round(c*0.6); else if (S.wx.gust >= 25 || S.wx.cb) c = Math.round(c*0.85); return c; };
 // flights due in the window (minutes from now): arrivals still to come (not yet on the scope, or in the air by their
@@ -19358,6 +19485,9 @@ const NOISE_RULES = {
   // the SIDs and the omnidirectional departures, until 4,000 ft unless ATC authorise otherwise.
   EGNT: { name: 'Newcastle', night: [23*60, 7*60], quotas: [],
     npr: ac => isProp(ac) && mtomOf(ac) <= 5700 ? 0 : 4000 },
+  // Aberdeen. No quota count and no noise preferential routes are published in EGPD AD 2; the preferred departures (AD 2.22) go
+  // straight ahead to about 1,000 ft above the aerodrome before they turn
+  EGPD: { name: 'Aberdeen', night: [23*60, 7*60], quotas: [], npr: ac => 1000 },
   // Schiphol. No quota count: the Besluit luchtverkeer limits the night (23:00 to 07:00 local) to a number of
   // movements, and the capacity declaration shares it out (winter 2026/27, Airport Coordination Netherlands: 8,839 night
   // movements over the 22-week season; summer the rest of the yearly 27,000, 18,161). Aircraft with a cumulative noise
@@ -23045,11 +23175,11 @@ const peerName = id => MP.names[id] || (id === 'host' ? 'Host' : 'Controller');
 
 
 // ═════════════════════════ site: routing, overview, training, coach ═════════════════════════
-const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'rjtt', 'lfpg', 'ltfm', 'ymml', 'ybbn', 'zbaa', 'sim', 'career', 'credits'];
+const ROUTES = ['home', 'airports', 'lxgb', 'lpma', 'eglc', 'lowi', 'kjfk', 'egkk', 'lemd', 'egcc', 'egll', 'eggd', 'egnt', 'egpd', 'egaa', 'lsgg', 'yssy', 'eidw', 'omdb', 'egph', 'eham', 'lszh', 'ekch', 'bikf', 'katl', 'rjtt', 'lfpg', 'ltfm', 'ymml', 'ybbn', 'zbaa', 'sim', 'career', 'credits'];
 // One website: SITE_HOST's page (index.html) shows the whole site, with every airport's briefing and the whole Academy.
 // Every other airport's page (SITE, from build.py) only runs its simulator: #sim, #ex/<exercise>, #wx/<preset>, #live, #resume.
 // Anything else there goes to the host page. #embed turns a page into a map renderer for the host (see embedDraw).
-const AP_ROUTE = { LXGB: 'lxgb', LPMA: 'lpma', EGLC: 'eglc', LOWI: 'lowi', KJFK: 'kjfk', EGKK: 'egkk', LEMD: 'lemd', EGCC: 'egcc', EGLL: 'egll', EGGD: 'eggd', EGNT: 'egnt', EGAA: 'egaa', LSGG: 'lsgg', YSSY: 'yssy', EIDW: 'eidw', OMDB: 'omdb', EGPH: 'egph', EHAM: 'eham', LSZH: 'lszh', EKCH: 'ekch', BIKF: 'bikf', KATL: 'katl', RJTT: 'rjtt', LFPG: 'lfpg', LTFM: 'ltfm', YMML: 'ymml', YBBN: 'ybbn', ZBAA: 'zbaa' }, HOME_RT = AP_ROUTE[APT.icao];
+const AP_ROUTE = { LXGB: 'lxgb', LPMA: 'lpma', EGLC: 'eglc', LOWI: 'lowi', KJFK: 'kjfk', EGKK: 'egkk', LEMD: 'lemd', EGCC: 'egcc', EGLL: 'egll', EGGD: 'eggd', EGNT: 'egnt', EGPD: 'egpd', EGAA: 'egaa', LSGG: 'lsgg', YSSY: 'yssy', EIDW: 'eidw', OMDB: 'omdb', EGPH: 'egph', EHAM: 'eham', LSZH: 'lszh', EKCH: 'ekch', BIKF: 'bikf', KATL: 'katl', RJTT: 'rjtt', LFPG: 'lfpg', LTFM: 'ltfm', YMML: 'ymml', YBBN: 'ybbn', ZBAA: 'zbaa' }, HOME_RT = AP_ROUTE[APT.icao];
 const LIVE_APS = Object.keys(AP_ROUTE);
 // an airport still in development (status 'dev' on the Airports list) shows in the Academy only on its own page
 const apShown = ic => (AIRPORTS_NET.find(a => a.icao === ic) || {}).status !== 'dev' || ic === APT.icao;
@@ -23153,7 +23283,7 @@ function topClock(){ const d = new Date(); $('topClock').textContent = 'UTC ' + 
 setInterval(topClock, 10000); topClock();
 
 // ── airport network ──
-// LXGB, LPMA, EGLC, LOWI, KJFK, EGKK, LEMD, EGCC, EGLL, EGGD, EGNT, EGAA, LSGG, YSSY, EIDW, OMDB, EGPH, EHAM, LSZH, EKCH, BIKF, KATL, RJTT, LFPG, LTFM, YMML, YBBN and ZBAA are built and open. The rest are the roadmap: real airports and runway designators, no invented performance data.
+// LXGB, LPMA, EGLC, LOWI, KJFK, EGKK, LEMD, EGCC, EGLL, EGGD, EGNT, EGPD, EGAA, LSGG, YSSY, EIDW, OMDB, EGPH, EHAM, LSZH, EKCH, BIKF, KATL, RJTT, LFPG, LTFM, YMML, YBBN and ZBAA are built and open. The rest are the roadmap: real airports and runway designators, no invented performance data.
 // ll: aerodrome reference point [lat, lon], for the pins on the Airports map.
 const AIRPORTS_NET = [
   { icao:'LXGB', ll:[36.151, -5.349], iata:'GIB', name:'Gibraltar', ctry:'Gibraltar (UK)', region:'Europe', rwys:['09/27'], status:'live', pos:['APP','TWR','GND'], diff:4, blurb:'A public road across the runway, the levanter off the Rock, and Spanish restricted airspace at the fence.' },
@@ -23169,6 +23299,7 @@ const AIRPORTS_NET = [
   { icao:'EHAM', ll:[52.308, 4.764], iata:'AMS', name:'Amsterdam Schiphol', ctry:'Netherlands', region:'Europe', rwys:['18R/36L','18C/36C','18L/36R','06/24','09/27','04/22'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Six runways: the Polderbaan far to the north-west over the A5 and the Hoofdvaart, the preferential runway system with its peak modes and night configuration, the Dutch noise rules, and a full day of KLM, Transavia and easyJet at the piers and aprons.' },
   { icao:'EGGD', ll:[51.383, -2.719], iata:'BRS', name:'Bristol', ctry:'United Kingdom', region:'UK & Ireland', rwys:['09/27'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:3, blurb:'One runway on a hilltop 600 ft up, with a parallel taxiway and three aprons. Arrivals from the BRI hold over the field, conventional SIDs that stop at 6,000 ft, and hill fog on Broadfield Down.' },
   { icao:'EGNT', ll:[55.038, -1.690], iata:'NCL', name:'Newcastle', ctry:'United Kingdom', region:'UK & Ireland', rwys:['07/25'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:3, blurb:'One runway in the north-east with taxiway Delta along its whole north side, a runway crossing to the south-side aprons, RNAV arrivals to the ETSES hold and every departure released by Newcastle Radar.' },
+  { icao:'EGPD', ll:[57.203, -2.198], iata:'ABZ', name:'Aberdeen', ctry:'United Kingdom', region:'UK & Ireland', rwys:['16/34','05/23','14/32','36'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'The North Sea\u2019s helicopter gateway: one runway for the aeroplanes, three more for the helicopters crossing and beside it, four operators\u2019 bases, offshore flights out and back on the real HMRI routes, a helicopter desk, and no SIDs or STARs.' },
   { icao:'LSZH', ll:[47.458, 8.548], iata:'ZRH', name:'Zurich', ctry:'Switzerland', region:'Europe', rwys:['14/32','16/34','10/28'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:5, blurb:'Swiss\u2019s hub: three runways, two converging and one crossing, run by fixed operating concepts (north by day, east in the evening, south in the early morning) because of the German ordinance over the border, RNAV STARs to GIPOL, AMIKI and RILAX, the DEGES, GERSA and VEBIT SIDs, and Dock E out in the middle of the field across runway 28.' },
   { icao:'EKCH', ll:[55.618, 12.656], iata:'CPH', name:'Copenhagen', ctry:'Denmark', region:'Europe', rwys:['04L/22R','04R/22L','12/30'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:4, blurb:'SAS\u2019s hub on the Øresund: two staggered parallels and 12/30 crossing one of them, run by the preferential runway system: land 22L, depart 22R, the other parallel opened in SAS\u2019s banks, and 30 or 12 in a crosswind. Every taxi between the piers and the parallels crosses 12/30.' },
   { icao:'BIKF', ll:[63.985, -22.606], iata:'KEF', name:'Keflavik', ctry:'Iceland', region:'Europe', rwys:['01/19','10/28'], status:'live', isNew: true, pos:['APP','TWR','GND'], diff:3, blurb:'Iceland\u2019s gateway in the North Atlantic: two crossing runways, 01/19 and 10/28, one in use at a time as the wind turns, the transatlantic banks of Icelandair and the low-cost airlines, the DEVUD and BIRNA arrivals, and winter weather with de-icing at the stand.' },
@@ -23673,6 +23804,13 @@ const SCEN_TEXT = { LPMA: {
   fog: 'Thick fog, below the CAT I minima. Low visibility procedures: the CAT II/III holding points A2, D2 and D3, and arrivals held at ETSES. Plan diversions to Teesside and Edinburgh.',
   storm: 'An Atlantic gale gusting into the forties down the Tyne valley. Turbulence and windshear on short final to 25: expect go-arounds.',
   calm: 'High pressure, light and variable wind. A quiet day to learn the runway, the crossing and the releases.'
+}, EGPD: {
+  north: 'North-westerly and clear. Runway 34 for the aeroplanes; helicopters leave from 36 and land on 32 or 23. Whiskey is the outbound coast route, Echo the inbound.',
+  south: 'A southerly ahead of a front. Runway 16: helicopters leave from 14 and land on 23, where the east-side operators can stop short of the main runway. Echo out, Whiskey in.',
+  low: 'Haar off the North Sea. Too low for visual flying: every helicopter goes IFR on the ILS and runway 16 with the aeroplanes. Space them all.',
+  fog: 'Freezing fog, below the CAT I minima, and Aberdeen has nothing better. Hold at ADN, divert to Inverness or Edinburgh, and wait for it to lift.',
+  storm: 'A westerly gale straight across 16/34, with turbulence off the hills. Helicopters turn into it on 23; the aeroplanes may not manage.',
+  calm: 'High pressure, light and variable. The offshore backlog flies: a good day to learn the helicopter desk.'
 }, EGPH: {
   west: 'The usual south-westerly. Land 24 off the ILS over the Forth from TARTN, and fit each departure from the terminal, the pier and the aprons between the arrivals. Departures turn off at UW for Gosam, Talla or Grice.',
   east: 'An easterly. Runway 06: arrivals come up from TARTN over the Pentlands to the ILS at 4,000 ft, departures turn left at 635 ft onto 042° over the Forth.',
@@ -23853,6 +23991,7 @@ const ENDORSE = {
   LSGG: { name: 'Geneva', ex: ['vdep', 'varr', 'vmix'], badge: 'cointrin', p: 'One long runway, arrivals from the AKITO, Dijon, LUSAR, BENOT, FRIBU, ULMES, BANKO, KINES and BELUS STARs onto the ILS 22 or 04, RNAV SIDs, and taxi-in, taxi-out stands at the three satellites with apron buses for the passengers.' },
   EGGD: { name: 'Bristol', ex: ['bdep', 'barr', 'bmix', 'bgnd', 'brad'], badge: 'lulsgate', p: 'One runway with a parallel taxiway on a hilltop: arrivals from the BRI hold onto the ILS, conventional SIDs that stop at 6,000 ft, the Link Charlie hot spot and departures fitted between the landings.' },
   EGNT: { name: 'Newcastle', ex: ['ndep', 'narr', 'nmix'], p: 'One runway with taxiway Delta along its north side: RNAV arrivals to the ETSES hold onto the ILS, GIRLI SIDs and omni-directional departures, a release from Newcastle Radar for every departure, and departures fitted between the landings.' },
+  EGPD: { name: 'Aberdeen', ex: ['abdep', 'abarr', 'abhdep', 'abharr', 'abmix'], badge: 'dyce', p: 'Aeroplanes and helicopters together: no SIDs or STARs, a release for every departure, offshore flights on the HMRI routes, three helicopter runways that cross or adjoin 16/34, and landings that hold short of it.' },
   EGCC: { name: 'Manchester', ex: ['rdep', 'rarr', 'rmix'], badge: 'ringway', p: 'Two parallel runways in segregated mode: departures across runway 1 to runway 2, arrivals from the ROSUN, MIRSI and DAYNE holds onto the ILS, SIDs that stop at 5,000 ft and hand-offs to Scottish Control.' },
   YSSY: { name: 'Sydney', ex: ['ydep', 'yarr', 'ymix'], badge: 'kingsford', p: 'Three runways on Botany Bay: the long 16R/34L for departures and the short 16L/34R for landings, the crossing 07/25, RNAV SIDs and STARs, apron taxiing and a curfew at 23:00.' },
   EIDW: { name: 'Dublin', ex: ['edep', 'earr', 'emix'], badge: 'collinstown', p: 'Two independent parallel runways and the crossing 16/34, point merge arrivals over the Irish Sea, RNAV SIDs for jets and turboprops, the North Runway\'s hours, hot spots HS1 and HS2, and Ryanair and Aer Lingus at four piers.' },
@@ -23893,7 +24032,7 @@ function renderFigure(){
   renderHub();
   document.querySelectorAll('canvas[data-fig="aerodrome"]').forEach(c => {
     const ap = blockAp(c) || APT.icao;
-    c.style.aspectRatio = ap === 'LPMA' ? '1.9 / 1' : ap === 'EGLC' ? '3.6 / 1' : ap === 'LOWI' ? '3 / 1' : ap === 'KJFK' ? '1.5 / 1' : ap === 'YSSY' ? '1.3 / 1' : ap === 'EIDW' ? '1.6 / 1' : ap === 'OMDB' ? '2.4 / 1' : ap === 'EGPH' ? '1.9 / 1' : ap === 'EHAM' ? '0.8 / 1' : ap === 'EKCH' ? '1.1 / 1' : ap === 'BIKF' ? '1.2 / 1' : ap === 'KATL' ? '1.3 / 1' : ap === 'RJTT' ? '1.1 / 1' : ap === 'LSZH' ? '0.9 / 1' : ap === 'EGKK' ? '2.4 / 1' : ap === 'LTFM' ? '1.2 / 1' : ap === 'YMML' ? '1.1 / 1' : ap === 'YBBN' ? '1.2 / 1' : ap === 'ZBAA' ? '1.1 / 1' : ap === 'LFPG' ? '1.3 / 1' : ap === 'LEMD' ? '1.15 / 1' : ap === 'EGCC' ? '1 / 1' : ap === 'EGLL' ? '1.9 / 1' : ap === 'EGGD' ? '2.6 / 1' : ap === 'EGNT' ? '2.6 / 1' : ap === 'LSGG' ? '2 / 1' : ap === 'EGAA' ? '1.6 / 1' : '2.25 / 1';
+    c.style.aspectRatio = ap === 'LPMA' ? '1.9 / 1' : ap === 'EGLC' ? '3.6 / 1' : ap === 'LOWI' ? '3 / 1' : ap === 'KJFK' ? '1.5 / 1' : ap === 'YSSY' ? '1.3 / 1' : ap === 'EIDW' ? '1.6 / 1' : ap === 'OMDB' ? '2.4 / 1' : ap === 'EGPH' ? '1.9 / 1' : ap === 'EHAM' ? '0.8 / 1' : ap === 'EKCH' ? '1.1 / 1' : ap === 'BIKF' ? '1.2 / 1' : ap === 'KATL' ? '1.3 / 1' : ap === 'RJTT' ? '1.1 / 1' : ap === 'LSZH' ? '0.9 / 1' : ap === 'EGKK' ? '2.4 / 1' : ap === 'LTFM' ? '1.2 / 1' : ap === 'YMML' ? '1.1 / 1' : ap === 'YBBN' ? '1.2 / 1' : ap === 'ZBAA' ? '1.1 / 1' : ap === 'LFPG' ? '1.3 / 1' : ap === 'LEMD' ? '1.15 / 1' : ap === 'EGCC' ? '1 / 1' : ap === 'EGLL' ? '1.9 / 1' : ap === 'EGGD' ? '2.6 / 1' : ap === 'EGNT' ? '2.6 / 1' : ap === 'EGPD' ? '1.1 / 1' : ap === 'LSGG' ? '2 / 1' : ap === 'EGAA' ? '1.6 / 1' : '2.25 / 1';
     if (!c.getBoundingClientRect().width) return;
     if (ap === APT.icao) drawTo(c, 'gnd', { acs: [], proc: false, tweak: APT.figView });   // (APT.figView: the whole aerodrome where the ground view shows only part, Schiphol) else embedDraw(c, ap, 'fig');
   });
@@ -23961,7 +24100,7 @@ const A = cs => S.acs.find(a => a.cs === cs);
 const seen = {}; // per-callsign milestones that survive the aircraft leaving the picture
 S.listeners.push((ev, d) => {
   if (!d || !d.cs) { if (ev === 'cmd' && d && d.ac) (seen[d.ac.cs] ||= {}).cmd = true; return; }
-  const f = (seen[d.cs] ||= {});
+  const f = (seen[d.cs] ||= {}); ev = ev === 'heli-spot' ? 'onstand' : ev.replace(/^heli-/, '');   // (the helicopters' own events, heli.js)
   if (ev === 'landed') f.landed = true; if (ev === 'airborne') f.airborne = true; if (ev === 'exit') f.exit = true; if (ev === 'onstand') f.onstand = true; if (ev === 'takeoff') f.takeoff = true;
 });
 const st = (cs, ...l) => { const a = A(cs); return !!a && l.includes(a.state); };

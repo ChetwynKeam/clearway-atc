@@ -185,7 +185,7 @@ function drawStandDetail(c, path, mpx, box = true){
   if (sc > 350) { cx.font = `600 ${Math.max(8, 2.6*mpx)}px ${FONT_L}`; cx.fillStyle = C.gWhite; cx.textAlign = 'center'; const q = c(1270, 125); cx.save(); cx.translate(...q); cx.rotate(RWY_ANGLE()*Math.PI/180); cx.fillText('SERVICE ROAD', 0, Math.max(3, 0.9*mpx)); cx.restore(); cx.textAlign = 'left'; }
   }
   // the turn-in curves off the taxilane into each stand: short dashed lines that start on the lane's own centreline
-  if (sc > 120) {
+  if (sc > 120 && AD.turnIns !== false) {   // (turnIns false: the profile's chart shows its own dashed lines, and no others)
     for (const t of STANDS) if (t.dash === undefined) t.dash = standDashes(t);
     groundLines(Math.max(1, 0.3*mpx), () => { cx.setLineDash([2.5*mpx, 2*mpx]);
       for (const t of STANDS) if (t.dash) for (const [a, k, b] of t.dash) { cx.beginPath(); for (let i = 0; i <= 10; i++) { const u = i/10, w = 1 - u;
@@ -208,8 +208,7 @@ function drawStandDetail(c, path, mpx, box = true){
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash([Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)]);   // s.dashed: drawn dashed on the airport's chart
-      cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash(chartDash()); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);   // s.dashed: drawn dashed on the airport's chart
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off
