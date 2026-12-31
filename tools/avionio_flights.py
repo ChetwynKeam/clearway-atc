@@ -18,7 +18,7 @@ for arg, key in ((sys.argv[1], 'arr'), (sys.argv[2], 'dep')):
         if 'tt-child' in cls: continue                        # codeshare of the row above
         t, d, fl = cell(row, 'tt-t'), cell(row, 'tt-d'), cell(row, 'tt-f')
         if not t or len(d) < 2 or not fl or d[1] not in MON: continue
-        year = now.year + (1 if MON[d[1]] < now.month - 6 else 0)
+        year = now.year + (1 if MON[d[1]] < now.month - 6 else -1 if MON[d[1]] > now.month + 6 else 0)
         day = datetime.date(year, MON[d[1]], int(d[0]))
         place = ' '.join(cell(row, 'tt-ap'))
         k = (day, key, t[0], place)                           # BA8454 and CJ8454 are one flight: keep the operator's number
