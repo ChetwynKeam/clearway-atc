@@ -57,11 +57,11 @@ const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.ro
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 // e.pf: the airport's own preferred direction for the runway in use (a function giving 1, -1 or 0: Geneva's Outer and Inner);
-// against it a stretch counts as three times as long, so traffic circulates but short hops the other way are still open.
+// against it a stretch counts as nearly twice as long, so traffic circulates but short hops the other way are still open.
 // e.xk: a cost multiplier on a stretch over the runway, so no route crosses it and back only to keep with that direction.
 // taxiFlowKey: what that direction depends on, so remembered routes aren't used after it changes
 let taxiFlowKey = () => '';
-const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 3 : e.xk || 1; };
+const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 1.8 : e.xk || 1; };
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf ? ((e.a === u) !== (e.uf > 0) ? 20 : 1) : pfK(e, u);
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route

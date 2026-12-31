@@ -530,7 +530,11 @@ function vacAround(ac){
   let all; try { all = vacAll(ac); } catch(e) { return null; }
   if (!all.some(taken)) return null;
   let ch; try { ch = vacChoices(ac); } catch(e) { return null; }
-  return ch.find(e => !taken(e)) || null;
+  const free = ch.filter(e => !taken(e)), st = ac.stand, lap = e => { const l = st && exitLap(st, e); return !!l && l.lap > VAC_LAP; };
+  // not one that means a lap round the block to its stand (Geneva: 33 from E), unless a departure is waiting at the exit it would
+  // take: anything only taxiing past will be gone by then
+  const ok = free.find(e => !lap(e)); if (ok) return ok;
+  return all.some(e => S.acs.some(o => o !== ac && o.ground && o.hp === e && ['HOLDPT', 'LINEUP'].includes(o.state))) ? free[0] || null : null;
 }
 // Winston Churchill Avenue (Gibraltar): closed for anything landing, taking off or crossing, open again once quiet
 function aiRoad(){

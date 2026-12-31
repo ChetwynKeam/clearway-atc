@@ -4992,11 +4992,11 @@ const wingK = e => !ROUTE_HALF ? 1 : e.lim && ROUTE_HALF*2 > e.lim ? 1000 : e.ro
 // e.ow: a one-way taxiway fixed by the airport (1: only a → b, -1: only b → a); against it costs so much no route takes it.
 // e.uf: the same way round, a direction you gave the taxiway (gflow.js); against it only where there is no other way
 // e.pf: the airport's own preferred direction for the runway in use (a function giving 1, -1 or 0: Geneva's Outer and Inner);
-// against it a stretch counts as three times as long, so traffic circulates but short hops the other way are still open.
+// against it a stretch counts as nearly twice as long, so traffic circulates but short hops the other way are still open.
 // e.xk: a cost multiplier on a stretch over the runway, so no route crosses it and back only to keep with that direction.
 // taxiFlowKey: what that direction depends on, so remembered routes aren't used after it changes
 let taxiFlowKey = () => '';
-const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 3 : e.xk || 1; };
+const pfK = (e, u) => { const d = e.pf ? e.pf() : 0; return d && (e.a === u) !== (d > 0) ? 1.8 : e.xk || 1; };
 const gfK = (e, u) => e.ow ? ((e.a === u) === (e.ow > 0) ? 1 : 1e4) : e.uf ? ((e.a === u) !== (e.uf > 0) ? 20 : 1) : pfK(e, u);
 // pen (optional): a cost multiplier per edge, to find alternative routings at big airports
 // face (optional): the way the aircraft at `from` is pointing. An aircraft can't turn round on a taxiway, so the route
@@ -6898,8 +6898,9 @@ for (const h of APT.ihps || []) {
   // the line runs square across the straightest way through the node (a spur joining there, Heathrow's A4 at PLUTO, would skew it), each way
   // taken from the lane 15 m out, not the metre or two of it next to the node
   const out15 = ([v, e]) => { let u = node, L = e.len, k = 0; while (L < 15/1852 && k++ < 12) { const a = brg(...GN[u].p, ...GN[v].p), nx = GN[v].adj.filter(([w]) => w !== u).map(([w, x]) => ({ w, x, d: Math.abs(angDiff(a, brg(...GN[v].p, ...GN[w].p))) })).sort((p, q) => p.d - q.d)[0]; if (!nx || nx.d > 60) break; u = v; v = nx.w; L += nx.x.len; } return GN[v].p; };
-  const P0 = GN[node].p, ways = GN[node].adj.map(a => ({ tw: a[1].tw, b: brg(...P0, ...out15(a)) })); let best = null;
-  for (let i = 0; i < ways.length; i++) for (let j = i + 1; j < ways.length; j++) { const d = Math.abs(angDiff(ways[i].b, ways[j].b)); if (h.tw && (ways[i].tw !== h.tw || ways[j].tw !== h.tw)) continue; if (!best || d > best.d) best = { d, i: ways[i].b, j: ways[j].b }; }
+  const P0 = GN[node].p, ways = waysOn(node).map(a => ({ tw: a[1].tw, b: brg(...P0, ...out15(a)) })); let best = null, any = null;
+  for (let i = 0; i < ways.length; i++) for (let j = i + 1; j < ways.length; j++) { const d = Math.abs(angDiff(ways[i].b, ways[j].b)); if (!any || d > any.d) any = { d, i: ways[i].b, j: ways[j].b }; if (h.tw && (ways[i].tw !== h.tw || ways[j].tw !== h.tw)) continue; if (!best || d > best.d) best = { d, i: ways[i].b, j: ways[j].b }; }
+  if ((!best || best.d <= 140) && any && any.d > 170) best = any;   // on the join of two taxiways that run straight on into each other (Dublin's AT2A)
   const own = GN[node].adj.filter(([, e]) => e.tw === tw).map(([v]) => GN[v].p);   // where the lanes only fork, the taxiway's own line
   const dir = best && best.d > 140 ? norm(best.i + angDiff(best.i, norm(best.j + 180))/2) : own.length > 1 ? brg(...own[0], ...own[1]) : own.length ? brg(...P0, ...own[0]) : 0;
   IHPS[h.id] = { id: h.id, node, tw, dir, quiet: !!h.quiet };   // quiet: no line or sign of its own (Dublin's CAT II/III ladders)
@@ -8045,19 +8046,19 @@ function taxiFrom(ac){ return taxiStart(ac)[0]; }
 function pushOpts(ac){
   const st = ac.stand; if (!st) return [];
   if (!APT.faceHdg) { const rec = pushFaceEW(ac); return [rec, rec === 'east' ? 'west' : 'east'].map(f => ({ f, way: 0 })); }
-  const H = HOLDS[depHold(ac)], n = GN[st.node].p, out = [];
+  const H = HOLDS[depHold(ac)], pn = st.pushNode || st.node, n = GN[pn].p, out = [];
   for (const f of ['east', 'west', 'north', 'south']) {
     const h = APT.faceHdg(st, f), word = compassWord(h); if (out.some(o => compassWord(o.h) === word || Math.abs(angDiff(o.h, h)) < 30)) continue;
     const pts = pushPath(ac, f), end = pts[pts.length-1], nose = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : st.p)), b = brg(...end, ...n);
-    const go = dist(...end, ...n) > 10/1852 && Math.abs(angDiff(nose, b)) < 90 ? b : nose, r = H && route(st.node, H.node, undefined, go);
+    const go = dist(...end, ...n) > 10/1852 && Math.abs(angDiff(nose, b)) < 90 ? b : nose, r = H && route(pn, H.node, undefined, go);
     // the taxiway it stands on after the push: the legs ahead of its nose and behind its tail
     let way = 0, tw = null;
-    for (const [v, e] of waysOn(st.node)) { const to = brg(...n, ...GN[v].p), ahead = Math.abs(angDiff(to, h)) < 60, behind = Math.abs(angDiff(to, h)) > 120; if (!ahead && !behind) continue;
+    for (const [v, e] of waysOn(pn)) { const to = brg(...n, ...GN[v].p), ahead = Math.abs(angDiff(to, h)) < 60, behind = Math.abs(angDiff(to, h)) > 120; if (!ahead && !behind) continue;
       const d = e.ow || e.uf; if (e.tw && e.tw !== 'APRON' && (!tw || ahead)) tw = e.tw;
       if (d && (ahead || !way)) { const away = e.a === v ? d < 0 : e.b === v ? d > 0 : null; if (away != null) way = away === ahead ? 1 : -1; } }
     let cost = Infinity, len = null;
     if (r) { cost = 0; for (let i = 1; i < r.nodes.length; i++) { const u = r.nodes[i-1], x = GN[u].adj.find(([v]) => v === r.nodes[i]); if (x) cost += x[1].len*(x[1].k || 1)*gfK(x[1], u); } len = pathLen(r.nodes)/M2NM; }
-    out.push({ f, h, tw, way, cost, len, ok: !!r || headsOut(st.node, go) });
+    out.push({ f, h, tw, way, cost, len, ok: !!r || headsOut(pn, go) });
   }
   const good = out.some(o => o.ok) ? out.filter(o => o.ok) : out;
   return good.sort((a, b) => (b.cost < Infinity) - (a.cost < Infinity) || (a.way < 0) - (b.way < 0) || (a.cost === b.cost ? 0 : a.cost - b.cost));
@@ -8068,8 +8069,8 @@ function pushFace(ac){ const o = APT.faceHdg && pushOpts(ac)[0]; return o ? o.f 
 // to the runway (it can't turn round on the taxiway), when it is the other way
 function pushFaceEW(ac){
   const rec = pushRec(ac), H = HOLDS[depHold(ac)]; if (!ac.stand || !H) return rec;
-  const ok = f => { const pts = pushPath(ac, f), end = pts[pts.length-1], h = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : ac.stand.p)), n = GN[ac.stand.node].p, b = brg(...end, ...n);
-    return !!route(ac.stand.node, H.node, undefined, dist(...end, ...n) > 10/1852 && Math.abs(angDiff(h, b)) < 90 ? b : h); };
+  const ok = f => { const pts = pushPath(ac, f), end = pts[pts.length-1], h = brg(...end, ...(pts.length > 1 ? pts[pts.length-2] : ac.stand.p)), pn = ac.stand.pushNode || ac.stand.node, n = GN[pn].p, b = brg(...end, ...n);
+    return !!route(pn, H.node, undefined, dist(...end, ...n) > 10/1852 && Math.abs(angDiff(h, b)) < 90 ? b : h); };
   const other = rec === 'east' ? 'west' : 'east';
   return ok(rec) || !ok(other) ? rec : other;
 }
@@ -8086,7 +8087,7 @@ function taxiStart(ac){
   const p = [ac.x, ac.y], h = ac.hdg; let best = null;
   // pushed back but not yet away: from the stand's lead-in point on the lane, the way the push left it facing
   // on its stand (an arrival's stand, assigned while it taxis in, doesn't count)
-  if (ac.stand && !ac.leftStand && (ac.pushed || ['PARKED', 'ONSTAND', 'PUSH', 'READY', 'PULL'].includes(ac.state))) { const id = ac.stand.node; if (!ac.pushed) { const dO = driveOut(ac); return dO ? [dO.node, dO.face] : [id, null]; }
+  if (ac.stand && !ac.leftStand && (ac.pushed || ['PARKED', 'ONSTAND', 'PUSH', 'READY', 'PULL'].includes(ac.state))) { const id = ac.pushed && ac.stand.pushNode || ac.stand.node; if (!ac.pushed) { const dO = driveOut(ac); return dO ? [dO.node, dO.face] : [id, null]; }
     const n = GN[id].p, b = brg(...p, ...n); return [id, dist(...p, ...n) > 10/1852 && Math.abs(angDiff(h, b)) < 90 ? b : h]; }
   for (const e of GE) { if (/^R/.test(e.a) || /^R/.test(e.b)) continue;
     const a = GN[e.a].p, b = GN[e.b].p, dx = b[0]-a[0], dy = b[1]-a[1], L2 = dx*dx + dy*dy || 1e-12, f = clamp(((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2, 0, 1);
@@ -8231,6 +8232,7 @@ const stopDist = (v, dec = VAC_DEC) => Math.max(0, v*v - VAC_TURN*VAC_TURN)/(2*d
 // The controller can name the exit from final onwards (VAC <exit>). The crew plans its braking for it: gently for a far
 // exit, firmer for a near one, up to about what the type does with firm manual braking (VAC_MAX, kt/s). An exit it can't
 // make is refused; on a runway with turning pads one it has passed is reached by backtracking instead.
+const VAC_LAP = 400;   // metres further round than the straight way before a crew looks for a better exit
 const VAC_MAX = { L: 5.5, M: 5, H: 4.5 }, VAC_SOFT = 2;
 // a wet or contaminated runway takes a share of the braking away (fieldfx.js: the runway surface condition)
 const rwyBrake = () => typeof fxBrake === 'function' ? fxBrake() : 1;
@@ -8284,6 +8286,9 @@ function planVac(ac){
   if (c.back || c.dec <= VAC_SOFT) return;
   ac.vacDec = Math.min(vacMax(ac), c.dec*1.05); startVacate(ac, false);
 }
+// the taxi in from an exit to a stand (len, m) and how much of it is only going round to face the stand's line (lap, m)
+function exitLap(st, e){ const n = HOLDS[e].node, f = vacFace(e), a = route(n, st.node, undefined, f, leadInB(st)) || route(n, st.node, undefined, f), b = route(n, st.node);
+  return a && b ? { len: pathLen(a.nodes)/M2NM, lap: (pathLen(a.nodes) - pathLen(b.nodes))/M2NM } : null; }
 function vacatePath(ac){
   const R = rwyById(ac.rwyId), m = R.mOf([ac.x, ac.y]), dir = Math.sin(ac.hdg*D2R)*R.RU[0] + Math.cos(ac.hdg*D2R)*R.RU[1] >= 0 ? 1 : -1;
   // no stand yet: the crew heads for the exit and side of the airport it usually parks on
@@ -8300,6 +8305,15 @@ function vacatePath(ac){
   const canGo = e => !st || !!route(HOLDS[e].node, st.node, undefined, vacFace(e));
   const want = ac.reqExit && HOLDS[ac.reqExit] ? [ac.reqExit] : prefs.filter(canGo).length ? prefs.filter(canGo) : prefs;
   let ex = want.find(e => (filM(e, dir) - m)*dir > ahead);
+  // from some exits the way in is a lap: the stand is entered from the other side only (Geneva's drive-through stands off Outer), so an
+  // aircraft that can't turn round goes right round the block to it. Another exit without one, if firmer braking makes it or it is
+  // further on, saves that
+  if (ex && !ac.reqExit && st) {
+    const lapOf = e => exitLap(st, e), now = lapOf(ex);
+    if (now && now.lap > VAC_LAP) {
+      const firm = 15 + stopDist(ac.gs || 0, vacMax(ac)*0.95), alt = want.filter(e => e !== ex && Math.sign(HOLDS[e].off) === Math.sign(HOLDS[ex].off) && (filM(e, dir) - m)*dir > firm)
+        .map(e => [e, lapOf(e)]).filter(([, l]) => l && l.lap <= VAC_LAP && l.len < now.len - 250).sort((a, b) => a[1].len - b[1].len)[0];
+      if (alt) { ex = alt[0]; const c = exitCheck(ac, ex); if (c && c.dec > VAC_DEC) ac.vacDec = Math.min(vacMax(ac), c.dec*1.05); } } }
   ac.backtrack = false;
   // no turning circles (New York): too late for the exits it wanted, it takes the last one ahead of it
   if (!ex && R.ends) ex = [want, prefs].map(L => L.filter(e => (filM(e, dir) - m)*dir > 15).sort((a, b) => (filM(b, dir) - filM(a, dir))*dir)[0]).find(e => e);
@@ -10480,6 +10494,7 @@ function twyAnchors(){
 // then runs 60 m beside it, 0.9 m to the side (ICAO Annex 14 5.2.8; the FAA lead-on and lead-off lines are laid out the
 // same way). A taxiway that meets the runway square on (a crossing) just runs straight across.
 function leadLine(pts){   // [m, off] in a runway frame, from the runway centreline out to the taxiway
+  if (leadStubs().has(pts)) return [pts[pts.length - 1], pts[pts.length - 1]];
   const out = pts.map(p => p.slice()), [a, b] = out, dm = b[0] - a[0], s = Math.sign(out[out.length - 1][1]) || 1;
   if (Math.abs(dm) < Math.abs(b[1] - a[1])*0.4) return out;
   // it meets the centreline and runs on along it (60 m, as painted), one line where the leads from both sides of the
@@ -10487,6 +10502,38 @@ function leadLine(pts){   // [m, off] in a runway frame, from the runway centrel
   out[0] = [a[0], 0];
   if (APT.leadCurves) return out;
   return [[a[0] - Math.sign(dm)*60, 0], ...out];
+}
+// a short line straight across to the centreline where a curved lead already leaves from the same point (the turn-off's other direction, which
+// has no curve of its own: Paris W4, Sydney A2, Brisbane A4S) is a stub that goes nowhere: not painted. A crossing, with a taxiway on the
+// other side of the runway too, keeps its line
+let LEAD_STUBS = null;
+function leadStubs(){
+  if (LEAD_STUBS) return LEAD_STUBS; LEAD_STUBS = new Set();
+  const L = []; for (const k in FIL) for (const d of ['W', 'E']) { const f = FIL[k][d], H = HOLDS[k]; if (f && f.length > 1 && H) { const z = f[f.length - 1]; L.push({ on: H.on, f, m: z[0], o: z[1], sq: Math.abs(f[1][0] - f[0][0]) < Math.abs(f[1][1] - f[0][1])*0.4 && f.length < 4 }); } }
+  for (const a of L) if (a.sq && L.some(b => !b.sq && b.on === a.on && Math.abs(b.m - a.m) < 4 && b.o*a.o > 0) && !L.some(b => b.on === a.on && b.o*a.o < 0 && Math.abs(b.m - a.m) < 25)) LEAD_STUBS.add(a.f);
+  return LEAD_STUBS;
+}
+// graph edges that only repeat a line already painted (New York's J, PD and F): the straight link from a holding point to the runway edge
+// where the mapped curve goes there too, and the mapped curve's last part over the runway, which the lead-on line paints
+let DUP_EDGES = null;
+function dupEdges(){
+  if (DUP_EDGES) return DUP_EDGES; DUP_EDGES = new Set(); DUP_EDGES.cut = new Map();
+  const isR = id => /^R\d/.test(id), near = (p, a, b) => segDistM(p, a, b) < 2.5;
+  for (const e of GE) { const r = isR(e.a) ? e.a : isR(e.b) ? e.b : null, h = r === e.a ? e.b : e.a; if (!r || isR(h) || e.len < 15*M2NM) continue;
+    const seen = new Set([h]); let fr = [h], hit = false;
+    for (let k = 0; k < 7 && !hit; k++) { const nx = [];
+      for (const u of fr) for (const [v, x] of GN[u].adj) { if (x === e || seen.has(v) || isR(v)) continue; if (near(GN[r].p, GN[u].p, GN[v].p)) hit = true; seen.add(v); if (dist(...GN[v].p, ...GN[h].p) < e.len*1.6) nx.push(v); } fr = nx; }
+    if (hit) DUP_EDGES.add(e); }
+  const leads = {}; for (const k in FIL) { const H = HOLDS[k], f = H && FIL[k].W; if (f && f.length > 2) (leads[H.on] ||= []).push(f); }
+  for (const R of RWYS) { const F = leads[R.id]; if (!F) continue;
+    for (const e of GE) { if (isR(e.a) || isR(e.b)) continue; const P = [GN[e.a].p, GN[e.b].p], q = P.map(p => [R.mOf(p), R.offOf(p)]); if (q.some(p => Math.abs(p[1]) > 41 || p[0] < -200 || p[0] > R.len + 200)) continue;
+      if (F.some(f => q.every(p => f.some((a, i) => i && segDistM(R.rm(...p), R.rm(...f[i-1]), R.rm(...a)) < 2.5)))) DUP_EDGES.add(e); } }
+  // the edge that runs in to the lead-on line's outer end is painted to that end, not past it
+  for (const R of RWYS) for (const f of leads[R.id] || []) { const z = R.rm(...f[f.length - 1]);
+    for (const e of GE) { if (DUP_EDGES.has(e) || isR(e.a) || isR(e.b)) continue; const A = GN[e.a].p, B = GN[e.b].p; if (segDistM(z, A, B) > 3) continue;
+      const oa = R.offOf(A), ob = R.offOf(B), inner = Math.abs(oa) < Math.abs(ob) ? 'a' : 'b'; if (oa*ob < 0 || Math.abs(inner === 'a' ? oa : ob) > 41 || Math.max(Math.abs(oa), Math.abs(ob)) < 41) continue;
+      if (GN[e[inner]].adj.every(([, x]) => x === e || DUP_EDGES.has(x))) DUP_EDGES.cut.set(e, { [inner]: z }); } }
+  return DUP_EDGES;
 }
 // yellow ground paint: over the pale street map a thin dark casing goes underneath so the line still reads
 // (draw strokes the paths and leaves the colour and width alone)
@@ -10511,8 +10558,8 @@ function clipOut(blds){ if (!blds.length) return; cx.beginPath(); cx.rect(0, 0, 
 // every painted taxiway graph edge as a screen segment [x1, y1, x2, y2, colour (null: yellow)], leaving out those wholly
 // off the screen and the unpainted links (e.bare)
 function edgeSegs(){
-  const out = [];
-  for (const e of GE) { if (e.bare || e.onDash) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
+  const out = [], dup = dupEdges();
+  for (const e of GE) { if (e.bare || e.onDash || dup.has(e)) continue; const cut = dup.cut.get(e) || {}, a = cut.a || GN[e.a].p, b = cut.b || GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
     if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null, !!e.dashed]); }
   return out;
 }
@@ -16787,7 +16834,11 @@ function vacAround(ac){
   let all; try { all = vacAll(ac); } catch(e) { return null; }
   if (!all.some(taken)) return null;
   let ch; try { ch = vacChoices(ac); } catch(e) { return null; }
-  return ch.find(e => !taken(e)) || null;
+  const free = ch.filter(e => !taken(e)), st = ac.stand, lap = e => { const l = st && exitLap(st, e); return !!l && l.lap > VAC_LAP; };
+  // not one that means a lap round the block to its stand (Geneva: 33 from E), unless a departure is waiting at the exit it would
+  // take: anything only taxiing past will be gone by then
+  const ok = free.find(e => !lap(e)); if (ok) return ok;
+  return all.some(e => S.acs.some(o => o !== ac && o.ground && o.hp === e && ['HOLDPT', 'LINEUP'].includes(o.state))) ? free[0] || null : null;
 }
 // Winston Churchill Avenue (Gibraltar): closed for anything landing, taking off or crossing, open again once quiet
 function aiRoad(){

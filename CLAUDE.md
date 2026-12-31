@@ -41,3 +41,11 @@ Rules from the owner that apply to every airport, existing and future.
 
 ## Taxiway holding points come from the charts
 - Only the intermediate holding points a chart shows, or that are painted and mapped, go in `ihps`; never invented ones. The bar is square across the taxiway, clear of a junction.
+
+## Drive-through (taxi-in, taxi-out) stands and laps
+
+Geneva's satellite stands 31-34, 42-44, 121, 123, 125 and 127 are taxi-in, taxi-out: entered one way only, as the parking chart's arrows
+show, and left forwards, never pushed back. The dashed ones round the western satellite (21-28) are nose-in on the same chart.
+An aircraft can't turn round on a taxiway, so the wrong exit means a lap round the block to such a stand. The exit is chosen with
+that in mind (`exitLap`, `VAC_LAP` in `sim.js`; `vacAround` in `ai.js`): when adding an airport with such stands, check no arrival is
+sent past its stand and round again where another exit avoids it.

@@ -225,6 +225,7 @@ function twyAnchors(){
 // then runs 60 m beside it, 0.9 m to the side (ICAO Annex 14 5.2.8; the FAA lead-on and lead-off lines are laid out the
 // same way). A taxiway that meets the runway square on (a crossing) just runs straight across.
 function leadLine(pts){   // [m, off] in a runway frame, from the runway centreline out to the taxiway
+  if (leadStubs().has(pts)) return [pts[pts.length - 1], pts[pts.length - 1]];
   const out = pts.map(p => p.slice()), [a, b] = out, dm = b[0] - a[0], s = Math.sign(out[out.length - 1][1]) || 1;
   if (Math.abs(dm) < Math.abs(b[1] - a[1])*0.4) return out;
   // it meets the centreline and runs on along it (60 m, as painted), one line where the leads from both sides of the
@@ -232,6 +233,38 @@ function leadLine(pts){   // [m, off] in a runway frame, from the runway centrel
   out[0] = [a[0], 0];
   if (APT.leadCurves) return out;
   return [[a[0] - Math.sign(dm)*60, 0], ...out];
+}
+// a short line straight across to the centreline where a curved lead already leaves from the same point (the turn-off's other direction, which
+// has no curve of its own: Paris W4, Sydney A2, Brisbane A4S) is a stub that goes nowhere: not painted. A crossing, with a taxiway on the
+// other side of the runway too, keeps its line
+let LEAD_STUBS = null;
+function leadStubs(){
+  if (LEAD_STUBS) return LEAD_STUBS; LEAD_STUBS = new Set();
+  const L = []; for (const k in FIL) for (const d of ['W', 'E']) { const f = FIL[k][d], H = HOLDS[k]; if (f && f.length > 1 && H) { const z = f[f.length - 1]; L.push({ on: H.on, f, m: z[0], o: z[1], sq: Math.abs(f[1][0] - f[0][0]) < Math.abs(f[1][1] - f[0][1])*0.4 && f.length < 4 }); } }
+  for (const a of L) if (a.sq && L.some(b => !b.sq && b.on === a.on && Math.abs(b.m - a.m) < 4 && b.o*a.o > 0) && !L.some(b => b.on === a.on && b.o*a.o < 0 && Math.abs(b.m - a.m) < 25)) LEAD_STUBS.add(a.f);
+  return LEAD_STUBS;
+}
+// graph edges that only repeat a line already painted (New York's J, PD and F): the straight link from a holding point to the runway edge
+// where the mapped curve goes there too, and the mapped curve's last part over the runway, which the lead-on line paints
+let DUP_EDGES = null;
+function dupEdges(){
+  if (DUP_EDGES) return DUP_EDGES; DUP_EDGES = new Set(); DUP_EDGES.cut = new Map();
+  const isR = id => /^R\d/.test(id), near = (p, a, b) => segDistM(p, a, b) < 2.5;
+  for (const e of GE) { const r = isR(e.a) ? e.a : isR(e.b) ? e.b : null, h = r === e.a ? e.b : e.a; if (!r || isR(h) || e.len < 15*M2NM) continue;
+    const seen = new Set([h]); let fr = [h], hit = false;
+    for (let k = 0; k < 7 && !hit; k++) { const nx = [];
+      for (const u of fr) for (const [v, x] of GN[u].adj) { if (x === e || seen.has(v) || isR(v)) continue; if (near(GN[r].p, GN[u].p, GN[v].p)) hit = true; seen.add(v); if (dist(...GN[v].p, ...GN[h].p) < e.len*1.6) nx.push(v); } fr = nx; }
+    if (hit) DUP_EDGES.add(e); }
+  const leads = {}; for (const k in FIL) { const H = HOLDS[k], f = H && FIL[k].W; if (f && f.length > 2) (leads[H.on] ||= []).push(f); }
+  for (const R of RWYS) { const F = leads[R.id]; if (!F) continue;
+    for (const e of GE) { if (isR(e.a) || isR(e.b)) continue; const P = [GN[e.a].p, GN[e.b].p], q = P.map(p => [R.mOf(p), R.offOf(p)]); if (q.some(p => Math.abs(p[1]) > 41 || p[0] < -200 || p[0] > R.len + 200)) continue;
+      if (F.some(f => q.every(p => f.some((a, i) => i && segDistM(R.rm(...p), R.rm(...f[i-1]), R.rm(...a)) < 2.5)))) DUP_EDGES.add(e); } }
+  // the edge that runs in to the lead-on line's outer end is painted to that end, not past it
+  for (const R of RWYS) for (const f of leads[R.id] || []) { const z = R.rm(...f[f.length - 1]);
+    for (const e of GE) { if (DUP_EDGES.has(e) || isR(e.a) || isR(e.b)) continue; const A = GN[e.a].p, B = GN[e.b].p; if (segDistM(z, A, B) > 3) continue;
+      const oa = R.offOf(A), ob = R.offOf(B), inner = Math.abs(oa) < Math.abs(ob) ? 'a' : 'b'; if (oa*ob < 0 || Math.abs(inner === 'a' ? oa : ob) > 41 || Math.max(Math.abs(oa), Math.abs(ob)) < 41) continue;
+      if (GN[e[inner]].adj.every(([, x]) => x === e || DUP_EDGES.has(x))) DUP_EDGES.cut.set(e, { [inner]: z }); } }
+  return DUP_EDGES;
 }
 // yellow ground paint: over the pale street map a thin dark casing goes underneath so the line still reads
 // (draw strokes the paths and leaves the colour and width alone)
@@ -256,8 +289,8 @@ function clipOut(blds){ if (!blds.length) return; cx.beginPath(); cx.rect(0, 0, 
 // every painted taxiway graph edge as a screen segment [x1, y1, x2, y2, colour (null: yellow)], leaving out those wholly
 // off the screen and the unpainted links (e.bare)
 function edgeSegs(){
-  const out = [];
-  for (const e of GE) { if (e.bare || e.onDash) continue; const a = GN[e.a].p, b = GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
+  const out = [], dup = dupEdges();
+  for (const e of GE) { if (e.bare || e.onDash || dup.has(e)) continue; const cut = dup.cut.get(e) || {}, a = cut.a || GN[e.a].p, b = cut.b || GN[e.b].p, x1 = sx(a[0]), y1 = sy(a[1]), x2 = sx(b[0]), y2 = sy(b[1]);
     if (Math.max(x1, x2) < -20 || Math.min(x1, x2) > W + 20 || Math.max(y1, y2) < -20 || Math.min(y1, y2) > H + 20) continue; out.push([x1, y1, x2, y2, LINE_COL[e.line] || null, !!e.dashed]); }
   return out;
 }

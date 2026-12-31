@@ -230,9 +230,14 @@ for (const s of STANDS) if (s.cargo) { s.line = [s.lp, s.cargo, s.p]; s.noLead =
 for (const s of STANDS) if (s.line && s.line.length > 2 && s.term !== 'S') {
   const u = dirv(s.hdg), q = s.line.slice(1, -1).filter(p => ((s.p[0] - p[0])*u[0] + (s.p[1] - p[1])*u[1])/M2NM > 8 || s.cargo); if (q.length) s.inPts = q; }
 // pushed back along a bent line the same way it came in
-function pushPath(ac, face){ const st = ac.stand; return [...(st.inPts || []).slice().reverse(), st.lp, add(st.lp, laneDir(st, face), pushTail(st, face)*M2NM)]; }
+// 192's line comes in off Link 5's dashed curve: it is pushed back across the end of Inner instead, tail south-west along it, nose
+// towards Link 5 (st.pushNode: the lane point ahead of its nose there)
+const PUSH192 = { at: [[1959, -328], [1896, -328]], node: [1922, -328] };
+{ const t = STANDS.find(s => s.id === '192'), q = rm(...PUSH192.node); if (t) t.pushNode = Object.keys(GN).filter(id => GN[id].adj.some(([, e]) => e.tw === 'INNER')).sort((a, b) => dist(...GN[a].p, ...q) - dist(...GN[b].p, ...q))[0]; }
+function pushPath(ac, face){ const st = ac.stand; if (st.id === '192') return PUSH192.at.map(p => rm(...p)); return [...(st.inPts || []).slice().reverse(), st.lp, add(st.lp, laneDir(st, face), pushTail(st, face)*M2NM)]; }
 // how far along the lane the push goes on: 40 m, less where the North Apron's middle lane ends on the grass past E7 and F7
-function pushTail(st, face){ if (!/^[EF]\d/.test(st.id)) return 40; const q = add(st.lp, laneDir(st, face), 40*M2NM); return mOf(q) >= 1288 ? 40 : Math.max(8, mOf(st.lp) - 1288); }
+function pushTail(st, face){ if (st.id === '76') return 20;   // the lane ends 40 m past 76: its tail stays on the concrete
+  if (!/^[EF]\d/.test(st.id)) return 40; const q = add(st.lp, laneDir(st, face), 40*M2NM); return mOf(q) >= 1288 ? 40 : Math.max(8, mOf(st.lp) - 1288); }
 // a stand reached only along a lane with a wingspan limit takes nothing wider than that (st.wayMax, sim.js): the wide-bodies go to 14 to
 // 19, 33, 43, 44, 58, 69 and 125. (14 is next to Link 4, where the limit on Inner begins)
 for (const s of STANDS) { const L = GN[s.node] && s.id !== '14' ? GN[s.node].adj.map(([, e]) => e.lim || 0) : []; if (L.length && L.every(Boolean)) s.wayMax = Math.max(...L); }
