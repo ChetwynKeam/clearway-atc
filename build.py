@@ -80,7 +80,7 @@ AIRPORTS = {
                  geo='airports/egnt.geo.json', profile=['airports/egnt.js', 'airports/egnt-ground.js', 'airports/egnt-engine.js'], site=['airports/egnt-site.js'], artifact='newcastle-atc.html', page='egnt/index.html',
                  data=('EGNT', 'airports/egnt.js')),
     'LSZH': dict(title='Zurich · Clearway ATC Simulator', desc='Clearway: air traffic control at Zurich (LSZH): three runways, 14/32, 16/34 and the crossing 10/28, the north, east and south concepts and the German ordinance, RNAV STARs to GIPOL, AMIKI and RILAX, the DEGES, GERSA and VEBIT SIDs, Docks A, B and E with their real stands and a real day of Swiss hub traffic.',
-                 geo='airports/lszh.geo.json', profile=['airports/lszh.js', 'airports/lszh-ground.js', 'airports/lszh-engine.js'], site=['airports/lszh-site.js'], artifact='zurich-atc.html', page='lszh/index.html',
+                 geo='airports/lszh.geo.json', profile=['airports/lszh.js', 'airports/lszh-ground.js', 'airports/lszh-surface.js', 'airports/lszh-engine.js'], surface=True, site=['airports/lszh-site.js'], artifact='zurich-atc.html', page='lszh/index.html',
                  data=('LSZH', 'airports/lszh.js')),
     'EKCH': dict(title='Copenhagen · Clearway ATC Simulator', desc='Clearway: air traffic control at Copenhagen Kastrup (EKCH): the staggered parallels 04L/22R and 04R/22L and the crossing 12/30, the preferential runway system with dependent parallel approaches in SAS\'s banks, the ERNOV, MONAK, TESPI, TUDLO and TIDVU arrivals, twelve SID exits off every runway, Piers A to F with their real stands and a real day of SAS hub traffic.',
                  geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
@@ -208,6 +208,7 @@ const AP_DATA = {ap_data};
 {veh}
 {r('vehicles.js')}
 {r('tiles.js')}
+{r('surface.js') if A.get('surface') else ''}
 {r('far.js')}
 {r('live.js')}
 {r('custom.js')}
@@ -307,4 +308,6 @@ area_page()
 (root/'dist'/'sw.js').write_text(r('sw.js'))
 
 import shutil
+for k, A in AIRPORTS.items():   # the real ground's tiles (tools/surface/), kept beside the published page
+    if A.get('surface'): shutil.copytree(root/k.lower()/'surface', root/'dist'/k.lower()/'surface', dirs_exist_ok=True)
 if (root/'vendor').exists(): shutil.copytree(root/'vendor', root/'dist'/'vendor', dirs_exist_ok=True)

@@ -38,3 +38,19 @@ With `python3 build.py` done and the same server running:
   recognisers wrote them from synthetic British voices with radio noise, and counts right, wrong and asked again. It also runs
   the phrases in `tools/voice/phrases.json`, which must all pass: add a line there for any phrase that is misread.
 - `node tools/voice-ptt-test.cjs` works the talk button, the landline and the trainer with a stand-in recogniser.
+
+## Real ground surfaces
+
+An airport with `surface=True` in `build.py` (Zurich so far) shows its own concrete, asphalt, repairs, rubber and grass from
+aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps, driven by one file per airport
+(`tools/surface/lszh.json`):
+
+    python3 tools/surface/fetch.py tools/surface/lszh.json /tmp/src
+    python3 tools/surface/clean.py tools/surface/lszh.json /tmp/src /tmp/out
+    python3 tools/surface/wide.py tools/surface/lszh.json /tmp/out
+    python3 tools/surface/tiles.py tools/surface/lszh.json /tmp/src /tmp/out lszh/surface > src/airports/lszh-surface.js
+
+`clean.py` (numpy, opencv-python-headless) compares surveys from several years to take out parked aircraft, vehicles and paint.
+Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
+The photo reaches 10 km each way, and the view is either all photo or, zoomed out past it, all street map: never both.
+The airport's engine calls `drawSurface()` first and paints plain pavement only when it returns false.
