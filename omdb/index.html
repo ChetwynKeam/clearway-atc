@@ -5202,6 +5202,8 @@ function tFillets(opts = {}){
       const own = new Set([id]); { let u = id, w = br; for (let g = 0; g < 40 && w; g++) { own.add(w); if (w === A.w || w === A.u && g) break; const nx = GN[w].adj.filter(([y]) => y !== u); if (nx.length !== 1) break; u = w; w = nx[0][0]; } }
       const near = GE.filter(e => !isR(e.a) && !isR(e.b) && !(own.has(e.a) && own.has(e.b)) && segDistM(GN[id].p, GN[e.a].p, GN[e.b].p) < 120);
       if (near.some(e => e !== A.e && e !== B.e && Q.some((q, i) => i && X(Q[i-1], q, GN[e.a].p, GN[e.b].p)))) continue; }
+    // (opts.minR: where the graph has the painted curves already, one bent back tighter than this, m, is a hairpin nobody paints)
+    if (opts.minR) { const h0 = brg(...A.q, ...GN[id].p), h1 = brg(...GN[id].p, ...B.q), sw = Math.abs(angDiff(h0, h1)); if (sw > 100 && dist(...A.q, ...B.q)/M/(2*Math.sin(sw/2*D2R)) < opts.minR) continue; }
     const na = cut(A, 'fa' + n0), nb = cut(along(id, th, dd), 'fb' + n0);
     const P0 = GN[na].p, P1 = GN[id].p, P2 = GN[nb].p; let prev = na;
     for (let s = 1; s < 8; s++) { const u = s/8, w = 1 - u, q = [w*w*P0[0] + 2*w*u*P1[0] + u*u*P2[0], w*w*P0[1] + 2*w*u*P1[1] + u*u*P2[1]], fid = 'fc' + n0 + '_' + s;
@@ -6503,19 +6505,11 @@ function drawOmdb(){
     // runway holding positions, pattern A: two solid and two dashed lines across the taxiway, the dashes on the runway side
     // (yellow, Annex 14; the rapid exits' are drawn too, with the no-entry bar where they meet the parallel taxiway)
     cx.fillStyle = '#f5c518'; cx.strokeStyle = '#f5c518';
-    for (const [id, rid] of Object.entries(G.hs)) {
-      // across the taxiway, square to its centreline (as charted), the dashed lines on the runway side
-      const n = GN[id]; if (!n) continue; const R = rwyById(rid), ws = waysOn(id); if (!ws.length) continue;
-      let d = brg(...n.p, ...GN[ws[0][0]].p); if (Math.abs(R.offOf(add(n.p, d, 5*M2NM))) > Math.abs(R.offOf(n.p))) d += 180;   // d: towards the runway
-      const at = (k, w) => add(add(n.p, d, k*M2NM), d + 90, w*M2NM);
-      cx.lineWidth = lw(0.3);
-      for (const [k, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([at(k, -11), at(k, 11)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // runway-holding positions on a runway before another (none at Dubai)
     cx.lineWidth = lw(0.3);
     for (const [rid, m, side] of G.rrh || []) { const R = rwyById(rid), hw = R.width/2;
-      for (const [d, dash] of [[-0.9, false], [-0.3, false], [0.3, true], [0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([R.rm(m + side*d, -hw), R.rm(m + side*d, hw)], false); cx.stroke(); }
+      { const B = holdBarPx(); cx.lineWidth = B.w; for (let i = 0; i < B.n; i++) { const d = (i - (B.n - 1)/2)*B.gap/mpx; cx.setLineDash(i >= B.n/2 ? [Math.max(0.9*mpx, 3), Math.max(0.9*mpx, 2.6)] : []); pathP([R.rm(m + side*d, -hw), R.rm(m + side*d, hw)], false); cx.stroke(); } }
       cx.setLineDash([]); }
     // CAT II/III holding positions, pattern B: two solid lines with the rungs of a ladder between them, across the taxiway
     { cx.save(); cx.lineCap = 'butt'; cx.strokeStyle = '#f5c518'; cx.lineWidth = lw(0.3);
@@ -8459,7 +8453,7 @@ const PATH_DONE = {
     ac.path = { ...b.path, pts: [...b.pts.slice(0, -1).reverse(), b.from, ...b.path.pts], prev: null }; },
 vacated: ac => { ac.vacated = true; ac.onRwy = false; ac.vacDec = null; if (!ac.taxiIn) { if (ac.emgStop && typeof emgStopped === 'function') emgStopped(ac); else if (standHeld(ac)) { const sw = APT.standWord || 'stand'; ac.need = 'Stand occupied'; const v = PH.vacated(ac); pilot(ac, /request taxi/.test(v) ? v.replace(/request taxi.*$/, `${sw} ${ac.stand.id} is still occupied, request instructions`) : v.replace(/, for (stand|gate) .*$/, '') + `, ${sw} ${ac.stand.id} is still occupied, request instructions`); } else if (ac.followV && ac.stand) { ac.need = 'Request follow-me'; pilot(ac, PH.vacated(ac).replace(/request taxi.*$/, `request follow-me to ${APT.standWord || 'stand'} ${ac.stand.id}`)); } else { ac.need = ac.stand ? 'Request taxi' : 'Needs a stand'; pilot(ac, PH.vacated(ac)); } } emit('vacated', ac); },
   holdIn: (ac, { hold }) => atHoldIn(ac, hold),
-  onStand: (ac, { st, rev }) => { ac.state = 'ONSTAND'; ac.hdg = st.hdg != null ? (rev ? norm(st.hdg + 180) : st.hdg) : ac.hdg; ac.inAt = S.t; ac.inGap = rnd(30, 45)*60; emit('onstand', ac); turnRound(ac); },
+  onStand: (ac, { st, rev }) => { ac.state = 'ONSTAND'; if (st.swing && Math.abs(angDiff(ac.hdg, st.hdg)) > 8) ac.swing = st.hdg; else ac.hdg = st.hdg != null ? (rev ? norm(st.hdg + 180) : st.hdg) : ac.hdg; ac.inAt = S.t; ac.inGap = rnd(30, 45)*60; emit('onstand', ac); turnRound(ac); },
   linedUp: (ac, a, v) => { ac.state = 'LINEDUP'; ac.hdg = crsOf(depRw(ac)); if (ac.vacq) { const [ex, back] = ac.vacq; ac.vacq = null; depVacate(ac, ex, back); } else if (ac.cto) beginTakeoff(ac, v); else ac.need = 'Lined up'; },
   // a departure taken off the runway again (VAC): clear of the exit's holding point, it waits for a taxi instruction
   depOff: (ac, { ex }) => { ac.depVac = null; ac.onRwy = false; ac.xing = null; ac.holdAt = ex; ac.need = `Holding at ${ex.replace(/~\d+$/, '')}`; pilot(ac, `runway vacated via ${exitWord(ex)}, holding`); emit('depoff', ac); },
@@ -9882,6 +9876,8 @@ function step(dt){
     }
   }
   for (const ac of S.acs) {
+    // parked nose out (st.swing: Geneva's cargo apron and row G): it came in nose first and is turned round on the stand
+    if (ac.swing != null) { const e = angDiff(ac.hdg, ac.swing); if (Math.abs(e) <= 8*dt || ac.state !== 'ONSTAND') { if (ac.state === 'ONSTAND') ac.hdg = ac.swing; ac.swing = null; } else ac.hdg = norm(ac.hdg + clamp(e, -8*dt, 8*dt)); }
     if (ac.state === 'TOW') {
       if (ac.towAlign && !ac.path) { const A = ac.towAlign, e = angDiff(ac.hdg, A.h); ac.hdg = norm(ac.hdg + clamp(e, -8*dt, 8*dt)); if (Math.abs(e) <= 8*dt) { ac.hdg = A.h; ac.towAlign = null; runDone(ac, A.done); } }
       // a tow on the runway pavement (several runways: the one it is on, within its ends, not on the line beyond them)
@@ -10498,7 +10494,9 @@ function stepGround(ac, dt){
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
           const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
-          if (d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
+          // alongside the next leg already (a corner cut on the inside, two bends close together): on to it, not back round for the point
+          const lx = nxt[0] - tgt[0], ly = nxt[1] - tgt[1], pv = ac.path.prev, by = d2 < R/1852 && pv && dist(...pv, ...tgt) > 0.0005 && Math.abs(angDiff(brg(...pv, ...tgt), brg(...tgt, ...nxt))) <= 95 && ((ac.x - tgt[0])*lx + (ac.y - tgt[1])*ly) > 0;
+          if (by || d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
         }
       }
     }
@@ -11013,10 +11011,65 @@ function drawRwyDesignator(X, Y, rw, crs, size){
   if (let_) { cx.fillText(let_, 0, size*0.55); cx.fillText(num, 0, -size*0.55); } else cx.fillText(rw, 0, 0);
   cx.restore(); cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
 }
+// ── runway-holding positions: one place for the paint, the red stop bar lights (night.js) and the sign, at every airport ──
+// Each bar: { p: its middle, d: the way across it towards the runway, hw: half its length (m), rid, ids: its nodes }. It lies square to the
+// taxiway's own centreline (measured 15 m either side, so a kink next to it doesn't skew it) from edge to edge of the pavement; where two
+// lines run side by side through the holding position it is a single bar over both. Heathrow's lie along the runway (APT.holdSpan).
+let HBARS = null;
+function holdBars(){
+  const key = Object.keys(GN).length + '|' + mapImagery(); if (HBARS && HBARS.key === key) return HBARS.list;
+  const list = [], ret = typeof RET_NODES !== 'undefined' ? RET_NODES : null;
+  const walk = (id, v) => { let u = id, w = v, L = dist(...GN[u].p, ...GN[w].p)/M2NM, g = 0;   // 15 m or more along the lane, straight on at each node
+    while (L < 15 && g++ < 12) { const h = brg(...GN[u].p, ...GN[w].p); let b = null, bd = 60;
+      for (const [x] of GN[w].adj) { if (x === u) continue; const q = dist(...GN[w].p, ...GN[x].p); if (q < 1e-7) continue; const a = Math.abs(angDiff(h, brg(...GN[w].p, ...GN[x].p))); if (a < bd) { bd = a; b = x; } }
+      if (!b) break; L += dist(...GN[w].p, ...GN[b].p)/M2NM; u = w; w = b; }
+    return GN[w].p; };
+  // the taxiway's direction through a node, towards the runway
+  const across = (id, near) => { const n = GN[id], ends = n.adj.filter(([v]) => dist(...n.p, ...GN[v].p) > 1e-7).map(([v]) => walk(id, v)); if (!ends.length) return null;
+    let best = null; for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) { const a = Math.abs(angDiff(brg(...n.p, ...ends[i]), brg(...n.p, ...ends[j]))); if (!best || a > best.a) best = { a, i, j }; }
+    if (best && best.a > 90) { const [x, y] = near(ends[best.i]) < near(ends[best.j]) ? [ends[best.i], ends[best.j]] : [ends[best.j], ends[best.i]]; return brg(...y, ...x); }
+    const x = ends.slice().sort((a, b) => near(a) - near(b))[0], d = brg(...n.p, ...x); return near(x) > near(n.p) ? norm(d + 180) : d; };
+  for (const [id, n] of Object.entries(GN)) {
+    if (!n.p || !n.p.hs || (ret && ret.has(id))) continue; let R; try { R = rwyById(n.p.hs); } catch (e) { continue; } if (!R || !R.offOf) continue;
+    const near = q => Math.abs(R.offOf(q)), tw = (n.adj.find(([, e]) => e.tw && e.tw !== 'APRON') || [0, {}])[1].tw;
+    if (APT.holdSpan) { const m = R.mOf(n.p), o = R.offOf(n.p), d = brg(...n.p, ...R.rm(m, 0)); for (const [a, b] of APT.holdSpan(R, m, o)) list.push({ p: R.rm((a + b)/2, o), d, hw: (b - a)/2, rid: n.p.hs, ids: [id] }); continue; }
+    const d = across(id, near); if (d == null) continue;
+    list.push({ p: n.p.slice(0, 2), d, hw: Math.max(7, paveWidth(tw)/2 - 0.5), rid: n.p.hs, ids: [id] });
+  }
+  if (!list.length && !APT.drawAirport) for (const [k, H] of Object.entries(HOLDS)) { const p = rm(H.m, H.off);   // the airports drawn in the runway's own frame
+    const d0 = H.across ? brg(...p, ...rm(H.m - H.across, H.off)) : brg(...p, ...rm(H.m, 0)), d1 = GN[H.node] ? across(H.node, q => Math.abs(offOf(q))) : null;
+    list.push({ p, d: d1 != null && Math.abs(angDiff(d0, d1)) > 25 ? d1 : d0, hw: 9.5, rid: RWYS[0].id, ids: [H.node], k, rgl: H.rgl }); }
+  // two through the same holding position, side by side or splitting apart there: one bar over both
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const a = list[i], b = list[j], s = dist(...a.p, ...b.p)/M2NM;
+    const D = Math.abs(angDiff(a.d, b.d)), md = norm(a.d + angDiff(a.d, b.d)/2), al = Math.abs(Math.cos(angDiff(md, brg(...a.p, ...b.p))*D2R))*s;
+    if (a.rid !== b.rid || !(s < 12 && D < 60 || D < 45 && al < 6 && s < a.hw + b.hw)) continue;
+    a.d = md; const w = Math.abs(Math.sin(angDiff(a.d, brg(...a.p, ...b.p))*D2R))*s;
+    a.p = [(a.p[0] + b.p[0])/2, (a.p[1] + b.p[1])/2]; a.hw = Math.max(a.hw, b.hw) + w/2; a.ids.push(...b.ids); list.splice(j--, 1); }
+  HBARS = { key, list }; return list;
+}
+// the paint at this zoom, in pixels: how many lines, how far apart; back: how far short of the bar's middle the lights stand
+function holdBarPx(){ const mpx = V.scale/1852, n = mpx < 0.45 ? 1 : mpx < 1.1 ? 2 : 4, gap = Math.max(0.6*mpx, n === 4 ? 2.4 : 2.8); return { n, gap, w: Math.max(0.3*mpx, 1.1), back: (n - 1)*gap/2 + Math.max(2.6, 1.1*mpx) }; }
+// a bar on the screen: its middle, the unit vector towards the runway (u) and along the bar (v), and half its length
+function holdBarXY(b){ const X = sx(b.p[0]), Y = sy(b.p[1]), q = [b.p[0] + Math.sin(b.d*D2R), b.p[1] + Math.cos(b.d*D2R)], a = sx(q[0]) - X, c = sy(q[1]) - Y, L = Math.hypot(a, c) || 1; return { X, Y, u: [a/L, c/L], v: [-c/L, a/L], h: b.hw*V.scale/1852 }; }
+// pattern A: two solid lines on the taxiway side, two dashed on the runway side. Zoomed out, where four would run together, one of each, then
+// a single line
+function drawHoldBars(){
+  const { n, gap, w } = holdBarPx(), mpx = V.scale/1852, dash = [Math.max(0.9*mpx, 3), Math.max(0.9*mpx, 2.6)];
+  cx.save(); cx.lineCap = 'butt';
+  const paint = (extra, col) => { cx.strokeStyle = col; cx.lineWidth = w + extra;
+    for (const b of holdBars()) { const { X, Y, u, v, h } = holdBarXY(b); if (X < -60 || Y < -60 || X > W + 60 || Y > H + 60) continue;
+      for (let i = 0; i < n; i++) { const o = (i - (n - 1)/2)*gap, x = X + u[0]*o, y = Y + u[1]*o; cx.setLineDash(!extra && i >= n/2 ? dash : []);
+        cx.beginPath(); cx.moveTo(x - v[0]*h, y - v[1]*h); cx.lineTo(x + v[0]*h, y + v[1]*h); cx.stroke(); } } };
+  if (mapImagery() && C.name !== 'dark') paint(1.4, 'rgba(30,34,40,.55)');
+  paint(0, '#f5c518'); cx.restore();
+}
 function drawGroundSigns(){
   const sc = V.scale, mpx = sc/1852; if (sc < 140) return;
   const P2 = p => [sx(p[0]), sy(p[1])], boxes = [];
   const free = (x, y, w, h) => { if (x + w < 0 || y + h < 0 || x > W || y > H) return false; for (const b of boxes) if (x < b[0] + b[2] + 4 && b[0] < x + w + 4 && y < b[1] + b[3] + 3 && b[1] < y + h + 3) return false; boxes.push([x, y, w, h]); return true; };
+  // clear of the holding lines: a sign never sits on one
+  const bars = holdBars().map(b => { const q = holdBarXY(b); return { ...q, b }; }).filter(q => q.X > -80 && q.Y > -80 && q.X < W + 80 && q.Y < H + 80), BK = holdBarPx().back + 2;
+  const onBar = (x, y, w, h, BK = 3) => bars.find(q => { for (let i = -6; i <= 6; i++) { const X = q.X + q.v[0]*q.h*i/6, Y = q.Y + q.v[1]*q.h*i/6; if (X > x - BK && X < x + w + BK && Y > y - BK && Y < y + h + BK) return true; } return false; });
   const off = (p, d, m) => [p[0] + Math.sin(d*D2R)*m*M2NM, p[1] + Math.cos(d*D2R)*m*M2NM];
   // intermediate holding positions: a single dashed yellow line across the taxiway, and a sign with its name
   const fsH = clamp(3.4*mpx, 10, 16);
@@ -11028,23 +11081,28 @@ function drawGroundSigns(){
     cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); cx.restore();
     // the sign stands on the runway side of the taxiway, clear of the stands
     const side = typeof offOf === 'function' && !APT.runways && Math.abs(offOf(off(p, h.dir - 90, 20))) < Math.abs(offOf(off(p, h.dir + 90, 20))) ? -90 : 90;
-    cx.font = `700 ${fsH}px ${FONT_L}`; const tw = cx.measureText(h.id).width + 8, q = P2(off(p, h.dir + side, 22));
-    const x = q[0] - tw/2, y = q[1] - fsH*0.6;
+    cx.font = `700 ${fsH}px ${FONT_L}`; const tw = cx.measureText(h.id).width + 8, at = d => { const q = P2(off(p, h.dir + d, 22)); return [q[0] - tw/2, q[1] - fsH*0.6]; };
+    let [x, y] = at(side); if (onBar(x, y, tw, fsH*1.25)) [x, y] = at(-side);   // the other side where a holding line is in the way
     if (free(x, y, tw, fsH*1.25)) { cx.fillStyle = '#f5c518'; cx.fillRect(x, y, tw, fsH*1.25); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.strokeRect(x + 0.5, y + 0.5, tw - 1, fsH*1.25 - 1); cx.fillStyle = '#111'; cx.fillText(h.id, x + 4, y + fsH*0.98); }
   }
   // several runways (New York): a red mandatory sign with the runway at each holding position
   // with the holding point's name on a location sign beside it (black, yellow letters), so a line-up point can be picked off the map
-  if (APT.runways && sc > (APT.holdSigns ? 150 : 800)) { const fr = clamp(3*mpx, 9.5, 14); cx.font = `700 ${fr}px ${FONT_L}`;
+  const own = !APT.drawAirport;   // an airport drawn in the runway's own frame: the point's letter with it
+  if (own ? sc > 220 : APT.runways && sc > (APT.holdSigns ? 150 : 800)) { const fr = clamp(3*mpx, 9.5, 14); cx.font = `700 ${fr}px ${FONT_L}`;
     const nameAt = {}; if (APT.holdSigns) for (const [k, Hd] of Object.entries(HOLDS)) if (!(Hd.node in nameAt)) nameAt[Hd.node] = Hd.ref;
-    for (const [id, n] of Object.entries(GN)) { if (!n.p.hs) continue; const R = rwyById(n.p.hs), t = `${R.lo}-${R.hi}`, nm = nameAt[id] || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, [X, Y] = P2(n.p), x = X + 6, y = Y - fr*1.5;
-      if (!w || !free(x, y, w, fr*1.25)) continue;
-      if (wn) { cx.fillStyle = '#14171a'; cx.fillRect(x, y, wn, fr*1.25); cx.strokeStyle = '#f5c518'; cx.lineWidth = 1; cx.strokeRect(x + 0.5, y + 0.5, wn - 1, fr*1.25 - 1); cx.fillStyle = '#f5c518'; cx.fillText(nm, x + 4, y + fr*0.98); }
-      if (wr) { cx.fillStyle = '#c8202a'; cx.fillRect(x + wn, y, wr, fr*1.25); cx.fillStyle = '#fff'; cx.fillText(t, x + wn + 4, y + fr*0.98); } } }
+    // beside the taxiway, off the end of the bar (the left side, or the right where something is in the way), never on the paint
+    for (const hb of holdBars()) { const R = rwyById(hb.rid), t = own ? `${RW_LO}-${RW_HI}` : `${R.lo}-${R.hi}`, nm = hb.k || hb.ids.map(i => nameAt[i]).find(Boolean) || '', wn = nm ? cx.measureText(nm).width + 8 : 0, wr = own || sc > 800 || !nm ? cx.measureText(t).width + 8 : 0, w = wn + wr, hh = fr*1.25; if (!w) continue;
+      const { X, Y, u, v, h } = holdBarXY(hb), out = h + 7 + Math.abs(v[0])*w/2 + Math.abs(v[1])*hh/2, B = holdBarPx().back; let at = null;
+      for (const g of [0, hh*1.5, -hh*1.5]) { for (const s of [-1, 1]) { const x = X + s*v[0]*(out + (hb.rgl ? 6 : 0)) - u[0]*(B + g) - w/2, y = Y + s*v[1]*(out + (hb.rgl ? 6 : 0)) - u[1]*(B + g) - hh/2; if (!onBar(x, y, w, hh) && free(x, y, w, hh)) { at = [x, y]; break; } } if (at) break; }
+      if (!at) continue; const [x, y] = at;
+      if (wn) { cx.fillStyle = '#14171a'; cx.fillRect(x, y, wn, hh); cx.strokeStyle = '#f5c518'; cx.lineWidth = 1; cx.strokeRect(x + 0.5, y + 0.5, wn - 1, hh - 1); cx.fillStyle = '#f5c518'; cx.fillText(nm, x + 4, y + fr*0.98); }
+      if (wr) { cx.fillStyle = '#c8202a'; cx.fillRect(x + wn, y, wr, hh); cx.fillStyle = '#fff'; cx.fillText(t, x + wn + 4, y + fr*0.98); } } }
   // taxiway designators
   const fs = clamp(3.6*mpx, 10.5, 17); cx.font = `700 ${fs}px ${FONT_L}`;
   for (const a of twyAnchors()) {
     if (a.k && sc < 600) continue;   // zoomed out: one sign per stretch
-    const [X, Y] = P2(a.p), w = cx.measureText(a.tw).width + 8, h = fs*1.25, x = X - w/2, y = Y - h/2;
+    const [X, Y] = P2(a.p), w = cx.measureText(a.tw).width + 8, h = fs*1.25; let x = X - w/2, y = Y - h/2;
+    { const q = onBar(x, y, w, h, BK); if (q) { const s = (X - q.X)*q.u[0] + (Y - q.Y)*q.u[1] < 0 ? -1 : 1, m = (Math.abs(q.u[0])*w + Math.abs(q.u[1])*h)/2 + BK + 6, t = (X - q.X)*q.v[0] + (Y - q.Y)*q.v[1]; x = q.X + q.u[0]*s*m + q.v[0]*t - w/2; y = q.Y + q.u[1]*s*m + q.v[1]*t - h/2; if (onBar(x, y, w, h)) continue; } }   // slid along the taxiway off a holding line
     if (!free(x, y, w, h)) continue;
     cx.fillStyle = '#14171a'; cx.fillRect(x, y, w, h); cx.strokeStyle = '#f5c518'; cx.lineWidth = 1; cx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
     cx.fillStyle = '#f5c518'; cx.fillText(a.tw, x + 4, y + fs*0.98);
@@ -11171,17 +11229,7 @@ function drawAirport(){
     // closed portion of B and B1: unserviceable crosses
     cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = lw(0.8);
     // holding position markings (pattern A: solid lines on the taxiway side) and signs
-    for (const [k, Hd] of Object.entries(HOLDS)) {
-      const s = Math.sign(Hd.off);
-      cx.strokeStyle = C.yellow; cx.lineWidth = lw(0.3);
-      for (const [d, dash] of [[0.9,false],[0.3,false],[-0.3,true],[-0.9,true]]) { cx.setLineDash(dash ? [1*mpx+1, 1*mpx+1] : []); path(Hd.across ? [[Hd.m + Hd.across*d, Hd.off-9.5],[Hd.m + Hd.across*d, Hd.off+9.5]] : [[Hd.m-9.5, Hd.off + s*d],[Hd.m+9.5, Hd.off + s*d]], false); cx.stroke(); }
-      cx.setLineDash([]);
-      if (sc > 220) {
-        const fs = Math.max(9, 3.4*mpx), q = c(Hd.m + 14, Hd.off + s*2); const txt = `${k}  ${RW_HI}-${RW_LO}`; cx.font = `700 ${fs}px ${FONT_L}`; const tw = cx.measureText(txt).width;
-        cx.fillStyle = '#c8202a'; cx.fillRect(q[0], q[1]-fs*0.85, tw + 8, fs*1.2); cx.fillStyle = '#fff'; cx.fillText(txt, q[0]+4, q[1]+fs*0.15);
-        cx.fillStyle = '#111'; cx.fillRect(q[0], q[1]-fs*0.85, fs*0.95+4, fs*1.2); cx.fillStyle = C.yellow; cx.fillText(k, q[0]+4, q[1]+fs*0.15);
-      }
-    }
+    drawHoldBars();
     drawGroundSigns();
     // hot spots
     for (const [hn, hm, ho] of AD.hotspots || []) { const [X,Y] = c(hm, ho); cx.strokeStyle = rgba('hot', .85); cx.lineWidth = 1.2; cx.beginPath(); cx.arc(X, Y, 26*mpx+6, 0, 7); cx.stroke(); cx.fillStyle = rgba('hot', .95); cx.font = `600 11px ${FONT_L}`; cx.fillText(hn, X - 26*mpx - 30, Y + 4); }
@@ -11196,7 +11244,7 @@ function drawAirport(){
     for (let d = 30; d <= 300; d += 30) glow(-d*0.15, 0, 'rgba(255,240,200,.0)');
     for (const k of EDGE_KEYS) { const pts = AD.twys[k]; for (let i = 0; i < pts.length-1; i++) { const [m1,o1] = pts[i], [m2,o2] = pts[i+1], L = Math.hypot(m2-m1, o2-o1), n = Math.floor(L/30); for (let j = 1; j < n; j++) { const f = j/n, m = m1+(m2-m1)*f, o = o1+(o2-o1)*f, vx = (m2-m1)/L, vy = (o2-o1)/L; glow(m - vy*10, o + vx*10, 'rgba(70,130,255,.85)'); glow(m + vy*10, o - vx*10, 'rgba(70,130,255,.85)'); } } }
     const on = Math.floor(S.t*1.4) % 2 === 0;
-    for (const Hd of Object.values(HOLDS)) if (Hd.rgl) for (const sgn of [-1,1]) glow(Hd.m + sgn*12, Hd.off, (on === (sgn > 0)) ? 'rgba(255,190,40,.95)' : 'rgba(255,190,40,.18)', r*1.4);
+    for (const hb of holdBars()) if (hb.rgl) for (const sgn of [-1,1]) { const q = holdBarXY(hb), L = q.h + 2.5*mpx, col = (on === (sgn > 0)) ? 'rgba(255,190,40,.95)' : 'rgba(255,190,40,.18)'; cx.fillStyle = col; cx.beginPath(); cx.arc(q.X + q.v[0]*sgn*L, q.Y + q.v[1]*sgn*L, r*1.4, 0, 7); cx.fill(); }
     // apron floodlight pools
     for (const m of AD.floods || []) { const [X,Y] = c(m, 214), rr = 50*mpx; const g = cx.createRadialGradient(X, Y, 0, X, Y, rr); g.addColorStop(0, `rgba(255,220,160,${C.flood})`); g.addColorStop(1, 'rgba(255,220,160,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(X, Y, rr, 0, 7); cx.fill(); }
     cx.restore();
@@ -13422,7 +13470,8 @@ function drawStandDetail(c, path, mpx, box = true){
       cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(1.2, 0.45*mpx);
       cx.beginPath(); cx.moveTo(-3.5*mpx, -sb); cx.lineTo(3.5*mpx, -sb); cx.stroke();
       // centreline continues through the stand
-      cx.lineWidth = Math.max(1, 0.3*mpx); cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke();
+      cx.lineWidth = Math.max(1, 0.3*mpx); if (s.dashed) cx.setLineDash([Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)]);   // s.dashed: drawn dashed on the airport's chart
+      cx.beginPath(); cx.moveTo(0, bh*0.38); cx.lineTo(0, -sb); cx.stroke(); cx.setLineDash([]);
     }
     // stand number: painted on the apron beside the lead-in, upright for a pilot looking along the stand (turned round where
     // that would put it upside down on the screen); too small to read, it is left off
@@ -18134,17 +18183,10 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // ── lights on the ground picture: stop bars at the runway holding points (red, or dropped with green lead-on lights
 // for an aircraft cleared through), and "follow the greens" along each taxiing aircraft's cleared route ahead of it
 const lightsOn = () => isNight() || S.lvpOn;
-let HSN = null;
-function hsNodes(){
-  if (HSN && HSN.n === Object.keys(GN).length) return HSN.list;
-  const list = [];
-  for (const n of Object.values(GN)) if (n.p && n.p.hs) { try { const R = rwyById(n.p.hs); list.push({ n, R, rid: n.p.hs }); } catch (e) {} }
-  HSN = { n: Object.keys(GN).length, list }; return list;
-}
 // cleared through this holding point: an aircraft close to it with a clearance onto or across that runway
 function barDropped(h){
   for (const ac of S.acs) {
-    if (!ac.ground || dist(ac.x, ac.y, ...h.n.p) > 0.12) continue;
+    if (!ac.ground || dist(ac.x, ac.y, ...h.p) > 0.12) continue;
     if (ac.xing === h.rid || (ac.xok || []).includes(h.rid)) return true;
     if (ac.kind === 'DEP' && (ac.luq || ac.cto) && rwyOf(depRw(ac)).id === h.rid) return true;
   }
@@ -18155,12 +18197,12 @@ function drawLvpLights(){
   const k = V.scale/1852, r = Math.max(1.2, 0.8*k);
   cx.save(); cx.globalCompositeOperation = C.glow || 'source-over';
   const dot = (p, col, rr = r) => { cx.fillStyle = col; cx.beginPath(); cx.arc(sx(p[0]), sy(p[1]), rr, 0, 7); cx.fill(); };
-  // stop bars: across the taxiway, parallel to the runway, at every holding point of a runway in use
-  for (const h of hsNodes()) {
+  // stop bars: a row of lights along the painted holding position, just short of it (holdBars, ui.js), on a runway in use
+  const lr = clamp(0.45*k, 1.2, 4), back = holdBarPx().back, sd = (X, Y, col) => { cx.fillStyle = col; cx.beginPath(); cx.arc(X, Y, lr, 0, 7); cx.fill(); };
+  for (const h of holdBars()) {
     if (!activeRwy(h.rid)) continue;
-    const drop = barDropped(h), u = h.R.RU || [1, 0];
-    for (let o = -15; o <= 15; o += 3) dot([h.n.p[0] + u[0]*o/1852, h.n.p[1] + u[1]*o/1852], drop ? 'rgba(255,60,60,.12)' : 'rgba(255,45,45,.95)', r*1.15);
-    if (drop) { const m = h.R.mOf(h.n.p), off = h.R.offOf(h.n.p), s = Math.sign(off) || 1; for (let d = 10; d < Math.abs(off); d += 15) dot(h.R.rm(m, off - s*d), 'rgba(80,255,130,.9)'); }
+    const drop = barDropped(h), { X, Y, u, v, h: L } = holdBarXY(h), n = Math.max(1, Math.round(L/Math.max(3*k, lr*3)));
+    for (let i = -n; i <= n; i++) sd(X - u[0]*back + v[0]*L*i/n, Y - u[1]*back + v[1]*L*i/n, drop ? 'rgba(255,60,60,.12)' : 'rgba(255,45,45,.95)');
   }
   // follow the greens: each taxiing aircraft's route lit for 400 m ahead, up to a stop bar it has no clearance through
   for (const ac of S.acs) {

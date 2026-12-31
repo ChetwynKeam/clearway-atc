@@ -39,6 +39,14 @@ the newest one to hand: the vACC charts don't print them.
 - Missed approach 22: straight ahead to GG803, then left to SAPRE; 04: straight ahead by GG852 to SAPRE.
 - The North Apron's rows E, F, G and L have their published size (21.5 m) and stop points midway between the lanes (`fixed` stands,
   `lsgg-engine.js`); 19 of them used to be closed. Larger business jets go to the West Apron.
+- North Apron: rows E and F share the lane between them, G stands nose out on the grass side, L comes off November. The middle lane ends
+  just past E7 and F7, so their pushes are short (`pushTail`).
+- D1 to D5 are drive-through: in from the lane by Link D, out to the lane off Link A. D5 (dashed) is used alone.
+- The cargo apron (PC, PE, PF) opens onto Alfa only through 48's entrance, so not while 48, 48A or 48B is taken. PC stands leave forwards,
+  PE1, PF1 and PF2 are pushed back.
+- Dashed on the charts and in the game: `DASHED`, `DASH_EXTRA` (stand 24's curves) and the generator's `dash` (48's and 192's curves).
+- Lanes OpenStreetMap has but the charts don't are removed in `../lsgg_ground.py` (Bravo's loop, Charlie straight over Outer, the loops
+  south-west of D3), and no junction curve tighter than 14 m is made up (`tFillets` `minR`).
 - The runway is 50 m wide (it was 60). Landing on 22 the crew plans Delta, then Echo; Charlie only when told. Heavies on 04 skip Delta.
 - Outer and Inner have a preferred direction for the runway in use (`e.pf` in `core.js`), a runway crossing costs extra (`e.xk`), and of the
   lines off at one exit the one with the shorter way to the stand is taken.

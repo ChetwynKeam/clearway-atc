@@ -229,11 +229,7 @@ function drawEgcc(){
     // taxiway centrelines, stopping at the runway edges
     paintEdgeLines(lw(0.35));
     // runway holding positions (pattern A): two solid and two dashed lines across the taxiway, parallel to the runway
-    for (const [id, rid] of Object.entries(G.hs)) {
-      const n = GN[id]; if (!n) continue; const R = rwyById(rid), m = R.mOf(n.p), o = R.offOf(n.p), s = Math.sign(o);
-      for (const [d, dash] of [[0.9, false], [0.3, false], [-0.3, true], [-0.9, true]]) { cx.setLineDash(dash ? [mpx + 1, mpx + 1] : []); pathP([R.rm(m - 11, o + s*d), R.rm(m + 11, o + s*d)], false); cx.stroke(); }
-      cx.setLineDash([]);
-    }
+    drawHoldBars();
     // stand lead-in lines and numbers
     groundLines(lw(0.3), () => { for (const s of STANDS) if (!s.noLead) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); } });
     cx.save(); if (IMG) clipOut(G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n))))); drawStandDetail(null, null, mpx, false); cx.restore();   // stand paint stops at the terminal walls

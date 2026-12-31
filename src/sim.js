@@ -1269,7 +1269,7 @@ const PATH_DONE = {
     ac.path = { ...b.path, pts: [...b.pts.slice(0, -1).reverse(), b.from, ...b.path.pts], prev: null }; },
 vacated: ac => { ac.vacated = true; ac.onRwy = false; ac.vacDec = null; if (!ac.taxiIn) { if (ac.emgStop && typeof emgStopped === 'function') emgStopped(ac); else if (standHeld(ac)) { const sw = APT.standWord || 'stand'; ac.need = 'Stand occupied'; const v = PH.vacated(ac); pilot(ac, /request taxi/.test(v) ? v.replace(/request taxi.*$/, `${sw} ${ac.stand.id} is still occupied, request instructions`) : v.replace(/, for (stand|gate) .*$/, '') + `, ${sw} ${ac.stand.id} is still occupied, request instructions`); } else if (ac.followV && ac.stand) { ac.need = 'Request follow-me'; pilot(ac, PH.vacated(ac).replace(/request taxi.*$/, `request follow-me to ${APT.standWord || 'stand'} ${ac.stand.id}`)); } else { ac.need = ac.stand ? 'Request taxi' : 'Needs a stand'; pilot(ac, PH.vacated(ac)); } } emit('vacated', ac); },
   holdIn: (ac, { hold }) => atHoldIn(ac, hold),
-  onStand: (ac, { st, rev }) => { ac.state = 'ONSTAND'; ac.hdg = st.hdg != null ? (rev ? norm(st.hdg + 180) : st.hdg) : ac.hdg; ac.inAt = S.t; ac.inGap = rnd(30, 45)*60; emit('onstand', ac); turnRound(ac); },
+  onStand: (ac, { st, rev }) => { ac.state = 'ONSTAND'; if (st.swing && Math.abs(angDiff(ac.hdg, st.hdg)) > 8) ac.swing = st.hdg; else ac.hdg = st.hdg != null ? (rev ? norm(st.hdg + 180) : st.hdg) : ac.hdg; ac.inAt = S.t; ac.inGap = rnd(30, 45)*60; emit('onstand', ac); turnRound(ac); },
   linedUp: (ac, a, v) => { ac.state = 'LINEDUP'; ac.hdg = crsOf(depRw(ac)); if (ac.vacq) { const [ex, back] = ac.vacq; ac.vacq = null; depVacate(ac, ex, back); } else if (ac.cto) beginTakeoff(ac, v); else ac.need = 'Lined up'; },
   // a departure taken off the runway again (VAC): clear of the exit's holding point, it waits for a taxi instruction
   depOff: (ac, { ex }) => { ac.depVac = null; ac.onRwy = false; ac.xing = null; ac.holdAt = ex; ac.need = `Holding at ${ex.replace(/~\d+$/, '')}`; pilot(ac, `runway vacated via ${exitWord(ex)}, holding`); emit('depoff', ac); },
@@ -2692,6 +2692,8 @@ function step(dt){
     }
   }
   for (const ac of S.acs) {
+    // parked nose out (st.swing: Geneva's cargo apron and row G): it came in nose first and is turned round on the stand
+    if (ac.swing != null) { const e = angDiff(ac.hdg, ac.swing); if (Math.abs(e) <= 8*dt || ac.state !== 'ONSTAND') { if (ac.state === 'ONSTAND') ac.hdg = ac.swing; ac.swing = null; } else ac.hdg = norm(ac.hdg + clamp(e, -8*dt, 8*dt)); }
     if (ac.state === 'TOW') {
       if (ac.towAlign && !ac.path) { const A = ac.towAlign, e = angDiff(ac.hdg, A.h); ac.hdg = norm(ac.hdg + clamp(e, -8*dt, 8*dt)); if (Math.abs(e) <= 8*dt) { ac.hdg = A.h; ac.towAlign = null; runDone(ac, A.done); } }
       // a tow on the runway pavement (several runways: the one it is on, within its ends, not on the line beyond them)
@@ -3308,7 +3310,9 @@ function stepGround(ac, dt){
         else {
           const nxt = ac.path.pts[1], th = Math.abs(angDiff(want, brg(...tgt, ...nxt)));
           const lead = Math.min(R/1852*Math.tan(Math.min(th, 150)*D2R/2) + v*0.5144*TAXI_LEAD/1852, dist(...tgt, ...nxt)/2);
-          if (d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
+          // alongside the next leg already (a corner cut on the inside, two bends close together): on to it, not back round for the point
+          const lx = nxt[0] - tgt[0], ly = nxt[1] - tgt[1], pv = ac.path.prev, by = d2 < R/1852 && pv && dist(...pv, ...tgt) > 0.0005 && Math.abs(angDiff(brg(...pv, ...tgt), brg(...tgt, ...nxt))) <= 95 && ((ac.x - tgt[0])*lx + (ac.y - tgt[1])*ly) > 0;
+          if (by || d2 <= Math.max(lead, mv, 0.0008) || (Math.abs(angDiff(ac.hdg, brg(ac.x, ac.y, ...tgt))) > 90 && d2 < 2*R/1852)) done();   // reached, or already passed
         }
       }
     }
