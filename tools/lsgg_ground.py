@@ -343,10 +343,8 @@ for n in sorted(ILSHP, key=lambda n: FR['0422']['mo'](NODE[n])[0]):
     if ing(n) and ref and ref not in rkeys and ref not in [i[0] for i in ihps]: ihps.append([ref, nid[n]])
 cat23 = sorted({nid[n] for n in ILSHP if n in nid and nid[n] in big}, key=lambda k: int(k[1:]))
 INTHP = [(nid[n], NODE[n]) for n, k in HPT.items() if k == 'intermediate' and ing(n)]
-# the south side has none mapped: four added where the busy lanes meet, so traffic can be held clear of a junction:
-# Outer between Link 0 and Link 1 (west apron traffic for E and the satellites), Outer before the D junction from the
-# east, Outer before Link 5 and C, and A short of C (from the east apron and the 22 end)
-IHP_ADD_PX = [(1780, 5040), (3150, 3730), (3630, 3300), (3860, 3065)]   # parking chart pixels (CHART, below)
+# none on the south side (Outer, Inner, the Links, A): no chart shows one there (GND 01/02, Jeppesen 10-9/10-9B)
+IHP_ADD_PX = []
 # ── stands: OSM parking positions. The stop point is the end away from the taxilane; the lead-in runs back along the
 # painted line to the lane it starts from.
 segpts = []

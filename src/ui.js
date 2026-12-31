@@ -264,7 +264,22 @@ function edgeSegs(){
 // the taxi graph's lines painted on the ground: yellow, the blue and orange lines of three-line lanes in their colours
 function paintEdgeLines(w){ const segs = edgeSegs();
   for (const col of [null, ...Object.values(LINE_COL)]) groundLines(w, () => { for (const [x1, y1, x2, y2, c] of segs) if (c === col) { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); } }, col); }
+// The short pieces mapped as apron that join one taxiway to another (Geneva: Link 5 round onto Inner) are taxiway pavement too, or the
+// taxiway stops and starts again either side of them: up to 110 m between two named taxiways
+let APRON_LINKS = null;
+function apronLinks(){
+  if (APRON_LINKS) return APRON_LINKS;
+  const named = n => GN[n].adj.some(([, x]) => x.tw && x.tw !== 'APRON'), use = new Set(), MAX = 110*M2NM;
+  for (const id in GN) { if (!named(id) || !GN[id].adj.some(([, x]) => x.tw === 'APRON')) continue;
+    const D = { [id]: 0 }, via = {}, q = [id];                    // shortest ways out over apron pieces, stopping at the next named taxiway
+    while (q.length) { q.sort((a, b) => D[a] - D[b]); const n = q.shift();
+      if (n !== id && named(n)) { for (let k = n; via[k]; k = via[k][0]) use.add(via[k][1]); continue; }
+      for (const [m, x] of GN[n].adj) { if (x.tw !== 'APRON') continue; const d = D[n] + x.len; if (d > MAX || d >= (D[m] ?? Infinity)) continue; D[m] = d; via[m] = [n, x]; if (!q.includes(m)) q.push(m); } } }
+  APRON_LINKS = [...use].map(e => [GN[e.a].p, GN[e.b].p]); APRON_LINKS.set = use; return APRON_LINKS;
+}
+const apronLink = e => { apronLinks(); return APRON_LINKS.set.has(e); };
 function drawPavement(lines, blds, mpx){
+  lines = [...lines, ...apronLinks().map(l => ({ pts: l.map(p => [sx(p[0]), sy(p[1])]), w: (AD.pave && AD.pave.w) || 23 }))];
   const P = AD.pave || {}, byW = new Map();
   // one opaque path per width, so where stretches overlap at a junction the shading never shows a darker patch
   for (const l of lines) if (l.w > 0 && l.pts.length > 1) { if (!byW.has(l.w)) byW.set(l.w, []); byW.get(l.w).push(l); }

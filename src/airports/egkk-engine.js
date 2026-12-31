@@ -123,7 +123,7 @@ function drawEgkk(){
     cx.lineWidth = lw(44); for (const s of STANDS) { pathP([s.lp, s.p], false); cx.stroke(); }
     cx.strokeStyle = C.asphalt; cx.lineCap = 'butt'; cx.lineWidth = lw(45); pathP(OLD_RWY, false); cx.stroke(); cx.lineCap = 'round';
     cx.lineWidth = lw(23);
-    for (const e of GE) { if (e.tw === 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
+    for (const e of GE) { if (e.tw === 'APRON' && !apronLink(e)) continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     for (const k in FIL) { pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }
   } else {
     // over the street map: taxiways at their real width, clear of the buildings; the aprons are the map's own

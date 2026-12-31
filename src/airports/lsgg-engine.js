@@ -44,7 +44,7 @@ for (const [id, e, n] of G.nodes) gn(id, ...inF0(e, n));
 for (const [id, e, n] of G.rnodes) gn(id, ...inF0(e, n));
 // (G.dash: the lanes the parking chart draws dashed, painted dashed here too: e.dashed)
 { const D = new Set((G.dash || []).map(([a, b]) => a + '|' + b));
-  for (const [a, b, tw, mid] of G.edges) { const i = GE.length; chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw); if (D.has(a + '|' + b)) for (const e of GE.slice(i)) e.dashed = true; } }
+  for (const [a, b, tw, mid] of G.edges) { const i = GE.length; chain(a, mid.map(([e, n]) => inF0(e, n)), b, tw); if (/^x\d/.test(a) || /^x\d/.test(b)) for (const e of GE.slice(i)) e.lead = true; if (D.has(a + '|' + b)) for (const e of GE.slice(i)) e.dashed = true; } }
 // published wingspan limits (aerodrome chart): Inner between Link 0 and Link 4 and Links 0 to 3 48 m, Links A and D 36 m
 for (const e of GE) { const m = Math.max(mOf(GN[e.a].p), mOf(GN[e.b].p));
   const lim = /^LINK[AD]$/.test(e.tw) ? 36 : /^LINK[0-3]$/.test(e.tw) || (e.tw === 'INNER' && m < 1560) ? 48 : 0; if (lim) e.lim = lim; }
@@ -52,7 +52,8 @@ for (const e of GE) if (Math.min(Math.abs(offOf(GN[e.a].p)), Math.abs(offOf(GN[e
 const HOLDS = {}, FIL = {};
 for (const [k, [node, rwy, on, m, off, dirs, end, tw]] of Object.entries(G.holds)) {
   HOLDS[k] = { node, rwy, on, m, off, dirs: dirs.split(','), end: end || null, ref: k.replace(/~\d+$/, ''), tw };
-  chain(rwy, G.hlink[k] || [], node, HOLDS[k].ref);             // hlink is already runway-frame m/off
+  { const i = GE.length; chain(rwy, G.hlink[k] || [], node, HOLDS[k].ref); for (const e of GE.slice(i)) e.lead = true; }   // painted by LEADS
+             // hlink is already runway-frame m/off
   FIL[k] = { W: G.fil[k], E: G.fil[k] };                  // the mapped centreline-to-taxiway curve, used either way
 }
 // the runway-holding positions: a path point there stops the aircraft until cleared onto or across the runway
@@ -66,43 +67,32 @@ for (const [k, H] of Object.entries(HOLDS)) {
   const p = GN[H.node].p, q = axisPt(k, p), L = dist(...p, ...q) || 1;
   HOLD_AXIS[H.node] = [(q[0] - p[0])/L, (q[1] - p[1])/L];
 }
-// ── lead-on / lead-off lines: one clean curve from the taxiway centreline to the runway centreline, joining it tangentially and
-// running on along it for 60 m. A way in square to the runway gets a curve each way (radius 40 m); an angled one a single curve.
+// ── lead-on / lead-off lines: the mapped painted line, whole, from the holding position onto the runway (as on GND 01), so it joins the
+// taxiway's line at the hold and the other way's line where they part. It meets the runway centreline at a tangent and runs on beside it for
+// 60 m, 0.9 m to its own side (Annex 14); a way square to the runway at its end (G, A) turns onto it on a curve.
 const LEADS = (() => {
-  const out = [], seen = new Set(), RUN = 60;
-  const bez = (P0, P1, P2, P3) => { const a = []; for (let i = 0; i <= 24; i++) { const t = i/24, u = 1 - t;
-    a.push([u*u*u*P0[0] + 3*u*u*t*P1[0] + 3*u*t*t*P2[0] + t*t*t*P3[0], u*u*u*P0[1] + 3*u*u*t*P1[1] + 3*u*t*t*P2[1] + t*t*t*P3[1]]); } return a; };
-  const order = Object.keys(FIL).sort((x, y) => G.holds[x][5].includes(',') - G.holds[y][5].includes(','));   // the angled ways first
-  const angled = [];
-  for (const k of order) {
-    const f = G.fil[k], C = f[0], T = f[f.length - 1], key = Math.round(C[0]/3) + ',' + Math.round(T[0]/3) + ',' + Math.sign(T[1]);
-    if (seen.has(key)) continue; seen.add(key);
-    const hl = G.hlink[k] || [], side = Math.sign(T[1]) || 1, cm = C[0], tm = T[0], to = T[1];
-    // taxiway direction where it reaches T (away from the runway), from the last 12+ m of the mapped link or fillet
-    let u = null; const tail = [...f.slice(0, -1).reverse().map(q => q), ...[]];
-    const ref = [...hl, ...[]].find(q => dist(q[0], q[1], tm, to) >= 12) || tail.find(q => dist(q[0], q[1], tm, to) >= 12) || [tm, to - side*20];
-    u = [tm - ref[0], to - ref[1]]; { const L = Math.hypot(...u) || 1; u = [u[0]/L, u[1]/L]; }
-    if (hl.length) { const r2 = hl.find(q => dist(q[0], q[1], tm, to) >= 12); if (r2) { u = [r2[0] - tm, r2[1] - to]; const L = Math.hypot(...u) || 1; u = [u[0]/L, u[1]/L]; } }
-    if (u[1]*side < 0.2) u = [Math.sign(u[0]) * 0.8, side*0.6];                      // never let it run back towards the runway
-    const both = G.holds[k][5].includes(',');
-    if (both && Math.abs(tm - cm) < 30 && Math.abs(u[1]) > 0.85) {
-      const R = Math.abs(to) - 1, ax = tm;
-      for (const s of [-1, 1]) {
-        if (ax + s*R < 15 || ax + s*R > R0.len - 15 || angled.some(([m, sd]) => sd === side && Math.abs(m - ax) < 90)) continue;                 // no way along the runway there: it is the end
-        const k1 = 0.5523*R, P = bez([ax, to], [ax, to - side*k1], [ax + s*(R - k1), 0], [ax + s*R, 0]);
-        out.push([...P, [Math.max(0, Math.min(R0.len, ax + s*(R + RUN))), 0]]);
-      }
+  const out = [], seen = new Set(), RUN = 60, BESIDE = 0.9;
+  for (const k of Object.keys(FIL)) {
+    const H = G.holds[k], P = [...G.fil[k], ...(G.hlink[k] || []), [H[3], H[4]]].map(q => q.slice()), sd = Math.sign(P[P.length - 1][1]) || 1, y = sd*BESIDE;
+    const key = JSON.stringify([P[0], P[P.length - 1]]); if (seen.has(key)) continue; seen.add(key);
+    let i = 0; while (i < P.length - 2 && Math.abs(P[i][1]) < 3) i++;              // the last mapped point clear of the centreline
+    const a = P[i], b = P[i + 1], dm = a[0] - b[0], dy = Math.abs(b[1]) - Math.abs(a[1]);
+    if (Math.abs(dm) < 0.2*Math.abs(dy) || Math.abs(P[0][0] - a[0]) < 2) {          // square on: a quarter turn towards the length of the runway
+      const s = a[0] < R0.len/2 ? 1 : -1; let n = P.findIndex(q => Math.abs(q[1]) >= 26); const T = P[n], r = Math.abs(T[1]) - BESIDE, q = [];
+      for (let t = 0; t <= 12; t++) { const w = t/12*Math.PI/2; q.push([T[0] + s*r*(1 - Math.sin(w)), T[1] - sd*r*Math.cos(w)]); }
+      out.push([[T[0] + s*(r + RUN), y], ...q, ...P.slice(n + 1)]);
     } else {
-      const sx = Math.sign(tm - cm) || 1, dm = Math.abs(tm - cm), d = Math.abs(to);
-      const k1 = Math.min(0.5*dm + 0.15*d, 0.62*Math.hypot(dm, d)), k2 = Math.min(0.5*d/Math.max(Math.abs(u[1]), 0.4), 0.5*Math.hypot(dm, d));
-      const P = bez([cm, 0], [cm + sx*k1, 0], [tm - u[0]*k2, to - u[1]*k2], [tm, to]);
-      out.push([[Math.max(0, Math.min(R0.len, cm - sx*RUN)), 0], ...P]); angled.push([(cm + tm)/2, side]);
+      const s = Math.sign(dm), slope = Math.max(dy/Math.abs(dm), 0.04), at = a[0] + s*Math.min(60, Math.max(6, 2*(Math.abs(a[1]) - BESIDE)/slope)), c = [at, y], q = [];
+      // a tangent curve from the mapped line onto the line beside the centreline
+      const m = [a[0] + s*(Math.abs(a[1]) - BESIDE)/slope, y];
+      for (let t = 0; t <= 8; t++) { const u = t/8, w = 1 - u; q.push([w*w*c[0] + 2*w*u*m[0] + u*u*a[0], w*w*c[1] + 2*w*u*m[1] + u*u*a[1]]); }
+      out.push([[at + s*RUN, y], ...q, ...P.slice(i + 1)]);
     }
   }
-  return out;
+  return out.map(l => l.map(([m, o], i) => [i ? m : clamp(m, 0, R0.len), o]));
 })();
 // ── taxiway centrelines, cleaned once: the mapped links overlap (parallel and doubled ways, the same lane mapped twice, links
-// from two holds over the same path). Every edge is cut into short pieces, a piece lying along one already kept (within 2.5 m, nearly
+// from two holds over the same path). Every edge is cut into short pieces, a piece lying along one already kept (within 0.15 m, so a curve runs right into the line it joins, nearly
 // the same heading) is dropped, taxiways ahead of aprons, and what is left is joined back into continuous chains through the
 // junctions, so each lane is painted once and smoothly.
 const CL = (() => {
@@ -119,7 +109,7 @@ const CL = (() => {
       for (let gx = -1; gx <= 1 && !dup; gx++) for (let gy = -1; gy <= 1 && !dup; gy++) {
         for (const o of grid.get(gk(c[0] + gx*cell, c[1] + gy*cell)) || []) {
           let da = Math.abs(o.hd - hd) % Math.PI; da = Math.min(da, Math.PI - da);
-          if (da < 0.35 && Math.hypot(o.c[0] - c[0], o.c[1] - c[1]) < 2.5 + (L/n)*0.5*(da > 0.1 ? 0 : 0)) { dup = true; break; }
+          if (da < 0.35 && Math.hypot(o.c[0] - c[0], o.c[1] - c[1]) < 0.15) { dup = true; break; }
         }
       }
       if (dup) continue;
@@ -161,7 +151,7 @@ const CL = (() => {
     }
     return chains;
   };
-  return { paint: chainify(kept.filter(pc => !pc.e.dashed)), dash: chainify(kept.filter(pc => pc.e.dashed)), pave: chainify(all.filter(pc => pc.e.tw !== 'APRON')) };
+  return { paint: chainify(kept.filter(pc => !pc.e.dashed && !pc.e.lead)), dash: chainify(kept.filter(pc => pc.e.dashed)), pave: chainify(all.filter(pc => pc.e.tw !== 'APRON')) };
 })();
 // stand 24's two dashed curves on the chart: off Link 1 and off Inner, onto its line
 const DASH_EXTRA = [[[974, -326], [976, -335], [981, -342], [988, -347], [994, -344]], [[1018, -378], [1008, -372], [1000, -362], [993, -350], [988, -347]]].map(l => l.map(p => rm(...p)));
@@ -341,7 +331,7 @@ function drawLsgg(){
     cx.lineWidth = lw(44); for (const s of STANDS) { pathP(s.line || [s.lp, s.p], false); cx.stroke(); }
     cx.strokeStyle = C.asphalt;
     cx.lineWidth = lw(23);
-    for (const e of GE) { if (e.tw === 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
+    for (const e of GE) { if (e.tw === 'APRON' && !apronLink(e)) continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
     for (const k in FIL) { pathP(FIL[k].W.map(([m, o]) => R.rm(m, o)), false); cx.stroke(); }
   } else {
     // over the street map: taxiways at their real width, clear of the buildings; the aprons are the map's own
@@ -373,11 +363,9 @@ function drawLsgg(){
       }
     }
     for (const [rw, m0] of [[R.lo, R.thr[R.lo] + 60], [R.hi, R.thr[R.hi] - 60]]) drawRwyDesignator(...P2(R.rm(m0, 0)), rw, crsOf(rw), Math.max(9, 16*mpx));
-    // lead-on and lead-off lines: the mapped fillet curves carried over the runway to its centreline
-    groundLines(lw(0.35), () => LEADS.forEach(l => strokeSmooth(l.map(p => P2(R.rm(...p))))));
-    // taxiway centrelines, stopping at the runway edges
+    // lead-on and lead-off lines and the taxiway centrelines, in one go so each runs into the next
     const DASH = [Math.max(4, 3*mpx), Math.max(3, 2.2*mpx)];   // dashed where the chart is
-    groundLines(lw(0.35), () => { CLINES.forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash(DASH); [...CL.dash, ...DASH_EXTRA].forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash([]); });
+    groundLines(lw(0.35), () => { LEADS.forEach(l => strokeSmooth(l.map(p => P2(R.rm(...p))))); CLINES.forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash(DASH); [...CL.dash, ...DASH_EXTRA].forEach(c => strokeSmooth(c.map(P2))); cx.setLineDash([]); });
     // runway holding positions (pattern A): two solid lines on the taxiway side and two dashed on the runway side, across
     // the taxiway (GX is on G where it runs alongside the runway, so it isn't simply parallel to it)
     // (one bar to a taxiway: where two lines run side by side through a holding position, A, D, C and G, the charts have a single one)
