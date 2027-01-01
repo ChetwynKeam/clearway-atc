@@ -1,31 +1,10 @@
 {
- "updated": "2026-12-31T23:22:53Z",
+ "updated": "2027-01-01T00:18:37Z",
  "source": "avionio.com",
  "days": {
   "2027-01-01": {
    "utcOffsetMin": 60,
    "arr": [
-    {
-     "place": "Sevilla",
-     "flight": "V73726",
-     "sched": "00:10",
-     "status": "Landed",
-     "expected": "23:17"
-    },
-    {
-     "place": "Malaga",
-     "flight": "V73740",
-     "sched": "00:10",
-     "status": "Landed",
-     "expected": "23:33"
-    },
-    {
-     "place": "Algiers",
-     "flight": "AH2206",
-     "sched": "00:40",
-     "status": "Unknown",
-     "expected": ""
-    },
     {
      "place": "Tenerife",
      "flight": "I21586",
@@ -37,22 +16,29 @@
      "place": "London",
      "flight": "W45373",
      "sched": "01:10",
-     "status": "Estimated",
-     "expected": "00:48"
+     "status": "Landed",
+     "expected": "00:33"
     },
     {
      "place": "Cairo",
      "flight": "I21904",
      "sched": "03:20",
      "status": "Estimated",
-     "expected": "03:24"
+     "expected": "03:21"
     },
     {
      "place": "Dakar",
      "flight": "IB922",
      "sched": "04:05",
      "status": "Estimated",
-     "expected": "04:05"
+     "expected": "03:49"
+    },
+    {
+     "place": "Algiers",
+     "flight": "AH2206",
+     "sched": "04:10",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Cordoba",
@@ -87,7 +73,7 @@
      "flight": "AM34",
      "sched": "05:00",
      "status": "Estimated",
-     "expected": "04:27"
+     "expected": "04:28"
     },
     {
      "place": "Quito",
@@ -122,21 +108,21 @@
      "flight": "UX158",
      "sched": "05:05",
      "status": "Estimated",
-     "expected": "05:13"
+     "expected": "05:09"
     },
     {
      "place": "Lima",
      "flight": "UX176",
      "sched": "05:10",
      "status": "Estimated",
-     "expected": "05:14"
+     "expected": "05:16"
     },
     {
      "place": "Santa Cruz",
      "flight": "UX26",
      "sched": "05:10",
      "status": "Estimated",
-     "expected": "04:41"
+     "expected": "04:36"
     },
     {
      "place": "Buenos Aires",
@@ -157,7 +143,7 @@
      "flight": "IB102",
      "sched": "05:25",
      "status": "Estimated",
-     "expected": "04:49"
+     "expected": "04:48"
     },
     {
      "place": "Santiago",
@@ -185,14 +171,14 @@
      "flight": "IB268",
      "sched": "05:30",
      "status": "Estimated",
-     "expected": "04:48"
+     "expected": "04:36"
     },
     {
      "place": "Charlotte",
      "flight": "AA748",
      "sched": "05:45",
      "status": "Estimated",
-     "expected": "04:23"
+     "expected": "04:50"
     },
     {
      "place": "Miami",
@@ -206,7 +192,7 @@
      "flight": "IB156",
      "sched": "05:50",
      "status": "Estimated",
-     "expected": "05:45"
+     "expected": "05:40"
     },
     {
      "place": "Mexico City",
@@ -234,21 +220,21 @@
      "flight": "IB364",
      "sched": "06:10",
      "status": "Estimated",
-     "expected": "06:00"
+     "expected": "05:54"
     },
     {
      "place": "Recife",
      "flight": "IB140",
      "sched": "06:15",
      "status": "Estimated",
-     "expected": "06:00"
+     "expected": "06:01"
     },
     {
      "place": "New York",
      "flight": "IB212",
      "sched": "06:20",
      "status": "Estimated",
-     "expected": "05:59"
+     "expected": "05:55"
     },
     {
      "place": "Liege",
@@ -297,21 +283,21 @@
      "flight": "IB266",
      "sched": "07:15",
      "status": "Estimated",
-     "expected": "07:37"
+     "expected": "07:40"
     },
     {
      "place": "Buenos Aires",
      "flight": "AR1134",
      "sched": "07:20",
      "status": "Estimated",
-     "expected": "07:00"
+     "expected": "07:03"
     },
     {
      "place": "New York",
      "flight": "DL126",
      "sched": "07:20",
      "status": "Estimated",
-     "expected": "00:41"
+     "expected": "05:15"
     },
     {
      "place": "Beijing",
@@ -325,14 +311,14 @@
      "flight": "EY101",
      "sched": "07:25",
      "status": "Estimated",
-     "expected": "07:35"
+     "expected": "07:43"
     },
     {
      "place": "San Juan",
      "flight": "IB382",
      "sched": "07:25",
      "status": "Estimated",
-     "expected": "07:27"
+     "expected": "07:29"
     },
     {
      "place": "Washington",
@@ -388,7 +374,7 @@
      "flight": "UA260",
      "sched": "07:45",
      "status": "Estimated",
-     "expected": "00:33"
+     "expected": "05:43"
     },
     {
      "place": "Palma de Mallorca",
@@ -507,7 +493,7 @@
      "flight": "CX315",
      "sched": "08:35",
      "status": "Estimated",
-     "expected": "08:26"
+     "expected": "08:23"
     },
     {
      "place": "Basel/Mulhouse",
@@ -562,8 +548,8 @@
      "place": "New York",
      "flight": "AA94",
      "sched": "08:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:05"
     },
     {
      "place": "Marrakech",
@@ -583,6 +569,13 @@
      "place": "Boston",
      "flight": "IB346",
      "sched": "08:50",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Barcelona",
+     "flight": "SQ388",
+     "sched": "08:50",
      "status": "Scheduled",
      "expected": ""
     },
@@ -590,8 +583,8 @@
      "place": "Philadelphia",
      "flight": "AA740",
      "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:17"
     },
     {
      "place": "Venice",
@@ -626,7 +619,7 @@
      "flight": "QL2920",
      "sched": "09:00",
      "status": "Estimated",
-     "expected": ""
+     "expected": "08:15"
     },
     {
      "place": "Orlando",
@@ -696,7 +689,14 @@
      "flight": "AA36",
      "sched": "09:25",
      "status": "Estimated",
-     "expected": "04:52"
+     "expected": "04:44"
+    },
+    {
+     "place": "Barcelona",
+     "flight": "IB428",
+     "sched": "09:25",
+     "status": "Scheduled",
+     "expected": ""
     },
     {
      "place": "Brussels",
@@ -723,6 +723,13 @@
      "place": "Atlanta",
      "flight": "DL108",
      "sched": "09:33",
+     "status": "Estimated",
+     "expected": "01:58"
+    },
+    {
+     "place": "Bristol",
+     "flight": "U22707",
+     "sched": "09:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -741,6 +748,13 @@
      "expected": ""
     },
     {
+     "place": "Edinburgh",
+     "flight": "FR189",
+     "sched": "09:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Bucharest",
      "flight": "W43171",
      "sched": "09:45",
@@ -752,6 +766,13 @@
      "flight": "IB152",
      "sched": "09:50",
      "status": "Estimated",
+     "expected": "09:47"
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "IB740",
+     "sched": "09:55",
+     "status": "Scheduled",
      "expected": ""
     },
     {
@@ -773,7 +794,7 @@
      "flight": "IB244",
      "sched": "10:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "08:39"
     },
     {
      "place": "Rio de Janeiro",
@@ -839,6 +860,13 @@
      "expected": ""
     },
     {
+     "place": "Lanzarote",
+     "flight": "I21514",
+     "sched": "10:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Sao Paulo",
      "flight": "IB272",
      "sched": "10:50",
@@ -891,12 +919,19 @@
      "place": "Sao Paulo",
      "flight": "JJ8076",
      "sched": "11:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:13"
     },
     {
      "place": "Quito",
      "flight": "IB138",
+     "sched": "11:40",
+     "status": "Estimated",
+     "expected": "11:40"
+    },
+    {
+     "place": "Cairo",
+     "flight": "SM3029",
      "sched": "11:40",
      "status": "Scheduled",
      "expected": ""
@@ -912,8 +947,8 @@
      "place": "Sao Paulo",
      "flight": "AD8754",
      "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:28"
     },
     {
      "place": "Miami",
@@ -940,8 +975,8 @@
      "place": "Santa Cruz",
      "flight": "OB776",
      "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:12"
     },
     {
      "place": "Milan",
@@ -972,6 +1007,13 @@
      "expected": ""
     },
     {
+     "place": "Kuwait",
+     "flight": "KU133",
+     "sched": "12:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Bogota",
      "flight": "UX194",
      "sched": "13:05",
@@ -989,6 +1031,13 @@
      "place": "Miami",
      "flight": "IB338",
      "sched": "13:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Beirut",
+     "flight": "ME241",
+     "sched": "13:15",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1184,48 +1233,6 @@
    ],
    "dep": [
     {
-     "place": "Lima",
-     "flight": "AY5559",
-     "sched": "00:05",
-     "status": "Estimated",
-     "expected": "00:10"
-    },
-    {
-     "place": "Lima",
-     "flight": "IB123",
-     "sched": "00:10",
-     "status": "Estimated",
-     "expected": "00:18"
-    },
-    {
-     "place": "Bogota",
-     "flight": "IB155",
-     "sched": "00:10",
-     "status": "Estimated",
-     "expected": "03:30"
-    },
-    {
-     "place": "Palma de Mallorca",
-     "flight": "WT117",
-     "sched": "00:30",
-     "status": "Estimated",
-     "expected": "00:40"
-    },
-    {
-     "place": "Beijing",
-     "flight": "CA898",
-     "sched": "00:40",
-     "status": "Estimated",
-     "expected": "00:50"
-    },
-    {
-     "place": "Lima",
-     "flight": "LA2485",
-     "sched": "00:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Palma de Mallorca",
      "flight": "WT100",
      "sched": "01:00",
@@ -1243,36 +1250,36 @@
      "place": "San Pedro Sula",
      "flight": "UX15",
      "sched": "01:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "01:51"
     },
     {
      "place": "Algiers",
      "flight": "AH2207",
      "sched": "01:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "05:54"
     },
     {
      "place": "Bogota",
      "flight": "6R47",
      "sched": "01:45",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "San Salvador",
      "flight": "UX153",
      "sched": "01:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "01:58"
     },
     {
      "place": "Guayaquil",
      "flight": "UX39",
      "sched": "01:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "01:59"
     },
     {
      "place": "Palma de Mallorca",
@@ -1380,13 +1387,6 @@
      "expected": ""
     },
     {
-     "place": "Lanzarote",
-     "flight": "AF4832",
-     "sched": "06:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Tenerife",
      "flight": "AV6138",
      "sched": "06:25",
@@ -1415,23 +1415,9 @@
      "expected": ""
     },
     {
-     "place": "Lisbon",
-     "flight": "AD7855",
-     "sched": "06:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Porto",
-     "flight": "AD7869",
-     "sched": "06:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tenerife",
-     "flight": "AV6138",
-     "sched": "06:30",
+     "place": "Lanzarote",
+     "flight": "UX9073",
+     "sched": "06:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1443,8 +1429,29 @@
      "expected": ""
     },
     {
+     "place": "Tenerife",
+     "flight": "I21541",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Porto",
+     "flight": "UX1147",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Lisbon",
+     "flight": "UX1159",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Barcelona",
-     "flight": "AV6029",
+     "flight": "BA7123",
      "sched": "06:40",
      "status": "Scheduled",
      "expected": ""
@@ -1686,6 +1693,20 @@
      "sched": "07:20",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Brussels",
+     "flight": "AM6821",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "A Coruna",
+     "flight": "AV6043",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
     }
    ]
   },
@@ -1710,6 +1731,13 @@
      "place": "Washington",
      "flight": "UA260",
      "sched": "07:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Montreal",
+     "flight": "AC834",
+     "sched": "08:00",
      "status": "Scheduled",
      "expected": ""
     }

@@ -1,62 +1,7 @@
 {
- "updated": "2026-12-31T23:24:04Z",
+ "updated": "2027-01-01T00:19:24Z",
  "source": "avionio.com",
  "days": {
-  "2026-12-31": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Barcelona",
-     "flight": "EI565",
-     "sched": "23:00",
-     "status": "Estimated",
-     "expected": "22:47"
-    },
-    {
-     "place": "London",
-     "flight": "FR271",
-     "sched": "23:05",
-     "status": "Estimated",
-     "expected": "23:17"
-    },
-    {
-     "place": "Lisbon",
-     "flight": "FR673",
-     "sched": "23:20",
-     "status": "Estimated",
-     "expected": "23:11"
-    },
-    {
-     "place": "Milan",
-     "flight": "FR7800",
-     "sched": "23:20",
-     "status": "Estimated",
-     "expected": "23:00"
-    },
-    {
-     "place": "Manchester",
-     "flight": "FR1917",
-     "sched": "23:25",
-     "status": "Estimated",
-     "expected": "23:09"
-    },
-    {
-     "place": "Palermo",
-     "flight": "FR6900",
-     "sched": "23:25",
-     "status": "Estimated",
-     "expected": "23:06"
-    },
-    {
-     "place": "Glasgow",
-     "flight": "FR5564",
-     "sched": "23:30",
-     "status": "Estimated",
-     "expected": "23:08"
-    }
-   ],
-   "dep": []
-  },
   "2027-01-01": {
    "utcOffsetMin": 0,
    "arr": [
@@ -65,14 +10,14 @@
      "flight": "EI765",
      "sched": "00:15",
      "status": "Estimated",
-     "expected": "23:58"
+     "expected": "00:00"
     },
     {
      "place": "Gran Canaria",
      "flight": "EI783",
      "sched": "00:15",
      "status": "Estimated",
-     "expected": "23:57"
+     "expected": "00:02"
     },
     {
      "place": "Boston",
@@ -86,7 +31,7 @@
      "flight": "EI104",
      "sched": "04:20",
      "status": "Estimated",
-     "expected": "02:40"
+     "expected": "03:52"
     },
     {
      "place": "Paris",
@@ -100,14 +45,14 @@
      "flight": "EI116",
      "sched": "05:05",
      "status": "Estimated",
-     "expected": "04:10"
+     "expected": "04:09"
     },
     {
      "place": "Hartford",
      "flight": "EI130",
      "sched": "05:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "04:18"
     },
     {
      "place": "Toronto",
@@ -121,14 +66,14 @@
      "flight": "EI100",
      "sched": "05:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "04:27"
     },
     {
      "place": "Philadelphia",
      "flight": "EI114",
      "sched": "05:15",
      "status": "Estimated",
-     "expected": "04:18"
+     "expected": "04:19"
     },
     {
      "place": "Chicago",
@@ -142,7 +87,7 @@
      "flight": "QR19",
      "sched": "06:00",
      "status": "Estimated",
-     "expected": "05:56"
+     "expected": "05:51"
     },
     {
      "place": "Shanghai",
@@ -163,11 +108,18 @@
      "flight": "EY45",
      "sched": "06:30",
      "status": "Estimated",
-     "expected": ""
+     "expected": "06:34"
     },
     {
      "place": "New York",
      "flight": "EI108",
+     "sched": "07:00",
+     "status": "Estimated",
+     "expected": "00:44"
+    },
+    {
+     "place": "Nottingham",
+     "flight": "FR8116",
      "sched": "07:00",
      "status": "Scheduled",
      "expected": ""
@@ -190,13 +142,34 @@
      "place": "Toronto",
      "flight": "AC800",
      "sched": "07:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "00:55"
     },
     {
      "place": "Paris",
      "flight": "FR23",
      "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Edinburgh",
+     "flight": "FR819",
+     "sched": "07:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bristol",
+     "flight": "FR509",
+     "sched": "07:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Birmingham",
+     "flight": "FR661",
+     "sched": "07:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -215,11 +188,18 @@
      "expected": ""
     },
     {
+     "place": "Amsterdam",
+     "flight": "KL1135",
+     "sched": "08:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Chicago",
      "flight": "UA980",
      "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "01:03"
     },
     {
      "place": "Alicante",
@@ -253,7 +233,7 @@
      "place": "Nashville",
      "flight": "EI92",
      "sched": "08:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -348,6 +328,13 @@
      "expected": ""
     },
     {
+     "place": "Athens",
+     "flight": "A3630",
+     "sched": "11:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Dubai",
      "flight": "EK161",
      "sched": "11:20",
@@ -409,6 +396,48 @@
      "place": "Lisbon",
      "flight": "TP1327",
      "sched": "04:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Shannon",
+     "flight": "5O4294",
+     "sched": "05:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nantes",
+     "flight": "FR1986",
+     "sched": "05:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Malta",
+     "flight": "FR7242",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Paris",
+     "flight": "AF1017",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Liverpool",
+     "flight": "FR442",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Birmingham",
+     "flight": "FR666",
+     "sched": "06:00",
      "status": "Scheduled",
      "expected": ""
     },

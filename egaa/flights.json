@@ -1,7 +1,134 @@
 {
- "updated": "2026-12-31T23:23:31Z",
+ "updated": "2027-01-01T00:19:02Z",
  "source": "avionio.com",
  "days": {
+  "2027-01-01": {
+   "utcOffsetMin": 0,
+   "arr": [
+    {
+     "place": "Paris",
+     "flight": "EC4641",
+     "sched": "06:55",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Liverpool",
+     "flight": "U2501",
+     "sched": "07:05",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Birmingham",
+     "flight": "U2909",
+     "sched": "07:25",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    }
+   ],
+   "dep": [
+    {
+     "place": "Newcastle",
+     "flight": "APX937",
+     "sched": "01:45",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Alicante",
+     "flight": "RK7705",
+     "sched": "06:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "London",
+     "flight": "RK128",
+     "sched": "06:15",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Birmingham",
+     "flight": "U225",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "London",
+     "flight": "U2818",
+     "sched": "06:30",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Newcastle",
+     "flight": "U267",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "London",
+     "flight": "BA1411",
+     "sched": "06:45",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "C"
+    },
+    {
+     "place": "Rome",
+     "flight": "U23003",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Malaga",
+     "flight": "U23013",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "London",
+     "flight": "U237",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Manchester",
+     "flight": "U289",
+     "sched": "07:00",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "A"
+    },
+    {
+     "place": "Cardiff",
+     "flight": "EI3620",
+     "sched": "07:05",
+     "status": "Scheduled",
+     "expected": "",
+     "air": "C"
+    }
+   ]
+  },
   "2026-12-31": {
    "utcOffsetMin": 0,
    "arr": [
@@ -44,89 +171,9 @@
      "status": "Landed",
      "expected": "20:18",
      "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "RK1404",
-     "sched": "23:15",
-     "status": "Landed",
-     "expected": "22:43",
-     "air": "A"
-    },
-    {
-     "place": "Newcastle",
-     "flight": "APX937",
-     "sched": "23:28",
-     "status": "Estimated",
-     "expected": "",
-     "air": "A"
     }
    ],
-   "dep": [
-    {
-     "place": "Amsterdam",
-     "flight": "KL950",
-     "sched": "17:15",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "BA1403",
-     "sched": "17:50",
-     "status": "Departed",
-     "expected": "18:05",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "U2802",
-     "sched": "19:30",
-     "status": "Departed",
-     "expected": "19:53",
-     "air": "C"
-    },
-    {
-     "place": "London",
-     "flight": "BA1409",
-     "sched": "20:00",
-     "status": "Departed",
-     "expected": "20:04",
-     "air": "C"
-    }
-   ]
-  },
-  "2027-01-01": {
-   "utcOffsetMin": 0,
-   "arr": [
-    {
-     "place": "Paris",
-     "flight": "EC4641",
-     "sched": "06:55",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    }
-   ],
-   "dep": [
-    {
-     "place": "Newcastle",
-     "flight": "APX937",
-     "sched": "01:45",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    },
-    {
-     "place": "Alicante",
-     "flight": "RK7705",
-     "sched": "06:00",
-     "status": "Scheduled",
-     "expected": "",
-     "air": "A"
-    }
-   ]
+   "dep": []
   }
  }
 }
