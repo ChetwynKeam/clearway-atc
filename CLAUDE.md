@@ -65,3 +65,7 @@ new airport check each rapid exit joins its own holding point: Paris W3 and W4 w
 - Where the runways have different ILS categories, `APT.rwyFor` picks the one that can still be used in fog.
 - Helicopter landing spots on a taxiway: `tlof` runways in the `heli` net. Parked headings that aren't in line with the lead-in: `heli.face`. Copy the marks of each stand from the chart.
 - A new airport's page needs its route in both `ROUTES` and `AP_ROUTE` (`src/site.js`).
+
+## Publishing a change to `api/`
+Vercel rebuilds only when the newest commit on `main` differs from its first parent in `api/` (`vercel.json`). Merging `main` into a branch and
+fast-forwarding hides the change: merge the branch into `main` instead, then check `/api/flights?apt=ICAO` on the live relay.
