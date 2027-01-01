@@ -144,7 +144,7 @@ def tile(t):
     out = np.where(paint[..., None] > 0, blur_fill(out, (pave & (1 - paint)).astype(np.float32), 2) + grain[..., None]*.6, out)
     # 4. grass a little fresher than early spring: part of the way to the summer surveys' colour
     g = cv2.GaussianBlur(grass.astype(np.float32), (0, 0), 1.2)[..., None]*cfg.get('grassMix', .4)
-    gm = lab(np.clip(out, 0, 255).astype(np.float32)); s = lab(F[1]); gm[..., 1:] = gm[..., 1:]*(1 - g) + cv2.GaussianBlur(s, (0, 0), 6)[..., 1:]*g
+    gm = lab(np.clip(out, 0, 255).astype(np.float32)); s = lab(F[min(1, len(F) - 1)]); gm[..., 1:] = gm[..., 1:]*(1 - g) + cv2.GaussianBlur(s, (0, 0), 6)[..., 1:]*g
     out = np.clip(cv2.cvtColor(gm, cv2.COLOR_Lab2BGR)*255, 0, 255).astype(np.uint8)
     # landside corners where nothing of the game's goes stay as photographed (cfg asIs)
     k = cv2.GaussianBlur(polymask(shp, cfg.get('asIs', []), x0, y0).astype(np.float32), (0, 0), 6)[..., None]; out = (out*(1 - k) + F[0]*k).astype(np.uint8)
