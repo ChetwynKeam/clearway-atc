@@ -54,7 +54,9 @@ def masks(x0, y0, h, w, r=R):
     # inside the airfield whatever is not green to the satellite is paved too: the gaps the outlines leave
     X, Y = np.meshgrid(((np.arange(w) + x0 + .5)*r + E0 - SE)/SR - .5, (SN - N1 + (np.arange(h) + y0 + .5)*r)/SR - .5); g = cv2.remap(SOFT, X.astype(np.float32), Y.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     field = polys(cfg['boundary'] if isinstance(cfg['boundary'][0][0], list) else [cfg['boundary']])
-    bare = cv2.morphologyEx(np.uint8(np.clip((.16 - g)*r*40 + .5, 0, 1)*255), cv2.MORPH_OPEN, np.ones((max(1, round(14/r)),)*2, np.uint8)); pave = pave if cfg.get('dry') else cv2.max(pave, np.uint8(bare*(field/255.)*(1 - cv2.dilate(polys(L['water']), np.ones((max(1, round(20/r)),)*2, np.uint8))/255.)))          # dry: grass that is not green either
+    bare = cv2.morphologyEx(np.uint8(np.clip((.16 - g)*r*40 + .5, 0, 1)*255), cv2.MORPH_OPEN, np.ones((max(1, round(14/r)),)*2, np.uint8)); pale = cfg.get('pale')          # dry grass is not green either: there only what is as bright as concrete
+    if pale: b = cv2.remap(mid[..., 1], X.astype(np.float32), Y.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); bare = cv2.morphologyEx(np.uint8(np.clip((b - pale)*r/3 + .5, 0, 1)*(g < .3)*255), cv2.MORPH_OPEN, np.ones((max(1, round(14/r)),)*2, np.uint8))
+    if pale or not cfg.get('dry'): pave = cv2.max(pave, np.uint8(bare*(field/255.)*(1 - cv2.dilate(polys(L['water']), np.ones((max(1, round(20/r)),)*2, np.uint8))/255.)))
     strip = polys([side(x, x['width']/2 + 24, 30) for x in RW]); pave = np.where(strip > 0, cv2.max(own, sh), pave)          # beside a runway only what the outlines give: its bright edge paint spills over in the satellite's picture
     return dict(run=run, field=field, shoulder=shoulder, pave=pave, bld=polys([b for b, _ in L['bld']]), road=lines([(P, wd) for P, wd, _ in L['road']]), car=polys(L['car']), water=polys(L['water']), wood=polys(L['wood']))
 
