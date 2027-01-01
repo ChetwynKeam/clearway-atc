@@ -7,6 +7,7 @@
 // • a departure between every arrival: the gap for the departure waiting after every landing, however busy the holds
 // With a set spacing the Tower works the gaps tightly, as a real mixed-mode runway does: a departure is cleared for
 // take-off with the next arrival still at least about 3 NM out, rather than the AI's usual wide margin.
+// An airport that always works one way starts with it set (APT.mix: Lisbon, a departure between every arrival).
 // The AI Approach spaces its arrivals to it (landGapS and holdGap in ai.js). The panel shows the runway's capacity
 // with each choice, in arrivals and departures an hour (other limits, the holds, the taxi, can keep the real numbers lower), and the flow manager (in the team chat on a shift, else on the landline) agrees
 // or warns what it costs against the inbounds due in the next hour.
@@ -62,5 +63,5 @@ function mixPanel(){
       <div class="mix-o">${MIX_OPTS.map(([k, l]) => { const r = mixRates(R, k); return `<button type="button" data-mix="${esc(R.id)}:${k}" class="${cur === k ? 'on' : ''}" title="${esc(l)}: about ${r.arr} arrivals and ${r.dep} departures an hour"><b>${esc(l)}</b><span>${r.arr} arr · ${r.dep} dep /h</span></button>`; }).join('')}</div></div>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mix]'); if (!b) return; const [id, k] = b.dataset.mix.split(':'); mixSet(id, k); });
-S.listeners.push(ev => { if (ev === 'start') S.mix = {}; });
+S.listeners.push(ev => { if (ev === 'start') S.mix = { ...(APT.mix || {}) }; });
 window.__mix = { rates: mixRates, set: mixSet, rwys: mixRwys };

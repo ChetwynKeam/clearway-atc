@@ -84,8 +84,8 @@ const LPPT = (() => {
   // ── ILS (3°), CAT III at both ends: ILI 109.10 on 02 and ILB 109.50 on 20. The intermediate fix 11.3 NM out at 4,000 ft, the final approach
   // point 8.2 NM out at 3,000 ft. Missed approach: straight ahead to FL060
   const ILS = {
-    '02': { loc: 'ILI', freq: '109.10', ifx: 'PESEX', faf: 'NETVO', ifAlt: 4000, missed: 'CAKSA', missAlt: 6000, cat: 'III', mins: { vis: 75, ceil: 0 } },
-    '20': { loc: 'ILB', freq: '109.50', ifx: 'UPKAT', faf: 'TOPVI', ifAlt: 4000, missed: 'NETVO', missAlt: 6000, cat: 'III', mins: { vis: 75, ceil: 0 } }
+    '02': { loc: 'ILI', freq: '109.10', ifx: 'PESEX', faf: 'NETVO', ifAlt: 4000, missed: ['CAKSA'], missAlt: 6000, cat: 'III', mins: { vis: 75, ceil: 0 } },
+    '20': { loc: 'ILB', freq: '109.50', ifx: 'UPKAT', faf: 'TOPVI', ifAlt: 4000, missed: ['NETVO'], missAlt: 6000, cat: 'III', mins: { vis: 75, ceil: 0 } }
   };
 
   // ── SIDs (RNAV 1): straight ahead to CAKSA (02) or NETVO (20), climbing to FL100. Of runway 02's two to the south and west, the one that

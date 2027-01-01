@@ -82,27 +82,27 @@ for (const k of Object.keys(HOLDS)) PHON[k] = twyWords(k);
 for (const [id] of G.ihps) PHON[id] = /CAT3$/.test(id) ? twyWords(id.slice(0, -4)) + ', CAT three' : twyWords(id);
 PHON.APRON = 'the apron';
 
-// departure entries (AD 2.13 and 2.20). Runway 02: M5 (3,707 m) or N2 (3,631 m), whichever is nearer, and P (3,007 m), which a turboprop
+// departure entries (AD 2.13 and 2.20). Runway 02: M5 (3,707 m) from M4 and N2 (3,631 m) from U1, N1 and G2, and P (3,007 m), which a turboprop
 // takes. Runway 20: U5 (2,412 m), but not for heavy jets, which cross the runway to S4 for the full length (3,707 m)
 const endHolds = rw => Object.keys(HOLDS).filter(k => HOLDS[k].end === rw);
 const ISX = { '02': ['P'], '20': ['U5'] };
 const isTurboprop = ac => !!ac && !!ac.perf && (ac.perf.shape === 'prop' || ac.perf.wake === 'L');
 const isHeavy = ac => !!ac && !!ac.perf && /[HJ]/.test(ac.perf.wake || '');
-const routeLen = (from, to) => { const r = route(from, to); return r ? pathLen(r.nodes) : Infinity; };
 const lowVis = () => S.wx.vis < 800 || S.wx.ceil < 200;
-const N2_NEAR = {};
-function depHold(ac){ const rw = depRw(ac);
+const FROM_M4 = new Set(['10', '11', '12', '20', '22', '50']);   // the aprons whose way out is along M3 and M4: to M5. The rest come down U1 or N1, to N2
+// (usualHold: gflow.js puts its own choice round depHold, and asks APT.entryCost while it does)
+function usualHold(ac){ const rw = depRw(ac);
   if (rw === '20') return isHeavy(ac) ? 'S4' : 'U5';
   if (isTurboprop(ac) && !lowVis()) return 'P';
-  const st = ac && ac.stand; if (!st) return 'N2';
-  return (N2_NEAR[st.id] ??= routeLen(st.node, HOLDS.N2.node) <= routeLen(st.node, HOLDS.M5.node)) ? 'N2' : 'M5';
+  return ac && ac.stand && FROM_M4.has(ac.stand.term) ? 'M5' : 'N2';
 }
+function depHold(ac){ return usualHold(ac); }
 // exits for the landing runway, in the order met, all to the terminal side: 02's are H4 (1,790 m), U5 and S4; 20's H1 (1,600 m), H3 (1,910 m),
-// P and the two at the end. A6 and T5 are for a pilot who asks the Tower for one (AD 2.20), so they are offered but not planned
+// P and the two at the end. A6 from 02 would be a hairpin. A6 and T5 are for a pilot who asks the Tower for one (AD 2.20), so they are offered but not planned
 const ASK_EXIT = new Set(['A6', 'T5']), OVER = new Set(['T6', 'A7', 'U6']);   // OVER: off to the west, away from the terminal
 function exitsFor(rw){
   const R = R0, up = rw === R.lo, thr = R.thr[rw], seen = new Set();
-  return Object.keys(HOLDS).filter(k => { const H = HOLDS[k], f = G.fil[k]; if (OVER.has(H.ref) || !f.length || !H.dirs.includes(rw) || !(up ? f[0][0] > thr + 700 : f[0][0] < thr - 700)) return false;
+  return Object.keys(HOLDS).filter(k => { const H = HOLDS[k], f = G.fil[k]; if (OVER.has(H.ref) || H.ref === 'A6' && up || !f.length || !H.dirs.includes(rw) || !(up ? f[0][0] > thr + 700 : f[0][0] < thr - 700)) return false;
     return (up ? f[f.length-1][0] - f[0][0] : f[0][0] - f[f.length-1][0]) > 20 && !exitKink(k, up ? 1 : -1); })
     .sort((x, y) => (G.fil[x][0][0] - G.fil[y][0][0])*(up ? 1 : -1)).filter(k => !seen.has(HOLDS[k].ref) && seen.add(HOLDS[k].ref));
 }
@@ -328,7 +328,7 @@ const APT = {
   needRel: ac => false,
   // the runway check starts away from where the departures queue
   rcAvoid: ['M5', 'N2', 'U5', 'S4'],
-  occPad: 10,
+  mix: { [R0.id]: 'alt' },   // one runway for everything: a departure between every two arrivals
   sidAlt: ac => sidTopOf(ac.sid),
   exitRouteOf: ac => exitRoute(ac.gate, ac.depRwy || depRw(ac)),
   remoteAreas: [],
@@ -344,7 +344,8 @@ const APT = {
   vacPrefs: (st, ac) => exitsFor(ac && ac.app || S.rwy).filter(k => !ASK_EXIT.has(HOLDS[k].ref)),
   exitFor,
   // S4 is across the runway: only the heavies are sent there unless there is a reason to
-  entryCost: (ac, k, from) => k === 'S4' ? isHeavy(ac) ? 0 : 3 : 0,
+  // M5 is fed from M4, and N2 from U1, N1 and G2 (AD 2.20), so that the two queues don't cross
+  entryCost: (ac, k, from) => k === 'S4' ? isHeavy(ac) ? 0 : 3 : (k === 'M5' || k === 'N2') && k !== usualHold(ac) ? 2 : 0,
   lineUpWords: hp => 'line up and wait',
   terrain: null,
   restricted: null,
