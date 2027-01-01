@@ -25,7 +25,10 @@ def read(a):          # a day's pictures side by side: an airport may lie where 
 def one(a):
     x, b = a
     with rasterio.open(x['assets'][b]['href'] + '?' + tok) as d, WarpedVRT(d, crs='EPSG:4326', transform=from_bounds(*box, n, n), width=n, height=n, resampling=Resampling.cubic) as v: return v.read(1)
-pick = list(days.values())[:cfg.get('scenes', 10)]; B = ('B02', 'B03', 'B04', 'B08')
+def whole(xs):        # the day's pictures take in all of the box (they can end part-way across it)
+    hit = lambda g, x, y: any(cv2.pointPolygonTest(np.float32([[(u - lo)*1e3, (v - la)*1e3] for u, v in p[0]]), (float((x - lo)*1e3), float((y - la)*1e3)), False) >= 0 for p in ([g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']))
+    return all(any(hit(x['geometry'], X, Y) for x in xs) for X in np.linspace(box[0], box[2], 5) for Y in np.linspace(box[1], box[3], 5))
+pick = sorted(days.values(), key=lambda xs: not whole(xs))[:cfg.get('scenes', 10)]; B = ('B02', 'B03', 'B04', 'B08')
 with cf.ThreadPoolExecutor(8) as ex: r = list(ex.map(read, [(x, b) for x in pick for b in B]))
 st = [np.dstack(r[i*4:i*4+4]) for i in range(len(pick))]; st = [s for s in st if (s[..., 0] == 0).mean() < .02]
 st = np.stack([np.clip((s.astype(np.float32) - 1000)/10000, 0, 1) for s in st])                    # reflectance

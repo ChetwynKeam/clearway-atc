@@ -49,12 +49,14 @@ def masks(x0, y0, h, w, r=R):
     q, near, polys, lines = draw(x0, y0, h, w, r)
     run = polys([side(x, x['width']/2) for x in RW]); sh = polys([side(x, x['width']/2 + 6, 20) for x in RW])
     taxi = np.maximum(lines([(l, 23) for l in cfg['paving']['lines']]), lines(L['taxi'])); d = round(13/r)
-    pave = cv2.max(cv2.max(taxi, polys(AP)), sh)
+    own = cv2.max(taxi, polys(AP)); pave = cv2.max(own, sh); shoulder = cv2.min(sh, 255 - own)
     if d > 1: k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*d + 1,)*2); pave = cv2.max(pave, cv2.GaussianBlur(cv2.morphologyEx(pave, cv2.MORPH_CLOSE, k), (0, 0), 1))       # the fillets where taxiways meet
     # inside the airfield whatever is not green to the satellite is paved too: the gaps the outlines leave
     X, Y = np.meshgrid(((np.arange(w) + x0 + .5)*r + E0 - SE)/SR - .5, (SN - N1 + (np.arange(h) + y0 + .5)*r)/SR - .5); g = cv2.remap(SOFT, X.astype(np.float32), Y.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-    pave = cv2.max(pave, np.uint8(np.clip((.2 - g)*r*40 + .5, 0, 1)*polys([b for b in (cfg['boundary'] if isinstance(cfg['boundary'][0][0], list) else [cfg['boundary']])])))
-    return dict(run=run, pave=pave, bld=polys([b for b, _ in L['bld']]), road=lines([(P, wd) for P, wd, _ in L['road']]), car=polys(L['car']), water=polys(L['water']), wood=polys(L['wood']))
+    field = polys(cfg['boundary'] if isinstance(cfg['boundary'][0][0], list) else [cfg['boundary']])
+    bare = cv2.morphologyEx(np.uint8(np.clip((.16 - g)*r*40 + .5, 0, 1)*255), cv2.MORPH_OPEN, np.ones((max(1, round(14/r)),)*2, np.uint8)); pave = cv2.max(pave, np.uint8(bare*(field/255.)))
+    strip = polys([side(x, x['width']/2 + 24, 30) for x in RW]); pave = np.where(strip > 0, cv2.max(own, sh), pave)          # beside a runway only what the outlines give: its bright edge paint spills over in the satellite's picture
+    return dict(run=run, field=field, shoulder=shoulder, pave=pave, bld=polys([b for b, _ in L['bld']]), road=lines([(P, wd) for P, wd, _ in L['road']]), car=polys(L['car']), water=polys(L['water']), wood=polys(L['wood']))
 
 # each material's own colour over the whole box, 5 m a pixel: only from spots that are all that material, spread to the rest
 GW, GH = int(W/SR), int(H/SR); gx, gy = int((E0 - SE)/SR), int((SN - N1)/SR)
@@ -77,6 +79,13 @@ def colours():
     else: out['pave'] = (sm + (br - sm)*np.clip((np.abs(br - sm) - 6)/10, 0, 1))*hue
     out['run'] = spread(LO, (er(M['run']) > .9) & (g < np.median(g[M['run'] > .95]) + 30), (1, 2, 5, 15, 60)); free = (M['bld'] < .05) & (M['road'] < .15) & (cv2.dilate(M['pave'], np.ones((3, 3), np.uint8)) < .1)
     out['land'] = spread(M_, free & (M['car'] < .05), (.7, 1.5, 4, 12, 40)); out['bld'] = spread(M_, M['bld'] > .85, (.8, 2, 5, 15, 60)); out['green'] = GR/255; out['raw'] = M_
+    # asphalt is grey, and a strip of it narrower than the satellite can part from the grass beside it still stands out from that grass
+    tone = np.float32([1.005, 1., .985]); lum = lambda a: a.mean(-1, keepdims=True); G_ = cv2.GaussianBlur(lum(out['land']), (0, 0), 12)[..., None]
+    grey = lambda a: lum(a)*((a/np.maximum(lum(a), 1))*.15 + tone*.85)
+    if 'dark' in out: d = lum(out['dark']) - G_; out['dark'] = grey(out['dark']); out['dark'] *= (lum(out['dark']) + np.where(d > -20, np.maximum(22 - d, 0), 0)*np.clip((d + 20)/8, 0, 1))/np.maximum(lum(out['dark']), 1)
+    out['run'] = grey(out['run'])
+    # worn-out paving in the grass: grey as well, not the mauve that little light and a lot of haze make of it
+    f = cv2.GaussianBlur(fine(cv2.resize(masks(0, 0, int(H/5), int(W/5), 5.)['field'], (GW, GH))), (0, 0), 2)[..., None]; a = np.clip((.45 - out['green'][..., None])/.15, 0, 1)*f; out['land'] = out['land']*(1 - a) + grey(out['land'])*a
     return out
 def noise(rng, h, w, s, a=1.):
     f = max(1, s/2); n = rng.normal(0, 1, (int(h/f) + 4, int(w/f) + 4)).astype(np.float32); n = cv2.GaussianBlur(n, (0, 0), s/f); n /= n.std() + 1e-6; return cv2.resize(n, (w + int(2*f), h + int(2*f)), interpolation=cv2.INTER_CUBIC)[int(f):int(f)+h, int(f):int(f)+w]*a
@@ -100,6 +109,7 @@ def tile(t):
     # paving: fine grain, slabs of slightly different ages with joints where it is pale (concrete), patches where it is dark
     pv = up(C['pave'])
     if C['split']: ak = np.clip((C['split'] - up(C['br']) - N(3, 14, 1.5))/5 + .5, 0, 1)[..., None]; pv = pv*(1 - ak) + up(C['dark'])*ak
+    rs = M['shoulder'][..., None]; pv = pv*(1 - rs) + (up(cv2.GaussianBlur(C['run'], (0, 0), 6)) + 9)*rs
     pl = pv.mean(-1); conc = np.clip((pl - 112)/22, 0, 1); c, s = math.cos(TH), math.sin(TH); U, V = EE*c + NN*s, -EE*s + NN*c; B = 7.5
     iu, iv = np.floor(U/B).astype(np.int64), np.floor(V/B).astype(np.int64); slab = ((iu*73856093 ^ iv*19349663) % 1009)/1009 - .5; slab2 = (((iu//5)*83492791 ^ (iv//3)*2971215073) % 997)/997 - .5
     joint = np.maximum(np.clip(1.25 - np.abs((U/B - np.round(U/B))*B)/.28, 0, 1), np.clip(1.25 - np.abs((V/B - np.round(V/B))*B)/.28, 0, 1))
