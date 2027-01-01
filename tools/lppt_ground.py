@@ -81,6 +81,9 @@ NODE[_a7['nodes'][0]] = rw(2104, 0); addway('a6x', [], 'A6', _a6['nodes'][2], _a
 # R2 ends where J and Q1 come in: from there to M3 it is R3 (ground movement chart)
 _r2 = next(w for w in taxi if w['id'] == 1251838281); _i = min(range(len(_r2['nodes'])), key=lambda i: math.dist(NODE[_r2['nodes'][i]], (16, -767)))
 addway('r3', [], 'R3', None, None)['nodes'] = _r2['nodes'][_i:]; _r2['nodes'] = _r2['nodes'][:_i+1]
+# U6 runs into S2 (ground movement chart): the map's curve stops a metre or two beside that line, pointing along it
+_u6 = next(w for w in taxi if w['id'] == 161046529); _p, _q = (NODE[n] for n in _u6['nodes'][-2:]); _d = math.dist(_p, _q)
+_j = attach(tuple(_q[i] + (_q[i] - _p[i])/_d*25 for i in (0, 1)), None); print('U6 joins', [round(x, 1) for x in NODE[_j]], 'from', [round(x, 1) for x in _q]); _u6['nodes'].append(_j)
 # runway holding points (CAT I, pattern A), and the CAT II/III ones behind them (pattern B, the ladder) with the stop bars. The rapid exits
 # H1, H3 and H4 have only a CAT II/III one, 148 m from the centreline, which the map lacks; H3's goes over its turn to G2 as well
 RH = {11636152944: 'M5', 11636152999: 'N2', 11636153050: 'P', 11636153094: 'T5', 11636152872: 'T6', 11636152883: 'A6', 11636150644: 'A7', 2265748000: 'U5', 1730487405: 'U6', 11636153082: 'S4'}
@@ -127,6 +130,7 @@ CHN = [n for n in HIHP if n not in CAT23]
 OSMI = []
 for e in sorted((e for e in E if e['type'] == 'node' and e.get('tags', {}).get('holding_position:type') in ('intermediate', 'ILS')), key=lambda e: e['id']):
     n = e['id']; p = NODE[n]
+    if n == 11636153214: continue   # at the closed end of A1, left from K: not on the charts
     if n in HP or n in HIHP or n not in on or any(math.dist(p, NODE[m]) < 36 for m in CHN) or any(math.dist(p, NODE[m]) < 12 for m in [*OSMI, *CAT23, *EXITS]): continue
     OSMI.append(n); HIHP[n] = None
 print('from the map only', [[round(x) for x in NODE[n]] for n in OSMI])
