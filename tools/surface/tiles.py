@@ -1,5 +1,5 @@
 """Ground surface from aerial photos, last step: lay the cleaned airfield into the country round it (wide.py) and cut it all
-into tiles for src/surface.js. usage: tiles.py <config.json> <src dir> <out dir> <airport dir>/surface"""
+into tiles for src/surface.js. usage: tiles.py <config.json> <src dir> <out dir> ../clearway-ground/public/<icao>/surface"""
 import cv2, numpy as np, json, sys, os
 from imagery import rings
 cfg = json.load(open(sys.argv[1])); SRC, WORK, OUT = sys.argv[2:5]; os.makedirs(OUT, exist_ok=True)
