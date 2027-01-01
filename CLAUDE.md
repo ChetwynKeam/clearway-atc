@@ -69,3 +69,11 @@ new airport check each rapid exit joins its own holding point: Paris W3 and W4 w
 ## Publishing a change to `api/`
 Vercel rebuilds only when the newest commit on `main` differs from its first parent in `api/` (`vercel.json`). Merging `main` into a branch and
 fast-forwarding hides the change: merge the branch into `main` instead, then check `/api/flights?apt=ICAO` on the live relay.
+
+## Helicopter pads, final turns and the route line (`src/heli.js`)
+- `K.pads` airports (Nice): either pad can be chosen for landing or take-off. The one meant for the direction in use keeps its name (`MS`); the other is
+  its own end, `MS~L`/`MS~D`, flown from and to the sea (`pads.sea`). Use `padEnd`/`padFor`, and `padNm`/`PSAY` for anything shown. Never show bare
+  letters alone on a button: give the pad's name, where it is and what it is for.
+- `taxiWait` and `padHeld` keep opposite traffic apart on the one lane; new ground instructions at a pad should ask them.
+- A visual final is joined by `curveTo`/`flyCurve`, which rolls out on the centreline. Don't start `finalStep` off the line: it slides sideways on to it.
+- The selected helicopter's dashed way ahead is `pathAhead`: drawn at any zoom, with Procedures on or off, until it is down.

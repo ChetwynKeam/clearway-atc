@@ -15,7 +15,7 @@ Object.assign(COACH, (() => {
   ];
   const heliOut = (cs, text) => [
     { h: 'Clearance and start', p: text, cmd: `${cs} CLR`, ok: () => { const a = A(cs); return !a || a.clrd || a.airborne; }, wait: () => need(cs, /clearance/) },
-    { h: 'Air taxi to Mike Echo', p: `There is no taxiway for wheels here: helicopters move in a low hover, one way along the lane, from the landing pad towards the take-off pad. When its rotors are running: <code>${cs} TAXI</code>.`, cmd: `${cs} TAXI`, ok: () => st(cs, ...moved) || up(cs), wait: () => need(cs, /taxi/) },
+    { h: 'Air taxi to Mike Echo', p: `There is no taxiway for wheels here: helicopters move in a low hover, one way along the lane, from the landing pad towards the take-off pad. When its rotors are running, press <b>ME Mike Echo</b> in its panel, or type <code>${cs} TAXI</code>. Mike Sierra can be chosen too: it then leaves out over the sea.`, cmd: `${cs} TAXI`, ok: () => st(cs, ...moved) || up(cs), wait: () => need(cs, /taxi/) },
     { h: 'Clear for take-off', p: `It holds short of Mike Echo. The panel shows whether the pad is clear: <code>${cs} CTO</code>.`, cmd: `${cs} CTO`, ok: () => { const a = A(cs); return !a || a.cto || a.airborne; }, wait: () => need(cs, /departure|Lined/) }
   ];
   const heliIn = (cs, join, app) => [
@@ -52,7 +52,7 @@ Object.assign(COACH, (() => {
     ],
     ncharr: [
       { h: 'An inbound from Monaco', p: 'HSU1030, a Héli Sécurité shuttle, calls just after leaving Monaco. It must not enter the control zone without your clearance.', ok: () => { const a = A('HSU1030'); return !!a && (a.need === 'Request joining' || a.h.join || a.airborne && a.state !== 'PRE'); } },
-      ...heliIn('HSU1030', 'Type <code>HSU1030 JOIN</code>. Kopter Echo One brings it along the coast by EA to TE, where it circles until you clear it further.', '<code>HSU1030 APP</code> clears it on past PX and HS to Mike Sierra, the landing pad with runway 04 in use. With 22 it would be Mike Echo.')
+      ...heliIn('HSU1030', 'Type <code>HSU1030 JOIN</code>. Kopter Echo One brings it along the coast by EA to TE, where it circles until you clear it further.', '<code>HSU1030 APP</code> clears it on past PX and HS to Mike Sierra, the landing pad with runway 04 in use. With 22 it would be Mike Echo. Its panel offers both pads by name: <code>HSU1030 APP ME</code> would bring it in to Mike Echo from the sea instead.')
     ],
     ncmix: [
       { h: 'Two runways and two pads', p: 'BAW340 is on its way in, DLH1059 on stand 12A goes to Frankfurt, MCM1130 is about to leave for Monaco and HLI41 is coming from Saint-Tropez. The helicopters never touch the runways, so work the two sides at once.', ok: () => !!A('MCM1130') || !!A('HLI41') },

@@ -23639,7 +23639,7 @@ Object.assign(TYPES, {
   ...Object.fromEntries(Object.entries(TYPES).filter(([, T]) => T.heli))   // an airport's own figures win
 });
 const isHeli = ac => !!ac && ac.kind === 'HELI';
-const HELI = { on: !!APT.heli, cfg: APT.heli || null, level: 'normal', next: { out: 0, in: 0 }, pref: null, seq: 0, open: false, log: [], stat: { out: 0, in: 0, hold: 0 } };
+const HELI = { on: !!APT.heli, cfg: APT.heli || null, level: 'normal', next: { out: 0, in: 0 }, pref: null, pad: { land: null, dep: null }, padHot: null, seq: 0, open: false, log: [], stat: { out: 0, in: 0, hold: 0 } };
 const HLVL = { off: 0, quiet: 0.5, normal: 1, busy: 1.7 };
 try { const v = localStorage.getItem('cw-heli'); if (v in HLVL) HELI.level = v; } catch (e) {}
 
@@ -23663,17 +23663,23 @@ if (HELI.on) (() => {
   const SPOT = {}; for (const [id, ap, m, n] of N.spots) SPOT[id] = { id, ap, m, p: XY(m), node: n, h: (K.face || {})[id] };   // face: the heading it is parked on, where the stand's marks aren't in line with its lead-in
   const spotNode = new Set(Object.values(SPOT).map(s => s.node));
   // pads: the direction in use, kept here so that a change is dealt with in one place (padTurn)
-  const PAD = K.pads ? { dir: K.pads.dir(), crs: K.pads.crs(K.pads.dir()) } : null, padFor = dep => K.pads[dep ? 'dep' : 'land'][PAD.dir];
-  const RN = e => END[e] && END[e].pad ? 'FATO ' + END[e].say : END[e] && END[e].tlof ? 'TLOF ' + END[e].say : 'runway ' + e, SH = e => END[e] && END[e].tlof || e, Cap = t => t[0].toUpperCase() + t.slice(1), HN = h => END[h] && END[h].pad ? 'short of FATO ' + END[h].say : h;
+  const PAD = K.pads ? { dir: K.pads.dir(), crs: K.pads.crs(K.pads.dir()) } : null, padStd = dep => K.pads[dep ? 'dep' : 'land'][PAD.dir];
+  // either pad can be chosen for a landing or a take-off. The one meant for it is used along the flow; the other one is flown from and to the
+  // sea (K.pads.sea, the bearing out to it), clear of the stands and of the traffic on the first: that is its own end, ME~L to land, ME~D to go
+  const padNm = e => String(e || '').split('~')[0], padEnd = (e, dep) => { const n = padNm(e); return n === padStd(dep) || K.pads.sea == null ? n : n + (dep ? '~D' : '~L'); };
+  const padFor = dep => padEnd(HELI.pad[dep ? 'dep' : 'land'] || padStd(dep), dep), padsAll = K.pads ? N.runways.filter(r => r.pad).map(r => r.id) : [];
+  const RN = e => END[e] && END[e].pad ? 'FATO ' + END[e].say : END[e] && END[e].tlof ? 'TLOF ' + END[e].say : 'runway ' + e, SH = e => END[e] && END[e].tlof || (K.pads && e ? padNm(e) : e), PSAY = e => END[e] && END[e].pad ? END[e].say : SH(e), Cap = t => t[0].toUpperCase() + t.slice(1), HN = h => END[h] && END[h].pad ? 'short of FATO ' + END[h].say : h;
   // the runways, each end with its course and where it crosses the main one (metres from that end; null: it doesn't)
   const RW = Object.fromEntries(N.runways.map(r => [r.id, r])), END = {};
   const cross = (a, b, c, d) => { const r = [b[0]-a[0], b[1]-a[1]], s = [d[0]-c[0], d[1]-c[1]], q = r[0]*s[1] - r[1]*s[0]; if (Math.abs(q) < 1e-9) return null; return [((c[0]-a[0])*s[1] - (c[1]-a[1])*s[0])/q, ((c[0]-a[0])*r[1] - (c[1]-a[1])*r[0])/q]; };
   for (const r of N.runways) for (const [nm, a, b] of [[r.lo, r.a, r.b], [r.hi, r.b, r.a]]) {
     if (!nm) continue;
-    if (r.pad) {   // a pad: its course is the direction in use
-      const c = [(a[0]+b[0])/2, (a[1]+b[1])/2], U = () => { const k = PAD.crs*D2R; return [Math.sin(k), Math.cos(k)]; }, A = () => { const u = U(); return [c[0] - u[0]*r.w/2, c[1] - u[1]*r.w/2]; };
-      END[nm] = { nm, id: r.id, pad: r.pad, say: r.say, c, len: r.w, thr: 0, main: false, xm: null, get u(){ return U(); }, get a(){ return A(); }, get crs(){ return PAD.crs; },
-        at: (m, off = 0) => { const u = U(), q = A(); return XY([q[0] + u[0]*m - u[1]*off, q[1] + u[1]*m + u[0]*off]); }, m: p => { const u = U(), q = A(); return (p[0]-q[0])*u[0] + (p[1]-q[1])*u[1]; }, off: p => { const u = U(), q = A(); return -(p[0]-q[0])*u[1] + (p[1]-q[1])*u[0]; } };
+    if (r.pad) {   // a pad: its course is the direction in use, or straight in from the sea or out to it
+      const c = [(a[0]+b[0])/2, (a[1]+b[1])/2], mkPad = (nm, course, sea) => {
+        const U = () => { const k = course()*D2R; return [Math.sin(k), Math.cos(k)]; }, A = () => { const u = U(); return [c[0] - u[0]*r.w/2, c[1] - u[1]*r.w/2]; };
+        END[nm] = { nm, id: r.id, pad: r.pad, say: r.say, sea, c, len: r.w, thr: 0, main: false, xm: null, get u(){ return U(); }, get a(){ return A(); }, get crs(){ return course(); },
+          at: (m, off = 0) => { const u = U(), q = A(); return XY([q[0] + u[0]*m - u[1]*off, q[1] + u[1]*m + u[0]*off]); }, m: p => { const u = U(), q = A(); return (p[0]-q[0])*u[0] + (p[1]-q[1])*u[1]; }, off: p => { const u = U(), q = A(); return -(p[0]-q[0])*u[1] + (p[1]-q[1])*u[0]; } }; };
+      mkPad(nm, () => PAD.crs, false); if (K.pads.sea != null) { mkPad(nm + '~L', () => norm(K.pads.sea + 180), true); mkPad(nm + '~D', () => K.pads.sea, true); K.ends[nm + '~L'] = K.ends[nm + '~D'] = K.ends[nm]; }
       continue; }
     const L = seg(a, b), u = [(b[0]-a[0])/L, (b[1]-a[1])/L], thr = r.thr ? (nm === r.lo ? r.thr[nm] : L - r.thr[nm]) : 0;
     const E = END[nm] = { nm, id: r.id, a, u, len: L, thr, crs: norm(Math.atan2(u[0], u[1])/D2R), main: r.id === K.main, tlof: r.tlof, say: r.tlof && ((typeof NATO !== 'undefined' && NATO[r.tlof]) || r.tlof), dir: r.tlof && nm.slice(r.tlof.length), node: r.node,
@@ -23743,7 +23749,7 @@ if (HELI.on) (() => {
   const headOf = end => S.wx.vrb || !S.wx.dir ? 0 : S.wx.spd*Math.cos(angDiff(END[end].crs, S.wx.dir)*D2R);
   // the runway end for this movement: into wind, its own side of the main runway if it can; IFR: the main one
   function pickEnd(ac, dep){
-    if (K.pads) return padFor(dep);
+    if (K.pads) return !dep && ac.h.expP ? padEnd(ac.h.exp, false) : padFor(dep);
     const main = S.rwy, side = sideOf(ac), rules = ac.h.rules || rulesNow();
     if (rules === 'IFR') return main;
     if (HELI.pref && END[HELI.pref] && END[HELI.pref].tlof) HELI.pref = END[HELI.pref].tlof + S.rwy;
@@ -23782,6 +23788,7 @@ if (HELI.on) (() => {
   }
   function threat(ac, end, dep){
     const E = END[end], o = depConflict(E.id, ac); if (o) return { why: `${o.cs} on ${E.id === o.h.on ? E.pad || E.tlof ? 'the pad' : 'the runway' : (RW[o.h.on].tlof ? '' : 'runway ') + rwLabel(o.h.on)}`, o };
+    if (E.pad && !dep) { const g = padHeld(E, ac); if (g) return { why: `${g.cs} is ${g.state === 'HOLDPT' ? 'waiting to leave from' : 'on its way to'} ${E.say}`, o: g }; }
     if (E.tlof) { const g = onTlof(E, ac); if (g) return { why: `${g.cs} on the taxiway at ${E.tlof}`, o: g }; }
     if (dep) { const l = S.acs.find(x => x !== ac && isHeli(x) && x.airborne && x.h.fin && x.h.fin.end && linkedRw(END[x.h.fin.end].id, E.id) && x.h.fin.d < (END[x.h.fin.end].id === E.id ? 0.8 : 1.2)); if (l) return { why: `${l.cs} on short final`, o: l }; }
     if (mainUse(E, dep ? null : landRun(ac, end))) {
@@ -23790,6 +23797,19 @@ if (HELI.on) (() => {
     }
     return null;
   }
+  // ── pads: what is waiting at one to leave, or air taxiing out to it (it would meet a helicopter landing there nose to nose); and what is coming
+  // the other way along the lane from here to there
+  const padHeld = (E, skip) => S.acs.find(o => o !== skip && isHeli(o) && o.ground && o.h.dir === 'OUT' && o.h.end && END[o.h.end].id === E.id && ['TAXI', 'HOLDPT'].includes(o.state)) || null;
+  const padIn = (E, skip) => S.acs.find(o => o !== skip && isHeli(o) && o.airborne && (o.h.fin || o.h.app) && END[o.h.fin ? o.h.fin.end : o.h.app].id === E.id && padNM(o) < 2.5) || null;
+  const laneU = padsAll.length > 1 ? (() => { const [p, q] = padsAll.map(i => END[i].c), L = seg(p, q); return m => ((m[0] - p[0])*(q[0] - p[0]) + (m[1] - p[1])*(q[1] - p[1]))/L; })() : null;
+  function laneClash(ac, to){
+    if (!laneU) return null; const a0 = laneU(toM([ac.x, ac.y])), a1 = laneU(to);
+    return S.acs.find(o => { if (o === ac || !isHeli(o) || !o.ground || o.h.idle) return false; let b1 = null;
+      if (o.state === 'TAXI' && o.h.path && o.h.path.pts.length) b1 = laneU(toM(o.h.path.pts[o.h.path.pts.length-1])); else if (o.h.dir === 'IN' && ['ROLLOUT', 'VACATING', 'VACATED'].includes(o.state) && SPOT[o.h.spot]) b1 = laneU(SPOT[o.h.spot].m); if (b1 == null) return false;
+      const b0 = laneU(toM([o.x, o.y])); return (a1 - a0)*(b1 - b0) < 0 && Math.min(Math.max(a0, a1), Math.max(b0, b1)) - Math.max(Math.min(a0, a1), Math.min(b0, b1)) > 12; }) || null;
+  }
+  // what stands in the way of an air taxi clearance: the lane, or a helicopter about to land on the pad it is going to
+  const taxiWait = (ac, end) => { if (!K.pads) return null; const o = laneClash(ac, end ? END[end].c : (SPOT[ac.h.spot] || {}).m || END[padsAll[0]].c); if (o) return { o, why: `${o.cs} is coming the other way along the lane` }; const q = end && padIn(END[end], ac); return q ? { o: q, why: `${q.cs} is about to land on ${END[end].say}` } : null; };
   // ── TLOFs on a taxiway: what is on the ground at one; whether one is about to be used; and the aeroplanes a flight has to let past
   // before it crosses the main runway to one
   const tlofs = N.runways.filter(r => r.tlof), midOf = E => E.at(E.len/2);
@@ -23836,7 +23856,7 @@ if (HELI.on) (() => {
   function mk(f){
     const ac = new Aircraft({ cs: f.cs, t: f.t, kind: 'HELI', o: f.o, d: f.d, gate: null });
     ac.mode = 'HELI'; ac.reqAt = Infinity; ac.nose = 0; ac.bh = null; ac.stand = null; ac.h = { dir: f.dir, apron: f.apron, spot: f.spot || null, route: f.route || null, dest: f.dest || null, pob: f.pob || 0, svc: f.svc || 'offshore', xok: [], T0: S.t,
-      get ln(){ const L = this.path ? this.path.pts : this.wps && !this.fin ? this.wps.map(w => w.p) : [], n = Math.ceil(L.length/36); return L.filter((p, i) => i % n === 0 || i === L.length - 1).flat(); } };
+      get ln(){ const L = this.path ? this.path.pts : this.cv && !this.fin ? this.cv.pts.slice(this.cv.i).map(p => [p[0], p[1]]) : this.wps && !this.fin ? this.wps.map(w => w.p) : [], n = Math.ceil(L.length/36); return L.filter((p, i) => i % n === 0 || i === L.length - 1).flat(); } };
     S.acs.push(ac); return ac;
   }
   // the helicopters standing on the operators' aprons
@@ -23886,10 +23906,12 @@ if (HELI.on) (() => {
   function fly(ac, dt){
     const h = ac.h, P = ac.perf, W = windAt(ac.alt); let tgtS = h.spd || P.cruise, trk = null;
     const el = gElev(ac);
-    if (h.fin) return finalStep(ac, dt); if (!h.orb) h.oc = null;
+    if (h.fin) { h.cv = null; return finalStep(ac, dt); } if (!h.orb) h.oc = null; if (h.orb || h.hdg != null) h.cv = null;
     if (h.hdg != null) { const e = angDiff(ac.hdg, h.hdg), s = h.turn && Math.abs(e) > 3 && SG(e) !== h.turn ? h.turn : SG(e); ac.hdg = norm(ac.hdg + s*Math.min(Math.abs(e) + (SG(e) !== s ? 360 : 0), 4*dt)); if (Math.abs(angDiff(ac.hdg, h.hdg)) < 3) h.turn = 0; }
     else if (h.orb) { h.oc = h.oc || [ac.x, ac.y]; tgtS = Math.min(tgtS, 80); if (dist(ac.x, ac.y, ...h.oc) > 1) h.oback = true; else if (dist(ac.x, ac.y, ...h.oc) < 0.3) h.oback = false; if (h.oback) trk = brg(ac.x, ac.y, ...h.oc); else ac.hdg = norm(ac.hdg + 3*dt); }   // back to where it began when the wind has carried it off
     else if (h.wps && h.wps.length) {
+      // the last point is the start of a visual final: once it heads for it, or is near, it flies the curve that rolls out there
+      if (h.app && h.rules !== 'IFR' && h.wps.length === 1 && /^final/.test(h.wps[0].id || '')) { const E = END[h.app], r = E.pad ? 0.15 : 0.2; if (!h.cv || h.cv.end !== h.app) { if (Math.abs(angDiff(ac.trk ?? ac.hdg, ac.hdg)) < 60) h.cv = { end: h.app, i: 1, pts: curveTo([ac.x, ac.y], ac.trk ?? ac.hdg, h.wps[0].p, E.crs, r) }; } if (h.cv) { flyCurve(ac, dt, W, el); return; } } else h.cv = null;
       const w = h.wps[0], d = dist(ac.x, ac.y, ...w.p); if (w.spd) tgtS = Math.min(tgtS, w.spd); if (w.alt && !h.lvl) ac.tgtAlt = w.alt;
       if (d < (h.wps.length > 1 ? 0.35 : 0.2)) { h.wps.shift(); h.ps = w.id || h.ps; if (w.then) w.then = null; if (!h.wps.length) wpsDone(ac, w); }
       trk = brg(ac.x, ac.y, ...w.p);
@@ -23904,11 +23926,32 @@ if (HELI.on) (() => {
     ac.ias += clamp(tgtS - ac.ias, -3*dt, 3*dt); const c = ac.hdg*D2R, f = clamp(ac.ias/30, 0, 1), vx = Math.sin(c)*ac.ias + W[0]*f, vy = Math.cos(c)*ac.ias + W[1]*f;
     ac.x += vx*KT*dt; ac.y += vy*KT*dt; ac.gs = Math.hypot(vx, vy); ac.trk = norm(Math.atan2(vx, vy)/D2R);
   }
+  // the turn on to a visual final, flown as one curve: turn, straight, turn, ending on the centreline and on its course (the shortest of the four
+  // ways with turns of radius r), as points about 15 m apart
+  function curveTo(p, c0, q, c1, r){
+    const TAU = 2*Math.PI, mod = a => ((a % TAU) + TAU) % TAU, a0 = c0*D2R, a1 = c1*D2R, side = (z, a, s) => [z[0] + s*r*Math.cos(a), z[1] - s*r*Math.sin(a)]; let best = null;   // s: 1 right, -1 left
+    for (const s of [1, -1]) for (const t of [1, -1]) {
+      const A = side(p, a0, s), B = side(q, a1, t), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy); let trk = Math.atan2(dx, dy), run = L;
+      if (s !== t) { if (L < 2*r) continue; run = Math.sqrt(L*L - 4*r*r); trk += s*Math.asin(2*r/L); }
+      let w0 = mod(s*(trk - a0)), w1 = mod(t*(a1 - trk)); if (w0 > TAU - 1e-4) w0 = 0; if (w1 > TAU - 1e-4) w1 = 0; const len = r*(w0 + w1) + run; if (!best || len < best.len) best = { len, s, t, w0, w1, run, A, B, trk }; }
+    const step = 15/1852, out = [[...p, a0]], arc = (C, s, a, w) => { const n = Math.ceil(w*r/step); for (let i = 1; i <= n; i++) { const h = a + s*w*i/n; out.push([C[0] - s*r*Math.cos(h), C[1] + s*r*Math.sin(h), h]); } };
+    arc(best.A, best.s, a0, best.w0); { const z = out[out.length-1], n = Math.ceil(best.run/step); for (let i = 1; i <= n; i++) out.push([z[0] + Math.sin(best.trk)*best.run*i/n, z[1] + Math.cos(best.trk)*best.run*i/n, best.trk]); } arc(best.B, best.t, best.trk, best.w1);
+    return out;
+  }
+  function flyCurve(ac, dt, W, el){
+    const h = ac.h, C = h.cv, w = h.wps[0], P = ac.perf; let togo = 0, at = [ac.x, ac.y]; for (let i = C.i; i < C.pts.length; i += 4) { const q = C.pts[i]; togo += dist(...at, q[0], q[1]); at = [q[0], q[1]]; }
+    const want = Math.min(h.spd || 999, w.spd + Math.max(0, togo - 0.05)*80, 90); ac.ias += clamp(want - ac.ias, -3*dt, 3*dt);
+    const q0 = C.pts[Math.min(C.i, C.pts.length-1)], c = q0[2], x = W[0]*Math.cos(c) - W[1]*Math.sin(c), al = W[0]*Math.sin(c) + W[1]*Math.cos(c); ac.gs = Math.max(20, Math.sqrt(Math.max(0, ac.ias*ac.ias - x*x)) + al);
+    let s = ac.gs*KT*dt; while (s > 0 && C.i < C.pts.length) { const q = C.pts[C.i], L = dist(ac.x, ac.y, q[0], q[1]); if (L <= s) { ac.x = q[0]; ac.y = q[1]; s -= L; C.i++; } else { ac.x += (q[0] - ac.x)/L*s; ac.y += (q[1] - ac.y)/L*s; s = 0; } }
+    ac.trk = norm(c/D2R); const e = angDiff(ac.hdg, norm(ac.trk + Math.asin(clamp(-x/Math.max(45, ac.ias), -0.7, 0.7))/D2R)); ac.hdg = norm(ac.hdg + clamp(e, -14*dt, 14*dt));
+    const gs = w.alt + togo*1852*Math.tan(5*D2R)*3.281, tgt = h.lvl ? ac.tgtAlt ?? ac.alt : Math.min(ac.alt, Math.max(gs, el)); if (!h.lvl) ac.tgtAlt = Math.round(w.alt); const v = clamp((tgt - ac.alt)/Math.max(dt, 0.01)*60, -1200, 600); ac.vs += clamp(v - ac.vs, -500*dt, 500*dt); ac.alt = Math.max(el + 50, ac.alt + ac.vs*dt/60);
+    if (C.i >= C.pts.length) { h.cv = null; h.wps.shift(); h.ps = w.id || h.ps; wpsDone(ac, w); }
+  }
   // the end of a list of points: an inbound waits there, circling; an outbound has left
   function wpsDone(ac){ const h = ac.h; if (K.pads && h.dir === 'OUT' && ac.state !== 'MISSED') { h.arr = true; return; } if (h.dir === 'IN' || ac.state === 'MISSED') { h.orb = true; if (h.app) startFinal(ac); } }
   // the approach: visual, a mile or so of final at 6°; the ILS on the main runway, 3° from the final approach fix
   function appWps(ac, end){
-    if (END[end].pad) { const E = END[end], el = gElev(ac); return [...leftOf(ac, route(ac)).map(q => ptOf(q, ac)), { p: plus(XY(E.c), norm(E.crs + 180), 0.3), alt: Math.round(el + 200), spd: 55, id: 'final ' + end }]; }
+    if (END[end].pad) { const E = END[end], el = gElev(ac), Z = route(ac), last = Z.pts[Z.pts.length-1]; return [...leftOf(ac, Z).filter(q => !E.sea || q !== last).map(q => ptOf(q, ac)), ...(E.sea ? [{ p: plus(XY(E.c), K.pads.sea, 0.8), alt: el + 450, spd: 75, id: 'sea ' + padNm(end) }] : []), { p: plus(XY(E.c), norm(E.crs + 180), 0.36), alt: Math.round(el + 230), spd: 58, id: 'final ' + end }]; }
     if (END[end].tlof) { const E = END[end], el = gElev(ac), c = midOf(E), back = norm(E.crs + 180), far = (K.ends[end] || {}).final || 0.7, off = angDiff(back, brg(...c, ac.x, ac.y)), s = SG(off), out = [];
       if (Math.abs(off) > 55) out.push({ p: plus(plus(c, back, far + 0.45), norm(E.crs - 90*s), 0.75), alt: el + 750, id: 'base ' + E.tlof });
       out.push({ p: plus(c, back, far), alt: Math.round(el + far*6076*Math.tan(6*D2R)), spd: 80, id: 'final ' + E.tlof }); return out; }
@@ -23949,8 +23992,8 @@ if (HELI.on) (() => {
     if (ac.freq === 'TWR' && !ac.ctl && !h.askLand && d < (ifr ? 4.5 : 1.3)) { h.askLand = true; ac.need = 'Request landing clearance'; pilot(ac, `${ifr ? `established ${APT.appShort} runway ${E.nm}, ${Math.max(1, Math.round(d))} miles` : `final ${RN(E.nm)}`}`); }
     if (!ac.ctl && d < 0.3 && ac.freq !== 'TWR' && !h.late) { h.late = true; ac.need = 'Request landing clearance'; }
     // no clearance, or the runway not clear: round again
-    const use = depConflict(E.id, ac) || (E.tlof && onTlof(E, ac)), lx = landingExit(ac, h.fin.end), mu = mainUse(E, lx && lx.m), fw = mu && S.acs.find(o => fwOnMain(o) && !(E.xm != null && passed(o, E)));
-    if (d < 0.12 && ac.alt > el + 15 && (!ac.ctl || use || fw)) { goAround(ac, !ac.ctl ? 'no landing clearance' : `${(use || fw).cs} on the ${E.pad || E.tlof ? 'pad' : 'runway'}`); return; }
+    const use = depConflict(E.id, ac) || (E.tlof && onTlof(E, ac)) || (E.pad && padHeld(E, ac)), lx = landingExit(ac, h.fin.end), mu = mainUse(E, lx && lx.m), fw = mu && S.acs.find(o => fwOnMain(o) && !(E.xm != null && passed(o, E)));
+    if (d < 0.12 && ac.alt > el + 15 && (!ac.ctl || use || fw)) { goAround(ac, !ac.ctl ? 'no landing clearance' : `${(use || fw).cs} ${E.pad && !(use || fw).h.on ? 'at' : 'on'} the ${E.pad || E.tlof ? 'pad' : 'runway'}`); return; }
     if (ifr && d < 0.7 && !ilsOk() && !h.dh) { h.dh = true; goAround(ac, 'nothing seen at the decision height'); return; }
     if (d < 0.35) markMain(ac, E, true, lx ? lx.m : null);
     if (a <= 8 || (d < 0.02 && ac.alt <= el + 3)) {   // down
@@ -24059,7 +24102,7 @@ if (HELI.on) (() => {
   }
   function airborne(ac){
     const h = ac.h, E = END[h.end], R = route(ac); ac.state = 'CLIMB'; h.on = null; ac.onRwy = false; h.toT = 0; ac.cto = false; ac.tgtAlt = h.clrAlt || R.out; ac.freq = 'TWR'; HELI.stat.out++;
-    const p1 = plus([ac.x, ac.y], E.crs, h.rules === 'IFR' ? 1.8 : E.pad ? 0.1 : E.tlof ? 0.25 : 0.5), D = DEST[h.dest]; h.rFix = true; h.wps = [{ p: p1 }, ...R.pts.map(q => ({ ...q }))]; if (D && !R.pts.some(q => q.id === D.n)) h.wps.push({ p: D.p, id: D.n });
+    const p1 = plus([ac.x, ac.y], E.crs, h.rules === 'IFR' ? 1.8 : E.pad ? 0.1 : E.tlof ? 0.25 : 0.5), D = DEST[h.dest]; h.rFix = true; h.wps = [{ p: p1 }, ...R.pts.slice(E.sea ? 1 : 0).map(q => ({ ...q }))]; if (D && !R.pts.some(q => q.id === D.n)) h.wps.push({ p: D.p, id: D.n });
     SC(ac).pts += 10; heliEvent('airborne', ac);
   }
   const heliEvent = (k, ac) => { HELI.log.push([S.t, k, ac.cs]); if (HELI.log.length > 400) HELI.log.shift(); emit('heli-' + k, ac); };
@@ -24142,7 +24185,7 @@ if (HELI.on) (() => {
     if (S.acs.some(a => isHeli(a) && (a.h.on || a.h.fin))) return;       // once the pads are free
     PAD.dir = d; PAD.crs = K.pads.crs(d); sys(`Helicopters: land on ${END[padFor(false)].say}, take off from ${END[padFor(true)].say}.`);
     for (const a of S.acs) { if (!isHeli(a) || a.h.idle || a.handed) continue; const h = a.h; h.lx = null;
-      if (h.dir === 'IN' && a.airborne) { h.app = null; h.askTwr = h.askLand = false; a.ctl = false; if (a.freq === 'TWR') a.freq = 'RAD'; if (h.join) { h.exp = padFor(false); h.askApp = true; const R = route(a), w = R.pts[waitI(R)]; if (h.ps !== w.id || !h.orb) h.wps = [{ ...w, alt: null }]; h.orb = false; a.state = 'JOINING'; a.need = 'Request approach'; } }
+      if (h.dir === 'IN' && a.airborne) { h.app = null; h.askTwr = h.askLand = false; a.ctl = false; if (a.freq === 'TWR') a.freq = 'RAD'; if (h.join) { h.expP = false; h.exp = padFor(false); h.askApp = true; const R = route(a), w = R.pts[waitI(R)]; if (h.ps !== w.id || !h.orb) h.wps = [{ ...w, alt: null }]; h.orb = false; a.state = 'JOINING'; a.need = 'Request approach'; } }
       if (h.dir === 'OUT' && a.ground && h.end && ['TAXI', 'HOLDPT'].includes(a.state)) taxiOut(a, null, []); }
   }
   // a helicopter over the crossing while an aeroplane is rolling towards it: a serious incident
@@ -24154,7 +24197,7 @@ if (HELI.on) (() => {
   }
   { const f = vfrStep; vfrStep = function(dt){ f(dt); heliStep(dt); }; }
   S.listeners.push((ev, mode) => {
-    if (ev !== 'start') return; HELI.next = { out: S.t + 25, in: S.t + 60, hems: 0 }; HELI.done = new Set(); HELI.back = []; if (K.pads) { PAD.dir = K.pads.dir(); PAD.crs = K.pads.crs(PAD.dir); } HELI.log = []; HELI.stat = { out: 0, in: 0, hold: 0 }; HELI.pref = null; HELI.seq = 0; const sel = document.getElementById('heliSel'); if (sel) { HELI.level = sel.value; }
+    if (ev !== 'start') return; HELI.next = { out: S.t + 25, in: S.t + 60, hems: 0 }; HELI.done = new Set(); HELI.back = []; if (K.pads) { PAD.dir = K.pads.dir(); PAD.crs = K.pads.crs(PAD.dir); } HELI.log = []; HELI.stat = { out: 0, in: 0, hold: 0 }; HELI.pref = null; HELI.pad = { land: null, dep: null }; HELI.seq = 0; const sel = document.getElementById('heliSel'); if (sel) { HELI.level = sel.value; }
     const ex = EXERCISES[mode]; if (ex && !ex.heli) return; if (!ex && !HLVL[HELI.level]) return; populate();
     if (ex) { for (const w of ex.heli) (w.k === 'OUT' ? genOut : genIn)(w); return; }
     const n = Math.round(2*HLVL[HELI.level]); for (let i = 0; i < n; i++) genIn({ nm: K.callNM - 4 + i*7 });
@@ -24170,11 +24213,11 @@ if (HELI.on) (() => {
   function heliNext(ac){
     const n = ac.need || '', h = ac.h;
     if (n === 'Request clearance') return { cmd: 'CLR', label: 'Clearance', to: 'push' };
-    if (n === 'Ready to taxi') { const e = pickEnd(ac, true); return { cmd: 'TAXI ' + SH(e), label: (K.pads ? 'Air taxi ' : 'Taxi ') + SH(e), to: 'taxi' }; }
+    if (n === 'Ready to taxi') { const e = pickEnd(ac, true); return { cmd: 'TAXI ' + SH(e), label: (K.pads ? 'Air taxi ' : 'Taxi ') + PSAY(e), to: 'taxi' }; }
     if (/^Holding short/.test(n)) return { cmd: 'CROSS', label: 'Cross', to: 'taxi' };
     if (n === 'Ready for departure' || n === 'Lined up') return { cmd: 'CTO', label: 'Take off', to: 'rwy' };
     if (n === 'Request joining') return { cmd: 'JOIN', label: h.rules === 'IFR' ? 'Join ' + APT.appShort : 'Join', to: null };
-    if (n === 'Request approach') { const e = pickEnd(ac, false); return { cmd: 'APP ' + SH(e), label: (h.rules === 'IFR' ? APT.appShort + ' ' : 'Approach ') + SH(e), to: 'final' }; }
+    if (n === 'Request approach') { const e = pickEnd(ac, false); return { cmd: 'APP ' + SH(e), label: (h.rules === 'IFR' ? APT.appShort + ' ' : K.pads ? 'Land ' : 'Approach ') + PSAY(e), to: 'final' }; }
     if (n === 'Request taxi' && h.repo) return { cmd: 'TAXI', label: 'Air taxi ' + h.spot, to: 'taxi' };
     if (/landing clearance/.test(n)) return { cmd: 'CTL', label: 'Land', to: 'final' };
     if (/transfer/i.test(n)) return { cmd: 'HO', label: 'Transfer', to: 'off' };
@@ -24201,7 +24244,7 @@ if (HELI.on) (() => {
         if (h.dir !== 'OUT' || !['PARKED', 'TAXI', 'HOLDPT'].includes(ac.state) || !ac.clrd) { no(ac, h.dir === 'OUT' && !ac.clrd ? 'has no clearance yet: CLR first.' : 'can\'t taxi now.'); return; }
         if (ac.state === 'PARKED' && ac.need !== 'Ready to taxi') { no(ac, 'is still starting: it calls when its rotors are running.'); return; }
         h.atx = t === 'ATX'; if (!taxiOut(ac, to, via)) return; did = true; continue; }
-      if (t === 'SPOT') { if (!SPOT[nx]) { no(ac, `no parking spot ${nx || ''}. Spots are ${[...new Set(Object.values(SPOT).map(s => s.ap))].map(a => a + '1…').join(', ')}`); return; } i++; if (occSpot(nx) && occSpot(nx) !== ac) { no(ac, `${nx} is occupied by ${occSpot(nx).cs}.`); return; } h.spot = nx; h.apron = SPOT[nx].ap; h.lx = null; roger(ac, `your parking is now ${nx}`, `parking ${nx}`); if (ac.state === 'TAXI' && h.dir === 'IN') taxiIn(ac, [], true); did = true; continue; }
+      if (t === 'SPOT') { if (!SPOT[nx]) { no(ac, `no parking spot ${nx || ''}. Spots are ${[...new Set(Object.values(SPOT).map(s => s.ap))].map(a => a + '1…').join(', ')}`); return; } i++; if (occSpot(nx) && occSpot(nx) !== ac) { no(ac, `${nx} is occupied by ${occSpot(nx).cs}.`); return; } h.spot = nx; if (!K.pads) h.apron = SPOT[nx].ap; h.lx = null; roger(ac, `your parking is now ${nx}`, `parking ${nx}`); if (ac.state === 'TAXI' && h.dir === 'IN') taxiIn(ac, [], true); did = true; continue; }
       if (t === 'CROSS') { const st = h.path && h.path.stops.find(s => !h.xok.includes(s.rid)); if (nx && /^\d\d(\/\d\d)?$/.test(nx)) i++; if (!st) { no(ac, 'has no runway to cross.'); return; }
         const P = st.rid === K.main ? mainPicture(RW[K.main].lo) : null; if (P && (P.busy && P.busy !== ac || P.eta < 45)) sys(`Careful: ${P.busy ? (P.busy.cs || 'a vehicle') + ' is on the runway' : P.who.cs + ' is on short final'}.`, true);
         h.xok.push(st.rid); h.hs = null; ac.hsAt = null; ac.need = null; roger(ac, `cross runway ${rwLabel(st.rid)}`); did = true; continue; }
@@ -24214,16 +24257,16 @@ if (HELI.on) (() => {
         else { ac.cto = true; h.toT = 0; roger(ac, `${RN(h.end)}, surface wind ${windSay()}, cleared for take-off${h.rules !== 'IFR' ? `, ${turnOut(ac)}` : ''}`, `cleared for take-off ${RN(h.end)}`); ac.need = null; if (ac.state === 'HOLDPT') lineUp(ac); } did = true; continue; }
       if (t === 'CXL' || t === 'STOP') { if (ac.state === 'TAKEOFF') { no(ac, 'is already lifting.'); return; } ac.cto = false; ac.luq = false; h.xok = []; roger(ac, ac.state === 'LINEUP' || ac.state === 'LINEDUP' ? 'hold position, cancel take-off' : 'cancel, hold short'); if (ac.state === 'LINEDUP') ac.need = 'Lined up'; did = true; continue; }
       if (t === 'JOIN') { if (h.dir !== 'IN' || !air) { no(ac, 'is not an inbound.'); return; } let lv = null, e = null; while (toks[i+1] && (END[toks[i+1]] || /^A\d{2,3}$/.test(toks[i+1]))) { const q = toks[++i]; if (END[q]) e = q; else lv = lev(q); }
-        h.rules = h.ifr || toks[i+1] === 'IFR' ? 'IFR' : rulesNow(); if (toks[i+1] === 'IFR') { h.ifr = true; i++; } h.join = true; h.exp = e || pickEnd(ac, false); h.app = null; const R = route(ac); h.orb = false; h.hdg = null; const a = lv || (h.rules === 'IFR' ? R.in : Math.min(R.in, K.zoneAlt || 1500)); ac.tgtAlt = lv || Math.min(ac.alt > a ? Math.max(a, R.in) : a, 10000); h.lvl = !!lv; ac.need = null; ac.state = 'JOINING';
+        h.rules = h.ifr || toks[i+1] === 'IFR' ? 'IFR' : rulesNow(); if (toks[i+1] === 'IFR') { h.ifr = true; i++; } h.join = true; if (K.pads) { h.expP = !!e; if (e) e = padEnd(e, false); } h.exp = e || pickEnd(ac, false); h.app = null; const R = route(ac); h.orb = false; h.hdg = null; const a = lv || (h.rules === 'IFR' ? R.in : Math.min(R.in, K.zoneAlt || 1500)); ac.tgtAlt = lv || Math.min(ac.alt > a ? Math.max(a, R.in) : a, 10000); h.lvl = !!lv; ac.need = null; ac.state = 'JOINING';
         const me = dist(ac.x, ac.y, ...RADAR_REF); if (K.pads) { h.wps = upTo(leftOf(ac, R), R).map(q => ptOf(q, ac)); if (!h.wps.length) h.orb = true; } else h.wps = R.pts.filter(q => dist(...q.p, ...RADAR_REF) < me - 0.5 && q.id !== h.dest).map(q => ({ ...q, alt: lv ? null : q.alt })); if (!K.pads) if (!h.wps.length || dist(...h.wps[h.wps.length-1].p, ...RADAR_REF) > 5.5) h.wps.push({ p: h.rules === 'IFR' ? plus(END[S.rwy].at(0), norm(END[S.rwy].crs + 180), K.ils.faf + 3) : holdPoint(ac) });
         roger(ac, `cleared to enter controlled airspace ${h.rules === 'IFR' ? `IFR via ${R.say || R.name}, altitude` : `via ${R.say || R.name}, ${h.rules}, not above`} ${a.toLocaleString('en-GB')} feet, ${qnh()}, expect ${h.rules === 'IFR' ? APT.appShort + ' approach ' : ''}${RN(h.exp)}`); did = true; continue; }
       if (t === 'APP' || t === 'VIS') { if (!air || h.dir !== 'IN') { no(ac, 'is not inbound.'); return; } if (!h.join) { no(ac, 'needs its joining clearance first (JOIN).'); return; }
-        const e = nx && END[nx] ? toks[++i] : h.exp || pickEnd(ac, false), E = END[e]; if (rulesNow() === 'IFR') h.rules = 'IFR'; if (h.rules === 'IFR' && !E.main) { no(ac, `needs the ${APT.appShort} on runway ${S.rwy}: below visual minima.`); return; } if (h.rules === 'IFR' && e !== S.rwy) { no(ac, `runway ${e} is not in use.`); return; }
-        if (K.pads && e !== padFor(false)) { no(ac, `helicopters land on ${END[padFor(false)].say} in this direction.`); return; }
+        const e = K.pads ? (nx && END[nx] ? padEnd(toks[++i], false) : pickEnd(ac, false)) : nx && END[nx] ? toks[++i] : h.exp || pickEnd(ac, false), E = END[e]; if (rulesNow() === 'IFR') h.rules = 'IFR'; if (h.rules === 'IFR' && !E.main) { no(ac, `needs the ${APT.appShort} on runway ${S.rwy}: below visual minima.`); return; } if (h.rules === 'IFR' && e !== S.rwy) { no(ac, `runway ${e} is not in use.`); return; }
+        if (K.pads) { h.exp = e; h.expP = padNm(e) !== padNm(padFor(false)); }
         if (!E.main && K.ends[e] && K.ends[e].land === false) { no(ac, `${RN(e)} is not used for landing.`); return; }
         if (shut(e)) { no(ac, notNow(e)); return; }
         h.app = e; h.lx = null; h.hdg = null; h.orb = false; h.askLand = false; h.askTwr = false; h.lvl = false; h.late = false; if (ac.state === 'MISSED') ac.state = 'JOINING'; ac.need = null; ac.state = 'JOINING'; h.wps = appWps(ac, e); h.fin = null; if (K.oneFreq) { ac.freq = 'TWR'; h.askTwr = true; }
-        const short = E.xm != null && landRun(ac, e) < E.xm - 40; roger(ac, h.rules === 'IFR' ? `cleared ${APT.appShort} approach runway ${e}` : K.pads ? `cleared visual approach ${RN(e)}` : `cleared visual approach ${RN(e)}${E.tlof ? ', cross behind the runway traffic' : ''}${short && K.landShort ? `, land and hold short of runway ${rwLabel(K.main)}` : ''}`); did = true; continue; }
+        const short = E.xm != null && landRun(ac, e) < E.xm - 40; roger(ac, h.rules === 'IFR' ? `cleared ${APT.appShort} approach runway ${e}` : K.pads ? `cleared visual approach ${RN(e)}${E.sea ? ', from the sea' : ''}` : `cleared visual approach ${RN(e)}${E.tlof ? ', cross behind the runway traffic' : ''}${short && K.landShort ? `, land and hold short of runway ${rwLabel(K.main)}` : ''}`); did = true; continue; }
       if (t === 'CTL') { if (!air || !(h.app || h.fin)) { no(ac, 'is not on an approach.'); return; } const e = h.app || h.fin.end, w = threat(ac, e, false); if (w && w.o !== ac && !aiCtx) sys(`Careful: ${w.why}.`, true); if (ac.freq !== 'TWR') ac.freq = 'TWR'; ac.ctl = true; ac.need = null; roger(ac, `${RN(e)}, surface wind ${windSay()}, cleared to land`, `cleared to land ${RN(e)}`); did = true; continue; }
       if (t === 'DIV') { if (!divert(ac, true)) no(ac, 'can only divert inbound, before its final approach.'); did = true; continue; }
       if (t === 'GA') { if (!h.fin && !h.app) { no(ac, 'is not on an approach.'); return; } atc(ac, 'go around'); if (!h.fin) h.fin = { end: h.app, d: 9 }; goAround(ac, 'as instructed'); did = true; continue; }
@@ -24247,15 +24290,14 @@ if (HELI.on) (() => {
   const helpFor = ac => { const n = heliNext(ac); return n ? n.cmd : ac.airborne ? 'H, A, S, DCT, ORB or HO' : 'HP, RES or TAXI'; };
   function taxiOut(ac, to, via){
     const h = ac.h; let end = null, hold = null;
-    if (to && END[to]) end = to; else if (to && HOLD[to]) { hold = to; end = Object.keys(K.ends).filter(e => Object.values(K.ends[e].holds).some(l => l.includes(to))).sort((a, b) => headOf(b) - headOf(a) || 0)[0]; if (END[pickEnd(ac, true)] && (K.ends[pickEnd(ac, true)].holds[sideOf(ac)] || []).includes(to)) end = pickEnd(ac, true); if (!end) return !no(ac, `${to} is not a holding point for a helicopter take-off.`); }
+    if (to && END[to]) end = K.pads ? padEnd(to, true) : to; else if (to && HOLD[to]) { hold = to; end = Object.keys(K.ends).filter(e => Object.values(K.ends[e].holds).some(l => l.includes(to))).sort((a, b) => headOf(b) - headOf(a) || 0)[0]; if (END[pickEnd(ac, true)] && (K.ends[pickEnd(ac, true)].holds[sideOf(ac)] || []).includes(to)) end = pickEnd(ac, true); if (!end) return !no(ac, `${to} is not a holding point for a helicopter take-off.`); }
     else if (to) return !no(ac, `no runway or holding point ${to}.`); else end = pickEnd(ac, true);
     if (h.rules === 'IFR' && !END[end].main) return !no(ac, `is IFR (below visual minima): it departs from runway ${S.rwy}.`);
-    if (K.pads && end !== padFor(true)) return !no(ac, `helicopters take off from ${END[padFor(true)].say} in this direction.`);
     if (END[end].main && end !== S.rwy) return !no(ac, `runway ${end} is not in use.`); if (shut(end)) return !no(ac, notNow(end));
     const n = nearNode(ac), face = null, L = hold ? [{ h: hold, r: hroute(n, HOLD[hold].id, { via }) }].filter(x => x.r) : depHoldsFor(ac, end); if (!L.length) return !no(ac, `can't get to ${RN(end)} from its apron.`);
     const x = L[0], R = via.length ? hroute(n, HOLD[x.h].id, { via }) || x.r : x.r, P = hpath(R, toM([ac.x, ac.y])); h.end = end; ac.hp = x.h; h.xok = []; ac.need = null; ac.cto = false; ac.state = 'TAXI';
     h.via = P.names; setPath(ac, P.m.slice(1).map(XY), 'TAXI', P.stops.map(s => ({ ...s, i: s.i - 1 })), 'HOLD');
-    if (K.pads) { const w = nextTo(ac, ac.h.spot); if (w && !aiCtx) sys(`Careful: ${w.cs} is moving on the stand beside it.`, true); roger(ac, `air taxi, hold ${HN(x.h)}`); return true; }
+    if (K.pads) { const w = nextTo(ac, ac.h.spot); if (w && !aiCtx) sys(`Careful: ${w.cs} is moving on the stand beside it.`, true); const tw = taxiWait(ac, end); if (tw && !aiCtx) sys(`Careful: ${tw.why}.`, true); roger(ac, `air taxi, hold ${HN(x.h)}`); return true; }
     roger(ac, `${airTx(ac) ? 'air taxi' : 'taxi'} holding point ${x.h}, ${RN(end)}${P.names.length ? ', via ' + P.names.join(', ') : ''}`, `holding point ${x.h}, ${RN(end)}${P.names.length ? ', via ' + P.names.join(', ') : ''}`); return true;
   }
   // a helicopter moving on a stand beside this one (no two may at once)
@@ -24263,7 +24305,7 @@ if (HELI.on) (() => {
   function taxiIn(ac, via, quiet){
     const h = ac.h; if (!SPOT[h.spot] || (occSpot(h.spot) && occSpot(h.spot) !== ac)) { const s = freeSpot(h.apron); if (!s) { no(ac, 'no free parking on its apron: move something first, or give it another spot (SPOT).'); return; } h.spot = s.id; }
     const R = hroute(nearNode(ac), SPOT[h.spot].node, { via }); if (!R) { no(ac, `no way to ${h.spot} from here.`); return; } const P = hpath(R, toM([ac.x, ac.y])); h.xok = []; ac.need = null; ac.state = 'TAXI'; ac.taxiIn = true; h.via = P.names;
-    setPath(ac, P.m.slice(1).map(XY), 'TAXI', P.stops.map(s => ({ ...s, i: s.i - 1 })), 'SPOT'); if (!quiet) roger(ac, `${airTx(ac) ? 'air taxi' : 'taxi'} to ${apronWord(ac)}${P.names.length ? ', via ' + P.names.join(', ') : ''}${P.stops.length ? `, hold short runway ${rwLabel(P.stops[0].rid)}` : ''}`);
+    setPath(ac, P.m.slice(1).map(XY), 'TAXI', P.stops.map(s => ({ ...s, i: s.i - 1 })), 'SPOT'); if (K.pads && !quiet && !aiCtx) { const w = taxiWait(ac, null); if (w) sys(`Careful: ${w.why}.`, true); } if (!quiet) roger(ac, `${airTx(ac) ? 'air taxi' : 'taxi'} to ${apronWord(ac)}${P.names.length ? ', via ' + P.names.join(', ') : ''}${P.stops.length ? `, hold short runway ${rwLabel(P.stops[0].rid)}` : ''}`);
   }
   { const f = commandRun; commandRun = function(str){
     const toks = String(str).trim().toUpperCase().replace(/\bTAXI\s+TO\b/g, 'TAXI').split(/\s+/).filter(Boolean);
@@ -24275,13 +24317,15 @@ if (HELI.on) (() => {
     if (!toks.length) { if (!aiCtx) select(ac); return; }
     if (!aiCtx && aiOwns(ac)) takeOver(ac); if (!aiCtx) select(ac); return heliCmd(ac, toks); }; }
   // the desk's own commands: HELI 05 (a preferred runway), HELI AUTO, HELI BUSY / NORMAL / QUIET / OFF, HELI (opens it)
-  function deskCmd(t){ const c = t[0]; if (!c) { heliDesk(true); return; } if (c === 'AUTO') { HELI.pref = null; sys('Helicopter runway: by the wind.'); } else if (END[tlofToks([c])[0]] && !K.pads) { HELI.pref = tlofToks([c])[0]; sys(`Helicopters: ${RN(HELI.pref)}, where it can be used.`); } else if (c.toLowerCase() in HLVL) { HELI.level = c.toLowerCase(); try { localStorage.setItem('cw-heli', HELI.level); } catch (e) {} sys(`Helicopter traffic: ${HELI.level}.`); } else sys(K.pads ? 'HELI, then OFF, QUIET, NORMAL or BUSY.' : `HELI, then a runway (${[...new Set(Object.keys(END).filter(e => !END[e].main).map(SH))].join(', ')}), AUTO, or OFF, QUIET, NORMAL, BUSY.`); renderDesk(true); }
+  function deskCmd(t){ const c = t[0]; if (!c) { heliDesk(true); return; }
+    if (K.pads && (c === 'AUTO' || ((c === 'LAND' || c === 'DEP') && padsAll.includes(t[1])))) { if (c === 'AUTO') HELI.pad = { land: null, dep: null }; else { const k = c === 'LAND' ? 'land' : 'dep'; HELI.pad[k] = t[1] === padStd(k === 'dep') ? null : t[1]; } sys(`Helicopters: land on ${END[padFor(false)].say}, take off from ${END[padFor(true)].say}. Flights already cleared keep the pad they have.`); renderDesk(true); renderSel(); return; }
+    if (c === 'AUTO') { HELI.pref = null; sys('Helicopter runway: by the wind.'); } else if (END[tlofToks([c])[0]] && !K.pads) { HELI.pref = tlofToks([c])[0]; sys(`Helicopters: ${RN(HELI.pref)}, where it can be used.`); } else if (c.toLowerCase() in HLVL) { HELI.level = c.toLowerCase(); try { localStorage.setItem('cw-heli', HELI.level); } catch (e) {} sys(`Helicopter traffic: ${HELI.level}.`); } else sys(K.pads ? `HELI, then LAND or DEP and a pad (${padsAll.join(', ')}), AUTO, or OFF, QUIET, NORMAL, BUSY.` : `HELI, then a runway (${[...new Set(Object.keys(END).filter(e => !END[e].main).map(SH))].join(', ')}), AUTO, or OFF, QUIET, NORMAL, BUSY.`); renderDesk(true); }
   // ═════════════ who works it, and the AI controllers ═════════════
   { const f = seatOf; seatOf = function(ac){ if (!isHeli(ac)) return f(ac); if (ac.state === 'PRE' || ac.handed || ac.h.idle) return null;
     if (ac.ground) return ac.hsAt || ac.onRwy || ac.h.on || ['HOLDPT', 'LINEUP', 'LINEDUP', 'TAKEOFF', 'ROLLOUT', 'VACATING'].includes(ac.state) ? 'TWR' : 'GND';
     return ac.freq === 'TWR' ? 'TWR' : ac.h.dir === 'OUT' ? 'DEP' : 'APP'; }; }
   const HAI = {
-    GND(ac){ const n = ac.need || ''; if (!n || !aiDue(ac, n + ac.state)) return; const x = heliNext(ac); if (K.pads) { const o = nextTo(ac, ac.h.spot) || (ac.h.repo && S.acs.find(a => a !== ac && isHeli(a) && ['TAXI', 'VACATING', 'VACATED'].includes(a.state) && !a.h.repo)); ac.aiWhy = o ? `${o.cs} moving` : null; if (o) return; } if (x) aiDo('GND', ac, x.cmd); },
+    GND(ac){ const n = ac.need || ''; if (!n || !aiDue(ac, n + ac.state)) return; const x = heliNext(ac); if (K.pads) { const o = nextTo(ac, ac.h.spot) || (ac.h.repo && S.acs.find(a => a !== ac && isHeli(a) && ['TAXI', 'VACATING', 'VACATED'].includes(a.state) && !a.h.repo)); const w = !o && /taxi/i.test(n) ? taxiWait(ac, ac.h.dir === 'OUT' ? pickEnd(ac, true) : null) : null; ac.aiWhy = o ? `${o.cs} moving` : w && w.why; if (o || w) return; } if (x) aiDo('GND', ac, x.cmd); },
     TWR(ac){ const n = ac.need || '', h = ac.h;
       if (/^Holding short/.test(n)) { const P = h.hs === K.main ? mainPicture(RW[K.main].lo) : { busy: depConflict(h.hs, ac), eta: 1e9 }; if (!P.busy && P.eta > 60 && aiDue(ac, n, 2, 5)) aiDo('TWR', ac, 'CROSS'); return; }
       if ((ac.state === 'HOLDPT' || ac.state === 'LINEDUP') && !ac.cto) { if (!aiDue(ac, 'rdy', 2, 5)) return; const w = threat(ac, h.end, true); ac.aiWhy = w && w.why; if (!w && !behind(ac)) aiDo('TWR', ac, 'CTO'); return; }
@@ -24300,7 +24344,7 @@ if (HELI.on) (() => {
   function appGap(ac, end){
     const h = ac.h, E = END[end], me = h.rules === 'IFR' ? (dist(ac.x, ac.y, ...plus(E.at(0), norm(E.crs + 180), K.ils.faf)) + K.ils.faf)/118*3600 : 0;
     for (const o of S.acs) { if (o === ac || !o.airborne || o.state === 'PRE') continue;
-      if (isHeli(o)) { if (o.h.app !== end || !(o.h.wps || o.h.fin)) continue; const d = o.h.fin ? o.h.fin.d : 3 + dist(o.x, o.y, ...E.at(0)); if (E.pad ? !o.h.fin && padNM(o) > 1.2 : h.rules === 'IFR' ? dist(o.x, o.y, ac.x, ac.y) < 5 || d > K.ils.faf : !o.h.fin) return `number two to ${o.cs}`; continue; }
+      if (isHeli(o)) { if (E.pad ? !o.h.app || END[o.h.app].id !== E.id : o.h.app !== end) continue; if (!(o.h.wps || o.h.fin)) continue; const d = o.h.fin ? o.h.fin.d : 3 + dist(o.x, o.y, ...E.at(0)); if (E.pad ? !o.h.fin && padNM(o) > 1.2 : h.rules === 'IFR' ? dist(o.x, o.y, ac.x, ac.y) < 5 || d > K.ils.faf : !o.h.fin) return `number two to ${o.cs}`; continue; }
       if (h.rules === 'IFR' && o.kind === 'ARR' && !o.handed && o.state !== 'MISSED' && o.app) { const t = etaTwr(o.mode === 'FINAL' ? finalDist(o) : estToGo(o, finOf(o)), o); if (Math.abs(t - me) < 150) return `a gap behind ${o.cs}`; } }
     return null;
   }
@@ -24325,7 +24369,7 @@ if (HELI.on) (() => {
     return d >= 2.5; }; }
   // ═════════════ strips, the flight panel and the map ═════════════
   { const f = stateLabel; stateLabel = function(ac){ if (!isHeli(ac)) return f(ac); const h = ac.h;
-    return { PARKED: h.idle ? 'PARKED ' + h.spot : ac.clrd ? (h.taxiAsk ? 'ROTORS RUNNING' : 'STARTING') : h.spot, ONSPOT: 'ON ' + h.spot, TAXI: h.hs ? 'HOLDING SHORT ' + rwLabel(h.hs) : ac.held ? 'HOLDING' : h.dir === 'IN' ? 'TAXI ' + h.spot : 'TAXI ' + (ac.hp || ''), HOLDPT: 'HOLDING ' + ac.hp, LINEUP: 'LINING UP', LINEDUP: 'LINED UP', TAKEOFF: 'LIFTING', CLIMB: ac.freq === 'TWR' ? 'AIRBORNE' : 'OUTBOUND', PRE: 'INBOUND', INBOUND: h.orb ? 'HOLDING OUTSIDE' : 'INBOUND', JOINING: h.xw ? 'WAITING TO CROSS' : h.orb ? 'ORBITING' : h.app ? 'APPROACH ' + SH(h.app) : 'JOINING', FINAL: 'FINAL ' + (h.fin ? SH(h.fin.end) : ''), MISSED: 'GO-AROUND', ROLLOUT: 'LANDED', VACATING: 'VACATING', VACATED: h.repo ? 'REFUELLED' : K.pads ? 'CLEAR OF PAD' : 'CLEAR OF RWY' }[ac.state] || ac.state; }; }
+    return { PARKED: h.idle ? 'PARKED ' + h.spot : ac.clrd ? (h.taxiAsk ? 'ROTORS RUNNING' : 'STARTING') : h.spot, ONSPOT: 'ON ' + h.spot, TAXI: h.hs ? 'HOLDING SHORT ' + rwLabel(h.hs) : ac.held ? 'HOLDING' : h.dir === 'IN' ? 'TAXI ' + h.spot : 'TAXI ' + PSAY(ac.hp || '').toUpperCase(), HOLDPT: 'HOLDING ' + PSAY(ac.hp || '').toUpperCase(), LINEUP: 'LINING UP', LINEDUP: 'LINED UP', TAKEOFF: 'LIFTING', CLIMB: ac.freq === 'TWR' ? 'AIRBORNE' : 'OUTBOUND', PRE: 'INBOUND', INBOUND: h.orb ? 'HOLDING OUTSIDE' : 'INBOUND', JOINING: h.xw ? 'WAITING TO CROSS' : h.orb ? 'ORBITING' : h.app ? 'APPROACH ' + PSAY(h.app).toUpperCase() : 'JOINING', FINAL: 'FINAL ' + (h.fin ? PSAY(h.fin.end).toUpperCase() : ''), MISSED: 'GO-AROUND', ROLLOUT: 'LANDED', VACATING: 'VACATING', VACATED: h.repo ? 'REFUELLED' : K.pads ? 'CLEAR OF PAD' : 'CLEAR OF RWY' }[ac.state] || ac.state; }; }
   { const f = phaseOf; phaseOf = function(ac){ if (!isHeli(ac)) return f(ac); if (ac.handed) return 'off'; const s = ac.state;
     return s === 'PRE' ? 'pend' : s === 'PARKED' ? 'push' : s === 'ONSPOT' ? 'stand' : s === 'HOLDPT' || ac.h.hs ? 'hold' : ['LINEUP', 'LINEDUP', 'TAKEOFF', 'ROLLOUT', 'VACATING'].includes(s) ? 'rwy' : ac.ground ? 'taxi' : s === 'FINAL' ? 'final' : ac.h.dir === 'IN' ? 'inb' : 'air'; }; }
   { const f = bayOf; bayOf = function(ac){ if (!isHeli(ac)) return f(ac); if (ac.handed) return 'done'; const s = ac.state;
@@ -24345,30 +24389,40 @@ if (HELI.on) (() => {
     if (ac.handed) { d.disabled = true; return d; } d.onclick = () => tapSelect(ac, true);
     const nx = stripNext(ac); if (nx) { const k = doc.createElement('span'); k.className = 'nx'; k.setAttribute('role', 'button'); k.tabIndex = 0; k.textContent = nx.label; k.title = `${nx.label}: ${ac.cs} ${nx.cmd}`; const go = e => { e.stopPropagation(); e.preventDefault(); command(`${ac.cs} ${nx.cmd}`); renderStrips(true); }; k.onclick = go; k.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') go(e); }; q('.c-c').appendChild(k); }
     return d; }; }
+  // the pads to choose from, each by name, with where it is and what it is being used for; and, for an arrival, its stand
+  const padUse = n => { const l = padNm(padFor(false)) === n, d = padNm(padFor(true)) === n; return l && d ? 'landing and take-off' : l ? 'landing' : d ? 'take-off' : 'not in use'; };
+  function padPick(ac, dep){
+    const h = ac.h, on = dep ? h.end : h.fin ? h.fin.end : h.app, best = padNm(pickEnd(ac, dep)), ready = dep ? ac.state !== 'PARKED' || ac.need === 'Ready to taxi' : !h.fin && h.join, ask = dep ? ac.need === 'Ready to taxi' : ac.need === 'Request approach';
+    return `<div class="padpick"><span class="lbl">${dep ? 'Air taxi to which helipad for take-off?' : 'Approach to which helipad?'}</span><div>${padsAll.map(n => { const e = padEnd(n, dep), w = threat(ac, e, dep), sel = on && padNm(on) === n;
+      return `<button type="button" data-pad="${n}" data-c="${dep ? 'TAXI' : 'APP'} ${n}" ${ready ? '' : 'disabled'} class="${sel ? 'on' : n === best && ask ? 'go' : ''}"><b>${n}</b><span>${END[n].say}</span><i>${(K.pads.where || {})[n] || ''}</i><i>${END[e].sea ? (dep ? 'Out over the sea' : 'In from the sea') : dep ? 'Take-off pad in use' : 'Landing pad in use'}</i><i class="${w ? 'req' : 'ok'}">${w ? esc(w.why) : 'Clear'}</i></button>`; }).join('')}</div></div>`;
+  }
+  const spotPick = ac => { const h = ac.h, L = Object.values(SPOT).filter(s => s.id === h.spot || !occSpot(s.id)); return `<div class="standline"><span class="lbl">Stand</span><b>${h.spot}</b><span class="pref"></span><span class="pick"><select id="iSpot" aria-label="Assign stand"><option value="">Change stand…</option>${L.filter(s => s.id !== h.spot).map(s => `<option value="${s.id}">${s.id} · ${esc((K.aprons[s.ap] || {}).name || '')}</option>`).join('')}</select></span></div>`; };
   { const f = renderSel; renderSel = function(){
-    const ac = S.sel; if (!isHeli(ac) || !S.acs.includes(ac)) { return f(); } if (ac.handed) { S.sel = null; return f(); }
+    HELI.padHot = null; const ac = S.sel; if (!isHeli(ac) || !S.acs.includes(ac)) { return f(); } if (ac.handed) { S.sel = null; return f(); }
     const el = $('sel'), h = ac.h, air = ac.airborne, R = route(ac), b = (c, l, on = true, k = '') => `<button class="${k}" data-c="${c}" ${on ? '' : 'disabled'}>${l}</button>`; el.classList.remove('empty');
     const nx = heliNext(ac), D = K.dests.find(d => d.n === h.dest);
     let x = `<div class="sel-head"><span class="cs HELI">${ac.cs}</span><span class="chip HELI">${h.idle ? 'Parked' : h.dir === 'OUT' ? 'Outbound' : 'Inbound'}</span><span class="chip">${stateLabel(ac)}</span>${h.med ? '<span class="chip med">Priority</span>' : ''}</div><div class="meta">${ac.perf.name} · ${esc((opOf(h.apron) || {}).name || '')}${h.dest ? ` · ${h.dir === 'OUT' ? 'to' : 'from'} ${esc(h.dest)}${D ? `, ${Math.round(dist(...D.p, ...RADAR_REF))} NM` : ''}` : ''}${h.pob ? ` · ${h.pob} on board` : ''} · sqk ${ac.sqk}<br>“${spoken(ac.cs)}”</div>`;
     if (ac.need) x += `<div class="needline${aiOwns(ac) ? ' ai' : ''}">◆ ${esc(ac.need)}</div>`;
     if (S.running && !EXERCISES[S.mode] && seatOf(ac)) { const k = seatOf(ac); x += aiOwns(ac) ? `<div class="ailine"><span><b>AI ${AI_NAME[k]}</b> is working this flight${ac.aiWhy ? `<i>Waiting: ${esc(ac.aiWhy)}</i>` : ''}</span><button data-ai="take" class="go">Take over</button></div>` : `<div class="ailine me"><span>You are working it as ${AI_NAME[k]}</span><button data-ai="give">Hand to AI</button></div>`; }
     if (!h.idle) x += `<div class="relline">${esc(R.name)} · ${h.rules || rulesNow()} · ${h.dir === 'OUT' ? `${(h.clrAlt || R.out).toLocaleString('en-GB')} ft, then ${esc(R.next[0])}` : `parking ${h.spot}`}</div>`;
-    const e = h.fin ? h.fin.end : h.app || (h.dir === 'OUT' && h.end); if (e && !h.idle && ['HOLDPT', 'LINEDUP', 'LINEUP', 'FINAL', 'JOINING', 'TAXI'].includes(ac.state)) { const w = threat(ac, e, h.dir === 'OUT'); x += `<div class="relline ${w ? 'req' : 'ok'}">${K.pads ? 'FATO ' + e : Cap(RN(e))}: ${w ? esc(w.why) : 'clear'}${END[e].xm != null && mainUse(END[e], h.dir === 'OUT' ? null : landRun(ac, e)) ? `, crosses ${rwLabel(K.main)}` : ''}</div>`; }
+    const e = h.fin ? h.fin.end : h.app || (h.dir === 'OUT' && h.end); if (e && !h.idle && ['HOLDPT', 'LINEDUP', 'LINEUP', 'FINAL', 'JOINING', 'TAXI'].includes(ac.state)) { const w = threat(ac, e, h.dir === 'OUT'); x += `<div class="relline ${w ? 'req' : 'ok'}">${K.pads ? END[e].say + ' (' + SH(e) + ')' : Cap(RN(e))}: ${w ? esc(w.why) : 'clear'}${END[e].xm != null && mainUse(END[e], h.dir === 'OUT' ? null : landRun(ac, e)) ? `, crosses ${rwLabel(K.main)}` : ''}</div>`; }
+    if (K.pads && !h.idle) { if (air && h.dir === 'IN') x += padPick(ac, false); else if (!air && h.dir === 'OUT' && ac.clrd && ['PARKED', 'TAXI', 'HOLDPT'].includes(ac.state)) x += padPick(ac, true); if (h.dir === 'IN' && ac.state !== 'ONSPOT' && !h.repo) x += spotPick(ac); }
     if (h.idle) x += `<div class="meta">On ${h.spot}. No flight planned yet.</div>`;
     else if (air) {
       x += `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft → ${ac.tgtAlt ?? '–'}</span><span>HDG <b>${hdg3(ac.hdg)}</b></span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${dist(ac.x, ac.y, ...RADAR_REF).toFixed(1)}</b> NM</span></div><div class="ctl"><label><span class="lbl">Heading</span><input id="iH" placeholder="270" inputmode="numeric"></label><label><span class="lbl">Altitude ×100</span><input id="iA" placeholder="20" inputmode="numeric"></label><label><span class="lbl">Speed</span><input id="iS" placeholder="100" inputmode="numeric"></label></div><div class="btns">`;
-      if (h.dir === 'IN') { if (!h.join) x += b('JOIN', 'Joining clearance', true, 'go'); const es = Object.keys(END).filter(q => END[q].main ? q === S.rwy : h.rules !== 'IFR' && K.ends[q] && K.ends[q].land !== false && !shut(q) && (!K.pads || q === padFor(false))), best = pickEnd(ac, false); if (h.join) x += es.map(q => b('APP ' + SH(q), (END[q].main && h.rules === 'IFR' ? APT.appShort + ' ' : '') + SH(q), true, h.app === q ? 'on' : q === best && !h.app ? 'go' : '')).join('');
+      if (h.dir === 'IN') { if (!h.join) x += b('JOIN', 'Joining clearance', true, 'go'); const es = K.pads ? [] : Object.keys(END).filter(q => END[q].main ? q === S.rwy : h.rules !== 'IFR' && K.ends[q] && K.ends[q].land !== false && !shut(q) && !K.pads), best = pickEnd(ac, false); if (h.join) x += es.map(q => b('APP ' + SH(q), (END[q].main && h.rules === 'IFR' ? APT.appShort + ' ' : '') + SH(q), true, h.app === q ? 'on' : q === best && !h.app ? 'go' : '')).join('');
         if (!K.oneFreq) x += b('HO', 'To Tower', ac.freq !== 'TWR' && !!h.app, ac.need === 'Transfer to Tower' ? 'go' : ''); x += b('CTL', 'Cleared to land', !!(h.app || h.fin), ac.ctl ? 'on' : /landing/.test(ac.need || '') ? 'go' : '') + b('ORB', 'Orbit') + b('GA', 'Go around', !!h.fin, 'danger'); }
       else x += b('HO', ac.freq === 'TWR' && !K.oneFreq ? `To ${K.unit[0]} ${K.unit[1]}` : `To ${R.next[0]} ${R.next[1]}`, true, /transfer/i.test(ac.need || '') ? 'go' : '') + b('ORB', 'Orbit');
       x += '</div>';
     } else {
       x += `<div class="readout"><span>GS <b>${gsKt(ac)}</b> kt</span>${h.path && h.via && h.via.length ? `<span>via <b>${h.via.join(' ')}</b></span>` : ''}</div><div class="btns">`;
-      if (h.dir === 'OUT') { if (!ac.clrd) x += b('CLR', 'Clearance and start', ac.state === 'PARKED' && !!ac.need, 'go'); else { const best = pickEnd(ac, true); if (['PARKED', 'TAXI', 'HOLDPT'].includes(ac.state)) x += Object.keys(END).filter(q => (END[q].main ? q === S.rwy : h.rules !== 'IFR' && !shut(q) && (!K.pads || q === padFor(true))) && depHoldsFor(ac, q).length).map(q => b('TAXI ' + SH(q), (K.pads ? 'Air taxi ' : 'Taxi ') + SH(q), ac.state !== 'PARKED' || ac.need === 'Ready to taxi', h.end === q ? 'on' : q === best && !h.end ? 'go' : '')).join('');
+      if (h.dir === 'OUT') { if (!ac.clrd) x += b('CLR', 'Clearance and start', ac.state === 'PARKED' && !!ac.need, 'go'); else { const best = pickEnd(ac, true); if (!K.pads && ['PARKED', 'TAXI', 'HOLDPT'].includes(ac.state)) x += Object.keys(END).filter(q => (END[q].main ? q === S.rwy : h.rules !== 'IFR' && !shut(q) && !K.pads) && depHoldsFor(ac, q).length).map(q => b('TAXI ' + SH(q), (K.pads ? 'Air taxi ' : 'Taxi ') + SH(q), ac.state !== 'PARKED' || ac.need === 'Ready to taxi', h.end === q ? 'on' : q === best && !h.end ? 'go' : '')).join('');
         x += b('LU', 'Line up', ['HOLDPT', 'TAXI'].includes(ac.state), ac.luq ? 'on' : '') + b('CTO', 'Cleared take-off', ['HOLDPT', 'LINEUP', 'LINEDUP', 'TAXI'].includes(ac.state) && !ac.cto, ac.cto ? 'on' : ac.state === 'HOLDPT' || ac.state === 'LINEDUP' ? 'go' : ''); if (ac.cto && ac.state !== 'TAKEOFF') x += b('CXL', 'Cancel take-off', true, 'danger'); } }
       else x += b('TAXI', (K.pads ? 'Air taxi to stand ' : 'Taxi to ') + h.spot, ac.state === 'VACATED', 'go');
       if (h.hs || h.path && h.path.stops.length) x += b('CROSS', 'Cross runway', !!h.hs || h.path.stops.some(s => s && !h.xok.includes(s.rid)), h.hs ? 'go' : ''); if (h.path && h.path.kind === 'TAXI') x += b(ac.held ? 'RES' : 'HP', ac.held ? 'Continue taxi' : 'Hold position'); x += '</div>';
     }
-    el.innerHTML = x + '<div class="btns"><button data-rm="1" class="rm">Remove</button></div>'; el.onmouseover = null; const at = selStamp;
+    el.innerHTML = x + '<div class="btns"><button data-rm="1" class="rm">Remove</button></div>'; el.onmouseover = K.pads ? ev => { const q = ev.target.closest && ev.target.closest('[data-pad]'); HELI.padHot = q ? q.dataset.pad : null; } : null; if (K.pads) el.onmouseleave = () => { HELI.padHot = null; }; const at = selStamp;
+    { const q = $('iSpot'); if (q) q.onchange = () => q.value && command(`${ac.cs} SPOT ${q.value}`); }
     el.querySelectorAll('[data-ai]').forEach(q => q.onclick = () => { if (q.dataset.ai === 'take') takeOver(ac); else handToAi(ac); renderSel(); renderStrips(true); });
     el.querySelectorAll('button[data-c]').forEach(q => q.onclick = () => command(`${ac.cs} ${q.dataset.c}`)); el.querySelector('[data-rm]').onclick = () => { if (performance.now() - at < 900) return; if (confirm(`Remove ${ac.cs} from the session?`)) command(ac.cs + ' REMOVE'); };
     for (const [id, p] of [['iH', 'H'], ['iA', 'A'], ['iS', 'S']]) { const n = $(id); if (n) n.onkeydown = ev => { if (ev.key === 'Enter' && n.value.trim()) command(`${ac.cs} ${p}${n.value.trim()}`); }; }
@@ -24460,11 +24514,22 @@ if (HELI.on) (() => {
     cx.restore();
   }
   HELI.paintRunways = () => { HELI.under = true; paintRunways(); };
+  // each pad's sign beside it: its letters and, closer in, its name and what it is used for. The one the selected flight is going to has a ring
+  function padSigns(P, m, sc){
+    const a = S.sel, mine = isHeli(a) && !a.h.idle && !a.handed ? padNm(a.airborne && a.h.dir === 'OUT' ? '' : a.h.fin ? a.h.fin.end : a.h.app || (a.h.dir === 'OUT' ? a.h.end : a.airborne ? a.h.exp : '')) : '', hot = HELI.padHot, full = sc > 420;
+    for (const n of padsAll) { const E = END[n], [X, Y] = P(E.c), u = padUse(n), z = (K.pads.lab || {})[n] || [1, 0], col = u === 'not in use' ? '#5c6670' : /^landing/.test(u) ? '#0a7d4b' : '#1f5fbf', r = Math.max(9, 21*m), on = mine === n || hot === n;
+      cx.save(); cx.setLineDash([]); if (on) { cx.strokeStyle = C.pv; cx.lineWidth = hot === n ? 4 : 3; cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.stroke(); }
+      cx.textAlign = 'left'; cx.font = `700 13px ${FONT_L}`; const t = Cap(u), wn = cx.measureText(n).width + 12; let w = wn; if (full) { const q = cx.measureText(E.say).width; cx.font = `600 11px ${FONT_L}`; w += Math.max(q, cx.measureText(t).width) + 14; }
+      const hh = full ? 34 : 19, x = z[0] < 0 ? X - r - 8 - w : X + r + 8, y = Y - hh/2 + z[1]*(r*0.6 + hh/2);
+      cx.fillStyle = full ? 'rgba(14,18,23,.88)' : col; cx.fillRect(x, y, w, hh); cx.fillStyle = col; cx.fillRect(x, y, wn, hh); cx.strokeStyle = on ? C.pv : 'rgba(255,255,255,.75)'; cx.lineWidth = on ? 2 : 1; cx.strokeRect(x, y, w, hh);
+      cx.fillStyle = '#fff'; cx.font = `700 13px ${FONT_L}`; cx.fillText(n, x + 6, y + hh/2 + 4.5); if (full) { cx.fillText(E.say, x + wn + 7, y + 15); cx.font = `600 11px ${FONT_L}`; cx.fillStyle = 'rgba(255,255,255,.82)'; cx.fillText(t, x + wn + 7, y + 28); }
+      cx.restore(); }
+  }
   function drawFieldTop(){
     const sc = V.scale, m = sc/1852, P = q => { const p = XY(q); return [sx(p[0]), sy(p[1])]; }; cx.save();
     if (sc <= 70) { if (sc > 14) { cx.strokeStyle = rgba('rwyOut', .6); cx.lineWidth = 1.4; for (const r of N.runways) if (r.id !== K.main) { cx.beginPath(); cx.moveTo(...P(r.a)); cx.lineTo(...P(r.b)); cx.stroke(); } } cx.restore(); return; }
     if (!HELI.under) paintRunways();
-    if (K.paintTop) K.paintTop(P, m, sc);
+    if (K.paintTop) K.paintTop(P, m, sc); if (K.pads) padSigns(P, m, sc);
     else if (sc > 260) { cx.strokeStyle = C.yellow; cx.globalAlpha = 0.8; cx.lineWidth = Math.max(0.7, 0.25*m); for (const L of yellowLines()) { cx.beginPath(); L.forEach((z, i) => cx[i ? 'lineTo' : 'moveTo'](...P(z))); cx.stroke(); } cx.globalAlpha = 1;
       for (const s of Object.values(SPOT)) { const [X, Y] = P(s.m), r = 9.5*m; cx.strokeStyle = C.yellow; cx.lineWidth = Math.max(0.8, 0.5*m); cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.stroke(); cx.fillStyle = C.paint; cx.textAlign = 'center'; cx.font = `700 ${Math.max(8, 7*m)}px ${FONT_L}`; cx.fillText('H', X, Y + 2.6*m); if (sc > 700) { cx.fillStyle = rgba('lab', .85); cx.font = `600 9px ${FONT_D}`; cx.fillText(s.id, X, Y - r - 3); } cx.textAlign = 'left'; } }
     if (sc > 420) { cx.font = `600 10px ${FONT_D}`; cx.textAlign = 'center'; for (const x of Object.values(HOLD)) { if (HOLDS[x.nm] || !x.guard) continue; const [X, Y] = P(x.m); cx.fillStyle = '#b3261e'; const w = cx.measureText(x.nm).width + 6; cx.fillRect(X - w/2, Y - 17, w, 12); cx.fillStyle = '#fff'; cx.fillText(x.nm, X, Y - 7.5); } cx.textAlign = 'left'; }
@@ -24485,10 +24550,26 @@ if (HELI.on) (() => {
     cx.globalAlpha = 1; if (sc > 9) for (const v in K.vrps || {}) { const [X, Y] = [sx(K.vrps[v][0]), sy(K.vrps[v][1])]; cx.strokeStyle = col; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(X, Y - 5); cx.lineTo(X + 5, Y + 4); cx.lineTo(X - 5, Y + 4); cx.closePath(); cx.stroke(); cx.fillStyle = col; cx.globalAlpha = 0.8; if (sc > 16) cx.fillText(v, X + 7, Y + 4); cx.globalAlpha = 1; }
     const seen = []; for (const d of K.dests) { const X = sx(d.p[0]), Y = sy(d.p[1]); if (X < -20 || Y < -20 || X > W + 20 || Y > H + 20) continue; if (d.svc === 'hems') { if (sc < 6) continue; cx.fillStyle = '#d42a2a'; cx.fillRect(X - 1, Y - 4, 2, 8); cx.fillRect(X - 4, Y - 1, 8, 2); if (sc > 12) cx.fillText(d.n, X + 7, Y + 3); continue; }
       cx.fillStyle = C.name === 'dark' ? '#ffb454' : '#a8510a'; cx.fillRect(X - 3, Y - 3, 6, 6); cx.fillStyle = 'rgba(255,255,255,.9)'; cx.fillRect(X - 1, Y - 1, 2, 2); if (sc > 2.2 && !seen.some(q => Math.abs(q[0] - X) < 62 && Math.abs(q[1] - Y) < 11)) { seen.push([X, Y]); cx.fillStyle = rgba('lab', .8); cx.fillText(d.n, X + 6, Y + 3); } }
-    const ac = S.sel; if (isHeli(ac) && ac.airborne && (ac.h.ln || []).length && !ac.h.fin) { cx.strokeStyle = C.pv; cx.lineWidth = 2; cx.setLineDash([6, 4]); cx.beginPath(); cx.moveTo(sx(ac.x), sy(ac.y)); for (let i = 0, L = ac.h.ln; i < L.length; i += 2) cx.lineTo(sx(L[i]), sy(L[i+1])); if (ac.h.app) { const p = END[ac.h.app].at(20); cx.lineTo(sx(p[0]), sy(p[1])); } cx.stroke(); }
     cx.restore();
   }
-  function drawTaxi(){ const ac = S.sel; if (!isHeli(ac) || !ac.ground || !ac.h.path || V.scale < 100) return; cx.save(); cx.strokeStyle = C.pv; cx.lineWidth = 3; cx.globalAlpha = 0.75; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(sx(ac.x), sy(ac.y)); for (let i = 0, L = ac.h.ln || []; i < L.length; i += 2) cx.lineTo(sx(L[i]), sy(L[i+1])); cx.stroke(); cx.restore(); }
+  // the way still to go of the selected helicopter, dashed as an aeroplane's is, at any zoom and until it is down: through the points left to its
+  // pad, spot or runway (the one to expect, until it has its approach), or out to where it is going; on the ground, its way to the pad or the stand
+  function pathAhead(ac){
+    // the turn in to a visual final as it will be flown, from the last point before it
+    const turnIn = (out, x) => { const E = END[x], n = out.length, q = plus(E.pad ? XY(E.c) : E.at(tdOf(E)), norm(E.crs + 180), E.pad ? 0.36 : 0.7); if (n > 1 && ac.h.rules !== 'IFR' && (E.pad || E.tlof) && dist(...out[n-1], ...q) > 0.25) out.push(...curveTo(out[n-1], brg(...out[n-2], ...out[n-1]), q, E.crs, 0.15).filter((z, i) => i && i % 3 === 0).map(z => [z[0], z[1]]), q); };
+    const h = ac.h, L = h.ln || [], out = [[ac.x, ac.y]], near = (p, q) => dist(...p, ...q) < 0.02; for (let i = 0; i < L.length; i += 2) out.push([L[i], L[i+1]]);
+    if (ac.ground) { const to = ac.state === 'VACATING' ? 'clear of the pad' : h.dir === 'OUT' ? PSAY(ac.hp || SH(h.end) || '') : (K.pads ? 'stand ' : '') + h.spot; return ac.state === 'TAKEOFF' || out.length < 2 ? (ac.state === 'TAKEOFF' && route(ac) ? { pts: [out[0], ...route(ac).pts.slice((END[h.end] || {}).sea ? 1 : 0).map(q => q.p)], what: h.dest, air: true } : null) : { pts: out, what: ac.state === 'LINEUP' ? 'line up' : (airTx(ac) ? 'air taxi to ' : 'taxi to ') + to }; }
+    if (h.dir === 'OUT' && ac.state !== 'MISSED') { if (h.hdg != null) return { pts: [out[0], plus(out[0], h.hdg, 3)], what: 'heading ' + hdg3(h.hdg) }; if (out.length < 2 && DEST[h.dest]) out.push(DEST[h.dest].p); return { pts: out, what: h.dest }; }
+    const e = h.fin ? h.fin.end : h.app; if (h.hdg != null && !h.fin) return { pts: [out[0], plus(out[0], h.hdg, 3)], what: 'heading ' + hdg3(h.hdg) };
+    if (!e) {   // not cleared for the approach yet: on along its route
+      const R = route(ac), x = h.join ? h.exp : pickEnd(ac, false); if (!R || !END[x]) return { pts: out, what: '' };
+      if (K.pads) { const at = out.length > 1 ? R.pts.findIndex(q => near(q.p, out[out.length-1])) : h.ps ? R.pts.findIndex(q => q.id === h.ps) : -1; for (const q of R.pts.slice(at + 1, END[x].sea ? -1 : undefined)) out.push(q.p); if (END[x].sea) out.push(plus(XY(END[x].c), K.pads.sea, 0.8)); turnIn(out, x); out.push(XY(END[x].c)); }
+      else out.push(END[x].at(tdOf(END[x]))); return { pts: out, what: 'expect ' + (END[x].pad ? END[x].say : RN(x)) }; }
+    if (!h.cv && !h.fin && END[e].pad && out.length > 2) { out.pop(); turnIn(out, e); } out.push(END[e].pad ? XY(END[e].c) : END[e].at(tdOf(END[e]))); return { pts: out, what: END[e].pad ? 'land on ' + END[e].say : RN(e), on: !!h.cv || !!h.fin };
+  }
+  function drawAhead(ac){ if (!isHeli(ac) || ac.h.idle || ac.handed || ac.state === 'PRE') return; const A = pathAhead(ac); if (!A || A.pts.length < 2 || (ac.ground && !A.air && V.scale < 100)) return; if (!ac.ground && !A.on && typeof flyArcs === 'function') A.pts = flyArcs(A.pts, 0.15); drawPreview({ pts: A.pts, label: K.pads && !ac.ground && ac.h.dir === 'IN' && V.scale > 70 ? null : `${ac.cs} · ${A.what}`, thin: !ac.ground || !!A.air }); }
+  { const f = drawAirRoute; drawAirRoute = function(ac){ return isHeli(ac) ? drawAhead(ac) : f.apply(this, arguments); }; }
+  const drawTaxi = () => { if (isHeli(S.sel) && S.sel.ground) drawAhead(S.sel); };
   { const f = APT.drawAirport; if (f) APT.drawAirport = function(){ drawField(); f.apply(this, arguments); drawFieldTop(); }; else { const g = drawAirport; drawAirport = function(){ drawField(); g(); drawFieldTop(); }; } }
   { const f = drawVfr; drawVfr = function(){ drawOffshore(); drawTaxi(); f(); }; }
   // ═════════════ the helicopter desk: what is coming, what is going, routes and levels ═════════════
@@ -24499,6 +24580,14 @@ body.theme-dark .chip.HELI, body.theme-dark .sel-head .cs.HELI, .tabbed #sel .se
 .app.tabbed button.strip.HELI { background: #bfe3de; color: #111821; } .tabbed .strip.HELI .ty, .tabbed .strip.HELI .lv, .tabbed .strip.HELI .fq { color: #34504d; }
 .heli-desk { position: absolute; top: 56px; right: 12px; width: min(520px, calc(100% - 24px)); max-height: calc(100% - 80px); overflow: auto; z-index: 30; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(8,20,36,.22); font-size: 12.5px; }
 .heli-desk[hidden] { display: none; } .heli-desk header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .heli-desk header b { font-size: 14px; } .heli-desk header button { margin-left: auto; border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; min-width: 32px; min-height: 32px; cursor: pointer; }
+
+.padpick { margin: 8px 0 2px; } .padpick > .lbl { display: block; margin-bottom: 5px; } .padpick > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.padpick button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; white-space: normal; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); font: inherit; cursor: pointer; min-width: 0; }
+.tabbed #sel > .padpick { order: 4; } .tabbed .padpick button { min-height: 84px; }
+.padpick button b { font: 700 20px/1.1 var(--font-data); } .padpick button span { font-weight: 700; font-size: 13.5px; } .padpick button i { font-style: normal; font-size: 11.5px; line-height: 1.35; opacity: .85; overflow-wrap: anywhere; }
+.padpick button i.ok { color: var(--ok); } .padpick button i.req { color: var(--warn); } .padpick button.go { background: var(--ok); border-color: var(--ok); color: #06170f; } .padpick button.go i.ok, .padpick button.go i.req { color: inherit; font-weight: 700; }
+.padpick button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); } .padpick button:disabled { opacity: .55; cursor: default; } .padpick button:hover:not(:disabled) { border-color: var(--accent); }
+.heli-desk .pdr { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; flex-basis: 100%; } .heli-desk .pd { min-width: 86px; color: var(--dim); font-size: 12px; }
 .heli-desk .hr { font-weight: 600; color: var(--ok); } .heli-desk .hr.SVFR { color: var(--warn); } .heli-desk .hr.IFR { color: var(--alert); }
 .heli-desk .hd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 5px 0; } .heli-desk .hd-row .lbl { min-width: 58px; } .heli-desk .hd-row button { padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--panel-2); color: inherit; font: 600 12px/1.3 var(--font-data); cursor: pointer; } .heli-desk .hd-row button.on { background: #0b7a75; border-color: #0b7a75; color: #fff; }
 .heli-desk h5 { margin: 12px 0 4px; font-size: 12.5px; } .heli-desk h5 i { font-style: normal; color: var(--dim); margin-left: 6px; } .heli-desk table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .heli-desk th { text-align: left; font-weight: 500; color: var(--dim); font-size: 11px; padding: 2px 6px 2px 0; } .heli-desk td { padding: 4px 6px 4px 0; border-top: 1px solid var(--line); }
@@ -24514,11 +24603,12 @@ body.theme-dark .chip.HELI, body.theme-dark .sel-head .cs.HELI, .tabbed #sel .se
     if (box.hidden) return; const L = S.acs.filter(a => isHeli(a) && !a.h.idle && !a.h.gone), inb = L.filter(a => a.h.dir === 'IN' && a.airborne).sort((a, b) => dist(a.x, a.y, ...RADAR_REF) - dist(b.x, b.y, ...RADAR_REF)), out = L.filter(a => a.h.dir === 'OUT').sort((a, b) => (a.reqAt || 0) - (b.reqAt || 0));
     const row = a => { const d = dist(a.x, a.y, ...RADAR_REF), eta = a.h.dir === 'IN' ? zt(S.t + d/Math.max(60, a.gs || 120)*3600).slice(0, 5) : a.airborne ? Math.round(d) + ' NM' : a.reqAt > S.t ? zt(a.reqAt).slice(0, 5) : 'now'; return `<tr data-cs="${a.cs}" class="${a.need && !aiOwns(a) ? 'need' : ''}${S.sel === a ? ' sel' : ''}"><td><b>${a.cs}</b></td><td>${a.t}</td><td>${esc(a.h.dest || '')}</td><td>${esc((route(a) || {}).id || '')}</td><td>${eta}</td><td>${a.h.pob}</td><td>${esc(a.need || stateLabel(a).toLowerCase())}</td></tr>`; };
     const rules = rulesNow(), ends = Object.keys(END).filter(e => K.ends[e] && !END[e].main && (!END[e].tlof || !shut(e))), tab = (t, A, e) => `<h5>${t}<i>${A.length}</i></h5>${A.length ? `<table><thead><tr><th>Flight</th><th>Type</th><th>${t === 'Inbound' ? 'From' : 'To'}</th><th>Route</th><th>${t === 'Inbound' ? 'ETA' : 'When'}</th><th>POB</th><th>Status</th></tr></thead><tbody>${A.map(row).join('')}</tbody></table>` : `<p class="empty">${e}</p>`}`;
-    const html = `<header><b>Helicopter desk</b><span class="hr ${rules}">${rules === 'IFR' ? `IFR: ${APT.appShort} and runway ${S.rwy}` : !visOk() ? 'Below visual minima' : rules === 'SVFR' ? 'Special VFR' : 'VFR'}</span><button type="button" data-x aria-label="Close">×</button></header><div class="hd-row"><span class="lbl">${K.pads ? 'Pads' : K.tlof ? 'Spot' : 'Runway'}</span>${K.pads ? `Land ${END[padFor(false)].say} (${padFor(false)}), take off ${END[padFor(true)].say} (${padFor(true)})` : b2('AUTO', K.tlof ? 'Nearest free' : 'By the wind', !HELI.pref)}${K.pads ? '' : ends.map(e => b2(SH(e), END[e].tlof ? SH(e) : `${e} <small>${Math.round(headOf(e)) >= 0 ? '+' : ''}${Math.round(headOf(e))}</small>`, HELI.pref === e)).join('')}</div><div class="hd-row"><span class="lbl">Traffic</span>${Object.keys(HLVL).map(l => b2(l.toUpperCase(), l[0].toUpperCase() + l.slice(1), HELI.level === l)).join('')}</div>${tab('Inbound', inb, 'Nothing inbound.')}${tab('Outbound', out, 'Nothing going out.')}
+    const html = `<header><b>Helicopter desk</b><span class="hr ${rules}">${rules === 'IFR' ? `IFR: ${APT.appShort} and runway ${S.rwy}` : !visOk() ? 'Below visual minima' : rules === 'SVFR' ? 'Special VFR' : 'VFR'}</span><button type="button" data-x aria-label="Close">×</button></header><div class="hd-row"><span class="lbl">${K.pads ? 'Pads' : K.tlof ? 'Spot' : 'Runway'}</span>${K.pads ? padDesk() : b2('AUTO', K.tlof ? 'Nearest free' : 'By the wind', !HELI.pref)}${K.pads ? '' : ends.map(e => b2(SH(e), END[e].tlof ? SH(e) : `${e} <small>${Math.round(headOf(e)) >= 0 ? '+' : ''}${Math.round(headOf(e))}</small>`, HELI.pref === e)).join('')}</div><div class="hd-row"><span class="lbl">Traffic</span>${Object.keys(HLVL).map(l => b2(l.toUpperCase(), l[0].toUpperCase() + l.slice(1), HELI.level === l)).join('')}</div>${tab('Inbound', inb, 'Nothing inbound.')}${tab('Outbound', out, 'Nothing going out.')}
       ${K.routes ? `<details${box.querySelector('details') && box.querySelector('details').open ? ' open' : ''}><summary>Routes and levels</summary><table><thead><tr><th>Route</th><th>Out</th><th>In</th><th>Then</th></tr></thead><tbody>${K.routes.map(r => `<tr><td>${esc(r.name)}</td><td>${r.out} ft</td><td>${r.in} ft</td><td>${esc(r.next[0])} ${r.next[1]}</td></tr>`).join('')}</tbody></table></details>` : K.deskNote ? `<details${box.querySelector('details') && box.querySelector('details').open ? ' open' : ''}><summary>Routes and levels</summary>${K.deskNote()}</details>` : ''}`;
     if (html === deskSig && !force) return; deskSig = html; const top = box.scrollTop; box.innerHTML = html; box.scrollTop = top;
-    box.querySelector('[data-x]').onclick = () => heliDesk(false); box.querySelectorAll('[data-h]').forEach(q => q.onclick = () => deskCmd([q.dataset.h])); box.querySelectorAll('tr[data-cs]').forEach(q => q.onclick = () => { const a = S.acs.find(z => z.cs === q.dataset.cs); if (a) { select(a); if (typeof centreOn === 'function') centreOn(a); } });
+    box.querySelector('[data-x]').onclick = () => heliDesk(false); box.querySelectorAll('[data-h]').forEach(q => q.onclick = () => deskCmd(q.dataset.h.split(' '))); box.querySelectorAll('tr[data-cs]').forEach(q => q.onclick = () => { const a = S.acs.find(z => z.cs === q.dataset.cs); if (a) { select(a); if (typeof centreOn === 'function') centreOn(a); } });
   }
+  const padDesk = () => ['land', 'dep'].map(k => `<span class="pdr"><span class="pd">${k === 'land' ? 'Land on' : 'Take off from'}</span>${padsAll.map(n => b2(`${k === 'land' ? 'LAND' : 'DEP'} ${n}`, `${n} <small>${END[n].say}</small>`, padNm(padFor(k === 'dep')) === n)).join('')}</span>`).join('') + (HELI.pad.land || HELI.pad.dep ? b2('AUTO', 'As the runway in use', false) : '');
   const b2 = (c, l, on) => `<button type="button" data-h="${c}" class="${on ? 'on' : ''}">${l}</button>`;
   setInterval(() => { if (S.running) renderDesk(); }, 1000);
   // how busy the helicopters are, in the session setup
@@ -24541,7 +24631,7 @@ body.theme-dark .chip.HELI, body.theme-dark .sel-head .cs.HELI, .tabbed #sel .se
   // the logbook: helicopters landed and sent on by the player
   S.listeners.push((ev, a) => { if (typeof carCur === 'undefined' || !carCur || !a || !isHeli(a) || aiOwns(a)) return; if (ev === 'heli-landed') carCur.hl = (carCur.hl || 0) + 1; else if (ev === 'heli-handed') carCur.hd = (carCur.hd || 0) + 1; });
   // helpers for the tests, the Academy and the console
-  Object.assign(HELI, { genIn, genOut, pickEnd, threat, rulesNow, END, HOLD, SPOT, hroute, hpath, desk: heliDesk, next_: heliNext, mainPicture, landingExit, toM, mainOff });
+  Object.assign(HELI, { pathAhead, padEnd: K.pads && padEnd, padFor: K.pads && padFor, taxiWait, genIn, genOut, pickEnd, threat, rulesNow, END, HOLD, SPOT, hroute, hpath, desk: heliDesk, next_: heliNext, mainPicture, landingExit, toM, mainOff });
   HELI.gen = (k, w) => (k === 'OUT' ? genOut : genIn)(w); HELI.t = { landingExit, hroute, hpath, SPOT, HOLD, END, node, depHoldsFor, pickEnd, plan: K.plan, route };   // for tests
   window.__heli = HELI;
 })();
