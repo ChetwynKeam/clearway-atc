@@ -219,7 +219,10 @@ function drawZbaa(){
   const ORDER = RWY_LIST;
   if (sc <= 70) { cx.fillStyle = rgba('rwyOut', .9); for (const R of ORDER) { pathP(rwyPoly(R, Math.max(R.width, 2.2/mpx), R.m0, R.m1)); cx.fill(); } return; }
   cx.lineJoin = 'round'; cx.lineCap = 'round';
-  if (!IMG) {
+  const REAL = drawSurface();   // the real ground from aerial photos (surface.js); plain pavement until it has loaded
+  if (REAL) {
+    // nothing to pave
+  } else if (!IMG) {
     cx.fillStyle = C.concrete; for (const a of APRONS) { pathP(a.map(([m, o]) => rm(m, o))); cx.fill(); }
     cx.strokeStyle = C.concrete; cx.lineWidth = lw(60);
     for (const e of GE) { if (e.tw !== 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
@@ -237,7 +240,7 @@ function drawZbaa(){
   if (!IMG) { cx.fillStyle = C.bld; cx.strokeStyle = C.bldEdge; cx.lineWidth = 1; for (const b of G.buildings) { pathP(b.pts.map(([e, n]) => EN(e, n))); cx.fill(); cx.stroke(); } }
   // taxiway bridges (none at Istanbul's field; kept for the generator's output): the deck a little wider than the taxiway, with a
   // parapet each side and the abutments marked at each end
-  if (sc > 110) for (const [, line] of G.bridges || []) {
+  if (sc > 110 && !REAL) for (const [, line] of G.bridges || []) {
     const P = line.map(([e, n]) => EN(e, n)), hw = 23/2 + 6, side = k => P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], h = brg(...a, ...b) + 90*k; return add(p, h, hw*M2NM); });
     const L = side(1), Rr = side(-1);
     cx.fillStyle = IMG ? 'rgba(120,124,128,.55)' : C.asphalt; pathP([...L, ...Rr.slice().reverse()]); cx.fill();
@@ -246,8 +249,10 @@ function drawZbaa(){
     for (const i of [0, P.length - 1]) { pathP([L[i], Rr[i]], false); cx.stroke(); }
   }
   for (const R of ORDER) {
-    cx.fillStyle = rgba('rwyOut', .55); pathP(rwyPoly(R, R.width + 15, R.m0, R.m1)); cx.fill();
-    cx.fillStyle = C.rwy; pathP(rwyPoly(R, R.width, R.m0, R.m1)); cx.fill();
+    if (!REAL) {
+      cx.fillStyle = rgba('rwyOut', .55); pathP(rwyPoly(R, R.width + 15, R.m0, R.m1)); cx.fill();
+      cx.fillStyle = C.rwy; pathP(rwyPoly(R, R.width, R.m0, R.m1)); cx.fill();
+    }
     if (sc > 150) drawRwyPaint(R, P2, pathP, lw, mpx);
   }
   if (sc > 150) {

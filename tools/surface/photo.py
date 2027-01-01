@@ -134,11 +134,19 @@ def main():
             bad = cv2.dilate(cv2.morphologyEx(np.uint8(out_), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))); big = cv2.dilate(cv2.morphologyEx(bad, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))), np.ones((9, 9), np.uint8)); bad = np.maximum(bad, big)
             tex = lum(bg); tex = tex - cv2.GaussianBlur(tex, (0, 0), 14); fill = cv2.cvtColor(np.clip(F, [0, -100, -100], [100, 100, 100]).astype(np.float32), cv2.COLOR_Lab2BGR)*255 + np.clip(tex, -14, 14)[..., None]*.8
             k = cv2.GaussianBlur((bad*pv).astype(np.float32), (0, 0), 1.4)[..., None]; ph = ph*(1 - k) + fill*k
+            # and the paving's tint is the satellite's, over about 25 m: haze leaves dark asphalt blue or green in the photos
+            c_ = cv2.cvtColor(np.clip(ph/255, 0, 1).astype(np.float32), cv2.COLOR_BGR2Lab); mid5 = cv2.cvtColor((up(sat)/255).astype(np.float32), cv2.COLOR_BGR2Lab); mf = m.astype(np.float32)
+            d_ = cv2.resize(mid5 - c_, (ww//r, hh//r), interpolation=cv2.INTER_AREA)[..., 1:]; d_ = np.clip(cv2.GaussianBlur(d_*mf[..., None], (0, 0), 12)/np.maximum(cv2.GaussianBlur(mf, (0, 0), 12), .02)[..., None], -9, 9)
+            c_[..., 1:] += big_(d_)*cv2.GaussianBlur(pv.astype(np.float32), (0, 0), 2)[..., None]
+            kw = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)); sm = cv2.resize(mid5[..., 1:], (ww//r, hh//r), interpolation=cv2.INTER_AREA); near_ = cv2.GaussianBlur(big_(cv2.dilate(mf, kw)), (0, 0), 6)*(1 - np.minimum(cv2.GaussianBlur(cv2.dilate(M['bld'], np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 3)/128, 1))
+            tint = np.clip(c_[..., 1:], big_(cv2.erode(sm, kw)) - 2.5, big_(cv2.dilate(sm, kw)) + 2.5); c_[..., 1:] += (tint - c_[..., 1:])*near_[..., None]          # shoulders and edges: no tint the satellite does not see there
+            ph = cv2.cvtColor(c_, cv2.COLOR_Lab2BGR)*255
         done[y:y+bh, x:x+bw] = np.clip(ph*a + bg*(1 - a), 0, 255)[cen]
-    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(block, blocks))
+    with cf.ThreadPoolExecutor(4 if len(info) < 4 else 2) as ex: list(ex.map(block, blocks))          # memory
     cv2.imwrite(OUT + '/clean.png', done, [cv2.IMWRITE_PNG_COMPRESSION, 1]); B = int(cfg['block']/R)
     for i in range(w//B):
         for j in range(h//B): cv2.imwrite(f'{OUT}/paint_{i}_{j}.jpg', done[j*B:(j+1)*B, i*B:(i+1)*B], [cv2.IMWRITE_JPEG_QUALITY, 95])
-    for i in range(len(ps)): os.remove(f'{OUT}/pass{i}.npy')
+    for i in range(len(ps)):
+        if os.path.exists(f'{OUT}/pass{i}.npy'): os.remove(f'{OUT}/pass{i}.npy')
 if __name__ == '__main__':
     sys.argv = sys.argv[:1] + [sys.argv[1], f'{OUT}/map.json', OUT] + sys.argv[3:]; main()

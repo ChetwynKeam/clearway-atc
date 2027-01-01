@@ -10985,7 +10985,7 @@ function drawAirport(){
     return;
   }
   const lw = m => Math.max(1, m*mpx);
-  const IMG = mapImagery(), st = S.xing.st;
+  const IMG = mapImagery(), st = S.xing.st, REAL = typeof drawSurface === 'function' && drawSurface();   // the real ground from aerial photos (surface.js), where the airport has it and it has loaded
   // airfield ground (D1: non-load-bearing surfaces) and roads
   cx.lineJoin = 'round'; cx.lineCap = 'round';
   cx.strokeStyle = C.road; cx.lineWidth = lw(14);
@@ -10998,8 +10998,10 @@ function drawAirport(){
     cx.fillStyle = C.concrete; for (const a of AD.aprons) { path(a); cx.fill(); }
     drawApronSlabs(path);
   }
-  drawRunwayShoulders(path);
-  if (IMG) {
+  if (!REAL) drawRunwayShoulders(path);
+  if (REAL) {
+    // nothing to pave
+  } else if (IMG) {
     const lines = [];
     for (const k of LINE_KEYS) {
       const e = /^e\d+$/.test(k) && GE[+k.slice(1)];
@@ -11015,11 +11017,13 @@ function drawAirport(){
     for (const k in AD.twys) { path(AD.twys[k], false); cx.stroke(); }
     if (AD.closedB && AD.closedB.length) { cx.strokeStyle = C.closed; path(AD.closedB, false); cx.stroke(); }
   }
-  cx.fillStyle = texPattern('asphalt', 40, RWY_ANGLE()) || C.rwy;
-  // turning pads at each end: the mapped loop paved 23 m wide plus the pad itself
-  cx.strokeStyle = cx.fillStyle; cx.lineWidth = lw(23); path(TURN_E, false); cx.stroke(); path(TURN_W, false); cx.stroke();
-  for (const k of ['E', 'W']) { if (!TURN_PAD[k]) continue; const { c: [cm, co], r } = TURN_PAD[k], [X, Y] = c(cm, co); cx.beginPath(); cx.arc(X, Y, (r + 8)*mpx, 0, 7); cx.fill(); }
-  drawPavingDetail(c, path, mpx);
+  if (!REAL) {
+    cx.fillStyle = texPattern('asphalt', 40, RWY_ANGLE()) || C.rwy;
+    // turning pads at each end: the mapped loop paved 23 m wide plus the pad itself
+    cx.strokeStyle = cx.fillStyle; cx.lineWidth = lw(23); path(TURN_E, false); cx.stroke(); path(TURN_W, false); cx.stroke();
+    for (const k of ['E', 'W']) { if (!TURN_PAD[k]) continue; const { c: [cm, co], r } = TURN_PAD[k], [X, Y] = c(cm, co); cx.beginPath(); cx.arc(X, Y, (r + 8)*mpx, 0, 7); cx.fill(); }
+    drawPavingDetail(c, path, mpx);
+  }
   if (!IMG) drawBuildings(c, path, mpx);
   // Winston Churchill Avenue across the runway
   if (!IMG && APT.xing) { cx.save(); cx.globalAlpha = 0.55; cx.strokeStyle = C.road; cx.lineWidth = lw(14); cx.lineCap = 'butt'; path([[985,-22],[1000,22]], false); cx.stroke(); cx.restore(); }
