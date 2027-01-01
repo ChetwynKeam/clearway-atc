@@ -23474,8 +23474,8 @@ window.__PL = PL; window.__plEnter = plEnter;
     const o = {}; for (const k in v) { if (SKIP.has(k)) continue; const x = ser(v[k], d + 1); if (x !== undefined) o[k] = x; } return o;
   }
   function acFields(ac) { const o = {}; for (const k in ac) { if (SKIP.has(k)) continue; const x = ser(ac[k], 0); if (x !== undefined) o[k] = x; } o.$stand = ac.stand ? ac.stand.id : null; o.$t = ac.t; return o; }
-  function globals() {
-    return { t: S.t, speed: S.speed, paused: S.paused, rwy: S.rwy, depRwy: S.depRwy, atis: S.atis, mode: S.mode, start: S.start, wx: ser(S.wx, 0), score: ser(S.score, 0), xing: ser(S.xing, 0), lvpOn: !!S.lvpOn, emg: ser(S.emg, 1) || null, day: S.day, hour: S.hour };
+  function globals(full) {
+    return { t: S.t, speed: S.speed, paused: S.paused, rwy: S.rwy, depRwy: S.depRwy, atis: S.atis, mode: S.mode, start: S.start, wx: ser(S.wx, 0), score: ser(S.score, 0), xing: ser(S.xing, 0), lvpOn: !!S.lvpOn, emg: ser(S.emg, 1) || null, day: S.day, hour: S.hour, hf: typeof HELI !== 'undefined' && HELI.wire ? HELI.wire(full) : undefined };   // hf: the helicopters beyond the area (heli.js)
   }
   function snapshot(full) {
     const ac = {}, seen = new Set(); let n = 0;
@@ -23489,7 +23489,7 @@ window.__PL = PL; window.__plEnter = plEnter;
     }
     const gone = [];
     if (!full) for (const cs of [...MP.cache.keys()]) if (!seen.has(cs)) { MP.cache.delete(cs); gone.push(cs); }
-    return { t: 'snap', full: !!full, g: globals(), ac, gone };
+    return { t: 'snap', full: !!full, g: globals(full), ac, gone };
   }
   // a big picture is too big for one message (some browsers drop anything over ~16 kB): it goes in pieces of 6 flights
   function pieces(m) {
@@ -23660,6 +23660,7 @@ const peerName = id => MP.names[id] || (id === 'host' ? 'Host' : 'Controller');
     if (m.full) MP.synced = true;
     const g = m.g; if (g) Object.assign(S, { t: g.t, speed: g.speed, paused: g.paused, rwy: g.rwy, depRwy: g.depRwy, atis: g.atis, mode: g.mode, start: g.start, score: g.score, xing: g.xing, lvpOn: g.lvpOn, emg: g.emg, day: g.day, hour: g.hour });
     if (g && g.wx) S.wx = g.wx;
+    if (g && g.hf && typeof HELI !== 'undefined' && HELI.unwire) HELI.unwire(g.hf);
     const now = performance.now();
     if (m.full) S.acs.length = 0;
     for (const cs in m.ac) {

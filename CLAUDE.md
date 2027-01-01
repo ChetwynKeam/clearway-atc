@@ -85,3 +85,9 @@ fast-forwarding hides the change: merge the branch into `main` instead, then che
 - A visual final is joined by `curveTo`/`flyCurve`, which rolls out on the centreline. Don't start `finalStep` off the line: it slides sideways on to it.
 - The selected helicopter's dashed way ahead is `pathAhead`: drawn at any zoom, with Procedures on or off, until it is down.
 - `lineUp` takes the lines from the holding point to the runway, wherever along it they join (Aberdeen's E3 is halfway down 16). Test every hold in `ends`.
+
+## Helicopters never vanish (`src/heli.js`, "beyond your area")
+- One that leaves the frequency becomes an en-route entry in `FAR.list` (`heli: true`): it flies its route on, lands at its destination, turns round and
+  flies back, and `callIn` makes it an inbound exactly where it was. New inbounds start on a deck (`farDeck`), never in mid-air.
+- An apron never has more helicopters, here and away, than stands (`fleetOf`), so one coming back always has somewhere to park.
+- Exercises: a flight that leaves lands and stays there (`noret`), so no extra work arrives.
