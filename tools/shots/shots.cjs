@@ -19,7 +19,7 @@ const AIRPORTS = [
   { k: 'egll', twr: 1.9, gnd: 1.3, file: 'london-heathrow-atc.html', mins: 40, hour: '12' },
   { k: 'eggd', twr: 1.6, gnd: 1.8, file: 'bristol-atc.html', mins: 40, hour: '12' },
   { k: 'egnt', twr: 1.5, gnd: 1.8, file: 'newcastle-atc.html', mins: 40, hour: '12' },
-  { k: 'lppt', twr: 1.1, gnd: 1.4, file: 'lisbon-atc.html', mins: 45, hour: '10', ai: true },
+  { k: 'lppt', twr: 1.4, gnd: 1.4, file: 'lisbon-atc.html', mins: 45, hour: '10', ai: true },
   { k: 'enbr', twr: 1.4, gnd: 1.5, file: 'bergen-atc.html', mins: 40, hour: '11', ai: true, spot: { name: 'heli', at: [270, -190], w: 520 } },
   { k: 'lfmn', twr: 1.4, gnd: 1.5, file: 'nice-atc.html', mins: 40, hour: '10', ai: true, spot: { name: 'heliport', at: [-215, -1645], w: 520 } },
   { k: 'egpd', twr: 1.4, gnd: 1.5, file: 'aberdeen-atc.html', mins: 40, hour: '12', ai: true },   // helicopters and aeroplanes: the AI works every seat
