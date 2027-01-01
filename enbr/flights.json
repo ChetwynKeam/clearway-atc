@@ -1,36 +1,22 @@
 {
- "updated": "2027-01-01T10:43:19Z",
+ "updated": "2027-01-01T12:36:50Z",
  "source": "avionio.com",
  "days": {
   "2027-01-01": {
    "utcOffsetMin": 60,
    "arr": [
     {
-     "place": "Frankfurt",
-     "flight": "LH872",
-     "sched": "12:10",
-     "status": "Estimated",
-     "expected": "12:12"
-    },
-    {
-     "place": "Floro",
-     "flight": "WF105",
-     "sched": "12:55",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
      "place": "Stavanger",
      "flight": "WF532",
      "sched": "13:00",
-     "status": "Estimated",
-     "expected": ""
+     "status": "Landed",
+     "expected": "12:45"
     },
     {
      "place": "Szczecin",
      "flight": "W62153",
      "sched": "13:05",
-     "status": "Estimated",
+     "status": "Landed",
      "expected": "12:39"
     },
     {
@@ -38,55 +24,55 @@
      "flight": "WF414",
      "sched": "13:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:15"
     },
     {
      "place": "Orsta/Volda",
      "flight": "WF163",
      "sched": "13:15",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:05"
     },
     {
      "place": "Tromso",
      "flight": "WF623",
      "sched": "13:15",
      "status": "Estimated",
-     "expected": "13:36"
+     "expected": "13:24"
     },
     {
      "place": "Amsterdam",
      "flight": "KL1167",
      "sched": "13:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:16"
     },
     {
      "place": "Trondheim",
      "flight": "WF1306",
      "sched": "13:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:28"
     },
     {
      "place": "Copenhagen",
      "flight": "DY963",
      "sched": "13:45",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:38"
     },
     {
      "place": "Copenhagen",
      "flight": "SK2864",
      "sched": "14:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Oslo",
      "flight": "SK267",
      "sched": "14:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -94,13 +80,13 @@
      "flight": "W62421",
      "sched": "14:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "14:12"
     },
     {
      "place": "London",
      "flight": "DY1315",
      "sched": "15:25",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -209,6 +195,83 @@
      "expected": ""
     },
     {
+     "place": "Stavanger",
+     "flight": "WF540",
+     "sched": "19:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "DY628",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Floro",
+     "flight": "WF115",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alesund",
+     "flight": "WF459",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Molde",
+     "flight": "WF515",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kristiansand",
+     "flight": "WF592",
+     "sched": "19:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "WF424",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kristiansund",
+     "flight": "WF573",
+     "sched": "19:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "SK281",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sogndal",
+     "flight": "WF158",
+     "sched": "19:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Trondheim",
+     "flight": "WF1312",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Tromso",
      "flight": "WF627",
      "sched": "19:45",
@@ -216,9 +279,23 @@
      "expected": ""
     },
     {
+     "place": "Oslo",
+     "flight": "DY632",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Gran Canaria",
      "flight": "DK1521",
      "sched": "20:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "DY1831",
+     "sched": "22:45",
      "status": "Scheduled",
      "expected": ""
     },
@@ -232,74 +309,60 @@
    ],
    "dep": [
     {
-     "place": "Manchester",
-     "flight": "DY1344",
-     "sched": "12:00",
-     "status": "Estimated",
-     "expected": "12:10"
-    },
-    {
-     "place": "Frankfurt",
-     "flight": "LH873",
-     "sched": "12:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Gdansk",
      "flight": "W61746",
      "sched": "13:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:50"
     },
     {
      "place": "Floro",
      "flight": "WF106",
      "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:50"
     },
     {
      "place": "Trondheim",
      "flight": "WF1311",
      "sched": "13:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:55"
     },
     {
      "place": "Orsta/Volda",
      "flight": "WF170",
      "sched": "13:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "13:58"
     },
     {
      "place": "Amsterdam",
      "flight": "KL1168",
      "sched": "14:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:10"
     },
     {
      "place": "Kristiansund",
      "flight": "WF570",
      "sched": "14:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:15"
     },
     {
      "place": "Oslo",
      "flight": "WF415",
      "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:19"
     },
     {
      "place": "Kristiansand",
      "flight": "WF589",
      "sched": "14:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:19"
     },
     {
      "place": "Alesund",
@@ -438,6 +501,62 @@
      "place": "Floro",
      "flight": "WF114",
      "sched": "17:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Aberdeen",
+     "flight": "WF398",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "DY639",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stockholm",
+     "flight": "AY818",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "SK284",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "DY1318",
+     "sched": "19:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Copenhagen",
+     "flight": "SK2869",
+     "sched": "19:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Oslo",
+     "flight": "DY645",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Kristiansund",
+     "flight": "WF576",
+     "sched": "20:00",
      "status": "Scheduled",
      "expected": ""
     }

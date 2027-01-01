@@ -1,92 +1,43 @@
 {
- "updated": "2027-01-01T10:43:16Z",
+ "updated": "2027-01-01T12:36:47Z",
  "source": "avionio.com",
  "days": {
   "2027-01-01": {
    "utcOffsetMin": 0,
    "arr": [
     {
-     "place": "Copenhagen",
-     "flight": "D83528",
-     "sched": "10:15",
-     "status": "Landed",
-     "expected": "09:50"
-    },
-    {
-     "place": "Paris",
-     "flight": "A51058",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": "10:35"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL955",
-     "sched": "10:30",
-     "status": "Estimated",
-     "expected": "10:23"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "EC7859",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Dubai",
-     "flight": "EK35",
-     "sched": "11:20",
-     "status": "Estimated",
-     "expected": "11:36"
-    },
-    {
-     "place": "London",
-     "flight": "BA1330",
-     "sched": "11:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Duesseldorf",
-     "flight": "EW9338",
-     "sched": "11:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
      "place": "Rome",
      "flight": "U25640",
      "sched": "12:50",
      "status": "Estimated",
-     "expected": "12:42"
+     "expected": "12:49"
     },
     {
      "place": "Amsterdam",
      "flight": "KL957",
      "sched": "12:55",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:48"
     },
     {
      "place": "Malaga",
      "flight": "LS558",
      "sched": "13:25",
      "status": "Estimated",
-     "expected": ""
+     "expected": "13:24"
     },
     {
      "place": "Malta",
      "flight": "FR6109",
      "sched": "13:55",
      "status": "Estimated",
-     "expected": "13:46"
+     "expected": "13:50"
     },
     {
      "place": "Milan",
      "flight": "FR461",
      "sched": "14:05",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -100,8 +51,8 @@
      "place": "Krakow/Balice",
      "flight": "U25648",
      "sched": "14:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "14:07"
     },
     {
      "place": "Bristol",
@@ -114,7 +65,7 @@
      "place": "Gdansk",
      "flight": "FR6103",
      "sched": "15:15",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -122,7 +73,7 @@
      "flight": "FR415",
      "sched": "15:35",
      "status": "Estimated",
-     "expected": ""
+     "expected": "15:26"
     },
     {
      "place": "Amsterdam",
@@ -175,7 +126,7 @@
     },
     {
      "place": "Barcelona",
-     "flight": "U27207",
+     "flight": "EC7207",
      "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
@@ -184,6 +135,13 @@
      "place": "Tenerife",
      "flight": "LS1928",
      "sched": "19:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "London",
+     "flight": "BA1336",
+     "sched": "19:25",
      "status": "Scheduled",
      "expected": ""
     },
@@ -207,71 +165,29 @@
      "sched": "22:40",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Sharm el-Sheikh",
+     "flight": "U25636",
+     "sched": "23:35",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
    "dep": [
     {
-     "place": "Tenerife",
-     "flight": "BY1558",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "09:59"
-    },
-    {
-     "place": "Sharm el-Sheikh",
-     "flight": "BY266",
-     "sched": "10:00",
-     "status": "Departed",
-     "expected": "10:07"
-    },
-    {
-     "place": "Copenhagen",
-     "flight": "D83529",
-     "sched": "10:55",
-     "status": "Estimated",
-     "expected": "11:05"
-    },
-    {
-     "place": "Sharm el-Sheikh",
-     "flight": "U25635",
-     "sched": "11:05",
-     "status": "Estimated",
-     "expected": "11:21"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "KL956",
-     "sched": "11:10",
-     "status": "Estimated",
-     "expected": "11:20"
-    },
-    {
-     "place": "Paris",
-     "flight": "A51059",
-     "sched": "11:15",
-     "status": "Estimated",
-     "expected": "11:30"
-    },
-    {
-     "place": "Amsterdam",
-     "flight": "EC7860",
-     "sched": "11:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "London",
      "flight": "BA1331",
      "sched": "12:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:29"
     },
     {
      "place": "Duesseldorf",
      "flight": "EW9339",
      "sched": "12:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:35"
     },
     {
      "place": "Dubai",
@@ -340,6 +256,41 @@
      "place": "Malaga",
      "flight": "FR431",
      "sched": "16:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Faro",
+     "flight": "FR2340",
+     "sched": "17:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL960",
+     "sched": "17:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Krakow/Balice",
+     "flight": "FR450",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alicante",
+     "flight": "FR4080",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Belfast",
+     "flight": "U25657",
+     "sched": "19:00",
      "status": "Scheduled",
      "expected": ""
     }
