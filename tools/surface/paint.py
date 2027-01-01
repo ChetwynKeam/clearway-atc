@@ -10,9 +10,20 @@ Z = np.load(OUT + '/sat.npz'); _, SE, SN, SZ = cfg['wide'][-1]; mid, low, green 
 ROAD = dict(motorway=13, trunk=11, primary=10, secondary=9, tertiary=8, residential=6.5, unclassified=6.5, motorway_link=7, trunk_link=7, primary_link=7, service=5, footway=0, path=0, cycleway=0, steps=0, track=3)
 area = lambda P: abs(sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(P, P[1:] + P[:1])))/2
 num = lambda s, d: float(''.join(c for c in str(s).split(';')[0] if c.isdigit() or c == '.') or d)
+def joined(parts):
+    """an outline drawn as several open lines, put end to end"""
+    done = [list(P) for P in parts if len(P) > 1 and P[0] == P[-1]]; left = [list(P) for P in parts if len(P) > 1 and P[0] != P[-1]]
+    while left:
+        P = left.pop(0); more = True
+        while more and P[0] != P[-1]:
+            more = False
+            for i, Q in enumerate(left):
+                if Q[0] == P[-1] or Q[-1] == P[-1]: P += (Q if Q[0] == P[-1] else Q[::-1])[1:]; left.pop(i); more = True; break
+        done.append(P)
+    return done
 L = dict(bld=[], road=[], rail=[], car=[], water=[], wood=[], apron=[], taxi=[])
 for t, parts in MAP:
-    for P in parts:
+    for P in joined(parts) if 'highway' not in t and 'railway' not in t else parts:
         if len(P) < 2: continue
         ring = len(P) > 3 and P[0] == P[-1]
         if 'building' in t and ring: L['bld'].append((P, num(t.get('height'), 0) or num(t.get('building:levels'), 0)*3.4 or (14 if area(P) > 3000 else 9 if area(P) > 500 else 6)))

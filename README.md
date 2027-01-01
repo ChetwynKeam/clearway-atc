@@ -59,7 +59,7 @@ folder at every push to `main`. Push new tiles there before the page that needs 
 By the sea, where surveys are patchy, `satellite.py` and `water.py` make a mask of the open water for `tiles.py` to paint (`water`; Haneda, Gibraltar).
 Brisbane's photos (State of Queensland) are CC BY-NC: they may only be used while Clearway ATC is not commercial. `rasters` picks the photos of each year from an image service, `gaps` fills what the survey leaves out from `satellite.py`'s picture.
 
-Airports without open aerial photos are painted instead (London Heathrow and most of the UK, Dublin, Istanbul, Keflavík, Bergen, Melbourne, Madeira): `satellite.py` for the real colours (10 m a pixel), then `paint.py`
+Airports without open aerial photos are painted instead (London Heathrow and most of the UK, Dublin, Istanbul, Keflavík, Bergen, Melbourne, Madeira): `satellite.py` for the real colours (10 m a pixel), `osm.py` for OpenStreetMap's outlines, then `paint.py`
 with OpenStreetMap's outlines for the edges and drawn detail up close, then `tiles.py`.
 Where there are only single satellite photos, `photo.py` lays them over that painted ground (`photo`): RarePlanes (Copenhagen, London Gatwick; CC BY-SA 4.0,
 so those tiles are too) or Satellogic EarthView (Dubai, Beijing, Sydney; CC BY 4.0). It lines them up with Sentinel-2, takes its colours, and clears aircraft off the paving.
