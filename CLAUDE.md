@@ -77,3 +77,4 @@ fast-forwarding hides the change: merge the branch into `main` instead, then che
 - `taxiWait` and `padHeld` keep opposite traffic apart on the one lane; new ground instructions at a pad should ask them.
 - A visual final is joined by `curveTo`/`flyCurve`, which rolls out on the centreline. Don't start `finalStep` off the line: it slides sideways on to it.
 - The selected helicopter's dashed way ahead is `pathAhead`: drawn at any zoom, with Procedures on or off, until it is down.
+- `lineUp` takes the lines from the holding point to the runway, wherever along it they join (Aberdeen's E3 is halfway down 16). Test every hold in `ends`.
