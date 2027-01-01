@@ -28,5 +28,5 @@ if cfg['mixed']:            # only what is mapped as paving is cleaned; car park
     def stand(g):           # where an aircraft on it reaches: nose stop, heading
         (x, y), h = g[2], math.radians(g[4]); f, r = (math.sin(h), math.cos(h)), (math.cos(h), -math.sin(h))
         return [[x + f[0]*a + r[0]*b, y + f[1]*a + r[1]*b] for a, b in ((10, -32), (10, 32), (-70, 32), (-70, -32))]
-    cfg['paving'] = dict(areas=[*G['aprons'], *[stand(g) for g in G['gates']], *[side(R, R['width']/2 + (12 if cfg.get('dry') else 170)) for R in G['runways']]], lines=[[at[e[0]], *(e[3] if len(e) > 3 and isinstance(e[3], list) else []), at[e[1]]] for e in G['edges']])
+    cfg['paving'] = dict(areas=[*G['aprons'], *[stand(g) for g in G['gates']], *[side(R, R['width']/2 + (12 if cfg.get('dry') else 170)) for R in G['runways']]], parked=len(G['aprons']) + len(G['gates']), lines=[[at[e[0]], *(e[3] if len(e) > 3 and isinstance(e[3], list) else []), at[e[1]]] for e in G['edges']])
 json.dump(cfg, open(dst, 'w'))

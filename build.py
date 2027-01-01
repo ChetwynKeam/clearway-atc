@@ -86,7 +86,7 @@ AIRPORTS = {
                  geo='airports/ekch.geo.json', profile=['airports/ekch.js', 'airports/ekch-ground.js', 'airports/ekch-engine.js'], site=['airports/ekch-site.js'], artifact='copenhagen-atc.html', page='ekch/index.html',
                  data=('EKCH', 'airports/ekch.js')),
     'KATL': dict(title='Atlanta · Clearway ATC Simulator', desc='Clearway: air traffic control at Atlanta Hartsfield-Jackson (KATL): five runways in two close parallel pairs, the WHINZ, SINCA, ROME and LAGRANGE arrivals, parallel ILS approaches, runway crossings, FAA phraseology and Delta banks.',
-                 geo='airports/katl.geo.json', profile=['airports/katl.js', 'airports/katl-ground.js', 'airports/katl-engine.js'], site=['airports/katl-site.js'], artifact='atlanta-atc.html', page='katl/index.html',
+                 geo='airports/katl.geo.json', profile=['airports/katl.js', 'airports/katl-ground.js', 'airports/katl-surface.js', 'airports/katl-engine.js'], surface=True, site=['airports/katl-site.js'], artifact='atlanta-atc.html', page='katl/index.html',
                  data=('KATL', 'airports/katl.js')),
     'RJTT': dict(title='Tokyo Haneda · Clearway ATC Simulator', desc='Clearway: air traffic control at Tokyo Haneda (RJTT): four runways, the north wind, south wind and afternoon city approach flows, RNAV STARs and SIDs from the AIP Japan charts, ILS, LDA and RNP approaches, three terminals with their real spots and a real day of Haneda traffic.',
                  geo='airports/rjtt.geo.json', profile=['airports/rjtt.js', 'airports/rjtt-ground.js', 'airports/rjtt-engine.js'], site=['airports/rjtt-site.js'], artifact='haneda-atc.html', page='rjtt/index.html',
