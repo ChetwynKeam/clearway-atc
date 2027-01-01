@@ -15040,25 +15040,33 @@ function tilesForPreviews(){ clearTimeout(tilePrevT); tilePrevT = setTimeout(() 
 // whole view lies inside the photo it is all photo, and zoomed or panned out past it, it is all street map.
 // SURFACE.levels, finest first: res metres a pixel, e0/n1 the north-west corner and w/h the size in metres, tiles 'i_j ...'.
 const SURF = { t: new Map(), n: 0, grain: null };
-const SURF_LV = typeof SURFACE !== 'undefined' ? SURFACE.levels.map(l => ({ ...l, has: new Set(l.tiles.split(' ')) })) : [];
+// SURFACE.more: other airports on the same page (Belfast City beside Aldergrove), each { dir, levels } with its own photo; the one
+// whose photo holds the middle of the view is in use
+const SURF_ALL = typeof SURFACE !== 'undefined' ? [{ dir: AIRPORT.toLowerCase(), levels: SURFACE.levels }, ...(SURFACE.more || [])].map(a => ({ dir: a.dir, lv: a.levels.map(l => ({ ...l, has: new Set(l.tiles.split(' ')) })) })) : [];
+let SURF_AT = SURF_ALL[0], SURF_LV = SURF_AT ? SURF_AT.lv : [];
 // the tiles are in their own repository, clearway-ground, which Cloudflare publishes at every push; to look at new ones before
 // that, serve its public folder and set localStorage.surfaceUrl on a local copy of the game
-const SURF_URL = SURF_LV.length ? ((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('surfaceUrl')) || 'https://clearway-ground.chetwynkeam.workers.dev/') + AIRPORT.toLowerCase() + '/surface/' : '';
-const SURF_LAST = SURF_LV.length - 1;
+const SURF_URL = SURF_LV.length ? ((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('surfaceUrl')) || 'https://clearway-ground.chetwynkeam.workers.dev/') : '';
+let SURF_LAST = SURF_LV.length - 1;
+function surfPick(){
+  const e = V.cx/M2NM, n = V.cy/M2NM, a = SURF_ALL.find(a => { const l = a.lv[a.lv.length - 1]; return e >= l.e0 && e <= l.e0 + l.w && n <= l.n1 && n >= l.n1 - l.h; });
+  if (a && a !== SURF_AT) { SURF_AT = a; SURF_LV = a.lv; SURF_LAST = a.lv.length - 1; }
+}
 function surfTile(z, i, j){
-  const k = `${z}_${i}_${j}`; let t = SURF.t.get(k);
-  if (!t) { t = { ok: false, img: new Image() }; SURF.t.set(k, t);
+  const k = `${SURF_AT.dir}/${z}_${i}_${j}`; let t = SURF.t.get(k);
+  if (!t) { t = { ok: false, far: z >= SURF_LAST, img: new Image() }; SURF.t.set(k, t);
     t.img.onload = () => { t.ok = true; SURF.n++; if (typeof curRoute === 'undefined' || curRoute !== 'sim') tilesForPreviews(); };
-    t.img.src = SURF_URL + k + '.webp'; }
+    t.img.src = `${SURF_URL}${SURF_AT.dir}/surface/${z}_${i}_${j}.webp`; }
   t.use = ++TILE.use; return t;
 }
 // the most detailed tiles are let go when many have been seen, so a phone's memory is not filled by panning about
-function surfTrim(){ const big = [...SURF.t.entries()].filter(([k, t]) => t.ok && +k[0] < SURF_LAST); if (big.length <= 48) return;
+function surfTrim(){ const big = [...SURF.t.entries()].filter(([, t]) => t.ok && !t.far); if (big.length <= 48) return;
   big.sort((a, b) => a[1].use - b[1].use).slice(0, big.length - 36).forEach(([k]) => SURF.t.delete(k)); }
 const surfX = e => sx(e*M2NM), surfY = n => sy(n*M2NM);
 const surfHolds = l => surfX(l.e0) <= 0 && surfY(l.n1) <= 0 && surfX(l.e0 + l.w) >= W && surfY(l.n1 - l.h) >= H;
 // true while the whole view is inside the photo and its coarsest level has loaded
 function surfaceOn(){
+  if (SURF_ALL.length > 1) surfPick();
   if (!SURF_LV.length || V.scale <= 70 || !mapImagery() || !surfHolds(SURF_LV[SURF_LAST])) return false;
   let ok = true; for (const k of SURF_LV[SURF_LAST].has) if (!surfTile(SURF_LAST, ...k.split('_')).ok) ok = false; return ok;
 }
