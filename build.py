@@ -7,7 +7,7 @@ EGCC: dist/egcc/index.html and dist/manchester-atc.html; EGLL: dist/egll/index.h
 EGGD: dist/eggd/index.html and dist/bristol-atc.html; LSGG: dist/lsgg/index.html and dist/geneva-atc.html; YSSY: dist/yssy/index.html and dist/sydney-atc.html;
 EIDW: dist/eidw/index.html and dist/dublin-atc.html; OMDB: dist/omdb/index.html and dist/dubai-atc.html;
 EGPH: dist/egph/index.html and dist/edinburgh-atc.html; EHAM: dist/eham/index.html and dist/amsterdam-atc.html;
-EGNT: dist/egnt/index.html and dist/newcastle-atc.html; EGPD: dist/egpd/index.html and dist/aberdeen-atc.html; LFMN: dist/lfmn/index.html and dist/nice-atc.html; ENBR: dist/enbr/index.html and dist/bergen-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
+EGNT: dist/egnt/index.html and dist/newcastle-atc.html; EGPD: dist/egpd/index.html and dist/aberdeen-atc.html; LFMN: dist/lfmn/index.html and dist/nice-atc.html; ENBR: dist/enbr/index.html and dist/bergen-atc.html; LPPT: dist/lppt/index.html and dist/lisbon-atc.html; LSZH: dist/lszh/index.html and dist/zurich-atc.html;
 EKCH: dist/ekch/index.html and dist/copenhagen-atc.html; BIKF: dist/bikf/index.html and dist/keflavik-atc.html;
 RJTT: dist/rjtt/index.html and dist/haneda-atc.html;
 LFPG: dist/lfpg/index.html and dist/paris-cdg-atc.html;
@@ -115,6 +115,9 @@ AIRPORTS = {
     'ENBR': dict(title='Bergen · Clearway ATC Simulator', desc='Clearway: air traffic control at Bergen Flesland (ENBR), on the west coast of Norway: one runway, 17/35, point merge arrivals over the islands, RNAV SIDs, and the offshore helicopters for Troll, Oseberg and Gullfaks, landing and taking off on marked spots of the taxiway beside the runway.',
                  geo='airports/enbr.geo.json', profile=['airports/enbr.js', 'airports/enbr-ground.js', 'airports/enbr-surface.js', 'airports/enbr-engine.js'], surface=True, fx=['heli.js'], site=['airports/enbr-site.js'], artifact='bergen-atc.html', page='enbr/index.html',
                  data=('ENBR', 'airports/enbr.js')),
+    'LPPT': dict(title='Lisbon · Clearway ATC Simulator', desc='Clearway: air traffic control at Lisbon Humberto Delgado (LPPT), in the middle of the city: one runway, 02/20, point merge arrivals over the Atlantic and the Tagus, RNAV SIDs, CAT III ILS approaches, heavies crossing the runway to its full length, 83 real stands and a real day of TAP\'s hub traffic.',
+                 geo='airports/lppt.geo.json', profile=['airports/lppt.js', 'airports/lppt-ground.js', 'airports/lppt-surface.js', 'airports/lppt-engine.js'], surface=True, site=['airports/lppt-site.js'], artifact='lisbon-atc.html', page='lppt/index.html',
+                 data=('LPPT', 'airports/lppt.js')),
     'LFMN': dict(title='Nice · Clearway ATC Simulator', desc='Clearway: air traffic control at Nice Côte d\'Azur (LFMN), on its platform in the sea: parallel runways 04/22 with arrivals on the inner one and departures crossing to the outer, visual circuits round the Cap d\'Antibes and the Cap Ferrat, the ILS and a curved RNP approach, and the heliport with two landing pads and the seven-minute Monaco shuttle.',
                  geo='airports/lfmn.geo.json', profile=['airports/lfmn.js', 'airports/lfmn-ground.js', 'airports/lfmn-surface.js', 'airports/lfmn-engine.js'], surface=True, site=['airports/lfmn-site.js'], fx=['heli.js'], artifact='nice-atc.html', page='lfmn/index.html',
                  data=('LFMN', 'airports/lfmn.js')),

@@ -66,6 +66,13 @@ new airport check each rapid exit joins its own holding point: Paris W3 and W4 w
 - Helicopter landing spots on a taxiway: `tlof` runways in the `heli` net. Parked headings that aren't in line with the lead-in: `heli.face`. Copy the marks of each stand from the chart.
 - A new airport's page needs its route in both `ROUTES` and `AP_ROUTE` (`src/site.js`).
 
+## Lessons from Lisbon
+- Compare every end of a taxiway with the ground movement chart: a map line that stops a metre short of the next one leaves a dead end (U6 at S2). `tools/ground-audit.cjs` lists them as DEADEND. Map holding points the chart no longer shows are left out.
+- Two holding points side by side for one runway: give each the taxiways the chart sends to it (`depHold`, `APT.entryCost`), or the two queues cross and lock up. `gflow.js` wraps `depHold`, so `entryCost` must not call it: call the plain function underneath (`usualHold`).
+- One runway for everything: `APT.mix` starts it with a departure between every two arrivals (`src/mixmode.js`).
+- `F.missed` is always a list of fixes, even with one.
+- Play each Academy exercise through by its own commands before publishing it.
+
 ## Publishing a change to `api/`
 Vercel rebuilds only when the newest commit on `main` differs from its first parent in `api/` (`vercel.json`). Merging `main` into a branch and
 fast-forwarding hides the change: merge the branch into `main` instead, then check `/api/flights?apt=ICAO` on the live relay.

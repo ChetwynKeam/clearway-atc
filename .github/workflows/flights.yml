@@ -19,6 +19,7 @@ name: Refresh airport flights
 # Aberdeen (the ABZ boards, the same) as egpd/flights.json,
 # Nice (the NCE boards, the same) as lfmn/flights.json,
 # Bergen (the BGO boards, the same) as enbr/flights.json,
+# Lisbon (the LIS boards, twelve pages each way) as lppt/flights.json,
 # Zurich (avionio.com's ZRH boards, sixteen pages each way) as lszh/flights.json,
 # Copenhagen (avionio.com's CPH boards, eighteen pages each way) as ekch/flights.json, Keflavik (the KEF boards, the same) as bikf/flights.json,
 # Amsterdam Schiphol (avionio.com's AMS boards, twenty-four pages each way) as eham/flights.json.
@@ -219,6 +220,16 @@ jobs:
           [ -n "$A" ] && [ -n "$D" ] || exit 0
           python3 tools/avionio_flights.py "${A#,}" "${D#,}" /tmp/enbr.json Europe/Oslo || exit 0
           python3 -c "import json,sys; d=json.load(open('/tmp/enbr.json'))['days']; sys.exit(0 if d else 1)" && mkdir -p enbr && cp /tmp/enbr.json enbr/flights.json || echo "no Bergen flights parsed"
+      - name: Fetch Lisbon's flight information
+        run: |
+          UA="Mozilla/5.0 (compatible; flight-boards/1.0)"; A=""; D=""
+          for P in 0 1 2 3 4 5 6 7 8 9 10 11; do
+            curl -sSL --compressed -m 30 -A "$UA" -o /tmp/lis_a$P.html "https://www.avionio.com/en/airport/lis/arrivals?page=$P" && A="$A,/tmp/lis_a$P.html"
+            curl -sSL --compressed -m 30 -A "$UA" -o /tmp/lis_d$P.html "https://www.avionio.com/en/airport/lis/departures?page=$P" && D="$D,/tmp/lis_d$P.html"
+          done
+          [ -n "$A" ] && [ -n "$D" ] || exit 0
+          python3 tools/avionio_flights.py "${A#,}" "${D#,}" /tmp/lppt.json Europe/Lisbon || exit 0
+          python3 -c "import json,sys; d=json.load(open('/tmp/lppt.json'))['days']; sys.exit(0 if d else 1)" && mkdir -p lppt && cp /tmp/lppt.json lppt/flights.json || echo "no Lisbon flights parsed"
       - name: Fetch Nice's flight information
         run: |
           UA="Mozilla/5.0 (clearway-atc; github.com/ChetwynKeam/clearway-atc)"; A=""; D=""
@@ -342,6 +353,6 @@ jobs:
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in flights.json lpma/flights.json eglc/flights.json lowi/flights.json kjfk/flights.json katl/flights.json egkk/flights.json lemd/flights.json egcc/flights.json egll/flights.json eggd/flights.json egaa/flights.json yssy/flights.json eidw/flights.json omdb/flights.json lsgg/flights.json egph/flights.json egnt/flights.json egpd/flights.json lfmn/flights.json enbr/flights.json eham/flights.json lszh/flights.json ekch/flights.json bikf/flights.json rjtt/flights.json lfpg/flights.json ltfm/flights.json ymml/flights.json ybbn/flights.json zbaa/flights.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in flights.json lpma/flights.json eglc/flights.json lowi/flights.json kjfk/flights.json katl/flights.json egkk/flights.json lemd/flights.json egcc/flights.json egll/flights.json eggd/flights.json egaa/flights.json yssy/flights.json eidw/flights.json omdb/flights.json lsgg/flights.json egph/flights.json egnt/flights.json egpd/flights.json lfmn/flights.json enbr/flights.json lppt/flights.json eham/flights.json lszh/flights.json ekch/flights.json bikf/flights.json rjtt/flights.json lfpg/flights.json ltfm/flights.json ymml/flights.json ybbn/flights.json zbaa/flights.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && { echo "unchanged"; exit 0; }
           git commit -qm "Flights update" && git pull -q --rebase origin main && git push -q origin HEAD:main
