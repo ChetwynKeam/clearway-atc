@@ -232,6 +232,9 @@ const NOISE_RULES = {
   // Nice (AD 2 LFMN 2.21): no quota count; the noisiest Chapter 3 aircraft (cumulative margin under 13 EPNdB) may not be on
   // the apron from landing between 23:30 and 06:15 or leave it between 23:15 and 06:00 local, and both the departures and the visual arrivals keep over the sea by their published tracks
   LFMN: { name: 'Nice', night: [23*60 + 15, 6*60 + 15], quotas: [], npr: ac => 3000 },
+  // Lisbon (AD 2 LPPT 2.21): closed by law from 00:00 to 06:00 local, with an exemption for 91 movements a week and never more than twice
+  // the daily share (26) in one night. The SIDs are laid out for noise but no altitude is published for leaving one: 3,000 ft is taken
+  LPPT: { name: 'Lisbon', night: [0, 6*60], quotas: [{ name: 'night exemption', at: [0, 6*60], mv: { night: 26, week: 91 } }], npr: ac => isProp(ac) && mtomOf(ac) <= 5700 ? 0 : 3000 },
   // Bergen (AD 2 ENBR 2.21): no quota count or night closure published; jets keep to the runway's direction before turning, west from 1,500 ft and
   // east from 2,000 ft. 23:00 to 06:00 is taken as the night period
   ENBR: { name: 'Bergen', night: [23*60, 6*60], quotas: [], npr: ac => isProp(ac) ? 0 : 1500 },
@@ -266,6 +269,7 @@ const qcFmt = x => String(+x.toFixed(3));
 // a quota's allowance for this session: one night's share of the season's limit (or the generic cap)
 function quotaCap(Q, k){
   if (Q.cap != null) return k === 'qc' ? Q.cap : null;
+  if (Q[k] && Q[k].night) return { cap: Q[k].night, lim: Q[k].week, season: 'weekly', nights: 7 };   // so many a night and a week (Lisbon)
   const s = noiseSeason((S.start || 0) + S.t*1000), lim = Q[k] && Q[k][s.k];
   return lim == null ? null : { cap: Math.round(lim/s.nights*10)/10, lim, season: s.k, nights: s.nights };
 }
@@ -303,7 +307,7 @@ function noisePanel(){
   R.quotas.forEach((Q, i) => {
     if (!nzIn(Q.at, m) && !nzIn(R.night, m)) return;
     const N = NOISE.q[i] || { qc: 0, mv: 0 }, c = quotaCap(Q, 'qc'), v = quotaCap(Q, 'mv');
-    if (!c && v) { L.push(`Night movements, ${Q.name} ${nzHM(Q.at[0])}–${nzHM(Q.at[1])}: ${N.mv} of ${v.cap} used (tonight's share of the ${v.season} ${v.lim.toLocaleString('en-GB')})`); return; }   // a movement limit only (Schiphol)
+    if (!c && v) { L.push(`Night movements, ${Q.name} ${nzHM(Q.at[0])}–${nzHM(Q.at[1])}: ${N.mv} of ${v.cap} used (${Q.mv.night ? `at most ${v.cap} in one night and ${v.lim} a week` : `tonight's share of the ${v.season} ${v.lim.toLocaleString('en-GB')}`})`); return; }   // a movement limit only (Schiphol)
     L.push(`Night quota${R.generic ? '' : `, ${Q.name} ${nzHM(Q.at[0])}–${nzHM(Q.at[1])}`}: ${qcFmt(N.qc)} of ${c && (c.cap ?? c)} QC points${v ? `, ${N.mv} of ${v.cap} movements` : ''} used${c && c.lim ? ` (tonight's share of the ${c.season} ${c.lim.toLocaleString('en-GB')})` : ''}`);
   });
   if (R.rwyNight && nzIn(R.rwyNight.at, m)) L.push(`Night: ${R.rwyNight.why}.`);
