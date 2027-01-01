@@ -116,7 +116,10 @@ function drawEgkk(){
   cx.lineJoin = 'round'; cx.lineCap = 'round';
   // aprons, then the old runway and the taxiways (every graph edge), then the runway on top; over the street map the
   // mapped aprons and taxiways are already there, so only the drawn chart paves them
-  if (!IMG) {
+  const REAL = drawSurface();   // the real ground from aerial photos (surface.js); plain pavement until it has loaded
+  if (REAL) {
+    // nothing to pave
+  } else if (!IMG) {
     cx.fillStyle = C.concrete; for (const a of APRONS) { pathP(a.map(([m, o]) => rm(m, o))); cx.fill(); }
     cx.strokeStyle = C.concrete; cx.lineWidth = lw(60);
     for (const e of GE) { if (e.tw !== 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
@@ -132,7 +135,7 @@ function drawEgkk(){
     lines.push({ pts: OLD_RWY.map(P2), w: 45 });
     drawPavement(lines, G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n)))), mpx);
   }
-  cx.fillStyle = C.rwy; pathP(rwyPoly(R.width)); cx.fill();
+  if (!REAL) { cx.fillStyle = C.rwy; pathP(rwyPoly(R.width)); cx.fill(); }
   if (!IMG) { cx.fillStyle = C.bld; cx.strokeStyle = C.bldEdge; cx.lineWidth = 1; for (const b of G.buildings) { pathP(b.pts.map(([e, n]) => EN(e, n))); cx.fill(); cx.stroke(); } }
   if (sc > 150) {
     cx.fillStyle = C.paint; cx.strokeStyle = C.paint;

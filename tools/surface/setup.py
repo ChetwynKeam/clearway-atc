@@ -3,7 +3,9 @@ The part of the photo to clean is worked out from the runways, taxiways, stands 
 usage: setup.py <icao> <source json: name, lat0, lon0, origin, size, years, wms, credit, wide and any other key> <config out>"""
 import cv2, json, numpy as np, subprocess, sys
 icao, src, dst = sys.argv[1:4]; cfg = json.load(open(src))
-G = json.loads(subprocess.check_output(['node', '-e', f'''const s=require("fs").readFileSync("src/airports/{icao}-ground.js","utf8");
+import os
+if 'geometry' in cfg: G = json.load(open(cfg.pop('geometry'))); cfg['lat0'], cfg['lon0'] = G['origin']       # from geometry.cjs
+else: G = json.loads(subprocess.check_output(['node', '-e', f'''const s=require("fs").readFileSync("src/airports/{icao}-ground.js","utf8");
 const n=s.match(/const (\\w+_GROUND) *=/)[1];console.log(JSON.stringify(new Function(s+";return "+n)()))''']))
 # the point the ground data is measured from: not always quite the published reference point
 import math, os, re

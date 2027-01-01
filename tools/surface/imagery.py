@@ -90,9 +90,11 @@ def xyz(cfg, year, e, n, w, px):
     s = (np.arange(px) + .5)*w/px; X = ((lo0 + (e + s)/K/c) + 180)/360*N - .5; la = np.radians(la0 + (n - s)/K); Y = (1 - np.arcsinh(np.tan(la))/np.pi)/2*N - .5
     x0, x1, y0, y1 = int(X[0] - 3)//256, int(X[-1] + 3)//256, int(Y[0] - 3)//256, int(Y[-1] + 3)//256
     m = np.zeros(((y1 - y0 + 1)*256, (x1 - x0 + 1)*256, 3), np.uint8); has = np.zeros(m.shape[:2], np.uint8)
+    import concurrent.futures as cf; at = lambda i, j: cfg['xyz'].format(z=z, x=i, y=j, year=year, ext=cfg.get('ext', {}).get(year, 'jpg'))
+    with cf.ThreadPoolExecutor(4) as ex: got = dict(ex.map(lambda q: (q, _tile(at(*q))), [(i, j) for j in range(y0, y1 + 1) for i in range(x0, x1 + 1)]))
     for j in range(y0, y1 + 1):
         for i in range(x0, x1 + 1):
-            t = _tile(cfg['xyz'].format(z=z, x=i, y=j, year=year, ext=cfg.get('ext', {}).get(year, 'jpg')))
+            t = got[i, j]
             if t is not None: m[(j-y0)*256:(j-y0+1)*256, (i-x0)*256:(i-x0+1)*256] = t; has[(j-y0)*256:(j-y0+1)*256, (i-x0)*256:(i-x0+1)*256] = (t.max(-1) > 0) & (t.min(-1) < 255)
     a, b = np.meshgrid((X - x0*256).astype(np.float32), (Y - y0*256).astype(np.float32))
     out = cv2.remap(m, a, b, cv2.INTER_CUBIC); ok = cv2.remap(cv2.erode(cv2.morphologyEx(has, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8)), a, b, cv2.INTER_NEAREST)
