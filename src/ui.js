@@ -310,8 +310,17 @@ function paintEdgeLines(w){ const segs = edgeSegs();
 // the stands' lead-in lines: solid, or dashed where the chart has them dashed (s.dashed)
 function paintStandLeads(w){ cx.save(); cx.lineCap = 'butt';
   for (const d of [false, true]) { const L = STANDS.filter(s => !s.noLead && !!s.dashed === d); if (!L.length) continue; cx.setLineDash(d ? chartDash() : []);
-    groundLines(w, () => { for (const s of L) { cx.beginPath(); (s.line || [s.lp, s.p]).forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } }); }
+    groundLines(w, () => { for (const s of L) for (const l of leadParts(s)) { cx.beginPath(); l.forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](sx(p[0]), sy(p[1]))); cx.stroke(); } }); }
   cx.restore(); }
+// a stand's line in pieces: whole, or without the short gaps a chart leaves in it (s.breaks: [[from, to]…], metres along it; Bergen)
+function leadParts(s){
+  const line = s.line || [s.lp, s.p]; if (!s.breaks) return [line]; if (s.leadIn) return s.leadIn;
+  const out = [[line[0]]]; let L = 0;
+  for (let i = 1; i < line.length; i++) { const a = line[i-1], b = line[i], d = dist(...a, ...b)/M2NM, at = m => [a[0] + (b[0] - a[0])*(m - L)/d, a[1] + (b[1] - a[1])*(m - L)/d];
+    for (const [x, y] of s.breaks) { if (x > L && x <= L + d) { out[out.length-1].push(at(x)); out.push([]); } if (y > L && y <= L + d) out[out.length-1].push(at(y)); }
+    if (!s.breaks.some(([x, y]) => L + d > x && L + d < y)) out[out.length-1].push(b); L += d; }
+  return s.leadIn = out.filter(l => l.length > 1);
+}
 // The short pieces mapped as apron that join one taxiway to another (Geneva: Link 5 round onto Inner) are taxiway pavement too, or the
 // taxiway stops and starts again either side of them: up to 110 m between two named taxiways
 let APRON_LINKS = null;
@@ -451,6 +460,7 @@ function drawGroundSigns(){
     cx.strokeStyle = 'rgba(20,23,26,.75)'; cx.lineWidth = Math.max(4, 1.3*mpx); cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke();
     cx.strokeStyle = '#f5c518'; cx.lineWidth = Math.max(2.4, 0.8*mpx); cx.setLineDash([Math.max(4, 1.6*mpx), Math.max(3, 1.1*mpx)]);
     cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); cx.restore();
+    if (h.noSign) continue;
     // the sign stands on the runway side of the taxiway, clear of the stands
     const side = typeof offOf === 'function' && !APT.runways && Math.abs(offOf(off(p, h.dir - 90, 20))) < Math.abs(offOf(off(p, h.dir + 90, 20))) ? -90 : 90;
     cx.font = `700 ${fsH}px ${FONT_L}`; const tw = cx.measureText(h.id).width + 8, at = d => { const q = P2(off(p, h.dir + d, 22)); return [q[0] - tw/2, q[1] - fsH*0.6]; };

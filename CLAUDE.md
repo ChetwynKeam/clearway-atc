@@ -57,3 +57,11 @@ sent past its stand and round again where another exit avoids it.
 An angled exit is for one landing direction only. Used from the other it is a hairpin at the runway edge, so it isn't offered (`exitKink` in
 `sim.js`) while another exit is available. Aircraft follow the painted curve for the way they are going (`G.leads`), not a square corner. For a
 new airport check each rapid exit joins its own holding point: Paris W3 and W4 were joined to each other's.
+
+## Lessons from Bergen
+- Where the map data already has every painted curve, leave `tFillets` out: it adds loops of its own beside them. Look at each junction at close zoom.
+- A named intermediate holding point is painted by `drawGroundSigns()`; one without a name on the chart gets `noSign: true` in `APT.ihps` (the line, no sign). Never paint them in the engine too.
+- After a go-around the way back is a proper circuit: `APT.appRoute(ac, rw, F)` gives the route when an aircraft past the runway is cleared again.
+- Where the runways have different ILS categories, `APT.rwyFor` picks the one that can still be used in fog.
+- Helicopter landing spots on a taxiway: `tlof` runways in the `heli` net. Parked headings that aren't in line with the lead-in: `heli.face`. Copy the marks of each stand from the chart.
+- A new airport's page needs its route in both `ROUTES` and `AP_ROUTE` (`src/site.js`).

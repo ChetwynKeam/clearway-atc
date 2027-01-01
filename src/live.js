@@ -16,7 +16,7 @@ const AIRLINE_TYPE = { BAW: 'A20N', EZY: 'A20N', EJU: 'A20N', EZS: 'A20N', RAM: 
 const PLACE_ICAO = { 'london gatwick': 'EGKK', 'gatwick': 'EGKK', 'london heathrow': 'EGLL', 'heathrow': 'EGLL', 'london luton': 'EGGW', 'luton': 'EGGW',
   'london stansted': 'EGSS', 'manchester': 'EGCC', 'bristol': 'EGGD', 'birmingham': 'EGBB', 'edinburgh': 'EGPH', 'brize norton': 'EGVN', 'raf brize norton': 'EGVN',
   'tangier': 'GMTT', 'tangiers': 'GMTT', 'casablanca': 'GMMN', 'marrakech': 'GMMX', 'madrid': 'LEMD', 'seville': 'LEZL', 'sevilla': 'LEZL', 'malaga': 'LEMG', 'málaga': 'LEMG',
-  'paris': 'LFPG', 'paris cdg': 'LFPG', 'nice': 'LFMN', 'farnborough': 'EGLF' };
+  'paris': 'LFPG', 'paris cdg': 'LFPG', 'nice': 'LFMN', 'bergen': 'ENBR', 'farnborough': 'EGLF' };
 Object.assign(AIRLINE_ICAO, APT.airlineIcao || {}); Object.assign(AIRLINE_TYPE, APT.airlineType || {}); Object.assign(PLACE_ICAO, APT.placeIcao || {});
 Object.assign(AP, { EGBB: [52.4539, -1.7480, 'Birmingham'], EGPH: [55.9500, -3.3725, 'Edinburgh'], GMMX: [31.6069, -8.0363, 'Marrakech'] });
 const csOf = fl => { fl = fl.toUpperCase().replace(/\s/g, ''); let m = fl.match(/^([A-Z]{3})(\d{1,4}[A-Z]{0,2})$/); if (m) return fl; m = fl.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/); return m && AIRLINE_ICAO[m[1]] ? AIRLINE_ICAO[m[1]] + m[2] : fl; };

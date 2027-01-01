@@ -44,11 +44,13 @@ const BADGES = [
   { id: 'rotary', ap: 'EGPD', name: 'North Sea shuttle', d: 'Land five helicopters and send five out in one Aberdeen session, with no incidents.', ic: 'M3 5h18M12 5v4M6 13a6 4 0 0 1 12 0v3H9a3 3 0 0 1-3-3zM18 13h4M7 20h11' },
   { id: 'shuttle', ap: 'LFMN', name: 'Seven minutes to Monaco', d: 'Land five helicopters and send five out in one Nice session, with no incidents.', ic: 'M3 5h18M12 5v4M6 13a6 4 0 0 1 12 0v3H9a3 3 0 0 1-3-3zM18 13h4M7 20h11' },
   { id: 'azur', ap: 'LFMN', name: 'Côte d\'Azur endorsement', d: 'Complete the six Nice guided exercises.', ic: 'M2 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2M5 13l14-3M9 12l-3-6h2l6 5' },
+  { id: 'troll', ap: 'ENBR', name: 'The Troll run', d: 'Land five helicopters and send five out in one Bergen session, with no incidents.', ic: 'M3 5h18M12 5v4M6 13a6 4 0 0 1 12 0v3H9a3 3 0 0 1-3-3zM18 13h4M7 20h11' },
+  { id: 'syvfjell', ap: 'ENBR', name: 'Seven Mountains endorsement', d: 'Complete the six Bergen guided exercises.', ic: 'M2 20l5-9 3 5 4-10 8 14z' },
   { id: 'dyce', ap: 'EGPD', name: 'Dyce endorsement', d: 'Complete the five Aberdeen guided exercises.', ic: 'M3 21h18M5 21V11l7-5 7 5v10M9 21v-6h6v6' },
   { id: 'lulsgate', ap: 'EGGD', name: 'Lulsgate endorsement', d: 'Complete the three Bristol guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' },
   { id: 'cointrin', ap: 'LSGG', name: 'Cointrin endorsement', d: 'Complete the three Geneva guided exercises.',         ic: 'M2 18h20M4 18l4-7h8l4 7M11 11V6h2v5M7 6h10' }
 ];
-const AP_NAME = { LFMN: 'Nice', ZBAA: 'Beijing Capital', YBBN: 'Brisbane', YMML: 'Melbourne', LTFM: 'Istanbul', LFPG: 'Paris CDG', LXGB: 'Gibraltar', LPMA: 'Madeira', EGLC: 'London City', LOWI: 'Innsbruck', KJFK: 'New York JFK', YSSY: 'Sydney', EGKK: 'London Gatwick', LEMD: 'Madrid-Barajas', EGCC: 'Manchester', EGLL: 'London Heathrow', EGGD: 'Bristol', EGAA: 'Belfast', LSGG: 'Geneva', EIDW: 'Dublin', OMDB: 'Dubai', KATL: 'Atlanta', RJTT: 'Tokyo Haneda' };
+const AP_NAME = { ENBR: 'Bergen', LFMN: 'Nice', ZBAA: 'Beijing Capital', YBBN: 'Brisbane', YMML: 'Melbourne', LTFM: 'Istanbul', LFPG: 'Paris CDG', LXGB: 'Gibraltar', LPMA: 'Madeira', EGLC: 'London City', LOWI: 'Innsbruck', KJFK: 'New York JFK', YSSY: 'Sydney', EGKK: 'London Gatwick', LEMD: 'Madrid-Barajas', EGCC: 'Manchester', EGLL: 'London Heathrow', EGGD: 'Bristol', EGAA: 'Belfast', LSGG: 'Geneva', EIDW: 'Dublin', OMDB: 'Dubai', KATL: 'Atlanta', RJTT: 'Tokyo Haneda' };
 function careerLoad(){ try { const c = JSON.parse(localStorage.getItem(CAREER_KEY)); if (c && Array.isArray(c.sessions)) return { badges: {}, ex: {}, ...c }; } catch(e) {} return { sessions: [], badges: {}, ex: {} }; }
 function careerSave(c){ try { localStorage.setItem(CAREER_KEY, JSON.stringify(c)); } catch(e) {} }
 let CAR = careerLoad(), carCur = null, carDirty = false;
@@ -83,6 +85,7 @@ function careerCheck(){
     if (s.ap === 'EGCC' && s.landed >= 10 && s.departed >= 10 && !s.los) careerAward('twoways');
     if (s.ap === 'EGGD' && (s.lfog || 0) >= 5) careerAward('hillfog');
     if (s.ap === 'LFMN' && (s.hl || 0) >= 5 && (s.hd || 0) >= 5 && !s.incidents) careerAward('shuttle');
+    if (s.ap === 'ENBR' && (s.hl || 0) >= 5 && (s.hd || 0) >= 5 && !s.incidents) careerAward('troll');
     if (s.ap === 'EGPD' && (s.hl || 0) >= 5 && (s.hd || 0) >= 5 && !s.incidents) careerAward('rotary');   // (counted in heli.js)
     if (s.ap === 'EGLL' && s.lrw && (s.lrw['27R'] || 0) + (s.lrw['09L'] || 0) >= 3 && (s.lrw['27L'] || 0) + (s.lrw['09R'] || 0) >= 3 && !s.los) careerAward('alternation');
     if (s.ap === 'LEMD' && s.lrw && [['32L', '32R'], ['18R', '18L']].some(([a, b]) => (s.lrw[a] || 0) >= 5 && (s.lrw[b] || 0) >= 5)) careerAward('sidebyside');

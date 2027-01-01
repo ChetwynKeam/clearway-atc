@@ -1164,8 +1164,12 @@ function opsCheck(rw, why, auto){
   v.need = null; renderAtisSoon();
   return S.rc;
 }
+const rcRolling = R => S.acs.some(a => a.onRwy && (a.rwyId || RWYS[0].id) === R.id && (['TAKEOFF', 'ROLLOUT', 'ROLLED'].includes(a.state) || a.cto)
+  || a.airborne && a.state === 'FINAL' && a.app && rwyOf(a.app).id === R.id && a.alt < gElev(a) + 250);
 function rcAtHold(){
   const C = S.rc; if (!C) return; C.st = 'READY'; C.t = S.t; C.v.v = 0; C.v.hdg = brg(...GN[HOLDS[C.hp].node].p, ...C.R.rm(holdM(C.R, C.hp), 0));
+  // closed while an aircraft was already rolling, or over the threshold: Ops 1 waits for that one first
+  C.wait = (C.auto || rwyBlocked(C.rw)) && rcRolling(C.R); if (C.wait) return;
   if (C.auto || rwyBlocked(C.rw)) { vcall(C.v, `at holding point ${hpWords(C.hp)}, entering the closed runway ${C.rw} for the inspection`); rcEnter(true); return; }
   C.v.need = 'Request to enter runway'; C.asked = S.t;
   vcall(C.v, `at holding point ${hpWords(C.hp)}, request to enter runway ${C.rw} for a ${C.why}`);
@@ -1275,6 +1279,7 @@ function stepRadio(){
       if (!rwyBlocked(rw)) { S.rcLastRw = rwyOf(rw).id; opsCheck(rw, 'routine runway inspection'); }
     }
   }
+  if (C && C.st === 'READY' && C.wait && !rcRolling(C.R)) rcAtHold();
   if (C && C.st === 'READY' && C.asked != null && S.t - C.asked > 240) { C.asked = S.t; vcall(C.v, `still holding at ${hpWords(C.hp)} for the runway inspection`); }
   if (C && C.st === 'ON') for (const ac of S.acs) {
     if (!(ac.onRwy && (ac.rwyId || RWYS[0].id) === C.R.id) || ac.rcHit === C.t) continue;

@@ -163,7 +163,7 @@ for (const h of APT.ihps || []) {
   if ((!best || best.d <= 140) && any && any.d > 170) best = any;   // on the join of two taxiways that run straight on into each other (Dublin's AT2A)
   const own = GN[node].adj.filter(([, e]) => e.tw === tw).map(([v]) => GN[v].p);   // where the lanes only fork, the taxiway's own line
   const dir = best && best.d > 140 ? norm(best.i + angDiff(best.i, norm(best.j + 180))/2) : own.length > 1 ? brg(...own[0], ...own[1]) : own.length ? brg(...P0, ...own[0]) : 0;
-  IHPS[h.id] = { id: h.id, node, tw, dir, quiet: !!h.quiet };   // quiet: no line or sign of its own (Dublin's CAT II/III ladders)
+  IHPS[h.id] = { id: h.id, node, tw, dir, quiet: !!h.quiet, noSign: !!h.noSign };   // quiet: no line or sign of its own (Dublin's CAT II/III ladders); noSign: its line only
 }
 // other spellings an airport accepts for one (Dublin's FINNER-1 for FINNER1): hidden aliases
 for (const h of APT.ihps || []) for (const a of h.alias || []) if (IHPS[h.id] && !(a in IHPS)) Object.defineProperty(IHPS, a, { value: IHPS[h.id], enumerable: false });
@@ -2221,7 +2221,7 @@ function commandRun(str){
       if (ac.mode === 'NAV' || ac.mode === 'HOLD') {
         const entry = F.entry;
         const i2 = ac.route.indexOf(entry), iv = (F.via || []).map(x => ac.route.indexOf(x)).find(j => j >= 0);
-        ac.route = i2 >= 0 ? ac.route.slice(0, i2+1) : iv != null ? [...ac.route.slice(0, iv+1), entry] : [entry];
+        ac.route = i2 >= 0 ? ac.route.slice(0, i2+1) : iv != null ? [...ac.route.slice(0, iv+1), entry] : APT.appRoute && APT.appRoute(ac, rw, F) || [entry];   // (appRoute: the way round to the entry from past it, as after a go-around)
         ac.mode = 'NAV'; ac.state = 'VECTORS';
       }
       // from own navigation the descent follows the published altitudes (viaAlt) down to the approach altitude;

@@ -7,7 +7,7 @@ const AP = {
   EGLL: [51.4700, -0.4543, 'London Heathrow'], EGKK: [51.1481, -0.1903, 'London Gatwick'], EGGW: [51.8747, -0.3683, 'London Luton'],
   EGSS: [51.8850, 0.2350, 'London Stansted'], EGCC: [53.3537, -2.2750, 'Manchester'], EGGD: [51.3827, -2.7191, 'Bristol'],
   EGVN: [51.7500, -1.5836, 'RAF Brize Norton'], EGLF: [51.2758, -0.7763, 'Farnborough'], LFPG: [49.0097, 2.5479, 'Paris CDG'],
-  LFMN: [43.6584, 7.2159, 'Nice'], LEMD: [40.4719, -3.5626, 'Madrid'], LEZL: [37.4180, -5.8931, 'Seville'],
+  LFMN: [43.6584, 7.2159, 'Nice'], ENBR: [60.2934, 5.2181, 'Bergen'], LEMD: [40.4719, -3.5626, 'Madrid'], LEZL: [37.4180, -5.8931, 'Seville'],
   LEMG: [36.6749, -4.4991, 'Málaga'], GMTT: [35.7269, -5.9169, 'Tangier'], GMMN: [33.3675, -7.5899, 'Casablanca'],
   LXGB: [36.1512, -5.3494, 'Gibraltar']
 };

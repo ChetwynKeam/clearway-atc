@@ -261,6 +261,10 @@ for s in segs:
     if runway_seg(s): continue
     edges.append([NID(s[0]), NID(s[1]), s[2], [[r1(x) for x in NODE[n]] for n in s[3]]] + ([LINE[s[4]]] if s[4] in LINE else []))
 edges += xedges
+# the de-icing stops are places to taxi to: their lines are split there
+for n in BAYN.values():
+    q = [r1(x) for x in NODE[n]]; e = next(e for e in edges if q in e[3]); i = e[3].index(q)
+    edges.remove(e); edges += [[e[0], NID(n), e[2], e[3][:i]] + e[4:], [NID(n), e[1], e[2], e[3][i+1:]] + e[4:]]
 g = collections.defaultdict(set)
 for e in edges: g[e[0]].add(e[1]); g[e[1]].add(e[0])
 for h in holds.values(): g[h[0]].add(h[1]); g[h[1]].add(h[0])
@@ -454,12 +458,15 @@ RW_IDS = [x[0] for x in HRW.values()]
 hways = taxi + [w for w in ways if tagged(w, 'taxilane') and 987916932 <= w['id'] <= 987916959] + [w for w in ways if w['id'] in RW_IDS]
 for w in hways:
     if tagged(w, 'taxilane'): w['tags'] = {**w['tags'], 'ref': 'spot'}
-w57 = next(w for w in taxi if w['id'] == 'h57'); _t = [w for w in hways if w['id'] == 987916955][0]
-w57['nodes'].insert(0, min((n for w in hways if tagged(w, 'taxilane') for n in w['nodes']), key=lambda n: math.dist(NODE[n], CH['heli']['57'][0])))
+# 57's line runs into the curve of 56's that goes south, and stops short of the stand; not painted (a 1 at the end of the edge): the way on to
+# the stand, and the turn into the curve that goes north
+w57 = next(w for w in taxi if w['id'] == 'h57'); _tn = {n for w in hways if tagged(w, 'taxilane') for n in w['nodes']}
+_near = lambda p: min(_tn, key=lambda n: math.dist(NODE[n], p))
+_fork, W57, END57 = _near(CH['heli']['57'][0]), w57['nodes'][0], w57['nodes'][-2]; w57['nodes'].insert(0, _near((262.9, -60.1)))
 hu = collections.Counter(n for w in hways for n in w['nodes'])
 HNAMED = dict(HP)
 HTYPE = {e['id']: e['tags'].get('holding_position:type') for e in E if e['type'] == 'node' and e.get('tags', {}).get('aeroway') == 'holding_position'}
-hg = {n for n, c in hu.items() if c > 1} | {n for w in hways for n in (w['nodes'][0], w['nodes'][-1])} | (set(HNAMED) & set(hu)) | set(TLN.values())
+hg = {W57, END57} | {n for n, c in hu.items() if c > 1} | {n for w in hways for n in (w['nodes'][0], w['nodes'][-1])} | (set(HNAMED) & set(hu)) | set(TLN.values())
 hedges = []
 segname = {}
 for s_ in segs: segname[(s_[4], s_[0], s_[1])] = s_[2]
@@ -471,6 +478,9 @@ for w in hways:
             nm = rw and 'RWY' + rw or w['tags'].get('ref') or segname.get((w['id'], cur[0], cur[-1])) or ''
             if cur[0] != cur[-1]: hedges.append([cur[0], cur[-1], nm, [NODE[x] for x in cur[1:-1]]])
             cur = [n]
+_e = next(e for e in hedges if END57 in e[:2] and w57['nodes'][-1] in e[:2]); _a, _b, _p = NODE[w57['nodes'][-3]], NODE[END57], NODE[w57['nodes'][-1]]
+_l = math.dist(_a, _b); _c = (_b[0] + (_b[0]-_a[0])/_l*14, _b[1] + (_b[1]-_a[1])/_l*14); _e[:] = [END57, w57['nodes'][-1], 'spot', [tuple((1-t)**2*_b[i] + 2*t*(1-t)*_c[i] + t*t*_p[i] for i in (0, 1)) for t in [k/10 for k in range(1, 10)]], 1]
+hedges.append([W57, _fork, 'spot', [], 1])
 # the helicopter stands: 50 to 57 in front of the operators' hangars, 85 at the hangar up B
 cand = [('HB' if k == '85' else 'HA', tuple(CH['stands'][k]), k) for k in ('50', '51', '52', '53', '54', '55', '56', '57', '85')]
 spots = []; num = collections.Counter()
@@ -491,10 +501,10 @@ for k, p, sid in cand:
     d, e_, i, q = best; jn = 'j' + sid; sn = 'p' + sid; NODE[jn] = q; NODE[sn] = p
     pl = [NODE[e_[0]]] + e_[3] + [NODE[e_[1]]]
     hedges.remove(e_); hedges.append([e_[0], jn, e_[2], pl[1:i+1]]); hedges.append([jn, e_[1], e_[2], pl[i+1:-1]])
-    hedges.append([jn, sn, 'spot', []]); spots.append([sid, k, [r1(p[0]), r1(p[1])], sn])
+    hedges.append([jn, sn, 'spot', [], 1]); spots.append([sid, k, [r1(p[0]), r1(p[1])], sn])
 hid = {}
 HID = lambda n: hid.setdefault(n, 'h%d' % len(hid))
-hout = [[HID(a), HID(b), nm, [[r1(x), r1(y)] for x, y in mid]] for a, b, nm, mid in hedges]
+hout = [[HID(a), HID(b), nm, [[r1(x), r1(y)] for x, y in mid]] + fl for a, b, nm, mid, *fl in hedges]
 hholds = [[HNAMED[n], HID(n), 0] for n in HNAMED if n in hu]
 for r_ in hrw:
     if 'tlof' in r_: r_['node'] = HID(TLN[r_['tlof']])

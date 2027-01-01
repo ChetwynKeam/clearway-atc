@@ -50,7 +50,7 @@ Object.assign(APS, {
   LEPA: [39.5517, 2.7388, 'Palma'], GCLP: [27.9319, -15.3866, 'Gran Canaria'], GCTS: [28.0445, -16.5725, 'Tenerife South'], LPPT: [38.7742, -9.1342, 'Lisbon'],
   LPFR: [37.0144, -7.9659, 'Faro'], LIRF: [41.8003, 12.2389, 'Rome'], LIMC: [45.6306, 8.7231, 'Milan'], LSZH: [47.4647, 8.5492, 'Zürich'],
   LSGG: [46.2381, 6.1089, 'Geneva'], LOWW: [48.1103, 16.5697, 'Vienna'], EBBR: [50.9014, 4.4844, 'Brussels'], EKCH: [55.6181, 12.6561, 'Copenhagen'],
-  ENGM: [60.1939, 11.1004, 'Oslo'], ESSA: [59.6519, 17.9186, 'Stockholm'], EFHK: [60.3172, 24.9633, 'Helsinki'], EPWA: [52.1657, 20.9671, 'Warsaw'],
+  ENGM: [60.1939, 11.1004, 'Oslo'], ENBR: [60.2934, 5.2181, 'Bergen'], ESSA: [59.6519, 17.9186, 'Stockholm'], EFHK: [60.3172, 24.9633, 'Helsinki'], EPWA: [52.1657, 20.9671, 'Warsaw'],
   LKPR: [50.1008, 14.2600, 'Prague'], LHBP: [47.4369, 19.2556, 'Budapest'], LGAV: [37.9364, 23.9445, 'Athens'], LTFM: [41.2753, 28.7519, 'Istanbul'],
   OMDB: [25.2528, 55.3644, 'Dubai'], OTHH: [25.2731, 51.6081, 'Doha'], OEJN: [21.6796, 39.1565, 'Jeddah'], HECA: [30.1219, 31.4056, 'Cairo'],
   VIDP: [28.5665, 77.1031, 'Delhi'], VABB: [19.0887, 72.8679, 'Mumbai'], LLBG: [32.0114, 34.8867, 'Tel Aviv'], GMMX: [31.6069, -8.0363, 'Marrakech'],
