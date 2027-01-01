@@ -184,7 +184,10 @@ function drawEgcc(){
   if (sc <= 70) { cx.fillStyle = rgba('rwyOut', .9); for (const R of RWY_LIST) { pathP(rwyPoly(R, Math.max(R.width, 2.2/mpx))); cx.fill(); } return; }
   cx.lineJoin = 'round'; cx.lineCap = 'round';
   // aprons, then taxiways (every graph edge), then the runways on top; over the street map the mapped aprons are there
-  if (!IMG) {
+  const REAL = drawSurface();   // the real ground from aerial photos (surface.js); plain pavement until it has loaded
+  if (REAL) {
+    // nothing to pave
+  } else if (!IMG) {
     cx.fillStyle = C.concrete; for (const a of APRONS) { pathP(a.map(([m, o]) => rm(m, o))); cx.fill(); }
     cx.strokeStyle = C.concrete; cx.lineWidth = lw(60);
     for (const e of GE) { if (e.tw !== 'APRON') continue; pathP([GN[e.a].p, GN[e.b].p], false); cx.stroke(); }
@@ -197,8 +200,7 @@ function drawEgcc(){
     for (const k in FIL) { const R = rwyById(HOLDS[k].on); lines.push({ pts: FIL[k].W.map(([m, o]) => P2(R.rm(m, o))), w: paveWidth() }); }
     drawPavement(lines, G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n)))), mpx);
   }
-  cx.fillStyle = C.rwy;
-  for (const R of RWY_LIST) { pathP(rwyPoly(R, R.width)); cx.fill(); }
+  if (!REAL) { cx.fillStyle = C.rwy; for (const R of RWY_LIST) { pathP(rwyPoly(R, R.width)); cx.fill(); } }
   if (!IMG) { cx.fillStyle = C.bld; cx.strokeStyle = C.bldEdge; cx.lineWidth = 1; for (const b of G.buildings) { pathP(b.pts.map(([e, n]) => EN(e, n))); cx.fill(); cx.stroke(); } }
   if (sc > 150) {
     cx.fillStyle = C.paint; cx.strokeStyle = C.paint;

@@ -166,7 +166,10 @@ function drawEgpd(){
   cx.lineJoin = 'round'; cx.lineCap = 'round';
   // the chart's aprons and taxiway pavement (its grass islands cut out), then the runway on top; over the street map the
   // mapped pavement is already there, so only the taxiways are laid at their real width
-  if (!IMG) {
+  const REAL = drawSurface();   // the real ground from aerial photos (surface.js); plain pavement until it has loaded
+  if (REAL) {
+    // nothing to pave
+  } else if (!IMG) {
     cx.fillStyle = C.concrete; for (const a of APRONS) { pathP(a.map(([m, o]) => rm(m, o))); cx.fill(); }
     cx.fillStyle = C.asphalt;
     for (const t of TWYPAVE) { cx.beginPath(); for (const ring of [t.out, ...t.holes]) ring.forEach(([m, o], i) => cx[i ? 'lineTo' : 'moveTo'](...P2(rm(m, o)))); cx.fill('evenodd'); }
@@ -179,7 +182,7 @@ function drawEgpd(){
     drawPavement(lines, G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n)))), mpx);
   }
   if (typeof __heli !== 'undefined') __heli.paintRunways();
-  cx.fillStyle = C.rwy; pathP(rwyPoly(R.width)); cx.fill();
+  if (!REAL) { cx.fillStyle = C.rwy; pathP(rwyPoly(R.width)); cx.fill(); }
   if (!IMG) { cx.fillStyle = C.bld; cx.strokeStyle = C.bldEdge; cx.lineWidth = 1; for (const b of G.buildings) { pathP(b.pts.map(([e, n]) => EN(e, n))); cx.fill(); cx.stroke(); } }
   if (sc > 150) {
     cx.fillStyle = C.paint; cx.strokeStyle = C.paint;

@@ -99,12 +99,22 @@ def xyz(cfg, year, e, n, w, px):
     a, b = np.meshgrid((X - x0*256).astype(np.float32), (Y - y0*256).astype(np.float32))
     out = cv2.remap(m, a, b, cv2.INTER_CUBIC); ok = cv2.remap(cv2.erode(cv2.morphologyEx(has, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8)), a, b, cv2.INTER_NEAREST)
     out[ok == 0] = 255; return out
+_sat = {}
+def gaps(cfg, im, e, n, w, px):
+    """where the survey has nothing (black), the satellite's picture (satellite.py's sat.npz, cfg gaps)"""
+    b = cv2.morphologyEx((im.max(-1) < 4).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+    if not b.any(): return im
+    if 'mid' not in _sat: _sat['mid'] = np.load(cfg['gaps'])['mid']
+    m = _sat['mid']; _, e0, n1, size = cfg['wide'][-1]; r = size/m.shape[0]; s = (np.arange(px) + .5)*w/px; x, y = np.meshgrid(((e + s - e0)/r - .5).astype(np.float32), ((n1 - n + s)/r - .5).astype(np.float32))
+    f = cv2.remap(m, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); k = max(2, 24*px/w); g = cv2.dilate(b, np.ones((7, 7), np.uint8)); a = np.maximum(g, np.clip(cv2.GaussianBlur(g.astype(np.float32), (0, 0), k)*2, 0, 1))[..., None]
+    return (f*a + im*(1 - a)).astype(np.uint8)
 def picture(cfg, year, e, n, w, px):
     if 'stac' in cfg: return stac(cfg, year, e, n, w, px)
     if 'xyz' in cfg: return xyz(cfg, year, e, n, w, px)
     if px > cfg.get('most', 4096):             # more than the service gives at once: in quarters
         h = w/2; a, b, c, d = [picture(cfg, year, e + x*h, n - y*h, h, px//2) for y in (0, 1) for x in (0, 1)]; return np.vstack([np.hstack([a, b]), np.hstack([c, d])])
-    im = ask(url(cfg, cfg['wms'], e, n, w, px, year))
+    im = ask(url(cfg, cfg['wms'].replace('{rasters}', cfg.get('rasters', {}).get(year, '')), e, n, w, px, year))          # rasters: which photos of an image service make up each year
+    if cfg.get('gaps'): im = gaps(cfg, im, e, n, w, px)
     if not cfg.get('fill'): return im
     b = blank(im)
     if not b.any(): return im

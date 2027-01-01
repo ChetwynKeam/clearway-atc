@@ -393,7 +393,10 @@ function drawBelfast(){
   const rwyPoly = (R, w) => [R.rm(0, -w/2), R.rm(R.len, -w/2), R.rm(R.len, w/2), R.rm(0, w/2)];
   if (sc <= 70) { cx.fillStyle = rgba('rwyOut', .9); for (const R of RWY_LIST) { pathP(rwyPoly(R, Math.max(R.width, 2.2/mpx))); cx.fill(); } return; }
   cx.lineJoin = 'round'; cx.lineCap = 'round';
-  if (!IMG) {
+  const REAL = drawSurface();   // the real ground from aerial photos (surface.js); plain pavement until it has loaded
+  if (REAL) {
+    // nothing to pave
+  } else if (!IMG) {
     cx.fillStyle = C.concrete; for (const a of APRONS) { pathP(a.map(([m, o]) => rm(m, o))); cx.fill(); }
     // flat ends so the strokes do not leave round scallops out on the grass
     cx.lineCap = 'butt'; cx.strokeStyle = C.concrete; cx.lineWidth = lw(46);
@@ -409,7 +412,7 @@ function drawBelfast(){
     for (const k in FIL) { const Rr = RWY_LIST.find(r => r.id === HOLDS[k].on) || R0; for (const sd of ['W', 'E']) if (FIL[k][sd].length) lines.push({ pts: FIL[k][sd].map(([m, o]) => P2(Rr.rm(m, o))), w: paveWidth() }); }
     drawPavement(lines, G.buildings.map(b => b.pts.map(([e, n]) => P2(EN(e, n)))), mpx);
   }
-  cx.fillStyle = C.rwy; for (const R of RWY_LIST) { pathP(rwyPoly(R, R.width)); cx.fill(); }
+  if (!REAL) { cx.fillStyle = C.rwy; for (const R of RWY_LIST) { pathP(rwyPoly(R, R.width)); cx.fill(); } }
   if (!IMG) { cx.fillStyle = C.bld; cx.strokeStyle = C.bldEdge; cx.lineWidth = 1; for (const b of G.buildings) { pathP(b.pts.map(([e, n]) => EN(e, n))); cx.fill(); cx.stroke(); } }
   if (sc > 150) {
     cx.fillStyle = C.paint; cx.strokeStyle = C.paint;
