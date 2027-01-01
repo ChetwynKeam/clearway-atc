@@ -6,8 +6,10 @@ icao, src, dst = sys.argv[1:4]; cfg = json.load(open(src))
 G = json.loads(subprocess.check_output(['node', '-e', f'''const s=require("fs").readFileSync("src/airports/{icao}-ground.js","utf8");
 const n=s.match(/const (\\w+_GROUND) *=/)[1];console.log(JSON.stringify(new Function(s+";return "+n)()))''']))
 # the point the ground data is measured from: not always quite the published reference point
-import math, re; cfg['lat0'], cfg['lon0'] = eval(re.search(r'^A = (\(.*?\))\s*#', open(f'tools/{icao}_ground.py').read(), re.M)[1], {})
-for R in G['runways']: R.setdefault('width', cfg.get('width', 45))           # some keep it in the engine
+import math, os, re
+if os.path.exists(f'tools/{icao}_ground.py'): cfg['lat0'], cfg['lon0'] = eval(re.search(r'^A = (\(.*?\))\s*#', open(f'tools/{icao}_ground.py').read(), re.M)[1], {})
+G['aprons'] = cfg.pop('addAprons', []) + G['aprons']; G['buildings'] += [dict(pts=b) for b in cfg.pop('addBuildings', [])]          # what the game's own data leaves out
+for R in G['runways']: R.setdefault('width', cfg.get('widths', {}).get(R['id'], cfg.get('width', 45)))           # some keep it in the engine
 (E0, N1), (W, H), r = cfg['origin'], cfg['size'], 8
 q = lambda p: [(p[0]-E0)/r, (N1-p[1])/r]
 def side(R, h):
@@ -26,7 +28,8 @@ cfg['runwayPolys'] = [side(R, R['width']/2) for R in G['runways']]; cfg['buildin
 cfg['mixed'] = cfg.get('mixed', True)
 if cfg['mixed']:            # only what is mapped as paving is cleaned; car parks and the like stay as photographed
     def stand(g):           # where an aircraft on it reaches: nose stop, heading
-        (x, y), h = g[2], math.radians(g[4]); f, r = (math.sin(h), math.cos(h)), (math.cos(h), -math.sin(h))
+        (x, y) = g[2]; h = math.radians(g[4]) if len(g) > 4 else math.atan2(x - at[g[3]][0], y - at[g[3]][1]); f, r = (math.sin(h), math.cos(h)), (math.cos(h), -math.sin(h))
         return [[x + f[0]*a + r[0]*b, y + f[1]*a + r[1]*b] for a, b in ((10, -32), (10, 32), (-70, 32), (-70, -32))]
     cfg['paving'] = dict(areas=[*G['aprons'], *[stand(g) for g in G['gates']], *[side(R, R['width']/2 + (12 if cfg.get('dry') else 170)) for R in G['runways']]], parked=len(G['aprons']) + len(G['gates']), lines=[[at[e[0]], *(e[3] if len(e) > 3 and isinstance(e[3], list) else []), at[e[1]]] for e in G['edges']])
+cfg['stands'] = len(G['gates'])
 json.dump(cfg, open(dst, 'w'))
