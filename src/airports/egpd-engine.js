@@ -401,7 +401,7 @@ const HELI_CFG = (() => {
       '05': { holds: { W: ['D2'], E: [] }, land: false }, '14': { holds: { W: ['A4'], E: [] }, land: false, day: true },
       '36': { holds: { W: ['C3'], E: [] }, land: false, day: true, withMain: true },            // beside 34's climb-out: only between the aeroplanes
       '23': { holds: {}, land: true }, '32': { holds: {}, land: true, day: true },
-      '16': { holds: { W: ['M5', 'M7', 'M9'], E: ['E4', 'E5', 'E9'] } }, '34': { holds: { W: ['M1'], E: ['E2'] } }
+      '16': { holds: { W: ['M5', 'M7', 'M9'], E: ['E3', 'E4', 'E9'] } }, '34': { holds: { W: ['M1'], E: ['E2'] } }
     },
     depends: [['0523', '36'], ['1432', '36']], landShort: true,
     aprons: { BR: { name: 'Bristow', side: 'W', op: 'BHL', home: 7, w: 9 }, CH: { name: 'CHC-Scotia', side: 'W', op: 'HKS', home: 6, w: 7 }, OH: { name: 'OHS', side: 'E', op: 'ULR', home: 5, w: 6 }, NH: { name: 'NHV', side: 'E', op: 'NHZ', home: 2, w: 3 },

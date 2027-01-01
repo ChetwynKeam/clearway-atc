@@ -24079,7 +24079,8 @@ if (HELI.on) (() => {
     if (END[ac.h.end].pad) { const h = ac.h, E = END[h.end], R = hroute(HOLD[ac.hp].id, E.pad); ac.state = 'LINEUP'; ac.need = null; h.on = E.id; ac.luq = false; setPath(ac, hpath(R, toM([ac.x, ac.y])).m.slice(1).map(XY), 'LINE', [], 'LINE'); return; }
     const h = ac.h, E = END[h.end], hp = HOLD[ac.hp], ids = Object.keys(node).filter(i => Math.abs(E.off(node[i].m)) < 4 && E.m(node[i].m) > -8 && E.m(node[i].m) < E.len*0.8); let best = null;
     for (const i of ids) { const R = hroute(hp.id, i); if (R && R.edges.length && R.edges.every(e => !holdAt[e.to] || !holdAt[e.to].guard || e === R.edges[0] || R.cost < 260) && (!best || R.cost + E.m(node[i].m)*0.4 < best.c)) best = { c: R.cost + E.m(node[i].m)*0.4, R, m: E.m(node[i].m) }; }
-    const near = best && (K.tlof ? best.R.cost : best.c) < 420, pts = near ? hpath(best.R, toM([ac.x, ac.y])).m.slice(1).map(XY) : [E.at(12)], m0 = near ? best.m : 12;
+    // by the lines from the holding point, however far along the runway that is; with none, straight on abeam, never across the grass to the start
+    const near = best && best.R.cost < 420, m0 = near ? best.m : clamp(E.m(toM([ac.x, ac.y])), 12, E.len*0.8), pts = near ? hpath(best.R, toM([ac.x, ac.y])).m.slice(1).map(XY) : [E.at(m0)];
     if (E.tlof) { if (!pts.length || dist(...pts[pts.length-1], ...midOf(E))*1852 > 1) pts.push(midOf(E)); } else pts.push(E.at(clamp(m0 + 14, 14, E.len - 20))); ac.state = 'LINEUP'; ac.need = null; h.on = E.id; setPath(ac, pts, 'LINE', [], 'LINE'); ac.luq = false; if (E.main) { ac.onRwy = true; ac.rwyId = K.mainId; }
   }
   function takeoff(ac, dt){   // lifts to the hover, then noses over and climbs out along the runway
