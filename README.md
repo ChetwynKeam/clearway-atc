@@ -57,6 +57,8 @@ folder at every push to `main`. Push new tiles there before the page that needs 
 
 `clean.py` (numpy, opencv-python-headless) compares surveys from several years to take out parked aircraft, vehicles and paint.
 By the sea, where surveys are patchy, `satellite.py` and `water.py` make a mask of the open water for `tiles.py` to paint (`water`; Haneda).
+Airports without open aerial photos are painted instead (London Heathrow): `satellite.py` for the real colours (10 m a pixel), then `paint.py`
+with OpenStreetMap's outlines for the edges and drawn detail up close, then `tiles.py`.
 Where the main source stops at a border, `fill` names a second one
 (Geneva: IGN for the French side), matched to the first one's colours. Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
 The photo reaches 10 km each way, and the view is either all photo or, zoomed out past it, all street map: never both.

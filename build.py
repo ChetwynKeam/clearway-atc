@@ -53,7 +53,7 @@ AIRPORTS = {
                  geo='airports/egcc.geo.json', profile=['airports/egcc.js', 'airports/egcc-ground.js', 'airports/egcc-engine.js'], site=['airports/egcc-site.js'], artifact='manchester-atc.html', page='egcc/index.html',
                  data=('EGCC', 'airports/egcc.js')),
     'EGLL': dict(title='London Heathrow · Clearway ATC Simulator', desc='Clearway: air traffic control at London Heathrow (EGLL): two parallel runways in segregated mode with the 15:00 runway alternation, the Bovingdon, Lambourne, Biggin and Ockham stacks, CAT III ILS approaches, five terminals and 252 real stands, crossings of the southern runway and a whole day of real traffic.',
-                 geo='airports/egll.geo.json', profile=['airports/egll.js', 'airports/egll-ground.js', 'airports/egll-engine.js'], site=['airports/egll-site.js'], artifact='london-heathrow-atc.html', page='egll/index.html',
+                 geo='airports/egll.geo.json', profile=['airports/egll.js', 'airports/egll-ground.js', 'airports/egll-surface.js', 'airports/egll-engine.js'], surface=True, site=['airports/egll-site.js'], artifact='london-heathrow-atc.html', page='egll/index.html',
                  data=('EGLL', 'airports/egll.js')),
     'EIDW': dict(title='Dublin · Clearway ATC Simulator', desc='Clearway: air traffic control at Dublin (EIDW): three runways, the parallel 10R/28L and 10L/28R and the crossing 16/34, point merge RNAV arrivals, RNAV SIDs for jets and turboprops, CAT III ILS approaches, 191 stands at four piers and the real day of Dublin traffic.',
                  geo='airports/eidw.geo.json', profile=['airports/eidw.js', 'airports/eidw-ground.js', 'airports/eidw-engine.js'], site=['airports/eidw-site.js'], artifact='dublin-atc.html', page='eidw/index.html',
