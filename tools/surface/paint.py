@@ -85,6 +85,9 @@ def colours():
     if 'dark' in out: d = lum(out['dark']) - G_; out['dark'] = grey(out['dark']); out['dark'] *= (lum(out['dark']) + np.where(d > -20, np.maximum(22 - d, 0), 0)*np.clip((d + 20)/8, 0, 1))/np.maximum(lum(out['dark']), 1)
     out['run'] = grey(out['run'])
     # worn-out paving in the grass: grey as well, not the mauve that little light and a lot of haze make of it
+    # the satellite's colours do not lie exactly over one another: on roofs, yards and bare ground that leaves pink and green edges. Their hue from a wider look round, and less of it
+    def calmer(a, sig, keep): b = cv2.GaussianBlur(a, (0, 0), sig); return lum(a)*(b/np.maximum(lum(b), 1)*keep + np.float32([.985, 1., 1.015])*(1 - keep))
+    b = np.clip((.5 - out['green'][..., None])/.2, 0, 1); out['land'] = out['land']*(1 - b) + calmer(out['land'], 6, .6)*b; out['bld'] = calmer(out['bld'], 5, .4); out['pave'] = calmer(out['pave'], 8, .6)
     f = cv2.GaussianBlur(fine(cv2.resize(masks(0, 0, int(H/5), int(W/5), 5.)['field'], (GW, GH))), (0, 0), 2)[..., None]; a = np.clip((.45 - out['green'][..., None])/.15, 0, 1)*f; out['land'] = out['land']*(1 - a) + grey(out['land'])*a
     return out
 def noise(rng, h, w, s, a=1.):

@@ -147,7 +147,13 @@ def tile(t):
     gm = lab(np.clip(out, 0, 255).astype(np.float32)); s = lab(F[min(1, len(F) - 1)]); gm[..., 1:] = gm[..., 1:]*(1 - g) + cv2.GaussianBlur(s, (0, 0), 6)[..., 1:]*g
     out = np.clip(cv2.cvtColor(gm, cv2.COLOR_Lab2BGR)*255, 0, 255).astype(np.uint8)
     # landside corners where nothing of the game's goes stay as photographed (cfg asIs)
-    k = cv2.GaussianBlur(polymask(shp, cfg.get('asIs', []), x0, y0).astype(np.float32), (0, 0), 6)[..., None]; out = (out*(1 - k) + F[0]*k).astype(np.uint8)
+    k = cv2.GaussianBlur(polymask(shp, cfg.get('asIs', []), x0, y0).astype(np.float32), (0, 0), 6)[..., None]; first = F[0]
+    for e, n, rad, de, dn in cfg.get('cover', []):          # an aircraft in the first picture there: covered with the ground (de, dn) metres from it
+        (ax, ay), (bx, by) = px(e, n), px(e + de, n + dn)
+        if k.any() and -rad*3 < ax - x0 < shp[1] + rad*3 and -rad*3 < ay - y0 < shp[0] + rad*3:
+            m = np.zeros(shp[:2], np.float32); cv2.circle(m, (round(ax - x0), round(ay - y0)), round(rad/cfg['res']), 1, -1); m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
+            first = first*(1 - m) + cv2.warpAffine(first, np.float32([[1, 0, ax - bx], [0, 1, ay - by]]), (shp[1], shp[0]), borderMode=cv2.BORDER_REFLECT)*m
+    out = (out*(1 - k) + first*k).astype(np.uint8)
     cv2.imwrite(f'{OUT}/c_{ti}_{tj}.png', out[PAD:-PAD, PAD:-PAD], [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 def runway(img, r):
