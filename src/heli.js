@@ -659,6 +659,16 @@ if (HELI.on) (() => {
   }
   // a spot typed by its letter: D, in the runway's direction
   const tlofToks = L => { if (K.tlof) for (let i = 0; i < L.length; i++) if ((!i || /^(TAXI|ATX|APP|VIS|JOIN)$/.test(L[i-1])) && tlofs.some(r => r.tlof === L[i])) L[i] += S.rwy; return L; };
+  // what is left of its route when it leaves an orbit or a heading: an outbound's points, or its destination; an inbound's as far as it may go
+  // without an approach. And whether it can: true, or why not
+  function ahead(ac){
+    const h = ac.h, L = (h.wps || []).filter(q => h.dir === 'OUT' || !/^(final|base|sea)/.test(q.id || '')); if (h.dir === 'IN' && K.pads) return upTo(leftOf(ac, route(ac)), route(ac)).filter(q => L.some(z => z.id === q.id)).map(q => ptOf(q, ac));
+    if (h.dir === 'OUT' && !L.length && DEST[h.dest]) L.push({ p: DEST[h.dest].p, id: h.dest }); return L;
+  }
+  function canResume(ac){
+    const h = ac.h; if (!ac.airborne || (!h.orb && h.hdg == null)) return 'is already on its route.'; if (h.dir === 'OUT') return true; if (h.xw) return `is waiting to cross behind ${h.xw}: it goes on by itself.`;
+    if (!h.join) return 'is holding outside controlled airspace: clear it to join first (JOIN).'; return ahead(ac).length ? true : 'is where it waits: clear it for the approach (APP).';
+  }
   function heliCmd(ac, toks){
     const h = ac.h, air = ac.airborne; let did = false; tlofToks(toks);
     if (ac.handed) { sys(`${ac.cs} has been transferred to ${route(ac).next[0]}: it is no longer under your control.`); return; }
@@ -682,6 +692,10 @@ if (HELI.on) (() => {
         const P = st.rid === K.main ? mainPicture(RW[K.main].lo) : null; if (P && (P.busy && P.busy !== ac || P.eta < 45)) sys(`Careful: ${P.busy ? (P.busy.cs || 'a vehicle') + ' is on the runway' : P.who.cs + ' is on short final'}.`, true);
         h.xok.push(st.rid); h.hs = null; ac.hsAt = null; ac.need = null; roger(ac, `cross runway ${rwLabel(st.rid)}`); did = true; continue; }
       if (t === 'HP') { ac.held = true; roger(ac, 'hold position', 'holding position'); did = true; continue; }
+      if (t === 'RES' && air) {   // out of an orbit, or off a heading: back on its route from here
+        const c = canResume(ac); if (c !== true) { no(ac, c); return; }
+        h.wps = ahead(ac); h.orb = false; h.hdg = null; h.turn = 0; if (h.dir === 'OUT' && ac.need !== 'Request transfer') h.askOut = false; if (h.dir === 'IN') { h.askApp = false; if (ac.need === 'Request approach') ac.need = null; }
+        roger(ac, `resume own navigation, ${route(ac).say || route(ac).name}`); did = true; continue; }
       if (t === 'RES') { ac.held = false; roger(ac, 'continue taxi'); did = true; continue; }
       if (t === 'LU' || t === 'CTO') {
         if (h.dir !== 'OUT' || !['HOLDPT', 'LINEUP', 'LINEDUP', 'TAXI'].includes(ac.state) || !h.end) { no(ac, t === 'LU' ? 'is not at a holding point.' : 'is not ready for take-off.'); return; }
@@ -705,7 +719,7 @@ if (HELI.on) (() => {
       if (t === 'GA') { if (!h.fin && !h.app) { no(ac, 'is not on an approach.'); return; } atc(ac, 'go around'); if (!h.fin) h.fin = { end: h.app, d: 9 }; goAround(ac, 'as instructed'); did = true; continue; }
       if (t === 'HO') { if (!air) { no(ac, 'is on the ground.'); return; }
         if (h.dir === 'OUT') { if (ac.freq === 'TWR') { roger(ac, `contact ${K.unit[0]} ${K.unit[1]}`, `${K.unit[1]}`); ac.freq = 'RAD'; ac.need = null; ac.h.radT = S.t; }
-          else { const R = route(ac); if (dist(ac.x, ac.y, ...RADAR_REF) < (K.pads ? outNM(ac) - 0.4 : K.joinNM - 1)) { no(ac, `is still inside controlled airspace: transfer it once clear, about ${Math.round(K.pads ? outNM(ac) : K.joinNM)} NM out.`); return; } roger(ac, `radar service terminated, contact ${R.next[0]} ${R.next[1]}`, `${R.next[1]}, good day`); h.hoBy = SC(ac); ac.handed = true; h.hoT = S.t; ac.need = null; if (S.sel === ac) S.sel = null; heliEvent('handed', ac); } }
+          else { const R = route(ac); if (dist(ac.x, ac.y, ...RADAR_REF) < (K.pads ? outNM(ac) - 0.4 : K.joinNM - 1)) { no(ac, `is still inside controlled airspace: transfer it once clear, about ${Math.round(K.pads ? outNM(ac) : K.joinNM)} NM out.`); return; } roger(ac, `radar service terminated, contact ${R.next[0]} ${R.next[1]}`, `${R.next[1]}, good day`); if (canResume(ac) === true) { h.wps = ahead(ac); h.orb = false; h.hdg = null; } h.hoBy = SC(ac); ac.handed = true; h.hoT = S.t; ac.need = null; if (S.sel === ac) S.sel = null; heliEvent('handed', ac); } }
         else { if (ac.freq === 'TWR') { no(ac, 'is already with Tower.'); return; } if (!h.app) { no(ac, 'has no approach yet: APP and a runway first.'); return; } roger(ac, `contact ${APT.tower[0]} ${APT.tower[1]}`, `${APT.tower[1]}`); ac.freq = 'TWR'; ac.need = null; } did = true; continue; }
       if (t === 'ORB' || t === 'HOLD') { if (!air || h.fin && h.fin.d < 0.5) { no(ac, 'can\'t orbit now.'); return; } h.fin = null; h.hdg = null; h.orb = true; h.app = null; h.askTwr = false; h.askApp = true; ac.state = h.dir === 'IN' && h.join ? 'JOINING' : ac.state; roger(ac, 'orbit present position', 'orbiting'); if (ac.need === 'Request approach' || h.join) h.reask = S.t; ac.need = null; did = true; continue; }
       if ((r = /^([HLR])(\d{1,3})$/.exec(t)) && air) { const n = +r[2] % 360 || 360; h.hdg = n; h.turn = r[1] === 'L' ? -1 : r[1] === 'R' ? 1 : 0; h.orb = false; h.fin = null; if (h.app) { h.app = null; h.askTwr = false; h.askApp = false; } roger(ac, `${r[1] === 'L' ? 'turn left ' : r[1] === 'R' ? 'turn right ' : 'fly '}heading ${hdg3(n)}`, `heading ${hdg3(n)}`); did = true; continue; }
@@ -769,7 +783,7 @@ if (HELI.on) (() => {
       if (n === 'Request joining') { if (aiDue(ac, n, 3, 9)) aiDo('APP', ac, 'JOIN'); return; }
       if (n === 'Request approach' || (h.orb && h.join && !h.app && S.t - (h.reask || -999) > 45)) { if (!aiDue(ac, 'app' + (ac.h.apN || 0), 3, 7)) return; const e = pickEnd(ac, false), g = h.rules === 'IFR' && !ilsOk() ? 'weather below the ILS minima' : appGap(ac, e); ac.aiWhy = g; if (g) { if (!K.pads && !h.orb && dist(ac.x, ac.y, ...RADAR_REF) < 6 + (h.rules === 'IFR' ? 5 : 0)) aiDo('APP', ac, 'ORB'); return; } h.apN = (h.apN || 0) + 1; aiDo('APP', ac, 'APP ' + e); return; }
       if (/transfer/i.test(n)) { if (aiDue(ac, n, 2, 5)) aiDo('APP', ac, 'HO'); } },
-    DEP(ac){ const n = ac.need || ''; if (/transfer/i.test(n) && aiDue(ac, n + 'x', 3, 9)) aiDo('DEP', ac, 'HO'); }
+    DEP(ac){ const n = ac.need || ''; if (ac.h.orb && ac.airborne) { if (aiDue(ac, 'res', 4, 9)) aiDo('DEP', ac, 'RES'); return; } if (/transfer/i.test(n) && aiDue(ac, n + 'x', 3, 9)) aiDo('DEP', ac, 'HO'); }
   };
   // a helicopter close behind another off the same runway waits for a mile and a half
   const behind = ac => S.acs.some(o => o !== ac && isHeli(o) && o.airborne && o.h.dir === 'OUT' && o.h.end === ac.h.end && dist(o.x, o.y, ac.x, ac.y) < (ac.h.rules === 'IFR' ? 3 : 0.8));
@@ -802,7 +816,7 @@ if (HELI.on) (() => {
     return d >= 2.5; }; }
   // ═════════════ strips, the flight panel and the map ═════════════
   { const f = stateLabel; stateLabel = function(ac){ if (!isHeli(ac)) return f(ac); const h = ac.h;
-    return { PARKED: h.idle ? 'PARKED ' + h.spot : ac.clrd ? (h.taxiAsk ? 'ROTORS RUNNING' : 'STARTING') : h.spot, ONSPOT: 'ON ' + h.spot, TAXI: h.hs ? 'HOLDING SHORT ' + rwLabel(h.hs) : ac.held ? 'HOLDING' : h.dir === 'IN' ? 'TAXI ' + h.spot : 'TAXI ' + PSAY(ac.hp || '').toUpperCase(), HOLDPT: 'HOLDING ' + PSAY(ac.hp || '').toUpperCase(), LINEUP: 'LINING UP', LINEDUP: 'LINED UP', TAKEOFF: 'LIFTING', CLIMB: ac.freq === 'TWR' ? 'AIRBORNE' : 'OUTBOUND', PRE: 'INBOUND', INBOUND: h.orb ? 'HOLDING OUTSIDE' : 'INBOUND', JOINING: h.xw ? 'WAITING TO CROSS' : h.orb ? 'ORBITING' : h.app ? 'APPROACH ' + PSAY(h.app).toUpperCase() : 'JOINING', FINAL: 'FINAL ' + (h.fin ? PSAY(h.fin.end).toUpperCase() : ''), MISSED: 'GO-AROUND', ROLLOUT: 'LANDED', VACATING: 'VACATING', VACATED: h.repo ? 'REFUELLED' : K.pads ? 'CLEAR OF PAD' : 'CLEAR OF RWY' }[ac.state] || ac.state; }; }
+    return { PARKED: h.idle ? 'PARKED ' + h.spot : ac.clrd ? (h.taxiAsk ? 'ROTORS RUNNING' : 'STARTING') : h.spot, ONSPOT: 'ON ' + h.spot, TAXI: h.hs ? 'HOLDING SHORT ' + rwLabel(h.hs) : ac.held ? 'HOLDING' : h.dir === 'IN' ? 'TAXI ' + h.spot : 'TAXI ' + PSAY(ac.hp || '').toUpperCase(), HOLDPT: 'HOLDING ' + PSAY(ac.hp || '').toUpperCase(), LINEUP: 'LINING UP', LINEDUP: 'LINED UP', TAKEOFF: 'LIFTING', CLIMB: h.orb ? 'ORBITING' : ac.freq === 'TWR' ? 'AIRBORNE' : 'OUTBOUND', PRE: 'INBOUND', INBOUND: h.orb ? 'HOLDING OUTSIDE' : 'INBOUND', JOINING: h.xw ? 'WAITING TO CROSS' : h.orb ? 'ORBITING' : h.app ? 'APPROACH ' + PSAY(h.app).toUpperCase() : 'JOINING', FINAL: 'FINAL ' + (h.fin ? PSAY(h.fin.end).toUpperCase() : ''), MISSED: 'GO-AROUND', ROLLOUT: 'LANDED', VACATING: 'VACATING', VACATED: h.repo ? 'REFUELLED' : K.pads ? 'CLEAR OF PAD' : 'CLEAR OF RWY' }[ac.state] || ac.state; }; }
   { const f = phaseOf; phaseOf = function(ac){ if (!isHeli(ac)) return f(ac); if (ac.handed) return 'off'; const s = ac.state;
     return s === 'PRE' ? 'pend' : s === 'PARKED' ? 'push' : s === 'ONSPOT' ? 'stand' : s === 'HOLDPT' || ac.h.hs ? 'hold' : ['LINEUP', 'LINEDUP', 'TAKEOFF', 'ROLLOUT', 'VACATING'].includes(s) ? 'rwy' : ac.ground ? 'taxi' : s === 'FINAL' ? 'final' : ac.h.dir === 'IN' ? 'inb' : 'air'; }; }
   { const f = bayOf; bayOf = function(ac){ if (!isHeli(ac)) return f(ac); if (ac.handed) return 'done'; const s = ac.state;
@@ -829,6 +843,8 @@ if (HELI.on) (() => {
     return `<div class="padpick"><span class="lbl">${dep ? 'Air taxi to which helipad for take-off?' : 'Approach to which helipad?'}</span><div>${padsAll.map(n => { const e = padEnd(n, dep), w = threat(ac, e, dep), sel = on && padNm(on) === n;
       return `<button type="button" data-pad="${n}" data-c="${dep ? 'TAXI' : 'APP'} ${n}" ${ready ? '' : 'disabled'} class="${sel ? 'on' : n === best && ask ? 'go' : ''}"><b>${n}</b><span>${END[n].say}</span><i>${(K.pads.where || {})[n] || ''}</i><i>${END[e].sea ? (dep ? 'Out over the sea' : 'In from the sea') : dep ? 'Take-off pad in use' : 'Landing pad in use'}</i><i class="${w ? 'req' : 'ok'}">${w ? esc(w.why) : 'Clear'}</i></button>`; }).join('')}</div></div>`;
   }
+  // Orbit, and out of it again
+  const orbBtn = (ac, b) => { const h = ac.h, r = canResume(ac) === true; return (r ? b('RES', h.orb ? 'Stop orbit, continue' : 'Resume route', true, 'go') : '') + (h.orb && r ? '' : b('ORB', h.orb ? 'Orbiting' : 'Orbit', !h.orb, h.orb ? 'on' : '')); };
   const spotPick = ac => { const h = ac.h, L = Object.values(SPOT).filter(s => s.id === h.spot || !occSpot(s.id)); return `<div class="standline"><span class="lbl">Stand</span><b>${h.spot}</b><span class="pref"></span><span class="pick"><select id="iSpot" aria-label="Assign stand"><option value="">Change stand…</option>${L.filter(s => s.id !== h.spot).map(s => `<option value="${s.id}">${s.id} · ${esc((K.aprons[s.ap] || {}).name || '')}</option>`).join('')}</select></span></div>`; };
   { const f = renderSel; renderSel = function(){
     HELI.padHot = null; const ac = S.sel; if (!isHeli(ac) || !S.acs.includes(ac)) { return f(); } if (ac.handed) { S.sel = null; return f(); }
@@ -844,8 +860,8 @@ if (HELI.on) (() => {
     else if (air) {
       x += `<div class="readout"><span><b>${Math.round(ac.alt)}</b> ft → ${ac.tgtAlt ?? '–'}</span><span>HDG <b>${hdg3(ac.hdg)}</b></span><span>GS <b>${Math.round(ac.gs)}</b></span><span><b>${dist(ac.x, ac.y, ...RADAR_REF).toFixed(1)}</b> NM</span></div><div class="ctl"><label><span class="lbl">Heading</span><input id="iH" placeholder="270" inputmode="numeric"></label><label><span class="lbl">Altitude ×100</span><input id="iA" placeholder="20" inputmode="numeric"></label><label><span class="lbl">Speed</span><input id="iS" placeholder="100" inputmode="numeric"></label></div><div class="btns">`;
       if (h.dir === 'IN') { if (!h.join) x += b('JOIN', 'Joining clearance', true, 'go'); const es = K.pads ? [] : Object.keys(END).filter(q => END[q].main ? q === S.rwy : h.rules !== 'IFR' && K.ends[q] && K.ends[q].land !== false && !shut(q) && !K.pads), best = pickEnd(ac, false); if (h.join) x += es.map(q => b('APP ' + SH(q), (END[q].main && h.rules === 'IFR' ? APT.appShort + ' ' : '') + SH(q), true, h.app === q ? 'on' : q === best && !h.app ? 'go' : '')).join('');
-        if (!K.oneFreq) x += b('HO', 'To Tower', ac.freq !== 'TWR' && !!h.app, ac.need === 'Transfer to Tower' ? 'go' : ''); x += b('CTL', 'Cleared to land', !!(h.app || h.fin), ac.ctl ? 'on' : /landing/.test(ac.need || '') ? 'go' : '') + b('ORB', 'Orbit') + b('GA', 'Go around', !!h.fin, 'danger'); }
-      else x += b('HO', ac.freq === 'TWR' && !K.oneFreq ? `To ${K.unit[0]} ${K.unit[1]}` : `To ${R.next[0]} ${R.next[1]}`, true, /transfer/i.test(ac.need || '') ? 'go' : '') + b('ORB', 'Orbit');
+        if (!K.oneFreq) x += b('HO', 'To Tower', ac.freq !== 'TWR' && !!h.app, ac.need === 'Transfer to Tower' ? 'go' : ''); x += b('CTL', 'Cleared to land', !!(h.app || h.fin), ac.ctl ? 'on' : /landing/.test(ac.need || '') ? 'go' : '') + orbBtn(ac, b) + b('GA', 'Go around', !!h.fin, 'danger'); }
+      else x += b('HO', ac.freq === 'TWR' && !K.oneFreq ? `To ${K.unit[0]} ${K.unit[1]}` : `To ${R.next[0]} ${R.next[1]}`, true, /transfer/i.test(ac.need || '') ? 'go' : '') + orbBtn(ac, b);
       x += '</div>';
     } else {
       x += `<div class="readout"><span>GS <b>${gsKt(ac)}</b> kt</span>${h.path && h.via && h.via.length ? `<span>via <b>${h.via.join(' ')}</b></span>` : ''}</div><div class="btns">`;
@@ -1051,7 +1067,7 @@ body.theme-dark .chip.HELI, body.theme-dark .sel-head .cs.HELI, .tabbed #sel .se
     const s = ' ' + t.join(' ') + ' ', out = [], g = re => re.exec(s), num = x => (x || '').replace(/\D/g, ''); let m;
     const rw = () => { if (K.pads) { const p = /mike (sierra|echo)/.exec(s); return p ? p[1] === 'echo' ? ' ME' : ' MS' : ''; } if (K.tlof) { const p = /(?:t ?l ?o ?f|spot|approach|join|expect|taxi) (?:to )?(?:t ?l ?o ?f )?(bravo|charlie|delta|echo)/.exec(s); if (p) return ' ' + p[1][0].toUpperCase(); } const r = /runway ((?:\d ?){1,2})/.exec(s) || /(?:approach|join|expect) ((?:\d ?){2})/.exec(s); const e = r && num(r[1]).padStart(2, '0'); return e && END[e] ? ' ' + e : ''; };
     const lv = () => { const r = /(\d) ?thousand(?: (?:and )?(\d) ?hundred)?/.exec(s); if (r) return +r[1]*1000 + (r[2] ? +r[2]*100 : 0); const q = /(?:climb|descend|above|altitude|maintain)[a-z ]* ((?:\d ?){3,4})(?: feet| )/.exec(s); return q ? +num(q[1]) : null; };
-    if (g(/ go ?around /)) return 'GA'; if (g(/ cancel /)) return 'CXL'; if (g(/ (hold position|stop) /)) return 'HP';
+    if (ac.airborne && (g(/ (resume|own navigation|continue on (course|route)) /) || g(/ (stop|cancel|end|leave) (the |your )?(orbit|orbiting) /))) return 'RES'; if (g(/ go ?around /)) return 'GA'; if (g(/ cancel /)) return 'CXL'; if (g(/ (hold position|stop) /)) return 'HP';
     if (g(/ cleared (for |to )?(take ?off|takeoff) | cleared for take off | cleared takeoff /) || g(/ takeoff /)) return 'CTO'; if (g(/ cleared (to |the )?land/)) return 'CTL'; if (g(/ (lineup|line up) /)) return 'LU';
     if (g(/ cross /)) return 'CROSS'; if (ac.airborne && ac.h.dir === 'IN' && g(/ (approach|i l s|ils) /) && !g(/ contact /) && ac.h.join) return 'APP' + rw();
     if (ac.airborne && g(/ (join|joining|enter|entry) /)) { const a = lv(); return 'JOIN' + rw() + (a ? ' A' + Math.round(a/100) : ''); }
