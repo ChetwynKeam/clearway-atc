@@ -1,6 +1,6 @@
 """One picture of the ground from the config's web map service (wms, by year), any part it leaves blank (over a border) filled
 from a second service (fill) brought to the first one's colours."""
-import cv2, math, numpy as np, time, urllib.request
+import cv2, functools, math, numpy as np, time, urllib.error, urllib.request
 K = 1852*60
 def rings(cfg): b = cfg['boundary']; return b if isinstance(b[0][0], list) else [b]          # one outline or several
 def ask(url):
@@ -70,8 +70,36 @@ def stac(cfg, year, e, n, w, px):
         todo &= ~ok
         if not todo.any(): break
     out[todo] = 255; return out
+@functools.lru_cache(maxsize=600)
+def _tile(u):
+    """one map tile; None where the service has none there"""
+    for k in range(4):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'airport-ground-surface-tool/1.0'}), timeout=40).read()
+            i = cv2.imdecode(np.frombuffer(b, np.uint8), 1)
+            if i is not None: return i
+        except urllib.error.HTTPError as x:
+            if x.code == 404: return None
+        except OSError: pass
+        time.sleep(2 + 3*k)
+    raise SystemExit('failed ' + u)
+def xyz(cfg, year, e, n, w, px):
+    """from a web map's square tiles (cfg xyz: {z} {x} {y} {year} {ext}; ext: the years that are not jpg), laid on the same north-up grid"""
+    la0, lo0 = cfg['lat0'], cfg['lon0']; K = 111120; c = math.cos(math.radians(la0))
+    z = min(cfg.get('zoom', 18), math.ceil(math.log2(40075016.7*c/256/(w/px)) - .35)); N = 2**z*256
+    s = (np.arange(px) + .5)*w/px; X = ((lo0 + (e + s)/K/c) + 180)/360*N - .5; la = np.radians(la0 + (n - s)/K); Y = (1 - np.arcsinh(np.tan(la))/np.pi)/2*N - .5
+    x0, x1, y0, y1 = int(X[0] - 3)//256, int(X[-1] + 3)//256, int(Y[0] - 3)//256, int(Y[-1] + 3)//256
+    m = np.zeros(((y1 - y0 + 1)*256, (x1 - x0 + 1)*256, 3), np.uint8); has = np.zeros(m.shape[:2], np.uint8)
+    for j in range(y0, y1 + 1):
+        for i in range(x0, x1 + 1):
+            t = _tile(cfg['xyz'].format(z=z, x=i, y=j, year=year, ext=cfg.get('ext', {}).get(year, 'jpg')))
+            if t is not None: m[(j-y0)*256:(j-y0+1)*256, (i-x0)*256:(i-x0+1)*256] = t; has[(j-y0)*256:(j-y0+1)*256, (i-x0)*256:(i-x0+1)*256] = (t.max(-1) > 0) & (t.min(-1) < 255)
+    a, b = np.meshgrid((X - x0*256).astype(np.float32), (Y - y0*256).astype(np.float32))
+    out = cv2.remap(m, a, b, cv2.INTER_CUBIC); ok = cv2.remap(cv2.erode(cv2.morphologyEx(has, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8)), a, b, cv2.INTER_NEAREST)
+    out[ok == 0] = 255; return out
 def picture(cfg, year, e, n, w, px):
     if 'stac' in cfg: return stac(cfg, year, e, n, w, px)
+    if 'xyz' in cfg: return xyz(cfg, year, e, n, w, px)
     if px > cfg.get('most', 4096):             # more than the service gives at once: in quarters
         h = w/2; a, b, c, d = [picture(cfg, year, e + x*h, n - y*h, h, px//2) for y in (0, 1) for x in (0, 1)]; return np.vstack([np.hstack([a, b]), np.hstack([c, d])])
     im = ask(url(cfg, cfg['wms'], e, n, w, px, year))

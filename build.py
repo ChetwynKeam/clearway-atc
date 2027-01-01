@@ -38,7 +38,7 @@ AIRPORTS = {
                  geo='airports/lowi.geo.json', profile=['airports/lowi.js', 'airports/lowi-ground.js', 'airports/lowi-engine.js'], site=['airports/lowi-site.js'], artifact='innsbruck-atc.html', page='lowi/index.html',
                  data=('LOWI', 'airports/lowi.js')),
     'KJFK': dict(title='New York JFK · Clearway ATC Simulator', desc='Clearway: air traffic control at New York JFK (KJFK): four runways, parallel ILS approaches, runway crossings, FAA phraseology and live traffic.',
-                 geo='airports/kjfk.geo.json', profile=['airports/kjfk.js', 'airports/kjfk-ground.js', 'airports/kjfk-engine.js'], site=['airports/kjfk-site.js'], artifact='new-york-jfk-atc.html', page='kjfk/index.html',
+                 geo='airports/kjfk.geo.json', profile=['airports/kjfk.js', 'airports/kjfk-ground.js', 'airports/kjfk-surface.js', 'airports/kjfk-engine.js'], surface=True, site=['airports/kjfk-site.js'], artifact='new-york-jfk-atc.html', page='kjfk/index.html',
                  data=('KJFK', 'airports/kjfk.js')),
     'YSSY': dict(title='Sydney · Clearway ATC Simulator', desc='Clearway: air traffic control at Sydney Kingsford Smith (YSSY): three runways with parallel ILS approaches, runway crossings, RNAV SIDs and STARs and live traffic.',
                  geo='airports/yssy.geo.json', profile=['airports/yssy.js', 'airports/yssy-ground.js', 'airports/yssy-engine.js'], site=['airports/yssy-site.js'], artifact='sydney-atc.html', page='yssy/index.html',
