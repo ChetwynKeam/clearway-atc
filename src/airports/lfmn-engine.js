@@ -409,7 +409,7 @@ const HELI_CFG = (() => {
   const M = ['M'], op = (id, name, tel, fleet, look, x = {}) => ({ id, name, tel, fleet, svc: 'heli', look, ...x });
   return {
     unit: [LFMN.UNITS.heli.name, LFMN.UNITS.heli.freq], oneFreq: true, noIfr: true, net: { nodes: N.nodes, edges: N.edges, holds: [['MS', 'h1', false], ['ME', 'h64', false]], runways: rwys, spots }, xy: EN, main: '04R22L', mainId: '04R22L', squawks: [5470, 5477],
-    pads: { dir: () => dirOf(S.rwy), crs: d => d === '22' ? norm(N.crs + 180) : N.crs, land: { '04': 'MS', '22': 'ME' }, dep: { '04': 'ME', '22': 'MS' }, face: d => d === '22' ? 270 : 0 },
+    pads: { dir: () => dirOf(S.rwy), crs: d => d === '22' ? norm(N.crs + 180) : N.crs, land: { '04': 'MS', '22': 'ME' }, dep: { '04': 'ME', '22': 'MS' }, face: d => d === '22' ? 270 : 0, sea: 135, where: { MS: 'South-west end, by stand 1', ME: 'North-east end, by stand 14' }, lab: { MS: [-1, 0], ME: [1, 0] } },
     ends: { MS: { holds: { M: ['MS'] }, land: true }, ME: { holds: { M: ['ME'] }, land: true } }, paintTop, onMap: () => false,
     goAround: d => [{ p: add(EN(...PADS[d === '22' ? 'ME' : 'MS'].p), 135, 0.5), id: 'sea', alt: 500 }],
     // stand 1 mostly and stand 2 only for refuelling; 3 to 13 the companies' (who has which is assumed); 14 the SAMU
