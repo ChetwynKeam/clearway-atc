@@ -68,3 +68,6 @@ Where the main source stops at a border, `fill` names a second one
 (Geneva: IGN for the French side), matched to the first one's colours. Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
 The photo reaches 10 km each way, and the view is either all photo or, zoomed out past it, all street map: never both.
 The airport's engine calls `drawSurface()` first and paints plain pavement only when it returns false.
+
+
+A page with two airports (Belfast) has a second ground in `SURFACE.more`, written by hand at the end of `egaa-surface.js` from what `tiles.py` prints for `egac.json`; add it again after making `egaa`'s tiles anew.
