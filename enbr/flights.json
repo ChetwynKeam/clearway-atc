@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:20:17Z",
+ "updated": "2027-01-01T03:01:53Z",
  "source": "avionio.com",
  "days": {
   "2027-01-01": {
@@ -16,6 +16,20 @@
      "place": "Stockholm",
      "flight": "AY805",
      "sched": "09:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Amsterdam",
+     "flight": "KL1163",
+     "sched": "10:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Stavanger",
+     "flight": "WF526",
+     "sched": "10:10",
      "status": "Scheduled",
      "expected": ""
     },
@@ -39,6 +53,48 @@
      "place": "Amsterdam",
      "flight": "KL1162",
      "sched": "06:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gran Canaria",
+     "flight": "DK1520",
+     "sched": "08:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Szczecin",
+     "flight": "W62154",
+     "sched": "08:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Frankfurt",
+     "flight": "LH873",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
+  },
+  "2027-01-02": {
+   "utcOffsetMin": 60,
+   "arr": [
+    {
+     "place": "Frankfurt",
+     "flight": "LH872",
+     "sched": "12:10",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ],
+   "dep": [
+    {
+     "place": "Frankfurt",
+     "flight": "LH877",
+     "sched": "06:10",
      "status": "Scheduled",
      "expected": ""
     },
