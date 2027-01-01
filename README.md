@@ -41,7 +41,7 @@ With `python3 build.py` done and the same server running:
 
 ## Real ground surfaces
 
-An airport with `surface=True` in `build.py` (Zurich, Geneva, Paris, Amsterdam, Madrid and Atlanta so far) shows its own concrete, asphalt, repairs, rubber and grass from
+An airport with `surface=True` in `build.py` (Zurich, Geneva, Paris, Amsterdam, Madrid, Atlanta and Nice so far) shows its own concrete, asphalt, repairs, rubber and grass from
 aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps, driven by one file per airport
 (`tools/surface/lszh.json`):
 
@@ -49,7 +49,11 @@ aerial surveys, drawn by `src/surface.js` under the game's own paint. Four steps
     python3 tools/surface/fetch.py tools/surface/lszh.json /tmp/src
     python3 tools/surface/clean.py tools/surface/lszh.json /tmp/src /tmp/out
     python3 tools/surface/wide.py tools/surface/lszh.json /tmp/out
-    python3 tools/surface/tiles.py tools/surface/lszh.json /tmp/src /tmp/out lszh/surface > src/airports/lszh-surface.js
+    python3 tools/surface/tiles.py tools/surface/lszh.json /tmp/src /tmp/out ../clearway-ground/public/lszh/surface > src/airports/lszh-surface.js
+
+The tiles are not kept here but in the `clearway-ground` repository, cloned beside this one: Cloudflare publishes its `public`
+folder at every push to `main`. Push new tiles there before the page that needs them. To look at them first, serve that folder
+(with CORS allowed) and set `localStorage.surfaceUrl` to its address on a local copy of the game.
 
 `clean.py` (numpy, opencv-python-headless) compares surveys from several years to take out parked aircraft, vehicles and paint.
 Where the main source stops at a border, `fill` names a second one

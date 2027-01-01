@@ -312,8 +312,5 @@ def area_page():
 area_page()
 (root/'dist'/'manifest.webmanifest').write_text(manifest())
 (root/'dist'/'sw.js').write_text(r('sw.js'))
-
 import shutil
-for k, A in AIRPORTS.items():   # the real ground's tiles (tools/surface/), kept beside the published page
-    if A.get('surface'): shutil.copytree(root/k.lower()/'surface', root/'dist'/k.lower()/'surface', dirs_exist_ok=True)
 if (root/'vendor').exists(): shutil.copytree(root/'vendor', root/'dist'/'vendor', dirs_exist_ok=True)

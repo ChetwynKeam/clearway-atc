@@ -6,7 +6,9 @@
 // SURFACE.levels, finest first: res metres a pixel, e0/n1 the north-west corner and w/h the size in metres, tiles 'i_j ...'.
 const SURF = { t: new Map(), n: 0, grain: null };
 const SURF_LV = typeof SURFACE !== 'undefined' ? SURFACE.levels.map(l => ({ ...l, has: new Set(l.tiles.split(' ')) })) : [];
-const SURF_URL = SURF_LV.length ? (/clearway-atc|localhost|127\.0\.0\.1/.test(location.hostname) ? 'surface/' : `https://www.clearway-atc.co.uk/${AIRPORT.toLowerCase()}/surface/`) : '';
+// the tiles are in their own repository, clearway-ground, which Cloudflare publishes at every push; to look at new ones before
+// that, serve its public folder and set localStorage.surfaceUrl on a local copy of the game
+const SURF_URL = SURF_LV.length ? ((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('surfaceUrl')) || 'https://clearway-ground.chetwynkeam.workers.dev/') + AIRPORT.toLowerCase() + '/surface/' : '';
 const SURF_LAST = SURF_LV.length - 1;
 function surfTile(z, i, j){
   const k = `${z}_${i}_${j}`; let t = SURF.t.get(k);
