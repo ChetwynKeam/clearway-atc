@@ -10,13 +10,19 @@ def ask(u, b=None): return json.load(urllib.request.urlopen(urllib.request.Reque
 la, lo = cfg['lat0'], cfg['lon0']; K = 111120; C = math.cos(math.radians(la)); _, e0, n1, size = cfg['wide'][-1]; n = int(size/5)
 box = (lo + e0/K/C, la + (n1 - size)/K, lo + (e0 + size)/K/C, la + n1/K); tok = ask(PC + 'sas/v1/token/sentinel-2-l2a')['token']
 months = cfg.get('months', [4, 9] if la > 0 else [1, 12])
-f = ask(PC + 'stac/v1/search', dict(collections=['sentinel-2-l2a'], intersects=dict(type='Point', coordinates=[lo, la]), datetime='2023-01-01T00:00:00Z/2026-12-30T00:00:00Z',
-    query={'eo:cloud_cover': {'lt': cfg.get('cloud', 15)}}, sortby=[{'field': 'eo:cloud_cover', 'direction': 'asc'}], limit=200))['features']
+f = ask(PC + 'stac/v1/search', dict(collections=['sentinel-2-l2a'], bbox=list(box), datetime='2023-01-01T00:00:00Z/2026-12-30T00:00:00Z',
+    query={'eo:cloud_cover': {'lt': cfg.get('cloud', 15)}}, sortby=[{'field': 'eo:cloud_cover', 'direction': 'asc'}], limit=400))['features']
 days = {}
 for x in f:
     d = x['properties']['datetime'][:10]
-    if months[0] <= int(d[5:7]) <= months[1] and x['properties'].get('s2:nodata_pixel_percentage', 0) < 60: days.setdefault(d, x)
-def read(a):
+    if months[0] <= int(d[5:7]) <= months[1] and len(x['bbox']) == 4: days.setdefault(d, []).append(x)
+def read(a):          # a day's pictures side by side: an airport may lie where two of them meet
+    o = None
+    for x in a[0]:
+        i = one((x, a[1])); o = i if o is None else np.where(o == 0, i, o)
+        if (o == 0).mean() < .005: break
+    return o
+def one(a):
     x, b = a
     with rasterio.open(x['assets'][b]['href'] + '?' + tok) as d, WarpedVRT(d, crs='EPSG:4326', transform=from_bounds(*box, n, n), width=n, height=n, resampling=Resampling.cubic) as v: return v.read(1)
 pick = list(days.values())[:cfg.get('scenes', 10)]; B = ('B02', 'B03', 'B04', 'B08')
@@ -28,4 +34,4 @@ g = np.median(st[..., :3].reshape(len(st), -1, 3)[:, ::97], 1); st[..., :3] *= (
 mid, low = st[len(st)//2], st[max(0, round(len(st)*.25))]
 srgb = lambda a: np.uint8(np.clip(np.clip(a[..., :3]*cfg.get('expose', 1.5), 0, 1)**(1/2.2)*255, 0, 255))
 green = np.clip((mid[..., 3] - mid[..., 2])/np.maximum(mid[..., 3] + mid[..., 2], .02), 0, 1)
-np.savez(sys.argv[2] + '/sat.npz', mid=srgb(mid), low=srgb(low), green=np.uint8(green*255), nir=np.uint8(np.clip(np.sort(st[..., 3], 0)[max(0, round(len(st)*.3) - 1)], 0, .5)*510))          # near infrared, 255 = half the light: water is black in it; print(len(st), 'days', sorted(x['properties']['datetime'][:10] for x in pick))
+np.savez(sys.argv[2] + '/sat.npz', mid=srgb(mid), low=srgb(low), green=np.uint8(green*255), nir=np.uint8(np.clip(np.sort(st[..., 3], 0)[max(0, round(len(st)*.3) - 1)], 0, .5)*510))          # near infrared, 255 = half the light: water is black in it; print(len(st), 'days', sorted(x[0]['properties']['datetime'][:10] for x in pick))

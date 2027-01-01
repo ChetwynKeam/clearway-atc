@@ -3,11 +3,15 @@ The part of the photo to clean is worked out from the runways, taxiways, stands 
 usage: setup.py <icao> <source json: name, lat0, lon0, origin, size, years, wms, credit, wide and any other key> <config out>"""
 import cv2, json, numpy as np, subprocess, sys
 icao, src, dst = sys.argv[1:4]; cfg = json.load(open(src))
-G = json.loads(subprocess.check_output(['node', '-e', f'''const s=require("fs").readFileSync("src/airports/{icao}-ground.js","utf8");
+import os
+if 'geometry' in cfg: G = json.load(open(cfg.pop('geometry'))); cfg['lat0'], cfg['lon0'] = G['origin']       # from geometry.cjs
+else: G = json.loads(subprocess.check_output(['node', '-e', f'''const s=require("fs").readFileSync("src/airports/{icao}-ground.js","utf8");
 const n=s.match(/const (\\w+_GROUND) *=/)[1];console.log(JSON.stringify(new Function(s+";return "+n)()))''']))
 # the point the ground data is measured from: not always quite the published reference point
 import math, os, re
-if os.path.exists(f'tools/{icao}_ground.py'): cfg['lat0'], cfg['lon0'] = eval(re.search(r'^A = (\(.*?\))\s*#', open(f'tools/{icao}_ground.py').read(), re.M)[1], {})
+m_ = re.search(r'^A = (\(.*?\))\s*#', open(f'tools/{icao}_ground.py').read(), re.M) if os.path.exists(f'tools/{icao}_ground.py') else None
+if m_: cfg['lat0'], cfg['lon0'] = eval(m_[1], {})
+elif 'lat0' not in cfg: cfg['lat0'], cfg['lon0'] = eval(re.search(icao.upper() + r': (\[[^\]]*\])', open('src/core.js').read())[1], {})          # the map's origin
 G['aprons'] = cfg.pop('addAprons', []) + G['aprons']; G['buildings'] += [dict(pts=b) for b in cfg.pop('addBuildings', [])]          # what the game's own data leaves out
 for R in G['runways']: R.setdefault('width', cfg.get('widths', {}).get(R['id'], cfg.get('width', 45)))           # some keep it in the engine
 (E0, N1), (W, H), r = cfg['origin'], cfg['size'], 8

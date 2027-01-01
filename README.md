@@ -56,9 +56,12 @@ folder at every push to `main`. Push new tiles there before the page that needs 
 (with CORS allowed) and set `localStorage.surfaceUrl` to its address on a local copy of the game.
 
 `clean.py` (numpy, opencv-python-headless) compares surveys from several years to take out parked aircraft, vehicles and paint.
-By the sea, where surveys are patchy, `satellite.py` and `water.py` make a mask of the open water for `tiles.py` to paint (`water`; Haneda).
+By the sea, where surveys are patchy, `satellite.py` and `water.py` make a mask of the open water for `tiles.py` to paint (`water`; Haneda, Gibraltar).
 Airports without open aerial photos are painted instead (London Heathrow): `satellite.py` for the real colours (10 m a pixel), then `paint.py`
 with OpenStreetMap's outlines for the edges and drawn detail up close, then `tiles.py`.
+Where there are only single satellite photos, `photo.py` lays them over that painted ground (`photo`): RarePlanes (Copenhagen, London Gatwick; CC BY-SA 4.0,
+so those tiles are too) or Satellogic EarthView (Dubai, Beijing, Sydney; CC BY 4.0). It lines them up with Sentinel-2, takes its colours, and clears aircraft off the paving.
+Airports whose layout is kept along the runway (Gibraltar, Innsbruck) give `setup.py` theirs through `geometry.cjs`; `src/ui.js` draws their surface.
 Where the main source stops at a border, `fill` names a second one
 (Geneva: IGN for the French side), matched to the first one's colours. Only use pictures whose licence allows changing and publishing them, with their credit (`credit`): not Google or Esri.
 The photo reaches 10 km each way, and the view is either all photo or, zoomed out past it, all street map: never both.
