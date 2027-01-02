@@ -1,456 +1,85 @@
 {
- "updated": "2027-01-01T18:37:18Z",
+ "updated": "2027-01-02T00:04:15Z",
  "source": "avionio.com",
  "days": {
   "2027-01-02": {
    "utcOffsetMin": 600,
    "arr": [
     {
-     "place": "Perth",
-     "flight": "VA477",
-     "sched": "05:05",
-     "status": "Estimated",
-     "expected": "04:50"
-    },
-    {
-     "place": "Darwin",
-     "flight": "JQ673",
-     "sched": "05:25",
-     "status": "Estimated",
-     "expected": "05:02"
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "JQ60",
-     "sched": "05:30",
-     "status": "Estimated",
-     "expected": "05:03"
-    },
-    {
-     "place": "Perth",
-     "flight": "JQ965",
-     "sched": "05:45",
-     "status": "Estimated",
-     "expected": "05:32"
-    },
-    {
-     "place": "Los Angeles",
-     "flight": "QF16",
-     "sched": "05:50",
-     "status": "Cancelled",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "QF52",
-     "sched": "05:55",
-     "status": "Estimated",
-     "expected": "05:29"
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "OD157",
-     "sched": "06:00",
-     "status": "Estimated",
-     "expected": "05:46"
-    },
-    {
-     "place": "Tokyo",
-     "flight": "QF62",
-     "sched": "06:05",
-     "status": "Estimated",
-     "expected": "05:58"
-    },
-    {
-     "place": "Perth",
-     "flight": "VA479",
-     "sched": "06:05",
-     "status": "Estimated",
-     "expected": "05:58"
-    },
-    {
-     "place": "Kuala Lumpur",
-     "flight": "MH135",
-     "sched": "06:15",
-     "status": "Estimated",
-     "expected": "05:59"
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE407",
-     "sched": "06:20",
-     "status": "Estimated",
-     "expected": "06:05"
-    },
-    {
-     "place": "Dubai",
-     "flight": "EK434",
-     "sched": "06:25",
-     "status": "Estimated",
-     "expected": "06:16"
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "AA7",
-     "sched": "06:30",
-     "status": "Estimated",
-     "expected": "04:58"
-    },
-    {
-     "place": "Sydney",
-     "flight": "QF500",
-     "sched": "06:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "JQ10",
-     "sched": "06:50",
-     "status": "Estimated",
-     "expected": "06:40"
-    },
-    {
-     "place": "Sydney",
-     "flight": "JQ810",
-     "sched": "06:50",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Newcastle",
-     "flight": "QLK1962",
-     "sched": "06:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Auckland",
-     "flight": "NZ141",
-     "sched": "07:00",
-     "status": "Estimated",
-     "expected": "07:05"
-    },
-    {
-     "place": "Christchurch",
-     "flight": "NZ205",
-     "sched": "07:00",
-     "status": "Estimated",
-     "expected": "07:02"
-    },
-    {
-     "place": "Christchurch",
-     "flight": "QF132",
-     "sched": "07:10",
-     "status": "Estimated",
-     "expected": "06:59"
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QLK1250",
-     "sched": "07:15",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "SQ235",
-     "sched": "07:15",
-     "status": "Estimated",
-     "expected": "06:50"
-    },
-    {
-     "place": "Melbourne",
-     "flight": "JQ560",
-     "sched": "07:20",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Newcastle",
-     "flight": "VA1101",
-     "sched": "07:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Manila",
-     "flight": "QF98",
-     "sched": "07:25",
-     "status": "Estimated",
-     "expected": "07:03"
-    },
-    {
-     "place": "Canberra",
-     "flight": "QLK2310",
-     "sched": "07:25",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Auckland",
-     "flight": "QF120",
-     "sched": "07:30",
-     "status": "Estimated",
-     "expected": "07:26"
-    },
-    {
-     "place": "Bundaberg",
-     "flight": "QLK2319",
-     "sched": "07:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "San Francisco",
-     "flight": "UA96",
-     "sched": "07:30",
-     "status": "Estimated",
-     "expected": "19:04"
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA909",
-     "sched": "07:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Osaka",
-     "flight": "JQ24",
-     "sched": "07:35",
-     "status": "Estimated",
-     "expected": "07:09"
-    },
-    {
-     "place": "Mackay",
-     "flight": "QLK1825",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rockhampton",
-     "flight": "QLK1849",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Townsville",
-     "flight": "QLK1791",
-     "sched": "07:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rockhampton",
-     "flight": "VA1230",
-     "sched": "07:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Townsville",
-     "flight": "VA382",
-     "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mackay",
-     "flight": "VA600",
-     "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "VA1385",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Guangzhou",
-     "flight": "CZ381",
-     "sched": "08:15",
-     "status": "Estimated",
-     "expected": "08:01"
-    },
-    {
-     "place": "Cairns",
-     "flight": "JQ929",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QLK1252",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "QLK1891",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "VA309",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "QLK1274",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA917",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Auckland",
-     "flight": "JQ150",
-     "sched": "08:40",
-     "status": "Estimated",
-     "expected": ""
-    },
-    {
-     "place": "Vancouver",
-     "flight": "AC35",
-     "sched": "08:45",
-     "status": "Estimated",
-     "expected": "07:49"
-    },
-    {
-     "place": "Shanghai",
-     "flight": "MU715",
-     "sched": "09:00",
-     "status": "Estimated",
-     "expected": "07:38"
-    },
-    {
-     "place": "Sydney",
-     "flight": "QF510",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Newcastle",
-     "flight": "JQ482",
-     "sched": "09:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "VA313",
-     "sched": "09:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA925",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Port Moresby",
-     "flight": "PX3",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Sydney",
      "flight": "JQ812",
      "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "09:50"
     },
     {
      "place": "Auckland",
      "flight": "NZ145",
      "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:03"
     },
     {
      "place": "Apia",
      "flight": "QF198",
      "sched": "10:05",
      "status": "Estimated",
-     "expected": ""
+     "expected": "09:43"
     },
     {
      "place": "Nadi",
      "flight": "FJ921",
      "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "09:59"
     },
     {
      "place": "Manila",
      "flight": "PR221",
      "sched": "10:15",
      "status": "Estimated",
-     "expected": "10:02"
+     "expected": "09:57"
     },
     {
      "place": "Melbourne",
      "flight": "VA319",
      "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:13"
     },
     {
      "place": "Canberra",
      "flight": "VA1213",
      "sched": "10:25",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:07"
     },
     {
      "place": "Canberra",
      "flight": "QLK1904",
      "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:31"
     },
     {
      "place": "Sydney",
      "flight": "VA931",
      "sched": "10:30",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:47"
     },
     {
      "place": "Melbourne",
      "flight": "QLK1256",
      "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:25"
     },
     {
      "place": "Bundaberg",
      "flight": "QLK2321",
      "sched": "10:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -465,7 +94,7 @@
      "flight": "CX153",
      "sched": "10:45",
      "status": "Estimated",
-     "expected": "10:12"
+     "expected": "10:16"
     },
     {
      "place": "Singapore",
@@ -478,77 +107,98 @@
      "place": "Newcastle",
      "flight": "QLK1964",
      "sched": "10:55",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Melbourne",
      "flight": "JQ562",
      "sched": "11:15",
-     "status": "Scheduled",
+     "status": "Estimated",
+     "expected": "11:11"
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "VA1492",
+     "sched": "11:15",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Melbourne",
      "flight": "VA321",
      "sched": "11:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:17"
     },
     {
      "place": "Sydney",
      "flight": "VA935",
      "sched": "11:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Sydney",
      "flight": "QF522",
      "sched": "11:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Melbourne",
      "flight": "QLK1258",
      "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:30"
     },
     {
      "place": "Cairns",
      "flight": "QLK1881",
      "sched": "11:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:11"
     },
     {
      "place": "Townsville",
      "flight": "JQ905",
      "sched": "11:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Gladstone",
      "flight": "QQ1712",
      "sched": "11:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Cairns",
      "flight": "JQ931",
      "sched": "11:55",
-     "status": "Scheduled",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Roma",
+     "flight": "ZL5719",
+     "sched": "11:55",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Adelaide",
      "flight": "VA1393",
      "sched": "12:10",
-     "status": "Scheduled",
+     "status": "Estimated",
+     "expected": "11:51"
+    },
+    {
+     "place": "Proserpine",
+     "flight": "VA1114",
+     "sched": "12:15",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -562,14 +212,14 @@
      "place": "Adelaide",
      "flight": "QLK1276",
      "sched": "12:30",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Hobart",
      "flight": "JQ756",
      "sched": "12:35",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
@@ -583,6 +233,13 @@
      "place": "Perth",
      "flight": "QF932",
      "sched": "12:35",
+     "status": "Estimated",
+     "expected": "12:09"
+    },
+    {
+     "place": "Mackay",
+     "flight": "QLK1829",
+     "sched": "12:35",
      "status": "Scheduled",
      "expected": ""
     },
@@ -590,20 +247,48 @@
      "place": "Launceston",
      "flight": "JQ754",
      "sched": "12:40",
-     "status": "Scheduled",
+     "status": "Estimated",
      "expected": ""
     },
     {
      "place": "Auckland",
      "flight": "QF118",
      "sched": "12:50",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "12:57"
     },
     {
      "place": "Adelaide",
      "flight": "JQ801",
      "sched": "12:55",
+     "status": "Estimated",
+     "expected": ""
+    },
+    {
+     "place": "Gladstone",
+     "flight": "QLK2333",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mackay",
+     "flight": "VA604",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Canberra",
+     "flight": "VA1217",
+     "sched": "13:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mount Isa",
+     "flight": "QLK1873",
+     "sched": "13:15",
      "status": "Scheduled",
      "expected": ""
     },
@@ -615,6 +300,27 @@
      "expected": ""
     },
     {
+     "place": "Sydney",
+     "flight": "JQ814",
+     "sched": "13:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bundaberg",
+     "flight": "QF2323",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Emerald",
+     "flight": "QF2405",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Port Vila",
      "flight": "VA58",
      "sched": "13:30",
@@ -622,9 +328,352 @@
      "expected": ""
     },
     {
+     "place": "Sydney",
+     "flight": "VA943",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "QF1583",
+     "sched": "13:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Townsville",
+     "flight": "QF1795",
+     "sched": "13:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF528",
+     "sched": "13:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1260",
+     "sched": "13:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "VA780",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "VA1496",
+     "sched": "14:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JQ816",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "JQ933",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Albury",
+     "flight": "QLK1970",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA329",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF532",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Proserpine",
+     "flight": "JQ835",
+     "sched": "14:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1262",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Adelaide",
+     "flight": "VA1395",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hobart",
+     "flight": "QF1547",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Launceston",
+     "flight": "QF1995",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Longreach",
+     "flight": "QF2547",
+     "sched": "15:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hervey Bay",
+     "flight": "QLK2379",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ566",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Adelaide",
+     "flight": "QLK1278",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "VA951",
+     "sched": "15:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF620",
+     "sched": "15:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Canberra",
+     "flight": "QLK2316",
+     "sched": "16:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hobart",
+     "flight": "VA1003",
+     "sched": "16:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "QLK1887",
+     "sched": "16:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Townsville",
+     "flight": "VA392",
+     "sched": "16:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "QLK1899",
+     "sched": "16:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA333",
+     "sched": "16:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF538",
+     "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mackay",
+     "flight": "QLK1827",
+     "sched": "16:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "VA957",
+     "sched": "16:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JQ818",
+     "sched": "16:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Christchurch",
+     "flight": "QF134",
+     "sched": "16:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Port Moresby",
+     "flight": "QF58",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Singapore",
      "flight": "SQ265",
      "sched": "16:55",
+     "status": "Estimated",
+     "expected": "16:27"
+    },
+    {
+     "place": "Port Vila",
+     "flight": "VA54",
+     "sched": "16:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "NZ147",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wellington",
+     "flight": "NZ271",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1266",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "VA784",
+     "sched": "17:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Newcastle",
+     "flight": "JQ484",
+     "sched": "17:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "QF126",
+     "sched": "17:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Proserpine",
+     "flight": "VA1118",
+     "sched": "17:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rockhampton",
+     "flight": "VA1244",
+     "sched": "17:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF540",
+     "sched": "17:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA337",
+     "sched": "17:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "VA467",
+     "sched": "17:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ568",
+     "sched": "17:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "QLK1893",
+     "sched": "17:30",
      "status": "Scheduled",
      "expected": ""
     },
@@ -636,11 +685,130 @@
      "expected": ""
     },
     {
+     "place": "Sydney",
+     "flight": "VA965",
+     "sched": "17:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Wellington",
+     "flight": "QF196",
+     "sched": "17:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Adelaide",
+     "flight": "JQ803",
+     "sched": "17:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "QLK1885",
+     "sched": "18:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1270",
+     "sched": "18:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "JQ935",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Noumea",
+     "flight": "QLK360",
+     "sched": "18:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Queenstown",
+     "flight": "VA120",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nadi",
+     "flight": "VA178",
+     "sched": "18:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Launceston",
+     "flight": "VA1642",
+     "sched": "18:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "QF938",
+     "sched": "18:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Darwin",
+     "flight": "VA454",
+     "sched": "18:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Singapore",
+     "flight": "SQ245",
+     "sched": "19:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "VA469",
+     "sched": "19:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Taipei",
+     "flight": "BR325",
+     "sched": "20:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Denpasar-Bali",
+     "flight": "JQ58",
+     "sched": "20:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Ho Chi Minh City",
+     "flight": "VJ83",
+     "sched": "22:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "Dubai",
      "flight": "EK430",
      "sched": "22:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "22:28"
     },
     {
      "place": "Doha",
@@ -648,673 +816,106 @@
      "sched": "22:55",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "CX157",
+     "sched": "23:20",
+     "status": "Scheduled",
+     "expected": ""
     }
    ],
    "dep": [
     {
-     "place": "Sydney",
-     "flight": "QF501",
-     "sched": "05:00",
-     "status": "Estimated",
-     "expected": "05:10"
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QLK1251",
-     "sched": "05:00",
-     "status": "Estimated",
-     "expected": "05:10"
-    },
-    {
-     "place": "Newcastle",
-     "flight": "JQ483",
-     "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "JQ561",
-     "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "VA1384",
-     "sched": "06:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "QLK1882",
-     "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA908",
-     "sched": "06:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "JQ811",
-     "sched": "06:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "VA771",
-     "sched": "06:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Canberra",
-     "flight": "QLK1901",
-     "sched": "06:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "QLK1275",
-     "sched": "06:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hobart",
-     "flight": "JQ755",
-     "sched": "06:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "QF509",
-     "sched": "06:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "JQ928",
-     "sched": "06:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Port Vila",
-     "flight": "VA57",
-     "sched": "06:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Launceston",
-     "flight": "JQ753",
-     "sched": "07:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "JQ800",
-     "sched": "07:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QF613",
-     "sched": "07:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA916",
-     "sched": "07:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Townsville",
-     "flight": "JQ904",
-     "sched": "07:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "OD158",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "QF533",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hamilton Island",
-     "flight": "VA1493",
-     "sched": "07:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "JQ57",
-     "sched": "07:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mount Isa",
-     "flight": "QLK1872",
-     "sched": "07:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "JQ813",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Newcastle",
-     "flight": "QLK1963",
-     "sched": "07:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Perth",
-     "flight": "QF935",
-     "sched": "07:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nauru Island",
-     "flight": "ON2",
-     "sched": "07:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "VA314",
-     "sched": "07:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Port Moresby",
-     "flight": "PX6",
-     "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QLK1587",
-     "sched": "08:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "QLK1582",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA924",
-     "sched": "08:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "JQ563",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wellington",
-     "flight": "NZ272",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rockhampton",
-     "flight": "QLK2362",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Proserpine",
-     "flight": "VA1113",
-     "sched": "08:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Bundaberg",
-     "flight": "QLK2320",
-     "sched": "08:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Auckland",
-     "flight": "NZ142",
-     "sched": "08:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Christchurch",
-     "flight": "QF133",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Darwin",
-     "flight": "QF824",
-     "sched": "08:25",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Kuala Lumpur",
-     "flight": "MH134",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Auckland",
-     "flight": "QF119",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hobart",
-     "flight": "QLK1546",
-     "sched": "08:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "QF513",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mackay",
-     "flight": "QLK1824",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gladstone",
-     "flight": "QQ1709",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "VA775",
-     "sched": "08:35",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Seoul",
-     "flight": "KE408",
-     "sched": "08:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "VA1388",
-     "sched": "08:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Wellington",
-     "flight": "QF195",
-     "sched": "08:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Canberra",
-     "flight": "VA1210",
-     "sched": "08:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Townsville",
-     "flight": "VA387",
-     "sched": "08:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Cairns",
-     "flight": "JQ930",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Townsville",
-     "flight": "QLK1792",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Rockhampton",
-     "flight": "VA1235",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "VA318",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Roma",
-     "flight": "ZL5718",
-     "sched": "08:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Honiara",
-     "flight": "IE701",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Launceston",
-     "flight": "QLK1994",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Mackay",
-     "flight": "VA603",
-     "sched": "09:00",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Koror",
-     "flight": "QF165",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "QLK1255",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Singapore",
-     "flight": "SQ256",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Perth",
-     "flight": "VA462",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "VA932",
-     "sched": "09:05",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Barcaldine",
-     "flight": "QLK2546",
-     "sched": "09:10",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Adelaide",
-     "flight": "QLK1277",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Newcastle",
-     "flight": "VA1102",
-     "sched": "09:15",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Tokyo",
-     "flight": "QF61",
-     "sched": "09:20",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Nadi",
-     "flight": "VA175",
-     "sched": "09:30",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Fort Worth",
-     "flight": "AA8",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Port Moresby",
-     "flight": "QF57",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Albury",
-     "flight": "QLK1971",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Denpasar-Bali",
-     "flight": "VA45",
-     "sched": "09:40",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Sydney",
-     "flight": "JQ815",
-     "sched": "09:45",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Gladstone",
-     "flight": "QLK2332",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Emerald",
-     "flight": "QLK2404",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Hobart",
-     "flight": "VA1002",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Darwin",
-     "flight": "VA447",
-     "sched": "09:50",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
-     "place": "Melbourne",
-     "flight": "VA322",
-     "sched": "09:55",
-     "status": "Scheduled",
-     "expected": ""
-    },
-    {
      "place": "Honolulu",
      "flight": "LXJ664",
      "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:00"
     },
     {
      "place": "Perth",
      "flight": "QF933",
      "sched": "10:00",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:10"
     },
     {
      "place": "Port Vila",
      "flight": "VA53",
      "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:15"
     },
     {
      "place": "Sydney",
      "flight": "VA938",
      "sched": "10:05",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:15"
     },
     {
      "place": "Guangzhou",
      "flight": "CZ382",
      "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:20"
     },
     {
      "place": "Queenstown",
      "flight": "VA119",
      "sched": "10:10",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:20"
     },
     {
      "place": "Hamilton Island",
      "flight": "VA1495",
      "sched": "10:15",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:25"
     },
     {
      "place": "Tokyo",
      "flight": "JQ9",
      "sched": "10:20",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:30"
     },
     {
      "place": "Singapore",
      "flight": "QF51",
      "sched": "10:35",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:45"
     },
     {
      "place": "Port Moresby",
      "flight": "PX4",
      "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "11:37"
     },
     {
      "place": "Sydney",
      "flight": "QF523",
      "sched": "10:40",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:50"
     },
     {
      "place": "Vancouver",
      "flight": "AC36",
      "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:55"
     },
     {
      "place": "Proserpine",
      "flight": "JQ834",
      "sched": "10:45",
-     "status": "Scheduled",
-     "expected": ""
+     "status": "Estimated",
+     "expected": "10:55"
     },
     {
      "place": "Melbourne",
@@ -1338,9 +939,240 @@
      "expected": ""
     },
     {
+     "place": "Shanghai",
+     "flight": "MU716",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bundaberg",
+     "flight": "QLK2322",
+     "sched": "11:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "NZ146",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Canberra",
+     "flight": "QF2313",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF527",
+     "sched": "11:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
      "place": "San Francisco",
      "flight": "UA97",
      "sched": "11:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1259",
+     "sched": "11:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Alice Springs",
+     "flight": "QF1874",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Townsville",
+     "flight": "VA391",
+     "sched": "11:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manila",
+     "flight": "PR222",
+     "sched": "11:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Norfolk Island",
+     "flight": "QF183",
+     "sched": "11:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "VA783",
+     "sched": "11:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nadi",
+     "flight": "FJ920",
+     "sched": "11:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA326",
+     "sched": "11:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ565",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "QF1898",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Queenstown",
+     "flight": "VA115",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "VA946",
+     "sched": "12:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "JQ153",
+     "sched": "12:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hong Kong",
+     "flight": "CX150",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Queenstown",
+     "flight": "QF185",
+     "sched": "12:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Noumea",
+     "flight": "QF359",
+     "sched": "12:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Townsville",
+     "flight": "QF1794",
+     "sched": "12:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1261",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "QF1884",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "VA466",
+     "sched": "12:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mackay",
+     "flight": "QF1826",
+     "sched": "12:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "QF937",
+     "sched": "12:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cebu",
+     "flight": "JQ101",
+     "sched": "12:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Launceston",
+     "flight": "VA1641",
+     "sched": "12:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JQ817",
+     "sched": "12:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hervey Bay",
+     "flight": "QF2378",
+     "sched": "12:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "CI53",
+     "sched": "12:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Adelaide",
+     "flight": "VA1394",
+     "sched": "13:05",
      "status": "Scheduled",
      "expected": ""
     },
@@ -1350,12 +1182,285 @@
      "sched": "13:10",
      "status": "Scheduled",
      "expected": ""
+    },
+    {
+     "place": "Proserpine",
+     "flight": "VA1117",
+     "sched": "13:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hamilton Island",
+     "flight": "QF1892",
+     "sched": "13:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ567",
+     "sched": "13:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Newcastle",
+     "flight": "QF1965",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF535",
+     "sched": "13:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Canberra",
+     "flight": "JQ656",
+     "sched": "13:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rockhampton",
+     "flight": "VA1243",
+     "sched": "13:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA332",
+     "sched": "13:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ569",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Bundaberg",
+     "flight": "QF2324",
+     "sched": "14:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Newcastle",
+     "flight": "JQ485",
+     "sched": "14:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Manila",
+     "flight": "QF97",
+     "sched": "14:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "VA954",
+     "sched": "14:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JQ819",
+     "sched": "14:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Auckland",
+     "flight": "QF117",
+     "sched": "14:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "VA785",
+     "sched": "14:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF537",
+     "sched": "14:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Townsville",
+     "flight": "QF1526",
+     "sched": "14:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "QF1886",
+     "sched": "14:25",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1263",
+     "sched": "14:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Singapore",
+     "flight": "SQ236",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Nadi",
+     "flight": "VA179",
+     "sched": "14:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Adelaide",
+     "flight": "QF1279",
+     "sched": "14:45",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hobart",
+     "flight": "VA1006",
+     "sched": "14:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Cairns",
+     "flight": "JQ932",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA334",
+     "sched": "14:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Rockhampton",
+     "flight": "QF1846",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Perth",
+     "flight": "QF939",
+     "sched": "15:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "JQ821",
+     "sched": "15:05",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Canberra",
+     "flight": "VA1220",
+     "sched": "15:10",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Mackay",
+     "flight": "QF1830",
+     "sched": "15:15",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "QF541",
+     "sched": "15:20",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Gladstone",
+     "flight": "QF1920",
+     "sched": "15:30",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Hobart",
+     "flight": "JQ757",
+     "sched": "15:35",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "QF1265",
+     "sched": "15:40",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "VA336",
+     "sched": "15:55",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Melbourne",
+     "flight": "JQ571",
+     "sched": "16:00",
+     "status": "Scheduled",
+     "expected": ""
+    },
+    {
+     "place": "Sydney",
+     "flight": "VA962",
+     "sched": "16:05",
+     "status": "Scheduled",
+     "expected": ""
     }
    ]
   },
   "2027-01-03": {
    "utcOffsetMin": 600,
    "arr": [
+    {
+     "place": "Los Angeles",
+     "flight": "QF16",
+     "sched": "05:50",
+     "status": "Scheduled",
+     "expected": ""
+    },
     {
      "place": "Fort Worth",
      "flight": "AA7",
@@ -1385,7 +1490,15 @@
      "expected": ""
     }
    ],
-   "dep": []
+   "dep": [
+    {
+     "place": "Fort Worth",
+     "flight": "AA8",
+     "sched": "09:40",
+     "status": "Scheduled",
+     "expected": ""
+    }
+   ]
   }
  }
 }
